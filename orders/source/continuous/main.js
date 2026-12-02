@@ -831,9 +831,9 @@ function goPlace(i) {
   const Gn = world(n), u = unitLL(la, lo); arrive(n, u.map((v) => v * Gn.R));
 }
 goSel.addEventListener('change', () => { if (goSel.value === 'here') goHere(true); else if (goSel.value !== '') goPlace(+goSel.value); goSel.value = ''; goSel.blur(); });
-// first: on the Earth, wherever among these places the Sun now stands highest short of noon's glare
-{ let best = 0, bs = -9; const E = world(100), s = sunAt(E, realT); PLACES.forEach((p, i) => { if (p[1] !== 100) return; const el = Math.asin(dot(unitLL(p[2], p[3]), s)) * 180 / PI, sc = -abs(el - 32); if (sc > bs) { bs = sc; best = i; } }); goPlace(best); }
-// then, if the device will say where it is (the browser asks you first), to where you are standing, on today's Earth
+// first: in a forest on the Earth, whichever of these the Sun now stands highest over, short of noon's glare
+{ const FOREST = /Smoky|Redwood|Boreal|Amazon|beech|Black Forest|Kyoto|Borneo|Blue Mountains/; let best = 0, bs = -9; const E = world(100), s = sunAt(E, realT); PLACES.forEach((p, i) => { if (p[1] !== 100 || !FOREST.test(p[0])) return; const el = Math.asin(dot(unitLL(p[2], p[3]), s)) * 180 / PI, sc = -abs(el - 32); if (sc > bs) { bs = sc; best = i; } }); goPlace(best); }
+// Go to… › Where you are: if the device will say where it is (the browser asks you first), to where you are standing, on today's Earth
 function goHere(asked) {
   if (!navigator.geolocation) { if (asked) note = { s: 'This browser cannot say where you are', t: performance.now() }; return; }
   navigator.geolocation.getCurrentPosition((g) => {
@@ -842,6 +842,5 @@ function goHere(asked) {
     note = { s: `Here: where you are, ${abs(la).toFixed(3)}°${la >= 0 ? 'N' : 'S'} ${abs(lo).toFixed(3)}°${lo >= 0 ? 'E' : 'W'}`, t: performance.now() };
   }, () => { if (asked) note = { s: 'Your location was not shared, so you stay here', t: performance.now() }; }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 6e5 });
 }
-goHere(false);
 requestAnimationFrame(frame);
 window.sylva = { nav, stand, lake: (p) => lakeAt(G, nrm(p)), get snd() { return snd; }, get eco() { return eco; }, get speed() { return speed; }, set speed(v) { speed = v; }, sunAt, goPlace, PLACES, realT: () => realT, setRealT: (t) => { realT = t; }, cosmos, micro, setAge, fire, strike, cave, setMode, ctl, moveLocal, cam, G: () => G, S, H: (p) => H(G, p), arrive, zoomAt, pick, world, frame, jump, sky: sky.S, holes };

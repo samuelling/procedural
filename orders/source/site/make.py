@@ -11,7 +11,7 @@ E = html.escape
 WALK = 1   # a rung that you move about in yourself
 R = [  # folder, allowance, built file, title, what it is, a word for how big, things of about that size, things to try, walk
  ('0.2kb', 200, '../out/0.2kb.html', 'One line',
-  'A walk through firs in the mist. Each tree’s place, size and paleness come from its number in the line.',
+  'A walk through firs in the mist. Each tree’s place, size and paleness come from its number in the line; the clock walks you past them.',
   'a text message', ['A text message and a bit (one holds 160 letters)', 'More than the Atari 2600’s whole memory: 128 bytes'], [], 0),
  ('2kb', 2000, '../out/2kb.html', 'One shader',
   'Up a forest stream at sunrise, on and on: sagging firs, ferns and moss, sunbeams in the mist, and water that mirrors all of it.',

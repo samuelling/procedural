@@ -2,8 +2,8 @@
 import json, re, sys
 # ---- 0.2 kB
 p = open('a/final.html').read().rstrip('\n'); n = len(p.encode()); used = [None] * len(p)
-PARTS = [('The tree: eight whorls of drooping branches', r'\$\{`q[^`]*`\.repeat\(8\)\}'), ('Where each tree stands, sliding by as you walk', r' d=M\$\{t\+\+\*k%3e5/k/3e4\}-9'), ('Paler the farther off: the mist', r'opacity=\$\{k=9/i\} '), ('Smaller the farther off', r'style=scale:\$\{k\}'),
-         ('A hundred and eighty-nine trees, the farthest first', r'for\(s=i=199;--i>9;\)s\+='), ('Sixty pictures a second', r'setInterval\(q=>\{|\},16,t=1e9\)|innerHTML=s'), ('Each tree is one path', r'`<path | />`;|;'), ('A hook that runs code without a script tag', r'onload="|">'), ('The window onto the forest', r'<svg viewBox=1,-3,8,4 ')]
+PARTS = [('The tree: eight whorls of drooping branches', r'\$\{`q[^`]*`\.repeat\(8\)\}'), ('Where each tree stands, by the clock: it slides by as you walk', r' d=M\$\{new Date/3e3\*k%9/k\}-9'), ('Paler the farther off: the mist', r'opacity=\$\{k=9/i\} '), ('Smaller the farther off', r'style=scale:\$\{k\}'),
+         ('Eighty-nine trees, the farthest first', r'\(f=i=>--i>9\?|\+f\(i\):0\)\(99\)'), ('Sixty pictures a second', r'setInterval\(q=>this\.innerHTML=|,16\)'), ('Each tree is one path', r'`<path | />`'), ('A hook that runs code without a script tag', r'onload="|">'), ('The window onto the forest', r'<svg viewBox=1,-3,7,4 ')]
 K = []
 for name, r in PARTS:
     b = 0

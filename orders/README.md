@@ -1,4 +1,6 @@
-# (M)orders of Magnitude: one world, five sizes
+# Order of Magnitude: Part II
+
+One world, five sizes.
 
 The same subject at five sizes. Each rung is one HTML page that must fit its allowance whole: program, numbers and
 unpacker. No stored images, 3D models or sound files: everything seen and heard is made on arrival.

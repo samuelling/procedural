@@ -53,7 +53,7 @@ for k, (folder, lim, src, title, line, like, refs, tries, walk) in enumerate(R):
 '''
 # every square's area is in proportion to its rung's allowance
 strip = '<nav class="sizes" aria-label="The five rungs"><ol>' + ''.join(f'<li><a href="#r-{r[0]}"><span class="sq"><i style="--k:{(r[1] / 2e6) ** .5:.4f}"></i></span><b>{name(r[0])}</b><small>{E(r[5])}</small></a></li>' for r in R) + '</ol></nav>'
-bar = '<nav class="bar" aria-label="Jump to a rung"><a class="home" href="#top">(M)orders</a>' + ''.join(f'<a href="#r-{r[0]}">{name(r[0])}</a>' for r in R) + '</nav>'
+bar = '<nav class="bar" aria-label="Jump to a rung"><a class="home" href="#top">Part II</a>' + ''.join(f'<a href="#r-{r[0]}">{name(r[0])}</a>' for r in R) + '</nav>'
 parts = f'<section class="all" id="parts"><h2>Everything in the Earth</h2><p>What two million bytes hold, in {len(PARTS)} parts. Open one to read about it.</p><div class="grid">' + ''.join(
     f'<details><summary><img src="thumbs/in-{PIC[a][0]}.webp" alt="" loading="lazy" width="640" height="400"><span><b>{E(a)}</b><small>{E(PIC[a][1])}</small></span></summary><p>{E(b)}</p></details>' for a, b in PARTS) + '</div></section>'
 table = ''.join(f'<tr><th scope="row">{name(r[0])}</th><td>' + ''.join(f'<span>{E(t)}</span>' for t in r[6]) + '</td></tr>' for r in R)

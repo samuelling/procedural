@@ -2,7 +2,7 @@ import { cv, g, U, to, prog, quad } from './gl.js'; import { $vn } from './commo
 import { bakeLeaves, bakeGround } from './tex.js'; import { tree, fern, grass, flower, upload } from './plant.js';
 import { ground, plants, forest, gather, bake, kinds, layers, trunk } from './world.js'; import { size, T, FS, CAS, SM, skymap, light, finish, renew } from './light.js'; import { water } from './water.js'; import { motes } from './motes.js'; import { listen, hear } from './sound20.js'; import { life, all } from './life20.js'; import { beasts, stone } from './beast.js';
 import { sin, cos, tan, abs, min, max, floor, exp, sqrt, acos, hypot, PI, cl, mix, smooth, nrm, cross, dot, add } from './math.js';
-const B = document.body; B.hidden = 0; B.innerHTML = `<title>A forest</title><style>body{margin:0;overflow:hidden;color:#fff;font:14px system-ui}canvas{width:100vw;height:100vh;touch-action:none}p{position:fixed;bottom:0;left:1em}input{width:5em}</style><p><button>fly</button> <button>sound</button> hour <input type=range max=24 step=.01> season <input type=range max=1 step=.001> rain <input type=range max=1 step=.01><br>drag to look, WASD or left thumb to walk`; B.append(cv);
+const B = document.body; B.hidden = 0; B.innerHTML = `<title>A wood</title><style>body{margin:0;overflow:hidden;color:#fff;font:14px system-ui}canvas{width:100vw;height:100vh;touch-action:none}p{position:fixed;bottom:0;left:1em}input{width:5em}</style><p><button>fly</button> <button>sound</button> hour <input type=range max=24 step=.01> season <input type=range max=1 step=.001> rain <input type=range max=1 step=.01><br>drag to look, WASD or left thumb to walk`; B.append(cv);
 // ---- the kinds of thing that grow. A tree: height, trunk, bark, card, card size, cards to a twig, cone or not, then its levels
 const SP = [
   [23, .27, -1, 0, .92, 1, 1, [165, .08, 1.66, .150, -.30, .10], [19, .06, .75, .30, -.25, .12]],                 // spruce
@@ -13,7 +13,7 @@ const SP = [
 const add_ = (o) => { o.row = kinds.length; kinds.push(o); return o.row; };
 const TR = [[0, 11], [0, 12], [1, 31], [1, 32], [2, 41], [2, 42], [3, 51], [3, 52]].map(([s, seed]) => add_({ tree: 1, sp: s, rad: SP[s][1], m: [0, 1].map((l) => upload(tree(SP[s], seed, l))) }));
 const one = (m) => add_({ m: [upload(m)], low: m.h < 1 });
-const FE = one(fern(1, 11, .95, 4)), SH = one(fern(5, 26, .62, 5, 1.5, .25)), ST = [3, 4].map((s) => add_({ m: [stone(s)] })), FL = [one(flower(9, 7, .32, .045, 7)), one(flower(9, 4, .6, .08, 7))], GR = [one(grass(10, 46, .34, .3)), one(grass(11, 40, .52, .3))], SA = one(fern(15, 9, .55, 3, 2.2, .1)), DL = one(fern(17, 7, .11, 6, .25, .1));
+const FE = one(fern(1, 11, .95, 4)), SH = one(fern(5, 26, .62, 5, 1.5, .25)), ST = [3, 4].map((s) => add_({ m: [stone(s)] })), FL = [one(flower(9, 7, .32, .045, 7)), one(flower(9, 7, .6, .08, 7))], GR = [one(grass(10, 46, .34, .3)), one(grass(11, 40, .52, .3))], SA = one(fern(15, 9, .55, 3, 2.2, .1)), DL = one(fern(17, 7, .11, 6, .25, .1));
 const lay = (s, t, r, f, tree) => layers.push({ s, t, r, f, tree, id: layers.length, c: new Map() });
 const dist = (x, z) => abs(x - sx(z));
 lay(5.2, 41.6, 430, (x, z, r, put) => {
@@ -32,7 +32,7 @@ lay(1.15, 13.8, 46, (x, z, r, put) => {
 lay(.42, 7.56, 17, (x, z, r, put) => {
   const s = dist(x, z), h = gh(x, z), w = h - gw(z), a = $vn(x * .033 + 20, z * .033) + .12 * ($vn(x * .61 + 9, z * .61) - .5) + .35 * exp(-abs(s - 3.6) * .7), k = r(3), q = r(8), R6 = r(7) * 6.283; if (w < .03) return;
   if (k < smooth(.46, .66, a) * .95) return put(GR[s < 5 ? 1 : k < .1 ? 1 : 0], x, h - .01, z, .6 + .7 * q, R6, q);
-  if (k > .985 && a > .38) return put(FL[a > .5 ? 1 : 0], x, h, z, .8 + .4 * q, R6, q); if (k > .8) put(DL, x, h + .005, z, .6 + .9 * q, R6, q);
+  if (k > .985 && a > .38) return put(FL[+(a > .5)], x, h, z, .8 + .4 * q, R6, q); if (k > .8) put(DL, x, h + .005, z, .6 + .9 * q, R6, q);
 });
 // ---- the hour, the season, the weather, and the eye
 const D = { hour: 7.5, year: .42, wet: 0, rain: 0, wind: .55, x: sx(12) + 3.4, z: 12, y: 0, g: 0, yaw: 0, pitch: -.03, fov: 62, scale: 1, q: 1, t: 0, fly: 0, auto: 1 }, K = {}, J = new Map(), Cs = [], MM = [];

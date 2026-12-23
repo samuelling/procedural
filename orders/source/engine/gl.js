@@ -1,6 +1,6 @@
 // The thin layer over WebGL2: programs whose uniforms set themselves by name, textures, targets.
 export const cv = document.createElement('canvas');
-export const g = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: DEV });
+export const g = cv.getContext('webgl2', DEV ? { antialias: false, alpha: false, preserveDrawingBuffer: true } : { antialias: false, alpha: false, powerPreference: 'high-performance' });
 console.log('HASH');
 g.getExtension('EXT_color_buffer_float') || g.getExtension('EXT_color_buffer_half_float');
 const aniso = g.getExtension('EXT_texture_filter_anisotropic');

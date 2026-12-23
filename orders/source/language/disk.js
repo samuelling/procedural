@@ -8,7 +8,7 @@ const width = (m) => m < 1e3 ? `${Math.round(m / 10) * 10} metres` : `${(m / 1e3
 // grounds 0 and 1 take turns; 2 is the real one
 const swap = (slot, r) => { from = mixv < .5 ? from : to; to = [slot, r]; mixv = still ? 1 : 0; go(); };
 const show = () => { if (!K) return; $('#rel-n').textContent = fmt(K.n); const e = edge(K.bands);
-  $('#rel-say').innerHTML = mode === 'real' ? `This is what was measured: 331,776 heights, one every 45 metres. As plain numbers they take ${fmt(663552)} bytes.` : mode === 'rules' ? `Bumps wider than about ${width(e)} are the real ones. The narrower ones, tinted amber, are new: gullies and ledges of the right height, not one of them where it was.` : `Bumps narrower than about ${width(e)} are gone. What is left is off by ${K.off < 10 ? K.off.toFixed(1) : Math.round(K.off)} metres on the whole.`; bars(); tell(); };
+  $('#rel-say').innerHTML = mode === 'real' ? `This is what was measured: 331,776 heights, one every 45 metres. As plain numbers they take ${fmt(663552)} bytes.` : mode === 'rules' ? `Bumps wider than about ${width(e)} are the real ones. The narrower ones, tinted amber, are new: gullies and ledges of about the right height, not one of them where it was.` : `Bumps narrower than about ${width(e)} are gone. What is left is off by ${K.off < 10 ? K.off.toFixed(1) : Math.round(K.off)} metres on the whole.`; bars(); tell(); };
 const need = () => { if (busy || !ready) { want = 1; return; } busy = 1; want = 0; worker.postMessage({ k: 'squeeze', q: q_(), id: 1 }); };
 const weigh = () => { if (mode === 'rules' && K && RU?.id !== K.id) worker.postMessage({ k: 'bands', id: K.id, A: made(cur, K.A) }); };
 worker.addEventListener('message', ({ data: m }) => {

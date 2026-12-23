@@ -31,6 +31,29 @@ R = [  # folder, allowance, built file, title, what it is, a word for how big, t
   'under one photo', ['A little more than a 3½-inch floppy disk (1.44 MB)', 'Less than one photo from your phone (2 to 5 MB)', 'Two minutes of a song as an MP3'],
   ['<b>Go to…</b> has 71 places on the Earth, 16 in space, and 15 to stand on other worlds', 'Type any town’s name under <b>Go to…</b>, yours too, or tap the <b>Map</b>', 'Scroll or pinch: out to space, or in, through whatever is in front of you', '<b>Ages</b>, then <b>310 million years ago</b>, and look for the dragonflies', '<b>Life</b> counts what lives on a square kilometre, wherever you stand', '<b>Layers</b> takes the world apart and puts it together again (on a phone: <b>Go to…</b>, <b>Take it apart</b>)'], WALK),
 ]
+# Each page stays the file it is, as page.html, and is seen through a frame that has the way back laid over it. wide: how many points
+# wide a small screen is made out to be, for pages that know nothing of phones (or 'fill': as large as covers the screen)
+WIDE = {'0.2kb': 'fill', '2kb': 980, '20kb': 560}
+def frame(folder, src, title, back, say, wide=0):
+    os.makedirs(folder, exist_ok=True); src == folder + '/page.html' or shutil.copyfile(src, folder + '/page.html')
+    fit = '' if not wide else 'const fit=()=>{const w=innerWidth,h=innerHeight,' + ('u=Math.max(w,h*1.75)*1.03,v=u*4/7;f.style.cssText=`width:${u}px;height:${v}px;left:${(w-u)/2}px;top:${(h-v)/2}px`' if wide == 'fill' else f'k=Math.min(1,w/{wide});' + 'f.style.cssText=`width:${w/k}px;height:${h/k}px;transform:scale(${k})`') + '};onresize=fit;fit();'
+    open(folder + '/index.html', 'w').write(f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{E(title)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b100b">
+<!-- The page itself is page.html, byte for byte. This frame only adds the way back, and is not counted. -->
+<style>
+html,body{{margin:0;height:100%;overflow:hidden;background:#0b100b}}
+iframe{{position:fixed;border:0;transform-origin:0 0;left:env(safe-area-inset-left);top:env(safe-area-inset-top);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)){';background:#fff' if wide == 'fill' else ''}}}
+a{{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));box-sizing:border-box;display:flex;align-items:center;height:44px;min-width:44px;padding:0 16px;border-radius:12px;background:#10170dd9;color:#eef0e2;font:600 15px/1 system-ui,sans-serif;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}}
+a::before{{content:"";flex:none;width:9px;height:9px;margin-left:3px;border:solid;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}}
+a span{{overflow:hidden;max-width:14em;padding-left:9px}}a:focus-visible{{outline:2px solid #e8b25a;outline-offset:2px}}@media(hover:hover){{a:hover{{background:#1d2a18;color:#f3dca6}}}}
+@media(max-width:700px){{a span{{animation:fold .5s 5s forwards}}a{{animation:slim .5s 5s forwards}}}}@keyframes fold{{to{{max-width:0;padding:0;opacity:0}}}}@keyframes slim{{to{{padding:0 14px}}}}
+</style></head><body>
+<iframe src="page.html" title="{E(title)}" allow="autoplay; fullscreen; geolocation"></iframe>
+<a href="{back}" aria-label="Back to {E(say)}"><span>{E(say)}</span></a>
+<script>const f=document.querySelector('iframe');{fit}f.onload=()=>f.contentWindow.focus()</script>
+</body></html>
+""")
 os.makedirs(OUT + 'thumbs', exist_ok=True)
 for f in os.listdir('thumbs'): shutil.copyfile('thumbs/' + f, OUT + 'thumbs/' + f)
 def name(folder): return folder.replace('kb', ' kB').replace('mb', ' MB')
@@ -39,7 +62,7 @@ def jar(r, size, lim):   # the fill bar, one stripe per group of parts
     return f'<button class="jar" data-r="{r}" aria-label="What the {size} rung’s bytes are spent on">{i}</button>'
 rows = ''
 for k, (folder, lim, src, title, line, like, refs, tries, walk) in enumerate(R):
-    os.makedirs(OUT + folder, exist_ok=True); src == OUT + folder + '/index.html' or shutil.copyfile(src, OUT + f'{folder}/index.html')
+    frame(OUT + folder, src, f'{name(folder)}: {title}', f'../#r-{folder}', 'Order of Magnitude', WIDE.get(folder, 0))
     n = os.path.getsize(src); assert n <= lim, (folder, n); pct = 100 * n / lim; size = name(folder); more = ''
     if folder == '0.2kb': more += f'<figure class="code"><figcaption>All of it</figcaption><code>{E(open(src).read().strip())}</code></figure>'
     if tries: more += '<details class="try"><summary>Things to try</summary><ul>' + ''.join(f'<li>{t}</li>' for t in tries) + '</ul></details>'

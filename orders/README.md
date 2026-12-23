@@ -15,6 +15,9 @@ unpacker. No stored images, 3D models or sound files: everything seen and heard 
 
 `index.html` reports the real byte count of every rung against its allowance, and where the bytes go.
 
+Each rung is the file `page.html` in its folder, and that is what is counted. The folder's `index.html` is a frame round
+it that lays the way back over its corner; `page.html` can be opened by itself just as well.
+
 [`language/`](language/), *How to write a world*, takes the design apart: the sentence that all five worlds say, what a
 world is at each size (a number, a question, a family, a place, causes), and how a planet goes onto a floppy disk. It has
 no byte limit. Its demos run the worlds' own code: the 200-byte line's numbers, the 2 kB distance function, `plant.js`,

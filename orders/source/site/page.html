@@ -90,7 +90,7 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pic img, .bar { transition: none; } }
 </style></head><body>
-<header class="hero"><div class="led" aria-hidden="true"><iframe src="0.2kb/" title="" tabindex="-1" scrolling="no"></iframe></div>
+<header class="hero"><div class="led" aria-hidden="true"><iframe src="0.2kb/page.html" title="" tabindex="-1" scrolling="no"></iframe></div>
 <div class="wrap"><h1>Order of Magnitude: Part II</h1>
 <p>A forest in 200 bytes. Then ten times the room, four times over: a stream, a wood, a valley, and the whole Earth in 2 MB. Every page is made of rules when it opens. No pictures, 3D models or sounds are stored in any of them.</p>
 <p class="cap">That forest is the first one, running live. <a href="#r-0.2kb">See all 200 bytes of it</a>, or <a href="language/">take it apart word by word</a>.</p>
@@ -105,7 +105,7 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 <div class="about"><section><h2>How big is a kilobyte?</h2><p>A byte holds one letter. A kilobyte (kB) is a thousand of them, about half a page of a book. A megabyte (MB) is a million, about a long novel. A phone that holds 128 GB could keep sixty-four thousand copies of the largest page here.</p><table><!--TABLE--></table></section>
 <section><h2>How it was done</h2><div class="links"><a href="language/">How to write a world</a><a href="opus-5.5/">Part I: the first ladder, by Opus 5.5</a><a href="story/">How Part I was squeezed and stuffed</a><a href="worlds/">Six invented worlds</a><a href="https://github.com/samuelling/procedural/tree/main/orders">The source on GitHub</a></div>
 <p>All five were built from nothing by Opus 5.6, each filled as near to its limit as it would go. The larger pages unpack themselves in the browser, so open them from the web and not as saved files.</p>
-<p class="small">The pictures on this page are screenshots of the worlds; the worlds hold none. Measured data: heights from ETOPO 2022 (NOAA), Copernicus DEM (© DLR and Airbus, provided under Copernicus by the EU and ESA) and USGS lidar; land cover from ESA WorldCover 2021; climate from CRU CL 2.0; towns from GeoNames; rivers from Natural Earth; city lights from NASA’s Black Marble; stars from the HYG catalogue; the Moon, Mars, Venus and Mercury from LOLA, MOLA, Magellan and MESSENGER. <a href="https://github.com/samuelling/procedural/blob/main/orders/DATA.md">All sources</a></p></section></div>
+<p class="small">The way back in the corner of each page is laid over it by a frame round it, which is not counted. The pictures on this page are screenshots of the worlds; the worlds hold none. Measured data: heights from ETOPO 2022 (NOAA), Copernicus DEM (© DLR and Airbus, provided under Copernicus by the EU and ESA) and USGS lidar; land cover from ESA WorldCover 2021; climate from CRU CL 2.0; towns from GeoNames; rivers from Natural Earth; city lights from NASA’s Black Marble; stars from the HYG catalogue; the Moon, Mars, Venus and Mercury from LOLA, MOLA, Magellan and MESSENGER. <a href="https://github.com/samuelling/procedural/blob/main/orders/DATA.md">All sources</a></p></section></div>
 <p class="made"><a class="mega" href="https://megazine.org/" target="_blank" rel="noopener" aria-label="A MEGAzine production">a <b>MEGA<i>zine</i></b> production</a></p>
 </div></main>
 <!--BYTES-->
@@ -115,7 +115,7 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
   const links = [...document.querySelectorAll('.bar a[href^="#r-"]')], rungs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))); let on = null;
   const mark = () => { let k = -1; rungs.forEach((r, i) => { if (r.getBoundingClientRect().top < innerHeight * .45) k = i; }); if (k === on) return; on = k; links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }; addEventListener('scroll', mark, { passive: true }); mark(); const bar = document.querySelector('.bar'); new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector('.sizes'));
   const led = document.querySelector('.led'), f = led.firstElementChild, still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) f.addEventListener('load', () => setTimeout(() => { try { for (let i = f.contentWindow.setInterval(() => 0); i > 0; i--) f.contentWindow.clearInterval(i); } catch (e) {} }, 400));
-  new IntersectionObserver(([e]) => { if (still) return; const u = e.isIntersecting ? '0.2kb/' : 'about:blank'; if (f.getAttribute('src') !== u) f.contentWindow.location.replace(u === 'about:blank' ? u : new URL(u, location.href)), f.dataset.u = u; }).observe(led);
+  new IntersectionObserver(([e]) => { if (still) return; const u = e.isIntersecting ? '0.2kb/page.html' : 'about:blank'; if (f.getAttribute('src') !== u) f.contentWindow.location.replace(u === 'about:blank' ? u : new URL(u, location.href)), f.dataset.u = u; }).observe(led);
 }
 </script>
 </body></html>

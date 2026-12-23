@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What’s happening: Order of Magnitude: Part II</title><style>
+<title>How Part I was made: Order of Magnitude</title><style>
 :root { --field: #0a0d0a; --ink: #f1f3ea; --dim: #b9c0ad; --line: rgba(241,243,234,.18); --sun: #ffc457; --ash: #9fd28a; --rowan: #e8a07a; --build: #8fb8e0; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--field); color: var(--ink); font: 400 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
@@ -58,14 +58,14 @@ nav.pn { display: flex; justify-content: space-between; gap: 12px; border-top: 1
 @media (max-width: 560px) { dl { grid-template-columns: 1fr; gap: 2px 0; } dt { padding-top: 12px; } h1 { font-size: 25px; } .rounds a { grid-template-columns: 3.6em 1fr; } .rounds em { grid-column: 2; } }
 </style></head><body><main>
 
-<p class="crumb"><a href="../">Order of Magnitude: Part II</a> › What’s happening…</p>
-<h1>What’s happening: one forest, five orders of magnitude</h1>
-<p class="lede">The same subject, a forest, written five times, each time with ten times the room: 200 bytes, 2 kB, 20 kB, 200 kB and 2 MB. Each rung is a single page that must fit its allowance whole, program and numbers and unpacker, with no stored images, models or sounds.</p>
+<p class="crumb"><a href="../">Order of Magnitude: Part II</a> › <a href="../opus-5.5/">Part I</a> › How it was made</p>
+<h1>How Part I was made: one forest, five orders of magnitude</h1>
+<p class="lede">The same subject, a forest, written five times, each time with ten times the room: 200 bytes, 2 kB, 20 kB, 200 kB and 2 MB. Each rung is a single page that must fit its allowance whole, program and numbers and unpacker, with no stored images, models or sounds. This is the story of the first ladder, built by Opus 5.5; its pages are kept as they were.</p>
 <p>The bottom rungs are a problem of cutting. The top one turned into a problem of honest filling. Think of the same forest described as a haiku, a postcard, a field guide, a natural history, and an atlas. Each is not just longer than the one before: it is a different idea of what a forest is.</p>
 
 <h2>Order by order</h2>
 
-<section class="rung"><header><b>0.2 kB</b><span>One formula</span><a href="../0.2kb/">Open ↗</a></header>
+<section class="rung"><header><b>0.2 kB</b><span>One formula</span><a href="../opus-5.5/0.2kb/">Open ↗</a></header>
 <div class="bytes">198 of 200 bytes · 99.0% of the allowance</div><div class="bar"><i style="width:99.00%"></i></div>
 <p class="is">Here a forest is an <b>impression</b>: eighty firs in mist, and a tree is nothing but its number.</p>
 <dl>
@@ -78,7 +78,7 @@ nav.pn { display: flex; justify-content: space-between; gap: 12px; border-top: 1
 198 bytes; there are two left.</dd>
 </dl></section>
 
-<section class="rung"><header><b>2 kB</b><span>One shader</span><a href="../2kb/">Open ↗</a></header>
+<section class="rung"><header><b>2 kB</b><span>One shader</span><a href="../opus-5.5/2kb/">Open ↗</a></header>
 <div class="bytes">1,670 of 2,000 bytes · 83.5% of the allowance</div><div class="bar"><i style="width:83.50%"></i></div>
 <p class="is">Here a forest is a <b>view</b>: every pixel works out which of ten rows of trees it is looking at.</p>
 <dl>
@@ -87,7 +87,7 @@ nav.pn { display: flex; justify-content: space-between; gap: 12px; border-top: 1
 <dt>What had to go</dt><dd>Geometry of any kind. Nothing exists between frames: no tree is anywhere until a pixel asks.</dd>
 </dl></section>
 
-<section class="rung"><header><b>20 kB</b><span>A genome and a grammar</span><a href="../20kb/">Open ↗</a></header>
+<section class="rung"><header><b>20 kB</b><span>A genome and a grammar</span><a href="../opus-5.5/20kb/">Open ↗</a></header>
 <div class="bytes">19,960 of 20,000 bytes · 99.8% of the allowance</div><div class="bar"><i style="width:99.80%"></i></div>
 <p class="is">Here a forest is a <b>grown thing</b>: species are genomes, and trees are grown from them branch by branch in 3D.</p>
 <dl>
@@ -96,7 +96,7 @@ nav.pn { display: flex; justify-content: space-between; gap: 12px; border-top: 1
 <dt>The traps</dt><dd>Things that do nothing in this build still leave crumbs, and a few bytes is enough to break it. A stray <code>let</code>, an empty <code>...[]</code>, or a newline between two pieces of shader text each did. Overnight, a helper written as <code>TIER &gt; 3 &amp;&amp; (…)</code> left <code>lu=!1</code> behind and reshuffled every minified name in the file. Only copying the code inline kept the rung identical.</dd>
 </dl></section>
 
-<section class="rung"><header><b>200 kB</b><span>The measured Earth, seen coarser</span><a href="../200kb/">Open ↗</a></header>
+<section class="rung"><header><b>200 kB</b><span>The measured Earth, seen coarser</span><a href="../opus-5.5/200kb/">Open ↗</a></header>
 <div class="bytes">195,154 of 200,000 bytes · 97.6% of the allowance</div><div class="bar"><i style="width:97.58%"></i></div>
 <div class="bar split" title="program, climate classes, measured grids"><i style="width:45.00%;background:#f1f3ea"></i><i style="width:7.00%;background:#8fb8e0"></i><i style="width:45.58%;background:var(--sun)"></i></div>
 <div class="legend"><span><i style="background:#f1f3ea"></i>program, about 90 kB</span><span><i style="background:#8fb8e0"></i>climate classes in half degrees, about 14 kB</span><span><i style="background:var(--sun)"></i>measured grids, about 91 kB</span></div>
@@ -107,7 +107,7 @@ nav.pn { display: flex; justify-content: space-between; gap: 12px; border-top: 1
 <dt>What it costs</dt><dd>A place is its block. Innsbruck’s valley is 608 m up at 2 MB, and 796 m here, because its block takes in the mountains on either side. Its year comes to much the same: 8.4 °C and 979 mm above, 8.3 °C and 1,023 mm here. That is because temperatures are stored reduced to sea level and lapsed back to the ground they stand on. The horizon, which looks 120 km out, mostly falls inside one block, so the ranges around a plot are softer than at 2 MB.</dd>
 </dl></section>
 
-<section class="rung"><header><b>2 MB</b><span>The living Earth, from quarks to the cosmic web</span><a href="../2mb/">Open ↗</a></header>
+<section class="rung"><header><b>2 MB</b><span>The living Earth, from quarks to the cosmic web</span><a href="../opus-5.5/2mb/">Open ↗</a></header>
 <div class="bytes">1,981,996 of 2,000,000 bytes · 99.1% of the allowance</div><div class="bar"><i style="width:99.10%"></i></div>
 <div class="bar split" title="program, Earth's heights, the rest of the maps"><i style="width:23.11%;background:#f1f3ea"></i><i style="width:48.40%;background:#8fb8e0"></i><i style="width:27.60%;background:var(--sun)"></i></div>
 <div class="legend"><span><i style="background:#f1f3ea"></i>program, about 462 kB</span><span><i style="background:#8fb8e0"></i>the Earth’s ground and sea floor, about 968 kB</span><span><i style="background:var(--sun)"></i>climate, lakes, tree ranges and the four rocky bodies, about 552 kB</span></div>

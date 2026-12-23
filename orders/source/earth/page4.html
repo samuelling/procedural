@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,viewport-fit=cover"><title>The Earth in 2 MB</title>
+<style>html{background:#0b0f0a;height:100%}body{margin:0;color:#f3dca6;font:16px/1.5 system-ui,sans-serif}main{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:20px}h1{font:600 clamp(24px,5vw,40px)/1.2 system-ui;margin:0}p{margin:0;color:#c4cdb6;max-width:34em}i{display:block;height:4px;border-radius:2px;background:#f3dca6;width:0;justify-self:start}</style>
+<body><main><h1>The Earth in 2 MB</h1><p id=q>Unpacking the program</p><i id=b></i></main>
+<script>{const say=(t)=>q.textContent=t;try{if(!document.createElement('canvas').getContext('webgl2'))throw 0;
+fetch('').then((r)=>r.arrayBuffer()).then((a)=>{const d=new Uint8Array(a),w=new Worker(URL.createObjectURL(new Blob([`WORKER`])));window.D8=d;window.O8=END;
+w.onmessage=({data:s})=>{if(s<2){b.style.width=100*s+'%';return}w.terminate();say('Making the ground, the air, the leaves and the animals. A few seconds more');b.style.width='100%';requestAnimationFrame(()=>setTimeout(()=>{try{Function(s)()}catch(e){say('This machine could not start it: '+e.message);throw e}},30))};w.postMessage(d.slice(OFF,END))}).catch((e)=>say('Could not read the page again: '+e.message))
+}catch(e){say('This needs a browser with WebGL 2')}}</script>

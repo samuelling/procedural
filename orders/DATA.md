@@ -24,7 +24,38 @@ Places are metres east and south of 37.7378° N, 119.5915° W.
 
 What is invented: everything finer than the maps, the undergrowth, stones and logs, where each animal is.
 
+# The measured data in the 2 MB rung (the Earth)
+
+`source/data/d2000.bin` (1.85 MB, the end of `2mb/index.html`) is packed by `source/tools/enc2000.mjs` from arrays that the
+scripts in `source/earth-data/` make. Every map goes through the same wavelet and coder; errors are root mean square.
+
+- **Heights and sea floor:** ETOPO 2022, 60 arc-second ice-surface version (NOAA National Centers for Environmental Information,
+  public domain): every 10' for the whole Earth, every 2.5' for the land, where it is off by about 57 m in high country.
+- **48 places, every 40 to 80 m, 12 to 34 km across:** Copernicus DEM GLO-30. *Produced using Copernicus WorldDEM-30
+  (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+  all rights reserved.* Off by 2 to 5 m. It measures the tops of trees and roofs; under eight cities the houses were taken
+  off again by a filter. The 96 **lakes** in these places are read from the same heights, where every lake is perfectly flat.
+- **What covers the ground:** ESA WorldCover 2021 v200 (c) ESA WorldCover project / contains modified Copernicus Sentinel data (2021)
+  processed by the ESA WorldCover consortium, CC BY 4.0: the share of trees and water in cells of 5', of towns, fields,
+  shrubs, bare ground, ice and marsh in cells of 10'.
+- **Climate:** CRU CL 2.0 (New, Lister, Hulme and Makin 2002, *Climate Research* 21), means of 1961 to 1990: warmth and rain by the
+  month, kept as a mean, a swing and a season every half degree. Antarctica is not in it; its climate is a rough guess.
+- **Towns:** GeoNames (geonames.org), CC BY 4.0: 6,556 towns, their countries and how many people they have. Where the
+  middles of about 135 cities stand and how tall they run was set by hand.
+- **Rivers:** Natural Earth 10 m rivers (public domain): the courses of 97 great rivers. How much water they carry and its
+  colour are from general knowledge, rounded.
+- **City lights:** NASA Black Marble 2016 (public domain), cells of 10'.
+- **Stars:** 10,526 from the HYG database v3.8 (David Nash, astronexus.com), CC BY-SA 4.0; this table is shared under the same terms.
+- **Other worlds:** the Moon from LOLA (NASA LRO), Mars from MOLA (NASA MGS), every quarter degree; Venus from Magellan and
+  Mercury from MESSENGER, every degree. All NASA, public domain.
+- **Planets and the Moon in the sky** are computed for the date from their orbits.
+
+From general knowledge and field guides, and approximate: which plants and animals belong to which region and in what
+shares, how much warmth each bears, the counts under Life, the outlines and heights of the seas of sand, the 13 ages, and
+the one-line facts. Invented: everything finer than the maps, streets and houses, single trees, animals and boulders, weather,
+the surfaces of the outer moons, the wormhole.
+
 # The other rungs
 
-The 0.2, 2 and 20 kB rungs hold no measured data. The 2 MB rung is still the first ladder's; its data are described in
+The 0.2, 2 and 20 kB rungs hold no measured data. The first ladder's data are described in
 [`opus-5.5/DATA.md`](opus-5.5/DATA.md).

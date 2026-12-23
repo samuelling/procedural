@@ -14,6 +14,8 @@ function gmin(t) {        // whitespace and number shortening inside one shader 
   t = t.replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/ ?([{}()=+\-*\/,;<>?:&|!\[\]^%]) ?/g, '$1').replace(/(^|[^\w.])0\.(\d)/g, '$1.$2').replace(/(\d)\.0+(?![\d])/g, '$1.');
   return t;
 }
+// where the hole that starts at p ends: braces inside strings do not count
+const hole = (s, p) => { for (let d = 0; ; p++) { const c = s[p]; if (c === "'" || c === '"') { for (p++; s[p] !== c; p++) if (s[p] === '\\') p++; } else if (c === '`') { for (p++; s[p] !== '`'; p++) { if (s[p] === '\\') p++; else if (s[p] === '$' && s[p + 1] === '{') p = hole(s, p + 2); } } else if (c === '{') d++; else if (c === '}' && !d--) return p; } };
 // pull out the shader strings: a list of ['j', script] and ['g', pieces], where a piece is text or (in a hole) a list again
 function split(s) {
   const out = []; let i = 0;
@@ -22,7 +24,7 @@ function split(s) {
     out.push(['j', s.slice(i, i + m)]); let p = i + m + 2, seg = ''; const P = [];
     for (; ; p++) {
       if (s[p] === '\\') { seg += s[p] + s[p + 1]; p++; continue; } if (s[p] === '`') break;
-      if (s[p] === '$' && s[p + 1] === '{') { let q = p + 2, d = 1, t = 0; while (d) { if (s[q] === '`') t ^= 1; if (s[q] === '{') d++; if (s[q] === '}') d--; q++; } P.push(seg, split(s.slice(p + 2, q - 1))); seg = ''; p = q - 1; continue; }
+      if (s[p] === '$' && s[p + 1] === '{') { const q = hole(s, p + 2) + 1; P.push(seg, split(s.slice(p + 2, q - 1))); seg = ''; p = q - 1; continue; }
       seg += s[p];
     }
     P.push(seg); out.push(['g', P]); i = p + 1;
@@ -35,7 +37,7 @@ const texts = (L) => L.flatMap(([k, t]) => k === 'j' ? [] : t.flatMap((x) => typ
 const TOK = /(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?u?|\$?[A-Za-z_]\w*|\s+|[^]/g;
 if (!dev) for (const t of texts(parts)) { let pv = ''; for (const m of gmin(t).matchAll(TOK)) { const w = m[0]; if (/^\$?[A-Za-z_]/.test(w) && pv !== '.' && !GK.has(w) && w[0] !== '$') cnt.set(w, (cnt.get(w) || 0) + 1); if (w.trim()) pv = w; } }
 const A = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', short = new Map(); { const one = [...A], two = []; for (const a of A) for (const c of A + '0123456789') two.push(a + c); const pool = [...one, ...two.filter((x) => !GK.has(x) && x !== 'if' && x !== 'in' && x !== 'do' && x !== 'es')]; let i = 0; for (const [w] of [...cnt].sort((a, b) => b[1] - a[1])) short.set(w, pool[i++]); }
-const ren = (t) => { let pv = '', o = ''; for (const m of t.matchAll(TOK)) { const w = m[0]; o += pv !== '.' && short.has(w) ? short.get(w) : w; if (w.trim()) pv = w; } return o; };
+const ren = (t) => { let pv = '', o = '', st = 0; for (const m of t.matchAll(TOK)) { const w = m[0]; if (pv === 'struct') st = 1; if (st === 1 && w === '{') st = 2; if (w === '}') st = 0; o += st !== 2 && pv !== '.' && short.has(w) ? short.get(w) : w; if (w.trim()) pv = w; } return o; };   // (fields of a struct keep their names: after a dot nothing is shortened)
 const join = (L) => L.map(([k, t]) => k === 'j' ? t : '`' + t.map((x) => typeof x === 'string' ? ren(gmin(x)) : '${' + join(x) + '}').join('') + '`').join('');
 s = join(parts);
 if (!process.argv.includes('--hash')) s = s.replace(/console\.log\(["']HASH["']\);/, '');
@@ -50,13 +52,13 @@ if (!dev && process.argv.includes('--hash')) {
   s = s.replace(/\bg\.(\w+)\(/g, (m, k) => used.includes(k) ? 'g.' + code(k) + '(' : m).replace(/console\.log\(["']HASH["']\);/, `for (let k in g.__proto__) { let h = 0; for (let c of k) h = h * ${M} ^ c.charCodeAt(); g['x' + (h >>> 0).toString(36).slice(-3)] = g[k]; }`); codes.push(...used.map(code)); console.log('graphics calls', used.length, 'multiplier', M);
 }
 if (!dev) {
-  const r = await minify(s, { ecma: 2022, module: true, toplevel: true, compress: { passes: 4, unsafe: true, unsafe_arrows: true, unsafe_math: true, booleans_as_integers: true, keep_fargs: false, hoist_funs: true, pure_getters: true, drop_console: false, inline: 3, global_defs: {}, ...(process.argv.includes('--mark') ? { inline: 1, reduce_funcs: false, reduce_vars: false, collapse_vars: false, hoist_funs: false, passes: 2 } : {}) }, mangle: { toplevel: true, properties: { regex: /^[a-z]\w*$/, reserved: ['frequency', 'playbackRate', 'gain', 'pan', 'Q', 'loop', 'buffer', 'state', 'suspend', 'resume', 'code', 'fly', 'hidden', 'hour', 'year', 'rain', ...RESERVE, ...codes] } }, format: { ascii_only: +tier > 2, quote_style: 0 } });
+  const r = await minify(s, { ecma: 2022, module: true, toplevel: true, compress: { passes: 4, unsafe: true, unsafe_arrows: true, unsafe_math: true, booleans_as_integers: true, keep_fargs: false, hoist_funs: true, pure_getters: true, drop_console: false, inline: 3, global_defs: {}, ...(process.argv.includes('--mark') ? { inline: 1, reduce_funcs: false, reduce_vars: false, collapse_vars: false, hoist_funs: false, passes: 2 } : {}) }, mangle: { toplevel: true, properties: +tier > 3 ? false : { regex: /^[a-z]\w*$/, reserved: ['frequency', 'playbackRate', 'gain', 'pan', 'Q', 'loop', 'buffer', 'state', 'suspend', 'resume', 'code', 'fly', 'hidden', 'hour', 'year', 'rain', ...RESERVE, ...codes] } }, format: { ascii_only: +tier > 2, quote_style: 0 } });
   s = r.code;
   // $names: one short name each, in script and shader alike
   const c2 = new Map(); for (const m of s.matchAll(/\$[A-Za-z]\w*/g)) c2.set(m[0], (c2.get(m[0]) || 0) + 1);
   const used = new Set([...short.values()]); const jsNames = new Set((s.match(/[A-Za-z_$][\w$]*/g) || []));
   const pool = []; for (const a of A) for (const c of A) { const n = a + c; if (!used.has(n) && !jsNames.has(n) && !GK.has(n)) pool.push(n); } let i = 0; const m2 = new Map(); for (const [w] of [...c2].sort((a, b) => b[1] - a[1])) m2.set(w, pool[i++]);
-  s = s.replace(/\$[A-Za-z]\w*/g, (w) => m2.get(w));
+  fs.writeFileSync(out + '.names', JSON.stringify([[...m2], [...short]])); s = s.replace(/\$[A-Za-z]\w*/g, (w) => m2.get(w));
 } else s = s.replace(/\$([A-Za-z]\w*)/g, 'u_$1');
 fs.writeFileSync(out + '.js', s);
 const dat = fs.existsSync(`data/d${tier === '3' ? '200' : tier === '4' ? '2000' : 'x'}.bin`) ? `<script>window.D8=Uint8Array.from(atob("${fs.readFileSync(`data/d${tier === '3' ? '200' : '2000'}.bin`).toString('base64')}"),c=>c.charCodeAt(0))</script>` : '';

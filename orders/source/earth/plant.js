@@ -1,0 +1,73 @@
+// Everything that stands on the ground, as meshes grown from a few numbers: trees, ferns, grass, flowers, stones, logs.
+// A vertex is 13 numbers: place (3), normal (3), material (1: a card of the leaf sheets, or below 0 a bark or stone),
+// uv (2), and how open to the sky it is, how far the wind moves it, its phase, its own shade (4).
+import { g } from './gl.js'; import { $vn } from './common.js'; import { CARDS } from './tex.js';
+import { sin, cos, abs, min, max, floor, sqrt, pow, PI, add, nrm, cross, dot, len, rng, rot, mix, cl, smooth, atan2 } from './math.js';
+export const mesh = () => ({ v: [], i: [], n: 0 });
+export const vert = (M, p, n, m, u, v, w) => (M.v.push(...p, ...n, m, u, v, ...w), M.n++);
+const perp = (d) => nrm(abs(d[1]) > .9 ? cross(d, [1, 0, 0]) : cross(d, [0, 1, 0]));
+// a tube along points, k-sided
+export const tube = (M, P, R, k, mat, sw, ph, flare = 0) => {
+  let a = perp(add(P[1], P[0], -1)), l = 0; const b = M.n;
+  P.map((p, i) => {
+    const d = nrm(add(P[min(i + 1, P.length - 1)], P[max(i - 1, 0)], -1)); a = nrm(add(a, d, -dot(a, d))); const c = cross(d, a); if (i) l += len(add(p, P[i - 1], -1));
+    for (let j = 0; j <= k; j++) { const t = j / k * 2 * PI, n = a.map((x, q) => x * cos(t) + c[q] * sin(t)), r = R[i] * (1 + (flare && i < 2 ? flare * (1 - i * .75) * (.5 + .5 * sin(t * 5 + ph * 9)) : 0)); vert(M, add(p, n, r), n, mat, j / k, l, [mix(.55, 1, min(1, i / 3 + !flare)), sw[i] ?? sw, ph, .5]); }
+    if (i) for (let j = 0; j < k; j++) { const q = b + (i - 1) * (k + 1) + j, s = q + k + 1; M.i.push(q, s, q + 1, q + 1, s, s + 1); }
+  });
+};
+// a leafy card from p along d, its width along s
+export const card = (M, p, d, s, L, mat, sw, ph, hue, bend = 0) => {
+  const W = L * CARDS[mat][11], n = nrm(cross(s, d)), b = M.n, N = bend ? 5 : 1;
+  for (let i = 0; i <= N; i++) { const t = i / N; for (const x of [-.5, .5]) vert(M, add(add(add(p, d, L * t), s, W * x), [0, -1, 0], bend * L * t * t), n, mat, x + .5, t, [1, sw + t * .06 * L, ph, hue]); if (i) { const q = b + i * 2; M.i.push(q - 2, q, q - 1, q - 1, q, q + 1); } }
+};
+// a tree: S holds height, trunk radius, bark, card, card size, cards to a twig, crown (0 round, 1 cone), and for every level
+// of branching [children, where they start, angle, length, upward pull, crookedness]
+export const tree = (S, seed, lod, age = 1) => {
+  const M = mesh(), r = rng(seed), [H, R, bark, leaf, size, per, cone, ...lv] = S, leaves = [];
+  const branch = (p, d, L, rad, k, ph, y0) => {
+    const c = lv[k], cr = TIER > 2 && !k && (c[0] > 26 || TIER > 3 && H > 18) ? c[5] * (c[0] > 26 ? .22 : .3) : c[5], n = [12, cone ? 4 : 6, 4, 2][k], P = [p], Q = [rad], D = [d], sw = [y0];
+    for (let i = 1; i <= n; i++) { d = nrm([d[0] + (r() - .5) * cr, d[1] + c[4] / n + (r() - .5) * cr * .6, d[2] + (r() - .5) * cr]); p = add(p, d, L / n); P.push(p); D.push(d); Q.push(rad * (k ? 1 - .8 * i / n : pow(1 - i / n * .97, .75))); sw.push(y0 + (k ? .02 * L * (i / n) ** 2 * k : .012 * H * (i / n) ** 2)); }
+    if (k < 3 - lod) tube(M, P, Q, [11, cone ? 4 : 6, 4][k] - lod * (k ? 1 : 4), bark, sw, ph, k ? 0 : .5);
+    const at = (f) => { const x = f * n, i = min(floor(x), n - 1); return [add(P[i], add(P[i + 1], P[i], -1), x - i), D[i + 1], mix(Q[i], Q[i + 1], x - i), mix(sw[i], sw[i + 1], x - i)]; };
+    const last = k === lv.length - 1;
+    for (let i = 0, N = c[0] * (k ? cl(L / (H * lv[0][3]), .3, 1.3) : 1); i < N; i++) {
+      const f = c[1] + (1 - c[1]) * (cone && !k ? pow((i + .5) / N, .85) : (i + r() * .8) / N), [q, e, w, s] = at(min(f, .999)), az = (cone && !k ? (floor(i / 5) * .55 + i * 1.257) : i * 2.4) + r() * .7, h = r(), h2 = r(), h3 = r();
+      const a0 = perp(e), an = c[2] * (.8 + .4 * h) * (cone && !k ? mix(1.15, .55, f) : 1), t = nrm(add(e.map((x) => x * cos(an)), rot(a0, e, az), sin(an)));
+      if (last) {                                       // a card lies flat to the light, more or less
+        const side = nrm(cross(t, [h - .5, 1.2, h3 - .5])), z = size * (.7 + .5 * h2) * (cone ? cl(L * .55, .35, 1.2) : 1); leaves.push([q, t, side, z, s, h3]);
+      } else { const shape = cone ? pow(1 - (f - c[1]) / (1 - c[1]), .8) + .06 : k ? 1 - .5 * f : .55 + .6 * sin((f - c[1]) / (1 - c[1]) * 2.4 + .5); branch(q, t, (k ? L : H) * c[3] * shape * (.75 + .5 * h2), w * (cone && !k ? .32 : .62), k + 1, h3, s); }
+    }
+    if (last || cone && k === 1) leaves.push([P[n - (last ? 1 : 0)], D[n], perp(D[n]), size * (cone ? .8 : 1), sw[n], ph]);
+  };
+  branch([0, -.25, 0], [0, 1, 0], H, R, 0, r(), 0);
+  // the crown's outline, to know how deep in it a leaf sits
+  const B = new Float32Array(24); let lo = H; leaves.map(([p]) => { const j = cl(floor(p[1] / H * 22), 0, 23); B[j] = max(B[j], sqrt(p[0] ** 2 + p[2] ** 2)); lo = min(lo, p[1]); });
+  leaves.map(([p, t, s, z, sw, ph], i) => {
+    if (lod && i % 2) return; if (lod) z *= 1.4;
+    const j = cl(floor(p[1] / H * 22), 1, 22), rad = max(B[j - 1], B[j], B[j + 1], .1), q = sqrt(p[0] ** 2 + p[2] ** 2) / rad, up = (p[1] - lo) / (H - lo), b = M.n;
+    card(M, p, t, s, z, leaf, sw, ph, r());
+    const o = nrm([p[0], cone ? rad * .5 : (up - .35) * rad * 1.8, p[2]]), ao = cl(.25 + .75 * smooth(.15, 1, max(q, up * 1.1 - .2)));
+    for (let k = b; k < M.n; k++) { const e = k * 13; let n = [M.v[e + 3], M.v[e + 4], M.v[e + 5]]; if (dot(n, o) < 0) n = n.map((x) => -x); n = nrm(add(n.map((x) => x * .55), o)); M.v[e + 3] = n[0]; M.v[e + 4] = n[1]; M.v[e + 5] = n[2]; M.v[e + 9] = ao; }
+  });
+  M.h = H; M.r = max(...B); return M;
+};
+// a fern: a rosette of arching fronds; other cards make shrubs' and herbs' leaves the same way
+export const fern = (seed, n, L, mat, up = .9, bend = .55) => { const M = mesh(), r = rng(seed); for (let i = 0; i < n; i++) { const a = i / n * 2 * PI + r() * .6, e = up * (.8 + .4 * r()), d = nrm([cos(a), e, sin(a)]), l = L * (.7 + .5 * r()); card(M, [d[0] * .03, 0, d[2] * .03], d, nrm([-d[2], (r() - .5) * .3, d[0]]), l, mat, .01, r(), r(), bend); } M.h = L; return M; };
+// grass: tapering blades, their own geometry
+export const grass = (seed, n, H, spread, w = .006) => {
+  const M = mesh(), r = rng(seed);
+  for (let i = 0; i < n; i++) { const a = r() * 6.28, q = sqrt(r()) * spread, b = M.n, h = H * (.5 + .7 * r()), l = .15 + .6 * r(), y = r() * 6.28, hue = r(), ph = r(), s = [cos(y), 0, sin(y)], o = [cos(a) * q, 0, sin(a) * q], f = [-sin(y) * l, 1, cos(y) * l];
+    for (let j = 0; j < 4; j++) { const t = j / 3, p = [o[0] + f[0] * h * t * t, h * (t - .22 * l * t * t), o[2] + f[2] * h * t * t], nn = nrm([-f[0] * .9 * t, 1, -f[2] * .9 * t]); for (const x of j < 3 ? [-1, 1] : [0]) vert(M, add(p, s, x * w * (1 - t * .5) * (1 + H)), nn, TIER > 2 ? -19 : -9, x, t, [.35 + .65 * t, .05 * t * t * h * 3, ph, hue]); if (j) { const c = b + j * 2; j < 3 ? M.i.push(c - 2, c, c - 1, c - 1, c, c + 1) : M.i.push(c - 2, c, c - 1); } }
+  } M.h = H; return M;
+};
+// a few flowers held up among the grass
+export const flower = (seed, k, H, S, mat) => { const M = mesh(), r = rng(seed); while (k--) card(M, [(r() - .5) * .3, H * (.7 + .5 * r()), (r() - .5) * .3], nrm([r() - .5, .3, r() - .5]), nrm([r() - .5, 0, r() - .5]), S, mat, .05, r(), r()); M.h = H; return M; };
+// to the graphics card: 13 numbers a vertex, 8 an instance (place, size | turn, shade, fade, kind)
+export const upload = (M) => {
+  const a = g.createVertexArray(); g.bindVertexArray(a);
+  g.bindBuffer(34962, g.createBuffer()); g.bufferData(34962, new Float32Array(M.v), 35044); let o = 0; [3, 4, 2, 4].map((n, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, n, 5126, false, 52, o); o += n * 4; });
+  g.bindBuffer(34963, g.createBuffer()); g.bufferData(34963, new Uint32Array(M.i), 35044);
+  const b = g.createBuffer(); g.bindBuffer(34962, b); [4, 5].map((i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, 5126, false, 32, (i - 4) * 16); g.vertexAttribDivisor(i, 1); });
+  return { a, b, n: M.i.length, h: M.h, r: M.r, L: new Float32Array(48e3), k: 0 };
+};
+export const draw = (m, data, k) => { if (!k) return; g.bindVertexArray(m.a); if (data) g.bindBuffer(34962, m.b), g.bufferData(34962, data, 35048, 0, k * 8); g.drawElementsInstanced(4, m.n, 5125, 0, k); };

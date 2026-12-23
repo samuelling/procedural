@@ -3,9 +3,9 @@
 import os, shutil, html, json
 os.chdir(os.path.dirname(os.path.abspath(__file__))); OUT = '/home/claude/procedural/orders/'
 from parts import PARTS, PIC
-BYTES = json.load(open('bytes.json')); BYTES.setdefault('2mb', json.load(open(OUT + 'opus-5.5/source/bytes.json'))['2mb'])   # where each rung's bytes go, from tools/bytes.mjs
+BYTES = json.load(open('bytes.json'))   # where each rung's bytes go, from tools/bytes.mjs and tools/bytes4.mjs
 HUES = {'Measured data': '#7fb3c8', 'The living world': '#a8c99a', 'Plants': '#a8c99a', 'The forest': '#a8c99a', 'Animals': '#d9a06a', 'Ground, water, towns and weather': '#c9a46c', 'Ground and water': '#8fa7b8', 'Sky, space and the very small': '#ab9bd8', 'Sky and weather': '#b7b2e0', 'Space': '#ab9bd8', 'The very small': '#c79bd0',
-        'The engine: drawing, moving, the readout': '#e8b25a', 'The engine': '#e8b25a', 'The picture': '#e8b25a', 'Map, compass and sound': '#d98f8a', 'Finding your way': '#d98f8a', 'Sound': '#e0b7a0', 'The page and its unpackers': '#8f978a', 'The page and its unpacker': '#8f978a', 'The page around it': '#8f978a', 'The page’s script': '#b5b08a', 'The shader’s tools': '#7fb3c8'}   # a group keeps its colour on every rung
+        'The engine: drawing, moving, the readout': '#e8b25a', 'The engine': '#e8b25a', 'The picture': '#e8b25a', 'Map, compass and sound': '#d98f8a', 'Finding your way': '#d98f8a', 'Towns': '#c9a46c', 'Other times': '#b5b08a', 'Sound': '#e0b7a0', 'The page and its unpackers': '#8f978a', 'The page and its unpacker': '#8f978a', 'The page around it': '#8f978a', 'The page’s script': '#b5b08a', 'The shader’s tools': '#7fb3c8'}   # a group keeps its colour on every rung
 HUE = ['#7fb3c8', '#a8c99a', '#e8b25a', '#ab9bd8', '#c9a46c', '#d98f8a', '#8f978a', '#b5b08a']   # for the small rungs' own parts
 E = html.escape
 WALK = 1   # a rung that you move about in yourself
@@ -25,10 +25,10 @@ R = [  # folder, allowance, built file, title, what it is, a word for how big, t
   'The real one, from heights measured every four metres. 23,700 of its trees stand where they truly stand; the falls are full in May and dry in September.',
   'a short novel', ['A short novel (The Great Gatsby is about 270 kB)', 'One floppy disk of the first IBM PC: 160 kB', 'Five copies of Super Mario Bros.'],
   ['<b>Go to…</b>, then <b>Horsetail Fall on fire</b>: the last sun of late February', '<b>Sky</b>, then <b>Ice, a million years ago</b>, and watch the valley fill', 'Look at a tree, an animal or a cliff to learn what it is', '<b>Go to…</b>, then <b>Show me round</b>, and sit back'], WALK),
- ('2mb', 2000000, OUT + '2mb/index.html', 'The living Earth, from quarks to the cosmic web',
-  'The whole Earth from its measured maps, under the Sun, Moon and stars where they are right now. Zoom without a cut from the quarks in a grain of sand to the web of galaxies.',
+ ('2mb', 2000000, '../out/2mb.html', 'The Earth, from quarks to the cosmic web',
+  'All of it: measured ground, real rivers, towns and stars, and what lives where. It opens in a forest, like the others. Walk, or fly up until the Earth is a dot, or zoom into a leaf down to its quarks.',
   'under one photo', ['A little more than a 3½-inch floppy disk (1.44 MB)', 'Less than one photo from your phone (2 to 5 MB)', 'Two minutes of a song as an MP3'],
-  ['<b>Go to…</b> takes you to a real place, the Moon, Mars, or a giant’s cloud tops', 'Point at an animal to read who it is: its name, its age and its ancestors', 'Scroll into the ground, past grains and crystals, down to atoms and quarks', 'Scroll out until the Earth is a dot, then on to the Milky Way and beyond', 'Pick an age, and see the same ground 150 million years ago'], 0),   # WALK, once the new one is up
+  ['<b>Go to…</b> has 71 places on the Earth, 16 in space, and 15 to stand on other worlds', 'Type any town’s name under <b>Go to…</b>, yours too, or tap the <b>Map</b>', 'Scroll or pinch: out to space, or in, through whatever is in front of you', '<b>Ages</b>, then <b>310 million years ago</b>, and look for the dragonflies', '<b>Life</b> counts what lives on a square kilometre, wherever you stand'], WALK),
 ]
 os.makedirs(OUT + 'thumbs', exist_ok=True)
 for f in os.listdir('thumbs'): shutil.copyfile('thumbs/' + f, OUT + 'thumbs/' + f)

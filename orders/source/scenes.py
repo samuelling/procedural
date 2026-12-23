@@ -10,7 +10,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 page, out, W, H, n = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]); js = sys.argv[6:]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", headless=True, args=["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-watchdog", "--autoplay-policy=no-user-gesture-required"])
-    pg = b.new_page(viewport={"width": W, "height": H}); errs = []; pg.set_default_timeout(900000)
+    import os; tc = bool(os.environ.get("TOUCH")); pg = b.new_page(viewport={"width": W, "height": H}, has_touch=tc, is_mobile=tc); errs = []; pg.set_default_timeout(900000)
     pg.on("pageerror", lambda e: errs.append('PE ' + str(e)[:1500])); pg.on("console", lambda m: errs.append(m.type + ': ' + m.text[:900]) if m.type in ('error', 'log') and '404' not in m.text else None)
     t = time.time(); pg.goto(f"http://127.0.0.1:{port}/w/{page}")
     try: pg.wait_for_function("window.S && S.ready", timeout=60000)

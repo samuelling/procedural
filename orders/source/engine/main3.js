@@ -2,7 +2,7 @@
 import { cv, g, U, to, prog, quad } from './gl.js'; import { $vn } from './common.js'; import { cover, tall, riv, raw, X0, Z0, NW, NH, RIV, TREE, LIM, SKYL, Ice } from './land3.js';
 import { bakeLeaves, bakeGround } from './tex.js'; import { tree, fern, grass, flower, upload } from './plant.js'; import { boulder, litter, log } from './plant_more.js'; import { SP } from './kinds.js';
 import { plants, forest, gather, grow, bake, kinds, layers, trunk, LOD, wood } from './world.js'; import { ground, gh, wl, steep, hills, thaw } from './ground3.js';
-import { size, T, FS, CAS, SM, skymap, light, finish, renew } from './light.js'; import { water, spray, FALLS } from './water3.js'; import { motes } from './motes.js'; import { heaven, stars, catalogue, climbers } from './heaven.js'; import { hear } from './sound3.js'; import { start, step, arrive, tour } from './hud3.js'; import { PLACES } from './guide3.js'; import { beasts, quad as quadK } from './beast3.js'; import { life, settle, seen, all, body } from './life.js'; import * as W from './fauna3.js';
+import { size, T, FS, CAS, SM, skymap, light, finish, renew } from './light.js'; import { water, spray, FALLS } from './water3.js'; import { motes } from './motes.js'; import { heaven, stars, catalogue, climbers } from './heaven.js'; import { hear } from './sound3.js'; import { start, step, arrive, tour } from './hud3.js'; import { PLACES } from './guide3.js'; import { stride } from './hands.js'; import { beasts, quad as quadK } from './beast3.js'; import { life, settle, seen, all, body } from './life.js'; import * as W from './fauna3.js';
 import { sin, cos, tan, abs, min, max, floor, exp, sqrt, acos, hypot, PI, cl, mix, smooth, nrm, cross, dot, add, hash } from './math.js';
 const add_ = (o) => { o.row = kinds.length; kinds.push(o); return o; };
 const TR = SP.map((s, i) => add_({ tree: 1, sp: i, name: s.n, H: s.g[0], rad: s.g[1], m: [0, 1].map((l) => upload(tree(s.g, i * 7 + 11, l))) }));
@@ -40,18 +40,14 @@ lay(.42, 7.56, 18, (x, z, r, put) => {
 });
 const habitat = (x, z) => { if (Ice.k > 0) return 'x'; const h = raw(x, z), k = steep(x, z), c = cover(x, z); return k > .9 ? 'r' : h > 2150 ? 'h' : c < .22 && k < .3 ? 'm' : 'w'; }; settle({ ...W, gh, water: wl, stream: riv, habitat });
 // ---- the date, the hour, the weather, and the eye
-const D = { hour: 8.4, year: .39, wet: 0, rain: 0, cloud: .24, sky: 0, run: 0, ice: 0, names: 1, wind: .5, x: -60, z: 60, y: 0, g: 0, yaw: 1.35, pitch: .04, fov: 62, scale: 1, q: 1, t: 0, fly: 0, flash: 0 }, K = {}, J = new Map(), Cs = [], MM = [];
-U.$near = .12; U.$cs = CAS.map((r) => .5 / r); U.$sm = new Float32Array(48); U.$sw = [X0, Z0, 16, 0]; U.$ftr = LOD.far; let pv, pc, baked = 9, fr = 0, vf = 0, vs = 0, ms = 16, lid = 9;
-onkeydown = onkeyup = (e) => { if (e.target.tagName !== 'INPUT') K[e.code] = e.type === 'keydown'; }; onblur = () => { for (const k in K) K[k] = 0; }; onwheel = (e) => D.fov = cl(D.fov + e.deltaY * .03, 4, 80);
-cv.onpointerdown = (e) => { cv.setPointerCapture(e.pointerId); J.set(e.pointerId, [e.clientX, e.clientY, e.pointerType === 'touch' && e.clientX < innerWidth * .4, 0, 0]); };
-cv.onpointerup = cv.onpointercancel = (e) => J.delete(e.pointerId);
-cv.onpointermove = (e) => { const j = J.get(e.pointerId); if (!j) return; const a = e.clientX - j[0], b = e.clientY - j[1]; if (j[2]) j[3] = cl(a / 50, -1, 1), j[4] = cl(-b / 50, -1, 1); else j[0] += a, j[1] += b, D.yaw -= a * D.fov * 5e-5, D.pitch = cl(D.pitch + b * D.fov * 5e-5, -1.5, 1.5); };
+const D = { hour: 8.4, year: .39, wet: 0, rain: 0, cloud: .24, sky: 0, run: 0, ice: 0, names: 1, wind: .5, x: -60, z: 60, y: 0, g: 0, yaw: 1.35, pitch: .04, fov: 62, scale: 1, q: 1, t: 0, fly: 0, flash: 0, j: 0, v: 0, eye: 1.62 }, Cs = [], MM = [];
+U.$near = .12; U.$cs = CAS.map((r) => .5 / r); U.$sm = new Float32Array(48); U.$sw = [X0, Z0, 16, 0]; U.$ftr = LOD.far; let pv, pc, baked = 9, fr = 0, ms = 16, lid = 9;
+onwheel = (e) => D.fov = cl(D.fov + e.deltaY * .03, 4, 80);
 catalogue(SKYL);
 const move = (dt) => {
-  const k = (a, b) => K['Key' + a] || K['Arrow' + b] ? 1 : 0; let f = k('W', 'Up') - k('S', 'Down'), s = k('D', 'Right') - k('A', 'Left'); for (const j of J.values()) if (j[2]) s += j[3], f += j[4];
-  const sp = (D.fly ? 5 + D.y * .5 : 1.8) * (K.ShiftLeft ? 4 : 1), e = min(1, dt * 5); vf += (f * sp - vf) * e; vs += (s * sp - vs) * e; const c = cos(D.yaw), q = sin(D.yaw), up = D.fly ? cos(D.pitch) : 1;
-  const p = [D.x + (q * vf * up + c * vs) * dt, 0, D.z + (q * vs - c * vf * up) * dt]; if (D.y < 3) trunk(p, .3); if (!D.fly && gh(p[0], p[2]) - D.g > hypot(p[0] - D.x, p[2] - D.z) * 2.2 + .3) p[0] = D.x, p[2] = D.z; [D.x, , D.z] = p;
-  D.y = D.fly ? max(0, D.y + (vf * sin(D.pitch) + ((K.Space || 0) - (K.KeyC || 0)) * sp) * dt) : D.y * (1 - e * .6); const gy = max(gh(D.x, D.z), wl(D.x, D.z) - .5), o = D.g; D.g = dt ? max(D.g + (gy - D.g) * min(1, dt * (D.fly ? .8 : 7)), gy - 1.2) : gy; if (D.fly && dt) D.y = max(0, D.y + o - D.g); return hypot(vf, vs) * dt;
+  const [vf, vs, up_] = stride(dt), e = min(1, dt * 5), c = cos(D.yaw), q = sin(D.yaw), up = D.fly ? cos(D.pitch) : 1;
+  const p = [D.x + (q * vf * up + c * vs) * dt, 0, D.z + (q * vs - c * vf * up) * dt]; if (D.y < 3) trunk(p, .3); if (!D.fly && gh(p[0], p[2]) - D.g > hypot(p[0] - D.x, p[2] - D.z) * 2.2 + .3 + D.j) p[0] = D.x, p[2] = D.z; [D.x, , D.z] = p;
+  D.y = D.fly ? max(0, D.y + (vf * sin(D.pitch) + up_) * dt) : D.y * (1 - e * .6); const gy = max(gh(D.x, D.z), wl(D.x, D.z) - .5), o = D.g; D.g = dt ? max(D.g + (gy - D.g) * min(1, dt * (D.fly ? .8 : D.j ? 3 : 12)), gy - 1.2) : gy; if (D.fly && dt) D.y = max(0, D.y + o - D.g); return D.v = hypot(vf, vs) * !D.j, D.v * dt;
 };
 const go = (x, z, yaw = D.yaw, pitch = 0, y = 0, fov = 62) => { Object.assign(D, { x, z, yaw, pitch, y, fov, fly: y ? 1 : 0, g: max(gh(x, z), wl(x, z) - .5) }); pc = 0; lid = 9; renew(); };
 const curve = (P, y) => { let i = 0; while (i < P.length - 2 && P[i + 1][0] < y) i++; const [a, b] = [P[i], P[i + 1]]; return mix(a[1], b[1], cl((y - a[0]) / (b[0] - a[0]))); };
@@ -65,7 +61,7 @@ const render = (dt) => {
   U.$ex = (1.12 + .4 * snow) * (1 + D.flash) * mix(.30 + .16 * H.lit * smooth(0, .2, moon[1]), 1, smooth(-.16, .02, s[1])); U.$moon = moon; U.$sun = s; U.$li = nt ? moon[1] > .02 ? moon : [.3, .9, .3] : s; U.$sc = nt ? [.55 * mo, .75 * mo, mo] : [.046, .108, .265].map((b) => 20 * exp(-(b + .03) * m * .85) * day * (1 - .9 * D.rain));
   D.wet += (D.rain - D.wet) * min(1, dt * .2); U.$cl = [D.cloud, t * .004, t * .0015, 1.2 + 2 * D.rain]; U.$T = [t, year, D.wet, 0]; const wa = .8 + .5 * sin(t * .03), wd = D.wind * (.7 + .5 * $vn(t * .11, 3)) * (1 + D.rain); U.$wind = [cos(wa), sin(wa), wd, 0];
   U.$wx = [D.rain * (1 - snow), D.rain * snow * .5, 0, h]; U.$st = D.q > .6 ? 16 : 9; { const b = abs(year - baked) > .012; if (b) baked = year; bake(b, dt === 0 || DEV && D.hold); }
-  const C = [D.x, D.g + 1.65 + D.y + .025 * sin(t * 9) * cl(hypot(vf, vs)) * !D.fly, D.z], cp = cos(D.pitch), F = [sin(D.yaw) * cp, sin(D.pitch), -cos(D.yaw) * cp], R = nrm(cross(F, [0, 1, 0])), P = cross(R, F), a = w / h, fy = 1 / tan(D.fov * PI / 360) * (a > 1 ? 1 : a * 1.35), fx = fy / a; C[1] = max(C[1], gh(C[0], C[2]) + .4);
+  const C = [D.x, D.g + D.eye + D.y + .03 * sin(t * 11) * cl(D.v / 4) * !D.fly, D.z], cp = cos(D.pitch), F = [sin(D.yaw) * cp, sin(D.pitch), -cos(D.yaw) * cp], R = nrm(cross(F, [0, 1, 0])), P = cross(R, F), a = w / h, fy = 1 / tan(D.fov * PI / 360) * (a > 1 ? 1 : a * 1.35), fx = fy / a; C[1] = max(C[1], gh(C[0], C[2]) + .4);
   U.$cam = C; U.$F = F; U.$R = R.map((x) => x / fx); U.$P = P.map((x) => x / fy);
   const ha = (b) => { let r = 0, q = 1, n = fr % 16 + 1; while (n) q /= b, r += q * (n % b), n = floor(n / b); return r - .5; }, Pr = (x, y) => [0, 1, 2].flatMap((i) => [R[i] * fx + F[i] * x * 2 / w, P[i] * fy + F[i] * y * 2 / h, F[i], F[i]]).concat([0, 0, -.24, 0]), vp = Pr(ha(2), ha(3)), v0 = Pr(0, 0);
   U.$mv = pc ? add(C, pc, -1) : [0, 0, 0]; U.$pv = pv || v0; pv = v0; pc = C; U.$fog = [.00001 + .00035 * exp(-((hour - 6.8) ** 2) / 3) + .003 * D.rain, 45, 1205, 0];

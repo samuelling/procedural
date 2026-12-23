@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>(M)orders of Magnitude</title>
+<meta name="description" content="One forest in 200 bytes, then ten times the room, four times over, up to the whole Earth in 2 MB.">
+<meta name="theme-color" content="#0b100b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b100b'/%3E%3Cg fill='%23e8b25a'%3E%3Ccircle cx='8' cy='3' r='1'/%3E%3Ccircle cx='6.5' cy='6' r='1'/%3E%3Ccircle cx='9.5' cy='6' r='1'/%3E%3Ccircle cx='5' cy='9' r='1'/%3E%3Ccircle cx='8' cy='9' r='1'/%3E%3Ccircle cx='11' cy='9' r='1'/%3E%3Ccircle cx='8' cy='12.6' r='1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="thumbs/icon.png">
+<style>
+@font-face { font-family: 'Doto'; src: url(fonts/doto.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --bg: #0b100b; --ink: #eef0e2; --dim: #a9b19c; --line: rgba(238,240,226,.15); --amber: #e8b25a; --lichen: #a8c99a; --dot: 'Doto', ui-monospace, monospace; --ui: system-ui, -apple-system, 'Segoe UI', sans-serif; --pad: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 66px; }
+body { margin: 0; color: var(--ink); font: 400 17px/1.5 var(--ui); overflow-x: hidden; }
+a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--dot); font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* the first rung itself, running, seen through a sheet of dots */
+.hero { position: relative; overflow: hidden; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
+.hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 34px; }
+h1 { max-width: 7.7em; font-size: clamp(40px, 12vw, 76px); line-height: .94; text-shadow: 0 0 24px var(--bg), 0 0 10px var(--bg); }
+.hero p { margin: 16px 0 0; max-width: 34em; text-wrap: pretty; }
+.led { position: relative; height: 250px; margin-top: 10px; overflow: hidden; -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 36%, transparent 45%) 0 0 / 6px 6px; mask: radial-gradient(circle at 50% 50%, #000 0 36%, transparent 45%) 0 0 / 6px 6px; }
+.led iframe { position: absolute; left: 50%; top: 50%; width: 720px; height: 380px; transform: translate(-50%, -47%); border: 0; pointer-events: none; filter: invert(1) sepia(1) hue-rotate(42deg) saturate(1.5) brightness(.92); }
+.led.off iframe { visibility: hidden; }
+.cap { font-size: 15px; color: var(--dim); } .cap a { color: var(--lichen); }
+
+/* the five, drawn to scale; each leads to its rung */
+.sizes ol { --s: 62px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 26px 0 0; padding: 0; list-style: none; }
+.sizes a { display: block; padding: 0 3px 12px; color: inherit; text-decoration: none; text-align: center; border-radius: 10px; }
+.sq { display: flex; align-items: flex-end; justify-content: center; height: var(--s); margin-bottom: 10px; } .sq i { display: block; width: max(1px, calc(var(--s) * var(--k))); height: max(1px, calc(var(--s) * var(--k))); background: var(--lichen); }
+.sizes b { display: block; font: 800 19px/1.1 var(--dot); letter-spacing: -.03em; white-space: nowrap; } .sizes small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.25; color: var(--dim); text-wrap: balance; }
+
+/* always at hand: the ladder as a bar */
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; transform: translateY(-105%); visibility: hidden; transition: transform .25s, visibility .25s; display: flex; justify-content: center; gap: 2px; padding: calc(6px + env(safe-area-inset-top)) var(--pad) 6px; background: rgba(11,16,11,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.bar a { display: grid; place-items: center; min-height: 44px; flex: 0 1 92px; padding: 0 4px; border-radius: 10px; color: var(--dim); text-decoration: none; font: 800 18px/1 var(--dot); letter-spacing: -.03em; white-space: nowrap; }
+.bar.on { transform: none; visibility: visible; } .bar a[aria-current] { color: var(--amber); } .bar .home { display: none; }
+
+main { padding-top: 26px; } .rung { display: grid; gap: 20px; }
+.pic { display: block; margin: 0 calc(-1 * var(--pad)); overflow: hidden; background: #050805; } .pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.rung h2 { font-size: 27px; line-height: 1.08; } .rung h2 b { display: block; margin-bottom: 6px; font-size: 50px; line-height: .95; color: var(--amber); }
+.line { margin: 12px 0 0; max-width: 52ch; text-wrap: pretty; }
+.go { display: grid; place-items: center; min-height: 52px; margin-top: 18px; border-radius: 14px; background: var(--amber); color: #1a1408; text-decoration: none; font: 650 18px/1 var(--ui); } .go:active { background: #f3c878; }
+.fill { margin-top: 20px; } .fill .jar { max-width: none; height: 14px; } .fill p { margin: 8px 0 0; font-size: 15px; color: var(--dim); } .fill b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; } .where { min-height: 32px; }
+.code { margin: 18px 0 0; } .code figcaption { margin-bottom: 8px; font-weight: 600; font-size: 16px; } .code code { display: block; padding: 14px 16px; border-radius: 12px; background: #050805; font: 13px/1.55 ui-monospace, Menlo, Consolas, monospace; color: var(--lichen); word-break: break-all; }
+summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+.try { margin-top: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } .try summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; font-weight: 600; } .try summary::after { content: '+'; font: 800 26px/1 var(--dot); color: var(--amber); } .try[open] summary::after { content: '−'; }
+.try ul { margin: 0; padding: 0 0 14px; list-style: none; display: grid; gap: 9px; } .try li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.42; text-wrap: pretty; } .try li::before { content: ''; position: absolute; left: 3px; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); } .try b { font-weight: 650; }
+.move { margin: 14px 0 0; font-size: 15px; color: var(--dim); } .move .m { display: none; } .k { white-space: nowrap; } kbd { display: inline-grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 .4em; margin: 0 1px; border: 1px solid var(--line); border-radius: 6px; font: 600 12.5px/1 var(--ui); color: var(--ink); }
+.step { position: relative; margin: 0; padding: 34px 0 34px; text-align: center; font: 800 26px/1 var(--dot); color: var(--lichen); } .step::before, .step::after { content: ''; position: absolute; left: 50%; width: 1px; height: 22px; background: var(--line); } .step::before { top: 6px; } .step::after { bottom: 6px; }
+
+.all { margin-top: 76px; } .all h2, .about h2 { font-size: clamp(32px, 8vw, 44px); line-height: 1; } .all > p { margin: 12px 0 18px; color: var(--dim); max-width: 44em; }
+.grid { border-top: 1px solid var(--line); } .grid details { border-bottom: 1px solid var(--line); }
+.grid summary { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 10px 0; } .grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: #050805; } .grid b { display: block; font-weight: 600; line-height: 1.25; } .grid small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--dim); }
+.grid details[open] summary { grid-template-columns: 1fr; padding-top: 16px; } .grid details[open] img { border-radius: 12px; } .grid details > p { margin: 0 0 20px; font-size: 16px; color: var(--dim); text-wrap: pretty; }
+
+.about { margin-top: 84px; display: grid; gap: 44px; padding-bottom: calc(70px + env(safe-area-inset-bottom)); } .about p { margin: 14px 0 0; max-width: 40em; color: var(--dim); text-wrap: pretty; } .about a { color: var(--ink); text-underline-offset: 3px; }
+table { width: 100%; margin-top: 16px; border-collapse: collapse; } th, td { padding: 12px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; } th { width: 92px; font: 800 21px/1.1 var(--dot); letter-spacing: -.03em; white-space: nowrap; } td span { display: block; font-size: 15.5px; line-height: 1.35; } td span + span { margin-top: 6px; color: var(--dim); }
+.links { display: grid; gap: 10px; margin-top: 18px; } .links a { display: flex; align-items: center; min-height: 52px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; font-weight: 600; line-height: 1.25; }
+.small { font-size: 14px; } 
+
+/* bytes dialog, shared pieces */
+dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; } dialog::backdrop { background: rgba(5,8,5,.75); }
+.tk { display: flex; flex-direction: column; height: 100%; padding-top: env(safe-area-inset-top); } .tk header { position: relative; border-bottom: 1px solid var(--line); } .tk h2 { font-size: 28px; line-height: 1.1; }
+.x { position: absolute; right: 10px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+
+@media (hover: hover) { .sizes a:hover b, .bar a:hover { color: var(--amber); } .pic:hover img { transform: scale(1.03); } .go:hover { background: #f3c878; } .links a:hover { border-color: var(--amber); } .grid summary:hover b { color: var(--amber); } }
+@media (hover: hover) and (pointer: fine) { .move .m { display: inline; } .move .t { display: none; } }
+@media (min-width: 720px) {
+  .links { grid-template-columns: 1fr 1fr; } dialog { width: min(920px, calc(100% - 40px)); height: auto; max-height: calc(100dvh - 40px); margin: auto; border: 1px solid var(--line); border-radius: 18px; } .tk { max-height: calc(100dvh - 42px); padding-top: 0; }
+  .sizes ol { --s: 96px; } .sizes b { font-size: 24px; } .sizes small { font-size: 15px; } .grid { border: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 26px; align-items: start; } .grid details { border: 0; } .grid summary, .grid details[open] summary { grid-template-columns: 1fr; padding: 0; gap: 10px; } .grid img, .grid details[open] img { border-radius: 12px; } .grid details > p { margin: 10px 0 0; font-size: 15.5px; }
+}
+@media (min-width: 960px) {
+  .hero { min-height: 620px; } .hero .wrap { padding-top: 66px; } .hero p { font-size: 18px; max-width: 31em; } h1 { font-size: 92px; }
+  .led { position: absolute; inset: 0; height: auto; margin: 0; -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 36%, transparent 45%) 0 0 / 8px 8px; mask: radial-gradient(circle at 50% 50%, #000 0 36%, transparent 45%) 0 0 / 8px 8px; } .led iframe { left: auto; right: -6vw; top: 0; width: 78vw; height: 100%; min-height: 660px; transform: none; -webkit-mask: linear-gradient(90deg, transparent 22%, #000 62%); mask: linear-gradient(90deg, transparent 22%, #000 62%); }
+  .sizes ol { max-width: 760px; margin-top: 40px; } .sizes a { text-align: left; padding: 0 0 14px; } .sq { justify-content: flex-start; }
+  .bar { justify-content: flex-start; padding-left: max(var(--pad), calc((100vw - 1120px) / 2 + 20px)); } .bar a { flex: 0 0 auto; padding: 0 16px; } .bar .home { display: grid; margin-right: auto; padding-left: 0; color: var(--ink); }
+  main { padding-top: 40px; } .rung { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 44px; align-items: start; } .pic { margin: 0; border-radius: 18px; } .rung h2 b { font-size: 64px; } .rung h2 { font-size: 30px; } .line { margin-top: 14px; }
+  .go { display: inline-grid; padding: 0 34px; } .try { border: 0; margin-top: 18px; } .try summary { min-height: 0; margin-bottom: 8px; pointer-events: none; } .try summary::after { content: none !important; } .try ul { padding: 0; }
+  .step { padding: 46px 0; } .step::before, .step::after { height: 30px; } .grid { grid-template-columns: repeat(3, 1fr); } .about { grid-template-columns: 1.1fr 1fr; gap: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pic img, .bar { transition: none; } }
+</style></head><body>
+<header class="hero"><div class="led" aria-hidden="true"><iframe src="0.2kb/" title="" tabindex="-1" scrolling="no"></iframe></div>
+<div class="wrap"><h1>(M)orders of Magnitude</h1>
+<p>A forest in 200 bytes. Then ten times the room, four times over: a stream, a wood, a valley, and the whole Earth in 2 MB. Every page is made of rules when it opens. No pictures, 3D models or sounds are stored in any of them.</p>
+<p class="cap">That forest is the first one, running live. <a href="#r-0.2kb">See all 200 bytes of it</a></p>
+<!--STRIP--></div></header>
+<!--BAR-->
+<main><div class="wrap">
+<!--ROWS-->
+<!--PARTS-->
+<div class="about"><section><h2>How big is a kilobyte?</h2><p>A byte holds one letter. A kilobyte (kB) is a thousand of them, about half a page of a book. A megabyte (MB) is a million, about a long novel. A phone that holds 128 GB could keep sixty-four thousand copies of the largest page here.</p><table><!--TABLE--></table></section>
+<section><h2>How it was done</h2><div class="links"><a href="story/">How each one was squeezed or stuffed</a><a href="opus-5.5/">The first ladder, by Opus 5.5</a><a href="worlds/">Six invented worlds</a><a href="https://github.com/samuelling/procedural/tree/main/orders">The source on GitHub</a></div>
+<p>The four smaller ones were built again from nothing by Opus 5.6, each filled to within a few bytes of its limit. The Earth is still the first one, by Opus 5.5; a new one is on its way. Larger pages unpack themselves in the browser, so open them from the web and not as saved files.</p>
+<p class="small">The pictures on this page are screenshots of the worlds; the worlds hold none. Measured data: ETOPO 2022 (NOAA), CRU CL 2.0, Natural Earth, Little’s range maps (USGS), Caudullo et al. 2017, USGS lidar and heights of Yosemite, and the Moon, Mars, Venus and Mercury from LOLA, MOLA, Magellan and MESSENGER. <a href="https://github.com/samuelling/procedural/blob/main/orders/DATA.md">All sources</a></p></section></div>
+</div></main>
+<!--BYTES-->
+<script>
+{ // on a wide screen the things to try are always open; the bar shows which rung you are at; the live forest rests when it is out of sight
+  const wide = matchMedia('(min-width: 960px)'), set = () => document.querySelectorAll('.try').forEach((d) => d.open = wide.matches); set(); wide.addEventListener('change', set);
+  const links = [...document.querySelectorAll('.bar a[href^="#r-"]')], rungs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))); let on = null;
+  const mark = () => { let k = -1; rungs.forEach((r, i) => { if (r.getBoundingClientRect().top < innerHeight * .45) k = i; }); if (k === on) return; on = k; links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }; addEventListener('scroll', mark, { passive: true }); mark(); const bar = document.querySelector('.bar'); new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector('.sizes'));
+  const led = document.querySelector('.led'), f = led.firstElementChild, still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) f.addEventListener('load', () => setTimeout(() => { try { for (let i = f.contentWindow.setInterval(() => 0); i > 0; i--) f.contentWindow.clearInterval(i); } catch (e) {} }, 400));
+  new IntersectionObserver(([e]) => { if (still) return; const u = e.isIntersecting ? '0.2kb/' : 'about:blank'; if (f.getAttribute('src') !== u) f.contentWindow.location.replace(u === 'about:blank' ? u : new URL(u, location.href)), f.dataset.u = u; }).observe(led);
+}
+</script>
+</body></html>

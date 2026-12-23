@@ -11,13 +11,12 @@ const call = (a, vol, pan) => a.map(([t, l, f, h]) => { const o = A.createOscill
 const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const SONG = [
   () => rep(10, (i) => [i * .12, i > 8 ? .25 : .08, 4800 - i * 230, 3500 - i * 150]),                   // chaffinch
-  () => rep(6, (i) => [i * .34, .13, i % 2 ? 3900 : 5100, i % 2 ? 3700 : 5000]),                        // great tit
   () => rep(5, (i) => { const f = 1700 + 1500 * R(); return [i * .3, .25, f, f * (.8 + .5 * R())]; }),    // blackbird
   () => [[0, .28, 640, 560], [.42, .5, 520, 500]],                                                      // cuckoo
 ];
 let t0 = 0, st = 0;
 export const hear = (dt, water, wind, rain, day, walk) => {
   if (!A) return; [.2 / (1 + water * .3), .35 * wind, .05 * rain].map((v, i) => bus[i].setTargetAtTime(v, A.currentTime, .3));
-  if ((t0 -= dt) < 0) { const p = R() * 1.6 - .8, v = .01 + .04 * R() ** 3; day > .3 ? (t0 = .3 + R() * 4 * (1 + rain * 4), call(SONG[R() * 4 | 0](), v, p)) : (t0 = .6 + R(), call(R() < .06 ? [[0, .35, 370, 350], [.9, .9, 360, 330]] : rep(3, (i) => [i * .045, .03, 4300, 4250]), v * .5, p)); }
+  if ((t0 -= dt) < 0) { const p = R() * 1.6 - .8, v = .01 + .04 * R() ** 3; day > .3 ? (t0 = .3 + R() * 4 * (1 + rain * 4), call(SONG[R() * 3 | 0](), v, p)) : (t0 = .6 + R(), call(R() < .06 ? [[0, .35, 370, 350], [.9, .9, 360, 330]] : rep(3, (i) => [i * .045, .03, 4300, 4250]), v * .5, p)); }
   if ((st += walk) > .8) st = 0, noise(500 + R() * 500, 'lowpass', 1);
 };

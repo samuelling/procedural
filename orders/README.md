@@ -25,6 +25,8 @@ new one. [`story/`](story/) tells how the first ladder was squeezed and stuffed.
 - **20 kB and 200 kB** carry their own decompressor. The page is again a gzip stream, whose first few hundred bytes are
   a small decoder; the rest is the script, coded by predicting every bit from two dozen contexts of the bytes before it
   (`tools/cmpack.mjs`, tuned by `tools/cm4.c`). On these scripts it comes out about a sixth smaller than zopfli.
+  The browser's long names for graphics calls are swapped for short codes that the page works out from the names itself
+  when it opens (`--hash` in `tools/build.mjs`).
 - The **measured maps** of the 200 kB rung follow the script: heights and tree cover through a CDF 9/7 wavelet and an
   adaptive binary coder (`engine/codec.js`, one function that both writes and reads), streams as steps, and every
   single tree of the valley floor as a yes or no in its 4 m cell with its height.
@@ -40,6 +42,11 @@ curve. Trees are grown branch by branch as meshes near by, and as turned picture
 page when it opens. Leaves, bark, moss and gravel are drawn by the graphics card on arrival. Animals are tapering
 capsules melted into one skin and moved by bones. One tag, `$name`, is the same name in script and shader.
 
+You move as in Betamax. With a mouse: click, and it looks round; W A S D walk, Shift runs, Space jumps, C ducks (200 kB),
+Esc lets go. On glass: a stick comes up under the left thumb and follows it, pushed past its rim it runs; the right
+thumb looks, finely when slow and quickly in a flick. `engine/hands.js` holds this for the valley, `main20.js` its own
+short version. `tools/hands.py` tries it with a real mouse and keyboard.
+
 ## Build
 
 ```bash
@@ -47,9 +54,9 @@ cd source
 npm install                                    # esbuild, terser
 pip install zopfli playwright
 python3 tools/names.py 2kb/g8.glsl 2kb/main5.js out.html 420      # 2 kB: shrinks, renames for seven minutes, packs
-node tools/build.mjs engine/main20.js 2 o.html 20000 --round && node tools/cmpack.mjs o.html.js 20kb.html …   # settings in tools/pack3.sh
-sh tools/pack3.sh                              # 200 kB: with data/d200.bin
-node tools/enc200.mjs 7.2 .75 1482 700          # packs the measured maps (see DATA.md for where they come from)
+bash tools/pack2.sh                            # 20 kB
+bash tools/pack3.sh                            # 200 kB: with data/d200.bin
+node tools/enc200.mjs 7.2 .75 1459 700          # packs the measured maps (see DATA.md for where they come from)
 node tools/bytes.mjs && python3 site/make.py   # counts the bytes, writes the index
 ```
 

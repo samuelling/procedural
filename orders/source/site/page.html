@@ -7,6 +7,7 @@
 <link rel="apple-touch-icon" href="thumbs/icon.png">
 <style>
 @font-face { font-family: 'Doto'; src: url(fonts/doto.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Mega'; src: url(fonts/mega.woff2) format('woff2'); font-display: swap; }
 :root { --bg: #0b100b; --ink: #eef0e2; --dim: #a9b19c; --line: rgba(238,240,226,.15); --amber: #e8b25a; --lichen: #a8c99a; --dot: 'Doto', ui-monospace, monospace; --ui: system-ui, -apple-system, 'Segoe UI', sans-serif; --pad: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); }
 * { box-sizing: border-box; }
 html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 66px; }
@@ -57,7 +58,7 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
 .grid summary { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 10px 0; } .grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: #050805; } .grid b { display: block; font-weight: 600; line-height: 1.25; } .grid small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--dim); }
 .grid details[open] summary { grid-template-columns: 1fr; padding-top: 16px; } .grid details[open] img { border-radius: 12px; } .grid details > p { margin: 0 0 20px; font-size: 16px; color: var(--dim); text-wrap: pretty; }
 
-.about { margin-top: 84px; display: grid; gap: 44px; padding-bottom: calc(70px + env(safe-area-inset-bottom)); } .about p { margin: 14px 0 0; max-width: 40em; color: var(--dim); text-wrap: pretty; } .about a { color: var(--ink); text-underline-offset: 3px; }
+.about { margin-top: 84px; display: grid; gap: 44px; padding-bottom: 36px; } .about p { margin: 14px 0 0; max-width: 40em; color: var(--dim); text-wrap: pretty; } .about a { color: var(--ink); text-underline-offset: 3px; }
 table { width: 100%; margin-top: 16px; border-collapse: collapse; } th, td { padding: 12px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; } th { width: 92px; font: 800 21px/1.1 var(--dot); letter-spacing: -.03em; white-space: nowrap; } td span { display: block; font-size: 15.5px; line-height: 1.35; } td span + span { margin-top: 6px; color: var(--dim); }
 .links { display: grid; gap: 10px; margin-top: 18px; } .links a { display: flex; align-items: center; min-height: 52px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; font-weight: 600; line-height: 1.25; }
 .small { font-size: 14px; } 
@@ -67,14 +68,19 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 .tk { display: flex; flex-direction: column; height: 100%; padding-top: env(safe-area-inset-top); } .tk header { position: relative; border-bottom: 1px solid var(--line); } .tk h2 { font-size: 28px; line-height: 1.1; }
 .x { position: absolute; right: 10px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
 
-@media (hover: hover) { .sizes a:hover b, .bar a:hover { color: var(--amber); } .pic:hover img { transform: scale(1.03); } .go:hover { background: #f3c878; } .links a:hover { border-color: var(--amber); } .grid summary:hover b { color: var(--amber); } }
+/* whose it is: the zine's own lettering, printed a little out of register as it always is */
+.made { margin: 0 0 calc(22px + env(safe-area-inset-bottom)); text-align: right; } .hero .made { max-width: none; margin: 4px 0 0; }
+.mega { display: inline-block; padding: 10px 2px 8px 10px; color: var(--ink); text-decoration: none; font: 600 14px/1 var(--ui); white-space: nowrap; border-radius: 10px; }
+.mega b { margin: 0 3px 0 4px; color: #ecebe5; font: 400 25px/1 'Mega', 'Arial Black', Impact, sans-serif; letter-spacing: -.01em; vertical-align: -3px; text-shadow: 1.6px 1.2px 0 #f2369b; }
+.mega i { margin-left: .08em; color: #7db0ff; font: 600 .6em/1 var(--ui); letter-spacing: -.04em; vertical-align: .62em; text-shadow: 1.2px .9px 0 #f2369b; }
+@media (hover: hover) { .sizes a:hover b, .bar a:hover { color: var(--amber); } .pic:hover img { transform: scale(1.03); } .go:hover { background: #f3c878; } .links a:hover { border-color: var(--amber); } .mega:hover b { text-shadow: -1.6px 1.2px 0 #f2369b; } .grid summary:hover b { color: var(--amber); } }
 @media (hover: hover) and (pointer: fine) { .move .m { display: inline; } .move .t { display: none; } }
 @media (min-width: 720px) {
   .links { grid-template-columns: 1fr 1fr; } dialog { width: min(920px, calc(100% - 40px)); height: auto; max-height: calc(100dvh - 40px); margin: auto; border: 1px solid var(--line); border-radius: 18px; } .tk { max-height: calc(100dvh - 42px); padding-top: 0; }
   .sizes ol { --s: 96px; } .sizes b { font-size: 24px; } .sizes small { font-size: 15px; } .grid { border: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 26px; align-items: start; } .grid details { border: 0; } .grid summary, .grid details[open] summary { grid-template-columns: 1fr; padding: 0; gap: 10px; } .grid img, .grid details[open] img { border-radius: 12px; } .grid details > p { margin: 10px 0 0; font-size: 15.5px; }
 }
 @media (min-width: 960px) {
-  .hero { min-height: 620px; } .hero .wrap { padding-top: 66px; } .hero p { font-size: 18px; max-width: 31em; } h1 { font-size: 92px; }
+  .hero { min-height: 620px; } .hero .made { position: absolute; right: var(--pad); bottom: 6px; margin: 0; } .hero .wrap { padding-top: 66px; } .hero p { font-size: 18px; max-width: 31em; } h1 { font-size: 92px; }
   .led { position: absolute; inset: 0; height: auto; margin: 0; -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 36%, transparent 45%) 0 0 / 8px 8px; mask: radial-gradient(circle at 50% 50%, #000 0 36%, transparent 45%) 0 0 / 8px 8px; } .led iframe { left: auto; right: -6vw; top: 0; width: 78vw; height: 100%; min-height: 660px; transform: none; -webkit-mask: linear-gradient(90deg, transparent 22%, #000 62%); mask: linear-gradient(90deg, transparent 22%, #000 62%); }
   .sizes ol { max-width: 760px; margin-top: 40px; } .sizes a { text-align: left; padding: 0 0 14px; } .sq { justify-content: flex-start; }
   .bar { justify-content: flex-start; padding-left: max(var(--pad), calc((100vw - 1120px) / 2 + 20px)); } .bar a { flex: 0 0 auto; padding: 0 16px; } .bar .home { display: grid; margin-right: auto; padding-left: 0; color: var(--ink); }
@@ -88,7 +94,8 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 <div class="wrap"><h1>Order of Magnitude: Part II</h1>
 <p>A forest in 200 bytes. Then ten times the room, four times over: a stream, a wood, a valley, and the whole Earth in 2 MB. Every page is made of rules when it opens. No pictures, 3D models or sounds are stored in any of them.</p>
 <p class="cap">That forest is the first one, running live. <a href="#r-0.2kb">See all 200 bytes of it</a>, or <a href="language/">take it apart word by word</a>.</p>
-<!--STRIP--></div></header>
+<!--STRIP-->
+<p class="made"><a class="mega" href="https://megazine.org/" target="_blank" rel="noopener" aria-label="A MEGAzine production">a <b>MEGA<i>zine</i></b> production</a></p></div></header>
 <!--BAR-->
 <main><div class="wrap">
 <!--ROWS-->
@@ -99,6 +106,7 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 <section><h2>How it was done</h2><div class="links"><a href="language/">How to write a world</a><a href="opus-5.5/">Part I: the first ladder, by Opus 5.5</a><a href="story/">How Part I was squeezed and stuffed</a><a href="worlds/">Six invented worlds</a><a href="https://github.com/samuelling/procedural/tree/main/orders">The source on GitHub</a></div>
 <p>All five were built from nothing by Opus 5.6, each filled as near to its limit as it would go. The larger pages unpack themselves in the browser, so open them from the web and not as saved files.</p>
 <p class="small">The pictures on this page are screenshots of the worlds; the worlds hold none. Measured data: heights from ETOPO 2022 (NOAA), Copernicus DEM (© DLR and Airbus, provided under Copernicus by the EU and ESA) and USGS lidar; land cover from ESA WorldCover 2021; climate from CRU CL 2.0; towns from GeoNames; rivers from Natural Earth; city lights from NASA’s Black Marble; stars from the HYG catalogue; the Moon, Mars, Venus and Mercury from LOLA, MOLA, Magellan and MESSENGER. <a href="https://github.com/samuelling/procedural/blob/main/orders/DATA.md">All sources</a></p></section></div>
+<p class="made"><a class="mega" href="https://megazine.org/" target="_blank" rel="noopener" aria-label="A MEGAzine production">a <b>MEGA<i>zine</i></b> production</a></p>
 </div></main>
 <!--BYTES-->
 <script>

@@ -83,17 +83,15 @@ void main(){
 }`;
 const pI = prog(IV, IF), pIS = prog(IV, ITEX + G`uniform vec4 $sea;void main(){if(cell($ia,.5).a<.35)discard;}`);
 const pB = prog(PV, PF().slice(0, -1) + G`o0.a=1.;o1.a=tr>0.?1.:0.;}`);
-let fB; export const kinds = [];
-export const bake = () => {                                       // take the pictures again when the leaves turn
-  const K = kinds.filter((k) => k.tree), n = ceil(K.length / 4), t = (f, m) => tex(AZ * TW * 4, n * EL * TH, f, 0, m, 1);
-  if (!fB) { U.$nk = n; U.$ik = new Float32Array(96); fB = fbo([U.$ia = t(32856, 6), U.$in = t(32856, 6)], t(33190, 1)); K.map(({ m: [m] }, i) => U.$ik.set([max(m.r * 1.1, m.h * .262), m.h, m.r], i * 4)); }
-  to(fB); g.clearColor(.24, .3, .16, 0); g.clear(16640); g.clearColor(0, 0, 0, 0); g.enable(2929); g.disable(2884);
-  const keep = { ...U }, o = [0, 0, 0, 0]; Object.assign(U, { $cam: [0, 0, 0], $wind: o, $T: o, $sea: [...U.$sea.slice(0, 3), 0] });
-  K.map((k, i) => { for (let a = 0; a < AZ; a++) for (let l = 0; l < EL; l++) {
-    const [q, h] = U.$ik.slice(i * 4), A = a / AZ * 2 * PI, E = l * .9, D = [-sin(A) * cos(E), -sin(E), -cos(A) * cos(E)], r = [cos(A), 0, -sin(A)], u = [-sin(A) * sin(E), cos(E), -cos(A) * sin(E)], f = -h / 2, z = 1 / (h + q * 2);
+let fB, bq = []; export const kinds = [];
+export const bake = (go, all) => {                                // take the pictures again when the leaves turn: one kind to a frame, or all at once
+  const K = kinds.filter((k) => k.tree), n = ceil(K.length / 4), t = (f, m) => tex(AZ * TW * 4, n * EL * TH, f, 0, m, 1); if (!fB) { U.$nk = n; U.$ik = new Float32Array(96); fB = fbo([U.$ia = t(32856, 6), U.$in = t(32856, 6)], t(33190, 1)); all = 1; } if (go) bq = K.map(({ m: [m] }, i) => (U.$ik.set([max(m.r * 1.1, m.h * .262), m.h, m.r], i * 4), i)); if (!bq.length) return;
+  to(fB); g.enable(2929); g.disable(2884); const keep = { ...U }, o = [0, 0, 0, 0]; Object.assign(U, { $cam: [0, 0, 0], $wind: o, $T: o, $sea: [...U.$sea.slice(0, 3), 0] });
+  do { const i = bq.pop(), k = K[i], [q, h] = U.$ik.slice(i * 4); g.enable(3089); g.scissor(i % 4 * AZ * TW, (i >> 2) * EL * TH, AZ * TW, EL * TH); g.clearColor(.24, .3, .16, 0); g.clear(16640); g.clearColor(0, 0, 0, 0); g.disable(3089); for (let a = 0; a < AZ; a++) for (let l = 0; l < EL; l++) {
+    const A = a / AZ * 2 * PI, E = l * .9, D = [-sin(A) * cos(E), -sin(E), -cos(A) * cos(E)], r = [cos(A), 0, -sin(A)], u = [-sin(A) * sin(E), cos(E), -cos(A) * sin(E)], f = -h / 2, z = 1 / (h + q * 2);
     U.$vp = [0, 1, 2].flatMap((i) => [r[i] / q, u[i] / q / 2, D[i] * z, 0]).concat([f * r[1] / q, f * u[1] / q / 2, f * D[1] * z, 1]);
-    g.viewport((a + i % 4 * AZ) * TW, ((i >> 2) * EL + l) * TH, TW, TH); use(pB); draw(k.m[0], new Float32Array([0, 0, 0, 1, 0, .5, 1, 0]), 1); } });
-  Object.assign(U, keep); mips(U.$ia); mips(U.$in);
+    g.viewport((a + i % 4 * AZ) * TW, ((i >> 2) * EL + l) * TH, TW, TH); use(pB); draw(k.m[0], new Float32Array([0, 0, 0, 1, 0, .5, 1, 0]), 1); } } while (all && bq.length);
+  Object.assign(U, keep); if (!bq.length) mips(U.$ia), mips(U.$in);
 };
 // ---- what grows where: square tiles, filled the first time they come near and forgotten when far
 export const layers = [];                                         // { s: cell, t: tile, r: reach, f: (x, z, random, emit) }
@@ -101,16 +99,16 @@ export const near = [];                                         // trees close b
 export const LOD = { d: 30, m: 85, far: 1300 };
 const tile = (L, X, Z) => { const key = X * 65536 + Z; let q = L.c.get(key); if (!q) { const a = [], n = Math.round(L.t / L.s); for (let v = 0; v < n; v++) for (let u = 0; u < n; u++) { const gx = X * n + u, gz = Z * n + v, r = (k) => hash(gx, gz, k + L.id * 50); L.f((gx + .15 + .7 * r(1)) * L.s, (gz + .15 + .7 * r(2)) * L.s, r, (kind, x, y, z, s, rot, hue) => a.push(kind, x, y, z, s, rot, hue)); } if (L.g) L.g(X * L.t, Z * L.t, L.t, (...v) => a.push(...v)); L.c.set(key, q = new Float32Array(a)); } return q; };
 export const gather = (C, dir, quality = 1) => {
-  for (const k of kinds) k.m.map((m) => m.k = m.up = 0); near.length = 0; const a1 = LOD.d * quality, a2 = LOD.m * quality;
+  for (const k of kinds) k.m.map((m) => m.k = m.up = 0); near.length = 0; const t0 = performance.now(), a1 = LOD.d * quality, a2 = LOD.m * quality;
   for (const L of U.$ice > 0 ? [] : layers) {
-    const R = L.tree ? a2 + 14 : L.r * quality, t = L.t, n = ceil(R / t), ci = floor(C[0] / t), cj = floor(C[2] / t);
+    const R = L.tree ? a2 + 14 : L.r * quality, t = L.t, n = ceil(R / t), ci = floor(C[0] / t), cj = floor(C[2] / t), all = !L.c.has(ci * 65536 + cj);          // just arrived: everything now; else a little at a time
     for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
-      const X = ci + i, Z = cj + j, x0 = (X + .5) * t - C[0], z0 = (Z + .5) * t - C[2], dd = hypot(x0, z0); if (dd > R + t * .71) continue; const q = tile(L, X, Z);
+      const X = ci + i, Z = cj + j, x0 = (X + .5) * t - C[0], z0 = (Z + .5) * t - C[2], dd = hypot(x0, z0); if (dd > R + t * .71) continue; let q = L.c.get(X * 65536 + Z); if (!q) if (all || performance.now() - t0 < 2) q = tile(L, X, Z); else continue;
       if (dd > t && (x0 * dir[0] + z0 * dir[2]) < -t * .8 - (L.tree ? 30 : 0) && dd > 45) continue;          // behind the eye: still cast shadows if near
       for (let a = 0; a < q.length; a += 7) {
         const kd = kinds[q[a]], x = q[a + 1], y = q[a + 2], z = q[a + 3], d = hypot(x - C[0], z - C[2]), dy = y - C[1]; if (d > R) continue;
         const D = sqrt(d * d + dy * dy * .5); let s = q[a + 4];
-        const put = (m, f) => m.k < 6e3 && m.L.set([x, y, z, s, q[a + 5], q[a + 6], f, kd.row], m.k++ * 8);
+        const put = (m, f) => { if (m.k >= 6e3) return; const B = m.L, o = m.k++ * 8; B[o] = x; B[o + 1] = y; B[o + 2] = z; B[o + 3] = s; B[o + 4] = q[a + 5]; B[o + 5] = q[a + 6]; B[o + 6] = f; B[o + 7] = kd.row; };
         if (kd.tree) {
           if (d < 9) near.push([x, z, kd.rad * s]);
           const f1 = cl((D - a1) / 6), f2 = cl((D - a2) / 12); if (f1 < 1) put(kd.m[0], f1 ? -f1 : 1); if (f1 > 0 && f2 < 1) put(kd.m[1], f1 < 1 ? f1 : f2 ? -f2 : 1);
@@ -122,11 +120,12 @@ export const gather = (C, dir, quality = 1) => {
   U.$fr = [a2, 12, LOD.far * mix(.5, 1, quality)];
 };
 // ---- the far forest: blocks of nine tiles, each made once, the nearest wanted first, a few thousandths of a second to a frame
-const F = new Map(), FT = 3; let want = [], wc = [1e9, 0]; export const wood = { n: 0 };
+const F = new Map(), FT = 3; let job = null, want = [], wc = [1e9, 0]; export const wood = { n: 0 };
 export const grow = (C, ms = 3) => { if (U.$ice > 0) return;
   const L = layers[0], T = L.t * FT, R = U.$fr[2]; if (hypot(C[0] - wc[0], C[2] - wc[1]) > T * .5) { wc = [C[0], C[2]]; want = []; const n = ceil(R / T), ci = floor(C[0] / T), cj = floor(C[2] / T); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const X = ci + i, Z = cj + j, d = hypot((X + .5) * T - C[0], (Z + .5) * T - C[2]); if (d < R + T && !F.has(X * 65536 + Z)) want.push([d, X, Z]); } want.sort((a, b) => b[0] - a[0]); for (const [k, f] of F) if (hypot(f.x - C[0], f.z - C[2]) > R * 1.4) g.deleteBuffer(f.b), g.deleteVertexArray(f.a), F.delete(k); }
-  const t0 = performance.now(); while (want.length && performance.now() - t0 < ms) {
-    const [, X, Z] = want.pop(), o = []; let lo = 1e9, hi = -1e9; for (let j = 0; j < FT; j++) for (let i = 0; i < FT; i++) { const q = tile(L, X * FT + i, Z * FT + j); for (let a = 0; a < q.length; a += 7) { o.push(q[a + 1], q[a + 2], q[a + 3], q[a + 4], q[a + 5], q[a + 6], 1, kinds[q[a]].row); lo = min(lo, q[a + 2]); hi = max(hi, q[a + 2] + 40); } }
+  const t0 = performance.now(); while ((job || want.length) && performance.now() - t0 < ms) {
+    if (!job) { const [, X, Z] = want.pop(); job = { X, Z, o: [], k: 0, lo: 1e9, hi: -1e9 }; } const { X, Z, o } = job, q = tile(L, X * FT + job.k % FT, Z * FT + floor(job.k / FT));
+    for (let a = 0; a < q.length; a += 7) { o.push(q[a + 1], q[a + 2], q[a + 3], q[a + 4], q[a + 5], q[a + 6], 1, kinds[q[a]].row); job.lo = min(job.lo, q[a + 2]); job.hi = max(job.hi, q[a + 2] + 40); } if (++job.k < FT * FT) continue; const { lo, hi } = job; job = null;
     const f = { x: (X + .5) * T, z: (Z + .5) * T, lo, hi, n: o.length / 8 }; if (f.n) { f.a = g.createVertexArray(); g.bindVertexArray(f.a); f.b = g.createBuffer(); g.bindBuffer(34962, f.b); g.bufferData(34962, new Float32Array(o), 35044); [4, 5].map((i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, 5126, false, 32, (i - 4) * 16); g.vertexAttribDivisor(i, 1); }); } F.set(X * 65536 + Z, f);
   }
 };

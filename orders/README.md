@@ -49,7 +49,7 @@ pip install zopfli playwright
 python3 tools/names.py 2kb/g8.glsl 2kb/main5.js out.html 420      # 2 kB: shrinks, renames for seven minutes, packs
 node tools/build.mjs engine/main20.js 2 o.html 20000 --round && node tools/cmpack.mjs o.html.js 20kb.html …   # settings in tools/pack3.sh
 sh tools/pack3.sh                              # 200 kB: with data/d200.bin
-node tools/enc200.mjs 7.2 .75 1510 700         # packs the measured maps (see DATA.md for where they come from)
+node tools/enc200.mjs 7.2 .75 1482 700          # packs the measured maps (see DATA.md for where they come from)
 node tools/bytes.mjs && python3 site/make.py   # counts the bytes, writes the index
 ```
 

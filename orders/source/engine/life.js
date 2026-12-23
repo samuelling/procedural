@@ -1,9 +1,9 @@
 // Everything that moves by itself on land, in the air and in the water, from tables of who lives where.
-import { quad, bird, fish, kindsB, place, clearBeasts, sendBones, poseQuad, poseBird, poseFish } from './beast.js'; import { trunk, layers, kinds } from './world.js'; import { U } from './gl.js';
+import { quad, bird, fish, kindsB, place, clearBeasts, sendBones, poseQuad, poseBird, poseFish } from './beast3.js'; import { trunk, layers, kinds } from './world.js'; import { U } from './gl.js';
 import { sin, cos, abs, min, max, floor, hypot, atan2, sqrt, exp, PI, hash, mix, cl, smooth } from './math.js';
 const R = Math.random; export const beastsOf = []; export const seen = [];          // seen: what is near, for names and pointing: [x, y, z, size, name]
 // W: { gh, water(x, z) -> level or -1e4, stream(x, z) -> [signed distance, , width], parties: [[weight, habitat, [kinds], least, most, tile reach]], habitat(x, z) -> letters, quads, birds, fishes, flocks }
-let W, made = {}; export const all = new Map(), Q = 84; let Bi = 0, Fi = 0; export const settle = (w) => { W = w; all.clear(); };
+let W, made = {}; export const all = new Map(), Q = 84; let Bi = 0, Fi = 0; export const settle = (w) => { W = w; all.clear(); [[w.quads, quad, 'q'], [w.birds, bird, 'b'], [w.fishes, fish, 'f']].map(([L, f, t]) => L.map((_, i) => body(L, i, f, t))); };
 export const body = (list, i, make, type) => { const s = list[i], k = s.name + type; return made[k] ||= (() => { const b = make(s.p, i); b.name = s.name; b.s = s; kindsB.push(b); return b; })(); };
 const perch = (X, Z, r) => { const L = layers[0], t = L.t; for (let k = 0; k < 9; k++) { const q = L.c.get(floor(X / t + (r(k) - .5) * 1.6) * 65536 + floor(Z / t + (r(k + 9) - .5) * 1.6)); if (q && q.length) { const a = (r(k + 20) * q.length / 7 | 0) * 7, T = kinds[q[a]], u = .35 + .55 * r(k + 30), e = r(k + 40) * 6.28; return [q[a + 1] + cos(e) * .7, q[a + 2] + T.H * q[a + 4] * u, q[a + 3] + sin(e) * .7]; } } const x = X + (r(50) - .5) * 30, z = Z + (r(51) - .5) * 30; return [x, W.gh(x, z) + .06, z]; };
 export const life = (dt, C, t, day, warm = 1) => {

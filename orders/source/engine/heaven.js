@@ -1,11 +1,11 @@
 // Sun, Moon and stars where they really are: for a date, an hour of the Sun and a latitude. Local axes: x east, y up, z south.
 import { g, G, U, prog, use } from './gl.js'; import { T } from './light.js'; import { sin, cos, atan2, asin, PI, max, min, floor, smooth, cl, dot } from './math.js';
-const R = PI / 180, CE = cos(23.4393 * R), SE = sin(23.4393 * R), eq = (l, b) => { const y = cos(b) * sin(l), z = sin(b); return [cos(b) * cos(l), CE * y - SE * z, SE * y + CE * z]; };
+const R = PI / 180, CE = cos(23.44 * R), SE = sin(23.44 * R), eq = (l, b) => { const y = cos(b) * sin(l), z = sin(b); return [cos(b) * cos(l), CE * y - SE * z, SE * y + CE * z]; };
 export const YEAR = new Date().getFullYear(), D0 = (Date.UTC(YEAR, 0, 1) - 946728e6) / 864e5;       // days from noon, 1 January 2000
 // year: 0 to 1; hour: by the Sun; lat, lon in degrees. Gives the Sun, the Moon, how much of it is lit, and the turn from the stars' axes to the local ones
 export const heaven = (year, hour, lat, lon) => {
-  const d = D0 + floor(year * 365) + (hour - lon / 15) / 24, m = (357.529 + .98560028 * d) * R, L = (280.459 + .98564736 * d + 1.915 * sin(m) + .02 * sin(2 * m)) * R, S = eq(L, 0), th = atan2(S[1], S[0]) + (hour - 12) * PI / 12, a = cos(th), b = sin(th), p = cos(lat * R), q = sin(lat * R), M = [[-b, a, 0], [p * a, p * b, q], [q * a, q * b, -p]], turn = (v) => M.map((r) => dot(r, v));
-  const P = (134.963 + 13.064993 * d) * R, F = (93.272 + 13.22935 * d) * R, E = (297.85 + 12.190749 * d) * R, l = (218.316 + 13.176396 * d + 6.289 * sin(P) + 1.274 * sin(2 * E - P) + .658 * sin(2 * E) + .214 * sin(2 * P) - .186 * sin(m) - .114 * sin(2 * F)) * R, B = (5.128 * sin(F) + .281 * sin(P + F) + .278 * sin(P - F) + .173 * sin(2 * E - F)) * R, O = eq(l, B);
+  const d = D0 + floor(year * 365) + (hour - lon / 15) / 24, m = (357.53 + .9856 * d) * R, L = (280.46 + .985647 * d + 1.915 * sin(m) + .02 * sin(2 * m)) * R, S = eq(L, 0), th = atan2(S[1], S[0]) + (hour - 12) * PI / 12, a = cos(th), b = sin(th), p = cos(lat * R), q = sin(lat * R), M = [[-b, a, 0], [p * a, p * b, q], [q * a, q * b, -p]], turn = (v) => M.map((r) => dot(r, v));
+  const P = (134.96 + 13.06499 * d) * R, F = (93.27 + 13.22935 * d) * R, E = (297.85 + 12.19075 * d) * R, l = (218.32 + 13.1764 * d + 6.29 * sin(P) + 1.27 * sin(2 * E - P) + .66 * sin(2 * E) + .21 * sin(2 * P) - .19 * sin(m) - .11 * sin(2 * F)) * R, B = (5.13 * sin(F) + .28 * sin(P + F) + .28 * sin(P - F) + .17 * sin(2 * E - F)) * R, O = eq(l, B);
   const mo = turn(O); mo[1] -= .0166 * p; return { sun: turn(S), moon: mo, lit: (1 - dot(O, S)) / 2, M };
 };
 // the real stars as points: list of [right ascension, declination (radians), magnitude, colour 0 blue to 1 red]

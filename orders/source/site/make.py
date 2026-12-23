@@ -22,7 +22,7 @@ R = [  # folder, allowance, built file, title, what it is, a word for how big, t
   'a short story', ['A short story', 'The original Pac-Man arcade game: 16 kB of program'],
   ['Slide <b>season</b> to October, then on to snow', 'Slide <b>hour</b> past sunset and wait for the fireflies'], WALK),
  ('200kb', 200000, '../out/200kb.html', 'Yosemite Valley',
-  'The real one, from heights measured every four metres. 23,900 of its trees stand where they truly stand; the falls are full in May and dry in September.',
+  'The real one, from heights measured every four metres. 23,800 of its trees stand where they truly stand; the falls are full in May and dry in September.',
   'a short novel', ['A short novel (The Great Gatsby is about 270 kB)', 'One floppy disk of the first IBM PC: 160 kB', 'Five copies of Super Mario Bros.'],
   ['<b>Go to…</b>, then <b>Horsetail Fall on fire</b>: the last sun of late February', '<b>Sky</b>, then <b>Ice, a million years ago</b>, and watch the valley fill', 'Look at a tree, an animal or a cliff to learn what it is', '<b>Go to…</b>, then <b>Show me round</b>, and sit back'], WALK),
  ('2mb', 2000000, OUT + '2mb/index.html', 'The living Earth, from quarks to the cosmic web',

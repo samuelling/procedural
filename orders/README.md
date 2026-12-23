@@ -47,6 +47,10 @@ Esc lets go. On glass: a stick comes up under the left thumb and follows it, pus
 thumb looks, finely when slow and quickly in a flick. `engine/hands.js` holds this for the valley, `main20.js` its own
 short version. `tools/hands.py` tries it with a real mouse and keyboard.
 
+`tools/poke.py` uses a packed page as a visitor would (rests the mouse on things, clicks, walks, presses every button) and
+says so if the picture stops. The packing shortens numbers and renames properties, so what works unpacked is not enough:
+a step of 1.035 once became 1, and looking at anything stopped the page for good.
+
 ## Build
 
 ```bash
@@ -56,7 +60,7 @@ pip install zopfli playwright
 python3 tools/names.py 2kb/g8.glsl 2kb/main5.js out.html 420      # 2 kB: shrinks, renames for seven minutes, packs
 bash tools/pack2.sh                            # 20 kB
 bash tools/pack3.sh                            # 200 kB: with data/d200.bin
-node tools/enc200.mjs 7.2 .75 1459 700          # packs the measured maps (see DATA.md for where they come from)
+node tools/enc200.mjs 7.2 .75 1453 700          # packs the measured maps (see DATA.md for where they come from)
 node tools/bytes.mjs && python3 site/make.py   # counts the bytes, writes the index
 ```
 

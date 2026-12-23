@@ -31,7 +31,7 @@ uniform sampler2DArray $la,$ln;uniform vec4 $bk[${BARK.length / 4}];
 float wo(vec2 p){vec2 i=floor(p),f=p-i;float a=9.,b=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),d=g+rnd(ivec2(i+g)).xy-f;float l=dot(d,d);if(l<a){b=a;a=l;}else b=min(b,l);}return sqrt(b)-sqrt(a);}   // cells: how far from the nearest border
 float nt(vec2 p){vec2 i=floor(p),f=p-i;return textureLod($nt,(i+f*f*(3.-2.*f)+.5)/256.,0.).x;}
 void main(){
-  float r=ign(0.),m=vM.x,tr=0.,ao=vA,z=length(vP);if(vM.w>0.?r>vM.w:r<-vM.w)discard;if(z<.8&&m>-20.&&r>smoothstep(.25,.8,z))discard;
+  float r=ign(0.),m=vM.x,tr=0.,ao=vA,z=length(vP);if(vM.w>0.?r>vM.w:r<-vM.w)discard;if(z<.8&&$T.w<.5&&m>-20.&&r>smoothstep(.25,.8,z))discard;
   vec3 N=normalize(vN),c;
   ${B ? G`if(m<-19.){vec2 p=(vO.zy+vO.x)*vA;float h=nt(p*vec2(130,50));ao=1.;c=vC*vC*(m==-20.?.75+.5*h:0.)+(m==-22.?mix(vec3(.10,.07,.045),vec3(.42,.34,.24),nt(p*60.)):vec3(.004));if(m==-20.)N=bump(vP,N,h*.0022/vA);tr=m==-20.?.06:0.;}else ` : ''}if(m>=0.){
     vec3 v=vec3(vU,m);vec4 t=texture($la,v);if(t.a*1.15<mix(.5,ign(9.),lod(vU)))discard;vec3 b=texture($ln,v).xyz*2.-1.;
@@ -53,6 +53,7 @@ void main(){
         :nt(u)*.5+nt(u*3.3)*.3+nt(u*11.)*.2;                                              // smooth, blotched
       l=E.w>0.?smoothstep(E.w*.4,E.w,vO.y+w*2.):1.;h=mix(nt(u*.8+w)*.8,h,l);c=mix(D.rgb,E.rgb,h)*mix(.7,1.,l);if(s>1.&&s<3.)c*=.8+.3*nt(p*vec2(8,22));
     }else{if(k3.y>max(k3.x,k3.z)*.6)p=vO.xz;h=nt(p*4.)*.5+nt(p*15.)*.3+nt(p*60.)*.2;c=mix($rk0.rgb,$rk1.rgb,h)*(.72+.56*nt(p*190.));c=mix(c,vec3(.13,.14,.10),smoothstep(.62,.75,nt(p*3.+7.)*.6+nt(p*21.)*.4)*.6*$mos);mo=.5*$mos;}     // granite
+    if(z<3.){float f=smoothstep(3.,1.,z),q=nt(p*vec2(150.,41.))*.5+nt(p*vec2(390.,120.))*.32+nt(p*970.)*.18-.5;h+=q*.16*f;c*=1.+(q*1.4-.5*smoothstep(.36,.24,nt(p*vec2(47.,6.))))*f;}      // seen from near: its splinters and cracks
     if(z<25.)N=bump(vP,N,h*bk);
     float g=nt(p*7.)*.55+nt(p*38.)*.45,k=m<-20.?smoothstep(.75,1.05,N.y*.75+g*.75):smoothstep(.62,.9,g+.85*exp(-max(vO.y,0.)*.8)-.35+N.y*.2);
     c=mix(c,mix(vec3(.025,.045,.008),vec3(.09,.14,.025),nt(p*120.)),k*mo);ao*=mix(1.,.6+.4*h,.7);c*=.8+.4*vM.z;

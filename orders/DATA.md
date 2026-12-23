@@ -48,18 +48,20 @@ scripts in `source/earth-data/` make. Every map goes through the same wavelet an
 - **Stars:** 10,526 from the HYG database v3.8 (David Nash, astronexus.com), CC BY-SA 4.0; this table is shared under the same terms.
 - **Other worlds:** the Moon from LOLA (NASA LRO), Mars from MOLA (NASA MGS), every quarter degree; Venus from Magellan and
   Mercury from MESSENGER, every degree. All NASA, public domain.
-- **Planets and the Moon in the sky** are computed for the date from their orbits.
+- **Planets and the Moon in the sky** are computed for the date from their orbits. The two Voyagers stand about where they are at
+  the end of 2026, 173 and 145 times as far from the Sun as the Earth is.
 
 From general knowledge and field guides, and approximate: which plants and animals belong to which region and in what
 shares, how much warmth each bears, the counts under Life, the outlines and heights of the seas of sand, the 13 ages, and
 the one-line facts. Invented: everything finer than the maps, streets and houses, single trees, animals and boulders, weather,
-the surfaces of the outer moons, the wormhole.
+the surfaces of the outer moons, the belts of asteroids and ice, the cloud of comets, stars beyond the catalogue, all
+galaxies but the nearest nine, everything smaller than a hand, the wormhole.
 
 # The data in language/
 
 - `earth.bin`: the heights every 10' and the six climate maps, byte for byte as they lie in the 2 MB page.
 - `matterhorn.bin`: 26 x 26 km round the Matterhorn, every 45 m, off by 0.4 m, from Copernicus DEM GLO-30 (credit above). The
-  2 MB page holds the same square in 36,274 bytes, off by 4 m.
+  2 MB page holds the same square in 35,767 bytes, off by 4 m.
 
 # The other rungs
 

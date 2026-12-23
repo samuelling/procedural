@@ -3,7 +3,7 @@
 // shared fields) is the same name in script and shader and is shortened everywhere at once.
 import * as esbuild from 'esbuild'; import { minify } from 'terser'; import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process';
 const [entry, tier, out, limit] = process.argv.slice(2), dev = process.argv.includes('--dev');
-const alias = { name: 'tier', setup(b) { b.onResolve({ filter: /\/(world|kinds|land)\.js$/ }, (a) => { const n = a.path.match(/(\w+)\.js$/)[1], d = path.resolve(a.resolveDir, path.dirname(a.path)); for (let t = +tier; t > 1; t--) { const f = path.join(d, n + (t === 2 && n === 'land' ? '20' : t === 2 && n === 'kinds' ? '20' : t === 2 ? '' : t) + '.js'); if (fs.existsSync(f)) return { path: f }; } }); } };
+const alias = { name: 'tier', setup(b) { if (process.env.LAB) b.onResolve({ filter: /\/globe4\.js$/ }, () => ({ path: path.resolve('test/lab/globe.js') })); b.onResolve({ filter: /\/(world|kinds|land)\.js$/ }, (a) => { const n = a.path.match(/(\w+)\.js$/)[1], d = path.resolve(a.resolveDir, path.dirname(a.path)); for (let t = +tier; t > 1; t--) { const f = path.join(d, n + (t === 2 && n === 'land' ? '20' : t === 2 && n === 'kinds' ? '20' : t === 2 ? '' : t) + '.js'); if (fs.existsSync(f)) return { path: f }; } }); } };
 const b = await esbuild.build({ plugins: [alias], entryPoints: [entry], bundle: true, write: false, format: 'esm', target: 'es2022', define: { TIER: tier, DEV: String(dev) }, minifySyntax: true, minifyWhitespace: false, legalComments: 'none', loader: { '.html': 'text', '.css': 'text' } });
 let s = b.outputFiles[0].text;
 // --mark: before every statement of every module a call that says which one it is, so that bytes.mjs can tell what each costs

@@ -81,8 +81,11 @@ a step of 1.035 once became 1, and looking at anything stopped the page for good
   the streams that gather are drawn as ribbons.
 - **Who grows and lives where** (`flora4.js`, `fauna4.js`, `small4.js`, `sea4.js`): 53 floras chosen by nearness and climate, each kind
   kept to the warmth it bears; 13 ages with their own (`ages4.js`).
-- **In and out** (`micro4.js`, `cosmos4.js`, `worlds4.js`): below a centimetre each material has its own ladder of scenes down to
-  quarks; beyond the Moon distances are kept as powers of ten, from the planets to the oldest light.
+- **In** (`micro4.js`): from a hand's width down each material has its own ladder of scenes, one for about every power of
+  ten, some fifty in all, down to quarks. Each is a solid shape met by rays; as one is left the next is already there.
+- **Out** (`cosmos4.js`, `worlds4.js`): beyond the Moon distances are kept as powers of ten, from the planets to the oldest
+  light. The far web of galaxies is a slice through a foam of voids, half a million points drawn into its threads and
+  walls. Whoever comes back in lands where they left.
 - **Layers** (the panel in `hud4.js`, the switches in `main4.js`): shows any place taken apart, from the bare measured
   heights through the invented relief, what covers it, trees, undergrowth and houses, and animals, to air and light.
 
@@ -109,7 +112,7 @@ node tools/enc200.mjs 7.2 .75 1449 700          # packs the measured maps (see D
 node tools/bytes.mjs && python3 site/make.py   # counts the bytes, writes the index
 
 # 2 MB, in the folder with earth/ as s/
-QB=.15 Q1=203 QP=1.7143 node tools/enc2000.mjs             # packs the maps (from the arrays that earth-data/*.py make) into data/d2000.bin
+QB=.15 Q1=203 QP=1.7407 node tools/enc2000.mjs             # packs the maps (from the arrays that earth-data/*.py make) into data/d2000.bin
 node tools/build.mjs s/main4.js 4 d.html 0 --hash          # the program
 node tools/pack4.mjs d.html.js 2mb.html data/d2000.bin 0.00043 0.042 1.02 2.64 4718 8116 \
   78 38 386 0 10 4 26 14 3 1 98 178 372 22 84 392 12 6 28 326 7 42 48 2       # the page

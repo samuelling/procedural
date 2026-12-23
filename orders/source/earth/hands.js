@@ -1,18 +1,19 @@
 // Hands on the controls, as in Betamax. With a mouse: click, and moving it looks round; W A S D walk, Shift runs, Space jumps, C ducks.
 // On glass: a stick comes up under the left thumb and follows it, pushed past its rim it runs; the right thumb looks, finely when
-// slow and quickly in a flick.
+// slow and quickly in a flick. Two fingers set down together, less than half the screen apart, pinch.
 import { cv } from './gl.js'; import { abs, min, max, hypot, cl } from './math.js'; import { el } from './ui.js';
 export const K = {}, H = { x: 0, z: 0, run: 0, jump: 0, duck: 0, s: null, glass: matchMedia('(pointer:coarse)').matches }; let D;
 export const locked = () => document.pointerLockElement === cv, free = () => locked() && document.exitPointerLock();
-const turn = (a, b) => { const q = D.fov * 3.55e-5; D.yaw += a * q; D.pitch = cl(D.pitch - b * q, -1.5, 1.5); }, look = new Map();
+const pull = () => TIER > 3 && (D.far || D.up && D.y > 1e6), turn = (a, b) => { const q = D.fov * 3.55e-5; if (pull()) { D.sx += a * q; D.sy -= b * q; return; } D.yaw += a * q; D.pitch = cl(D.pitch - b * q, -1.5, 1.5); }, look = new Map();
 export const hands = (state) => {
   D = state; onblur = () => { for (const k in K) K[k] = 0; };
   onkeydown = onkeyup = (e) => { if (e.target.tagName === 'INPUT') return; const d = e.type === 'keydown'; if (d && !e.repeat) { if (e.code === 'Space') H.jump = .15; if (e.code === 'KeyC') H.duck ^= 1; } if (e.code === 'Space') e.preventDefault(); K[e.code] = d; };
-  cv.onpointerdown = (e) => { const x = e.clientX, y = e.clientY; if (e.pointerType === 'mouse') { try { const p = cv.requestPointerLock({ unadjustedMovement: true }); if (p) p.catch(() => cv.requestPointerLock()); } catch (e) {} } else cv.setPointerCapture(e.pointerId); if (e.pointerType !== 'mouse' && x < innerWidth * .42 && !H.s) H.s = { i: e.pointerId, x, y, a: 0, b: 0 }; else look.set(e.pointerId, [x, y]); };
+  cv.onpointerdown = (e) => { const x = e.clientX, y = e.clientY, now = e.timeStamp, by = (q) => TIER > 3 && now - q[2] < 260 && hypot(q[0] - x, q[1] - y) < innerWidth * .5; if (e.pointerType === 'mouse') { try { const p = cv.requestPointerLock({ unadjustedMovement: true }); if (p) p.catch(() => cv.requestPointerLock()); } catch (e) {} } else { cv.setPointerCapture(e.pointerId); if (H.s && by(H.s.at)) look.set(H.s.i, H.s.at), H.s = null, H.x = H.z = H.run = 0; } if (e.pointerType !== 'mouse' && x < innerWidth * .42 && !H.s && ![...look.values()].some(by)) H.s = { i: e.pointerId, x, y, a: 0, b: 0, at: [x, y, now] }; else look.set(e.pointerId, [x, y, now]); };
   cv.onpointerup = cv.onpointercancel = (e) => { look.delete(e.pointerId); if (H.s && H.s.i === e.pointerId) H.s = null, H.x = H.z = H.run = 0; };
   onmousemove = (e) => { const a = e.movementX, b = e.movementY; if (locked() && abs(a) < 350 && abs(b) < 350) turn(a, b); };
   cv.onpointermove = (e) => { const s = H.s, j = look.get(e.pointerId); if (s && s.i === e.pointerId) { let a = e.clientX - s.x, b = e.clientY - s.y, d = hypot(a, b) || 1; const o = max(0, d - 69) / d, m = min(d, 55) / d, g = max(0, m * d - 6) / 49 / d; s.x += a * o; s.y += b * o; s.a = a * m; s.b = b * m; H.x = a * g; H.z = -b * g; H.run = d > 58 && -b / d > .7; }
-    else if (j && !locked()) { const k = (v) => v * (1 + min(abs(v), 30) * .044); turn(k(e.clientX - j[0]), k(e.clientY - j[1])); j[0] = e.clientX; j[1] = e.clientY; } };
+    else if (TIER > 3 && j && look.size > 1) { const o = [...look].find((q) => q[1] !== j)[1], a = hypot(j[0] - o[0], j[1] - o[1]); j[0] = e.clientX; j[1] = e.clientY; const b = hypot(j[0] - o[0], j[1] - o[1]), p = D.pinch || [0]; D.pinch = [p[0] + Math.log10((a + 9) / (b + 9)) * 2, (j[0] + o[0]) / innerWidth - 1, 1 - (j[1] + o[1]) / innerHeight]; }
+    else if (j && !locked()) { const k = (v) => pull() ? v : v * (1 + min(abs(v), 30) * .044); turn(k(e.clientX - j[0]), k(e.clientY - j[1])); j[0] = e.clientX; j[1] = e.clientY; } };
 };
 // two round buttons for the right thumb; what they say depends on whether you walk or fly
 export const pads = () => { const B = ['Jump', 'Duck'].map((t, i) => { const b = el('button', { className: 'tb', type: 'button', style: `bottom:${i ? 118 : 184}px;right:${i ? 78 : 16}px` }, t), k = i ? 'KeyC' : 'Space'; b.onpointerdown = () => { K[k] = 1; i ? H.duck ^= 1 : H.jump = .15; }; b.onpointerup = b.onpointercancel = b.onpointerleave = () => K[k] = 0; document.body.append(b); return b; }); return () => B.map((b, i) => { b.textContent = D.fly ? ['Up', 'Down'][i] : ['Jump', 'Duck'][i]; b.ariaPressed = !!(i && H.duck && !D.fly); }); };

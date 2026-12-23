@@ -129,7 +129,7 @@ void main(){
   if(ub.x>.03){                                                    // streets, pavements, yards
     vec2 q=grid(p.xz);float v=mod(q.y,82.),u=mod(q.x,187.),sv=min(v,82.-v),su=abs(u-8.5),st=min(sv,su),e=fw*.7+.12,in_=smoothstep(.06,.16,ub.x),as=smoothstep(4.6+e,4.6-e,st),wa=smoothstep(7.8+e,7.8-e,st)*(1.-as),pv=smoothstep(8.,16.,ub.y);
     vec3 y=mix(c,vec3(.20,.19,.175)*(.8+.4*mw),pv*.85),ro_=mix(vec3(.070,.069,.070),vec3(.105,.10,.098),vn(p.xz*.21))*(.85+.3*vn(p.xz*7.));if(fw<.5){float ln=sv<su?q.x:q.y;ro_=mix(ro_,vec3(.42,.36,.16),smoothstep(.12+fw,.05,st)*step(.4,fract(ln/9.))*.7);}
-    c=mix(c,mix(mix(y,vec3(.30,.29,.27)*(.85+.3*vn(p.xz*.9)),wa),ro_,as),in_);n*=1.-in_*max(as,wa);rock*=1.-in_;if($lw>.02){float ln=sv<su?q.x:q.y;vec2 d=vec2(mod(ln,36.)-18.,st-5.6);lamp=exp(-dot(d,d)/26.)*in_*$lw*step(st,16.);}}
+    float gn=0.;if(z<16.)gn=smoothstep(16.,4.,z)*(vn(p.xz*75.)+.8*vn(p.xz*210.)-.9),ro_*=(1.+gn)*(1.-.6*smoothstep(.02,.0,abs(vn(p.xz*.7+5.)-.5))*smoothstep(.55,.75,vn(p.xz*.23)));c=mix(c,mix(mix(y,vec3(.30,.29,.27)*(.85+.3*vn(p.xz*.9))*(1.+.35*gn)*(1.-.5*smoothstep(.015+fw,.0,abs(mod(sv<su?q.x:q.y,1.7)-.85))),wa),ro_,as),in_);n*=1.-in_*max(as,wa);rock*=1.-in_;if($lw>.02){float ln=sv<su?q.x:q.y;vec2 d=vec2(mod(ln,36.)-18.,st-5.6);lamp=exp(-dot(d,d)/26.)*in_*$lw*step(st,16.);}}
   if(rock>.01){
     vec3 w=tri(p,N,1.),q=p*.045;float f1=fw>1.2?fb(q.xz+q.y*.7):fb(q.zy)*w.x+fb(q.xz)*w.y+fb(q.xy)*w.z,f2=.5;q=p*.6;if(fw<1.2)f2=mix(fb(q.zy)*w.x+fb(q.xz)*w.y+fb(q.xy)*w.z,.5,smoothstep(.5,1.2,fw));vec2 l=abs(N.x)>abs(N.z)?p.zy:p.xy;
     float wall=smoothstep(.72,.40,N.y),st=fb(vec2(l.x*.035+vn(l*.02)*1.5,l.y*.006)+3.),s2=vn(vec2(l.x*.45+vn(l*.11)*2.,l.y*.03)),
@@ -153,6 +153,7 @@ void main(){
   c*=mix(1.,.45,max(max(wet,shore)*.8,$T.z*.7)*(1.-fr));
   // snow where the last month has been cold, ice where the map has ice
   float ice=smoothstep(.35,.65,lc.a+.3*(a3-.5)),sn=max(smoothstep(1.2,-1.6,C.Tw+1.6*(a2-.5)+.4*(a-.5))*smoothstep(90.,350.,C.P),ice*smoothstep(8.,0.,C.T))*smoothstep(1.25,.75,k+.4*(b-.5))*(1.-wet)*(1.-shore)*(1.-fr);
+  if(sn>.05&&z<50.){N=normalize(mix(N,vec3(0,1,0),sn*.5));N=bump(vP,N,sn*smoothstep(50.,12.,z)*(.085*vn(p.xz*vec2(.8,2.3)+a)+.024*vn(p.xz*vec2(3.1,7.))+.006*vn(p.xz*vec2(17.,29.))));}
   c=mix(c,mix(vec3(.80,.84,.90),vec3(.55,.70,.82),ice*smoothstep(.5,.7,a)*.5),sn*(1.-vK.y*.55*smoothstep(.2,.6,cq.y)));
   if(cq.x>2.){c=mix(c,vec3(.30,.27,.2),.5*(1.-fr));}                             // the bed under water
   if($fl>0.){c=vec3(.15,.215,.255);N=N0;ao=1.;lamp=0.;}                          // (taken apart: nothing but the shape of the land)

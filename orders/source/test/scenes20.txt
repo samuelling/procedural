@@ -1,0 +1,9 @@
+S.x=S.sx(12)+3.4;S.z=12;S.hour=8;S.yaw=0;S.pitch=0
+S.hour=16.5;S.yaw=-1
+S.year=.76;S.hour=9.5;S.z=-40;S.x=S.sx(-40)+4;S.yaw=.4
+S.year=.03;S.hour=13;S.rain=.5
+S.year=.45;S.rain=0;S.hour=22.3
+S.rain=1;S.hour=12;S.yaw=.2
+S.rain=0;S.hour=7;S.fly=1;S.y=45;S.pitch=-.2;S.yaw=0;S.z=0
+S.fly=0;S.y=0;S.pitch=-.12;S.hour=10;{const A=[...S.all.values()].flat();const a=A.sort((p,q)=>Math.hypot(p.x-S.x,p.z-S.z)-Math.hypot(q.x-S.x,q.z-S.z))[0];const n=Math.hypot(a.x-S.x,a.z-S.z);S.x=a.x+(S.x-a.x)/n*11;S.z=a.z+(S.z-a.z)/n*11;S.yaw=Math.atan2(a.x-S.x,-(a.z-S.z));S.fov=30}
+S.fov=62;S.z=90;S.x=S.sx(90);S.pitch=-.35;S.yaw=0;S.hour=12

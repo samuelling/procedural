@@ -1,0 +1,10 @@
+S.year=.5;S.hour=9.5;S.arrive(S.PLACES[1]);S.go(-150,-900,2.4,-.05,0,50);S.zoo(0,2.2)
+S.year=.045;S.hour=12;S.arrive(S.PLACES[1])
+S.year=.9;S.hour=22;S.arrive(S.PLACES[4])
+S.year=.02;S.hour=21;S.arrive(S.PLACES[3]);S.D&&0
+S.year=.37;S.hour=9;S.arrive(S.PLACES[15])
+S.year=.39;S.hour=15.5;S.arrive(S.PLACES[8])
+S.year=.39;S.hour=10;S.arrive(S.PLACES[5])
+S.year=.39;S.hour=17;S.sky=2;S.rain=.9;S.cloud=1;S.arrive(S.PLACES[1])
+S.sky=0;S.rain=0;S.cloud=.24;S.year=.55;S.hour=6.2;S.arrive(S.PLACES[0])
+S.arrive(S.PLACES[16])

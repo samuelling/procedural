@@ -1,16 +1,17 @@
 {
-  "name": "sylva",
-  "private": true,
-  "description": "A forest genome: a few kilobytes of rules that grow a plot of forest, in one HTML file",
-  "type": "module",
-  "scripts": {
-    "build": "node build.mjs",
-    "test": "node test/grow.mjs"
-  },
-  "devDependencies": {
-    "esbuild": "^0.28.2"
-  },
-  "dependencies": {
-    "fflate": "^0.8.3"
-  }
+ "name": "w",
+ "version": "1.0.0",
+ "description": "",
+ "main": "index.js",
+ "scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1"
+ },
+ "keywords": [],
+ "author": "",
+ "license": "ISC",
+ "dependencies": {
+  "esbuild": "^0.28.2",
+  "terser": "^5.51.4"
+ },
+ "type": "module"
 }

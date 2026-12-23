@@ -29,12 +29,17 @@ export const RIV = ST.map(({ a, b, p }, si) => {
   let s = 0; q.map((v, i) => { if (i) s += hypot(v[0] - q[i - 1][0], v[1] - q[i - 1][1]); v[4] = s; const c = q[min(i + 1, n - 1)], d = q[max(i - 1, 0)], l = hypot(c[0] - d[0], c[1] - d[1]) || 1; v[5] = (c[0] - d[0]) / l; v[6] = (c[1] - d[1]) / l; });
   for (let k = 0; k < 3; k++) for (let i = 1; i < n - 1; i++) if (q[i + 1][2] - q[i - 1][2] < 4) q[i][2] = (q[i - 1][2] + q[i][2] * 2 + q[i + 1][2]) / 4;
   // the nearest stream to every place: signed distance across, level over the ground, width
-  for (const v of q) { const R = v[3] > 31 ? 9 : 5; const ci = floor((v[0] - X0) / 8), cj = floor((v[1] - Z0) / 8); for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const X = ci + i, Y = cj + j; if (X < 0 || Y < 0 || X >= RW || Y >= RH) continue; const x = X0 + X * 8, z = Z0 + Y * 8, dx = x - v[0], dz = z - v[1], al = dx * v[5] + dz * v[6]; if (abs(al) > 6) continue; const d = dx * v[6] - dz * v[5], k = (Y * RW + X) * 4; if (abs(d) - v[3] * .5 < abs(RV[k]) - RV[k + 2] * .5) RV[k] = d, RV[k + 1] = v[2] - .75, RV[k + 2] = v[3], RV[k + 3] = 1; } }
+  for (const v of q) { const R = v[3] > 31 ? 9 : 5; const ci = floor((v[0] - X0) / 8), cj = floor((v[1] - Z0) / 8); for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const X = ci + i, Y = cj + j; if (X < 0 || Y < 0 || X >= RW || Y >= RH) continue; const x = X0 + X * 8, z = Z0 + Y * 8, dx = x - v[0], dz = z - v[1], c = dx * v[6] - dz * v[5], d = hypot(c, max(0, abs(dx * v[5] + dz * v[6]) - 3.5)) * (c < 0 ? -1 : 1), k = (Y * RW + X) * 4; if (abs(d) - v[3] * .5 < abs(RV[k]) - RV[k + 2] * .5) RV[k] = d, RV[k + 1] = v[2] - .75, RV[k + 2] = v[3], RV[k + 3] = 1; } }
   return q;
 });
 for (let i = 0; i < RW * RH; i++) RV[i * 4 + 1] = RV[i * 4 + 3] > .5 && RV[i * 4] < 59 ? RV[i * 4 + 1] - HI[(i / RW | 0) * 2 * NW + i % RW * 2] : -9;
 const lin = (A, w, h, n, k, x, y) => { x = cl(x, 0, w - 1.001); y = cl(y, 0, h - 1.001); const i = floor(x), j = floor(y), f = x - i, e = y - j, o = (j * w + i) * n + k; return (A[o] * (1 - f) + A[o + n] * f) * (1 - e) + (A[o + w * n] * (1 - f) + A[o + w * n + n] * f) * e; };
-export const riv = (x, z) => { const u = (x - X0) / 8, v = (z - Z0) / 8; return Ice.k <= 0 && u > 0 && v > 0 && u < RW - 1 && v < RH - 1 ? [0, 1, 2].map((k) => lin(RV, RW, RH, 4, k, u, v)) : [60, -9, 1]; };
+// between two streams the side changes, and with it the sign: far from both that is no stream to cross, so there the sign goes
+export const riv = (x, z) => {
+  const u = (x - X0) / 8, v = (z - Z0) / 8; if (Ice.k > 0 || u < 0 || v < 0 || u >= RW - 1 || v >= RH - 1) return [60, -9, 1];
+  const i = floor(u), j = floor(v), a = (j * RW + i) * 4, b = a + RW * 4, f = u - i, e = v - j, L = (k, h) => (h(RV[a + k]) * (1 - f) + h(RV[a + 4 + k]) * f) * (1 - e) + (h(RV[b + k]) * (1 - f) + h(RV[b + 4 + k]) * f) * e;
+  return [L(0, max(abs(RV[a]), abs(RV[a + 4]), abs(RV[b]), abs(RV[b + 4])) > 14 ? abs : (v) => v), L(1, (v) => v), L(2, (v) => v)];
+};
 export const cover = (x, z) => { if (Ice.k > 0) return 0; const e = edge(x, z), o = lin(CO, OW, OH, 1, 0, (x - X1) / 64 - .5, (z - Z1) / 64 - .5); return cl(e > 0 ? mix(o, lin(CV, 872, 400, 1, 0, (x - X0) / 16 - .5, (z - Z0) / 16 - .5), e) : o); };
 export const tall = (x, z) => max(4, lin(TP, 268, 168, 1, 0, (x - X1) / 128 - .5, (z - Z1) / 128 - .5));
 // ---- the same to the shaders
@@ -50,6 +55,8 @@ float edge(vec2 p){vec2 q=min(p-WI.xy-8.,WI.xy+WI.zw-12.-p);return smoothstep(0.
 uniform float $ice;float rock_(vec2 p){float e=edge(p),o=e<1.?spl($h1,(p-WO.xy)/64.-.5):0.;return e>0.?mix(o,spl($h0,(p-WI.xy)/4.),e):o;}
 float icy(vec2 p){float q=clamp((p.x+5600.)/11600.,0.,1.15),a=q>0.?1180.+900.*pow(q,1.6)+130.*sqrt(q):0.,b=1950.+480.*(1.-pow(max(1.-(p.x+9000.)/17200.,0.),2.4));return $ice>0.?40.*(vn(p*.0016)-.5)+9.*(vn(p*.011)-.5)+($ice<1.?a-700.*(1.-$ice):mix(a,b,$ice-1.)):-1e4;}
 float raw(vec2 p){return max(rock_(p),icy(p));}
-vec3 riv(vec2 p){vec2 u=(p-WI.xy+4.)/WI.zw;return $ice<=0.&&u.x>.001&&u.y>.001&&u.x<.999&&u.y<.999?textureLod($rv,u,0.).xyz:vec3(60,-9,1);}
+vec3 riv(vec2 p){vec2 u=(p-WI.xy)/8.,f=fract(u);ivec2 i=ivec2(floor(u)),s=textureSize($rv,0)-2;if($ice>0.||i.x<0||i.y<0||i.x>s.x||i.y>s.y)return vec3(60,-9,1);
+vec3 a=texelFetch($rv,i,0).xyz,b=texelFetch($rv,i+ivec2(1,0),0).xyz,c=texelFetch($rv,i+ivec2(0,1),0).xyz,d=texelFetch($rv,i+1,0).xyz;
+if(max(max(abs(a.x),abs(b.x)),max(abs(c.x),abs(d.x)))>14.)a.x=abs(a.x),b.x=abs(b.x),c.x=abs(c.x),d.x=abs(d.x);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
 vec2 covr(vec2 p,float l){return $ice>0.?vec2(0):mix(textureLod($co,(p-WO.xy)/WO.zw,max(0.,l-2.)).xy,textureLod($cv,(p-WI.xy)/WI.zw,l).xy,edge(p))*vec2(1,63.75);}
 `;

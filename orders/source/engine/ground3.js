@@ -10,12 +10,12 @@ float $fi(float x,float z,float k){
   float c=abs(n-.5)*2.;c=1.-c;return mix((n-.5)*.7+(a-.5)*.28+(b-.5)*.10,(c*c-.45)*3.2+(a-.5)*1.7+(b-.5)*.5,r);}
 `;
 const JS = new Function('$vn', 'const{sin,cos,abs,min,max,floor,exp,sqrt}=Math,mix=(a,b,t)=>a+(b-a)*t,smoothstep=(a,b,x)=>(x=min(1,max(0,(x-a)/(b-a))),x*x*(3-2*x));' + FINE.replace(/\/\/[^\n]*/g, '').replace(/float (\$?\w+)\(([^)]*)\)\{/g, (_, n, a) => `function ${n}(${a.replace(/float /g, '')}){`).replace(/float /g, 'let ') + ';return[$ro,$fi]')($vn);
-const bed = (h, r) => { const w = r[2] * .5, d = abs(r[0]), l = h + r[1]; if (r[1] < -5 || d > w + 5) return h; const b = l - (.35 + min(1.6, r[2] * .06)) * (1 - min(1, (d / w) ** 2)); return mix(b, max(h, mix(b, h, .6)), smooth(w * .85, w + 4, d)); };
+const bed = (h, r) => { const w = r[2] * .5, d = abs(r[0]), l = h + r[1]; if (r[1] < -5 || d > w + 5) return h; const b = l - (.35 + min(1.6, r[2] * .06)) * (1 - min(1, (d / w) ** 2)); return mix(b, max(h, mix(b, h, smooth(w, w + 5, d))), smooth(w * .85, w + 4, d)); };
 export const steep = (x, z) => hypot(raw(x + 5, z) - raw(x - 5, z), raw(x, z + 5) - raw(x, z - 5)) / 10;
 export const gh = (x, z) => { const r = riv(x, z), k = steep(x, z), h = raw(x, z); return bed(h + JS[1](x, z, k) * smooth(0, 7, abs(r[0]) - r[2] * .5), r); };
 export const wl = (x, z) => { const r = riv(x, z); return abs(r[0]) < r[2] * .5 + 1.5 && r[1] > -5 ? raw(x, z) + r[1] : -1e4; };          // water level, if there is water here
 export const GH = LAND + FINE + G`
-float bed(float h,vec3 r){float w=r.z*.5,d=abs(r.x),l=h+r.y;if(r.y<-5.||d>w+5.)return h;float b=l-(.35+min(1.6,r.z*.06))*(1.-min(1.,d*d/w/w));return mix(b,max(h,mix(b,h,.6)),smoothstep(w*.85,w+4.,d));}
+float bed(float h,vec3 r){float w=r.z*.5,d=abs(r.x),l=h+r.y;if(r.y<-5.||d>w+5.)return h;float b=l-(.35+min(1.6,r.z*.06))*(1.-min(1.,d*d/w/w));return mix(b,max(h,mix(b,h,smoothstep(w,w+5.,d))),smoothstep(w*.85,w+4.,d));}
 float hgt(vec2 p,out float h,out vec2 s){h=raw(p);s=vec2(raw(p+vec2(5,0))-raw(p-vec2(5,0)),raw(p+vec2(0,5))-raw(p-vec2(0,5)))/10.;vec3 r=riv(p);return bed(h+$fi(p.x,p.y,length(s))*smoothstep(0.,7.,abs(r.x)-r.z*.5),r);}
 `;
 const N = cv.dataset.low ? 96 : 160, N1 = N + 1, vg = [], ng = [];

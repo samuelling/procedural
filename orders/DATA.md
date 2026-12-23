@@ -9,7 +9,7 @@ Places are metres east and south of 37.7378° N, 119.5915° W.
 - **Heights of the country around, every 64 m (34 × 21.5 km): USGS 3DEP 1/3 arc-second DEM**, tile n38w120 (public domain).
 - **Trees: High Resolution Canopy Height Maps** by the World Resources Institute and Meta (Tolan et al. 2024, *Remote
   Sensing of Environment* 300, 113888; CC BY 4.0), about 1 m cells. From it: the share of ground under trees (16 m cells in
-  the valley, 64 m outside), how tall they stand (128 m), and 23,800 single trees below 1,450 m, each a local top at
+  the valley, 64 m outside), how tall they stand (128 m), and 23,700 single trees below 1,450 m, each a local top at
   least 8 m high, one to a 4 m cell. The kind of each tree is not measured: it is chosen by height, water, slope and
   which way the slope faces.
 - **Streams:** 29, traced by letting rain run down the 3DEP heights (`source/data/flow.c`, `streams.py`). Their widths follow

@@ -33,7 +33,7 @@ h1 { max-width: 7.7em; font-size: clamp(40px, 12vw, 76px); line-height: .94; tex
 .sizes b { display: block; font: 800 19px/1.1 var(--dot); letter-spacing: -.03em; white-space: nowrap; } .sizes small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.25; color: var(--dim); text-wrap: balance; }
 
 /* always at hand: the ladder as a bar */
-.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; transform: translateY(-105%); visibility: hidden; transition: transform .25s, visibility .25s; display: flex; justify-content: center; gap: 2px; padding: calc(6px + env(safe-area-inset-top)) var(--pad) 6px; background: rgba(11,16,11,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; transform: translateY(-105%); visibility: hidden; transition: transform .25s, visibility .25s; display: flex; justify-content: center; gap: 2px; padding: calc(6px + env(safe-area-inset-top)) var(--pad) 6px; background: rgba(11,16,11,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .bar a { display: grid; place-items: center; min-height: 44px; flex: 0 1 92px; padding: 0 4px; border-radius: 10px; color: var(--dim); text-decoration: none; font: 800 18px/1 var(--dot); letter-spacing: -.03em; white-space: nowrap; }
 .bar.on { transform: none; visibility: visible; } .bar a[aria-current] { color: var(--amber); } .bar .home { display: none; }
 
@@ -50,6 +50,8 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
 .move { margin: 14px 0 0; font-size: 15px; color: var(--dim); } .move .m { display: none; } .k { white-space: nowrap; } kbd { display: inline-grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 .4em; margin: 0 1px; border: 1px solid var(--line); border-radius: 6px; font: 600 12.5px/1 var(--ui); color: var(--ink); }
 .step { position: relative; margin: 0; padding: 34px 0 34px; text-align: center; font: 800 26px/1 var(--dot); color: var(--lichen); } .step::before, .step::after { content: ''; position: absolute; left: 50%; width: 1px; height: 22px; background: var(--line); } .step::before { top: 6px; } .step::after { bottom: 6px; }
 
+.lang { margin: 14px 0 0; font-size: 15px; } .lang a { display: inline-flex; align-items: center; min-height: 44px; color: var(--lichen); text-underline-offset: 3px; }
+.tongue { margin-top: 72px; } .tongue h2 { font-size: clamp(32px, 8vw, 44px); line-height: 1; }
 .all { margin-top: 76px; } .all h2, .about h2 { font-size: clamp(32px, 8vw, 44px); line-height: 1; } .all > p { margin: 12px 0 18px; color: var(--dim); max-width: 44em; }
 .grid { border-top: 1px solid var(--line); } .grid details { border-bottom: 1px solid var(--line); }
 .grid summary { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 10px 0; } .grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: #050805; } .grid b { display: block; font-weight: 600; line-height: 1.25; } .grid small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--dim); }
@@ -85,14 +87,16 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 <header class="hero"><div class="led" aria-hidden="true"><iframe src="0.2kb/" title="" tabindex="-1" scrolling="no"></iframe></div>
 <div class="wrap"><h1>Order of Magnitude: Part II</h1>
 <p>A forest in 200 bytes. Then ten times the room, four times over: a stream, a wood, a valley, and the whole Earth in 2 MB. Every page is made of rules when it opens. No pictures, 3D models or sounds are stored in any of them.</p>
-<p class="cap">That forest is the first one, running live. <a href="#r-0.2kb">See all 200 bytes of it</a></p>
+<p class="cap">That forest is the first one, running live. <a href="#r-0.2kb">See all 200 bytes of it</a>, or <a href="language/">take it apart word by word</a>.</p>
 <!--STRIP--></div></header>
 <!--BAR-->
 <main><div class="wrap">
 <!--ROWS-->
+<section class="rung tongue"><a class="pic" href="language/" tabindex="-1" aria-hidden="true"><img src="thumbs/language.webp" alt="" loading="lazy" width="1080" height="675"></a>
+<div class="txt"><h2>How to write a world</h2><p class="line">All five are written in one language. Take it apart: what stays the same at every size, what a world turns into each time it gets more room, and how a planet goes onto a floppy disk.</p><a class="go" href="language/">Take it apart</a></div></section>
 <!--PARTS-->
 <div class="about"><section><h2>How big is a kilobyte?</h2><p>A byte holds one letter. A kilobyte (kB) is a thousand of them, about half a page of a book. A megabyte (MB) is a million, about a long novel. A phone that holds 128 GB could keep sixty-four thousand copies of the largest page here.</p><table><!--TABLE--></table></section>
-<section><h2>How it was done</h2><div class="links"><a href="opus-5.5/">Part I: the first ladder, by Opus 5.5</a><a href="story/">How Part I was squeezed and stuffed</a><a href="worlds/">Six invented worlds</a><a href="https://github.com/samuelling/procedural/tree/main/orders">The source on GitHub</a></div>
+<section><h2>How it was done</h2><div class="links"><a href="language/">How to write a world</a><a href="opus-5.5/">Part I: the first ladder, by Opus 5.5</a><a href="story/">How Part I was squeezed and stuffed</a><a href="worlds/">Six invented worlds</a><a href="https://github.com/samuelling/procedural/tree/main/orders">The source on GitHub</a></div>
 <p>All five were built from nothing by Opus 5.6, each filled as near to its limit as it would go. The larger pages unpack themselves in the browser, so open them from the web and not as saved files.</p>
 <p class="small">The pictures on this page are screenshots of the worlds; the worlds hold none. Measured data: heights from ETOPO 2022 (NOAA), Copernicus DEM (© DLR and Airbus, provided under Copernicus by the EU and ESA) and USGS lidar; land cover from ESA WorldCover 2021; climate from CRU CL 2.0; towns from GeoNames; rivers from Natural Earth; city lights from NASA’s Black Marble; stars from the HYG catalogue; the Moon, Mars, Venus and Mercury from LOLA, MOLA, Magellan and MESSENGER. <a href="https://github.com/samuelling/procedural/blob/main/orders/DATA.md">All sources</a></p></section></div>
 </div></main>

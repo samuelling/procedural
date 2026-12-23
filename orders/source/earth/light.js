@@ -41,7 +41,7 @@ vec3 dim(float d){return exp(-wk()*max(d,0.)*.75);}
 // what is left of a colour after a way through water, and the light that the water itself sends back
 vec3 sunk(vec3 c,vec3 V,float l){vec3 T=exp(-wk()*l),W=mix(vec3(.035,.30,.42),vec3(.05,.26,.17),$uw.z)*(amb(vec3(0,1,0))+$sc*max($li.y,.06)*.16)*dim($uw.x)*(.42+.58*smoothstep(-.7,.9,V.y));return c*T+W*(1.-T);}
 ` : ''}// light scattered toward the eye along v (forward part 1) to depth z; w: how much gets through
-vec4 air(vec3 v,float z){
+${TIER > 3 ? G`uniform float $pe;` : ''}vec4 air(vec3 v,float z){${TIER > 3 ? G`if($pe>0.)return vec4(0,0,0,1);` : ''}
   float L=length(v),D=z*L,c=dot(v,$li)/L,t=0.,T=1.,E=min(D,150.);vec3 s=vec3(0),A=amb(vec3(0,1,0))*.8+amb(v/L)*.35,S=$sc*(hg2(c)*2.2+.045);
   float j=ign(1.);
   ${TIER > 3 ? G`if(mist($cam.y+min(v.y/L*E,0.))*E>2e-4)` : ''}for(float i=0.;i<$st;i++){float a=(i+j)/$st,b=a*a*E,d=2.*a*E/$st;vec3 p=v/L*b;float m=mist(p.y+$cam.y);m*=.45+1.1*vn((p.xz+$cam.xz)*.045+$T.x*.05);
@@ -76,7 +76,7 @@ void main(){
     c=$sc*s*(D*.318+sp)+A*B*ao*1.1+amb(reflect(V,N))*ao*op*.02*(1.+$T.z*2.);
     ${TIER > 3 ? G`c+=A*ao*vec3(.55,.75,1.)*$nf;}` : ''}
   }
-  ${TIER > 3 ? G`if($uw.y>.5){vec3 P=v*z;float dp=$uw.x-P.y;if(dp>0.)c=c*dim(dp);o=vec4(sunk(c,V,length(P)),min(z,6e4));return;}` : ''}vec4 f=air(v,d==1.?400.:z);${TIER > 3 ? G`c=c*f.w+f.xyz;if(d<1.&&$cam.y>$ch0){vec4 k=cld(V,z*length(v));c=mix(c,k.rgb,k.a);}o=vec4(c,d==1.?65504.:min(z,6e4));` : G`o=vec4(c*f.w+f.xyz,z);`}
+  ${TIER > 3 ? G`if($uw.y>.5){vec3 P=v*z;float dp=$uw.x-P.y;if(dp>0.)c=c*dim(dp);o=vec4(sunk(c,V,length(P)),min(z,6e4));return;}` : ''}vec4 f=air(v,d==1.?400.:z);${TIER > 3 ? G`if($pe>0.&&d==1.)c=vec3(.03,.044,.032);c=c*f.w+f.xyz;if(d<1.&&$cam.y>$ch0){vec4 k=cld(V,z*length(v));c=mix(c,k.rgb,k.a);}o=vec4(c,d==1.?65504.:min(z,6e4));` : G`o=vec4(c*f.w+f.xyz,z);`}
 }`);
 export const light = () => { to(T.f[1]); quad(pLight); };
 // blending with the past: follow each point back to where it was last frame, keep what still agrees with its neighbours

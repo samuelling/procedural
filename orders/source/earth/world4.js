@@ -105,6 +105,7 @@ const tile = (L, X, Z) => { const key = X * 65536 + Z; let q = L.c.get(key); if 
 export const gather = (C, dir, quality = 1) => {
   for (const k of kinds) k.m.map((m) => m.k = m.up = 0); near.length = 0; const t0 = performance.now(), a1 = LOD.d * quality, a2 = LOD.m * quality;
   for (const L of layers) {
+    if (U.$peel < 3 || U.$peel < 4 && !L.tree) continue;
     const R = L.tree ? a2 + 14 : L.r * quality, t = L.t, n = ceil(R / t), ci = floor(C[0] / t), cj = floor(C[2] / t), all = !L.c.has(ci * 65536 + cj);          // just arrived: everything now; else a little at a time
     for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
       const X = ci + i, Z = cj + j, x0 = (X + .5) * t - C[0], z0 = (Z + .5) * t - C[2], dd = hypot(x0, z0); if (dd > R + t * .71) continue; let q = L.c.get(X * 65536 + Z); if (!q || q.f > (dd < 140 ? 0 : dd < 600 ? 1 : 2)) { if (all || performance.now() - t0 < 2) L.c.delete(X * 65536 + Z), q = tile(L, X, Z); else if (!q) continue; }

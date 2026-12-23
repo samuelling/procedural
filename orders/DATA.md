@@ -55,6 +55,12 @@ shares, how much warmth each bears, the counts under Life, the outlines and heig
 the one-line facts. Invented: everything finer than the maps, streets and houses, single trees, animals and boulders, weather,
 the surfaces of the outer moons, the wormhole.
 
+# The data in language/
+
+- `earth.bin`: the heights every 10' and the six climate maps, byte for byte as they lie in the 2 MB page.
+- `matterhorn.bin`: 26 x 26 km round the Matterhorn, every 45 m, off by 0.4 m, from Copernicus DEM GLO-30 (credit above). The
+  2 MB page holds the same square in 36,274 bytes, off by 4 m.
+
 # The other rungs
 
 The 0.2, 2 and 20 kB rungs hold no measured data. The first ladder's data are described in

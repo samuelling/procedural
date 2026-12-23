@@ -10,10 +10,15 @@ unpacker. No stored images, 3D models or sound files: everything seen and heard 
 | [`0.2kb/`](0.2kb/) | 200 bytes | One line: a walk through firs in the mist, drawn as SVG |
 | [`2kb/`](2kb/) | 2,000 bytes | One fragment shader: up a forest stream at sunrise, every pixel marching its own ray |
 | [`20kb/`](20kb/) | 20,000 bytes | A wood to walk in: grown trees, grass, a stream, animals, hours, seasons, weather, sound |
-| [`200kb/`](200kb/) | 200,000 bytes | Yosemite Valley from measured heights (every 4 m) and lidar-found trees, its falls, animals, stars and ice ages |
+| [`200kb/`](200kb/) | 200,000 bytes | Yosemite Valley from measured heights (every 4 m) and real trees, its falls, animals, stars and ice ages |
 | [`2mb/`](2mb/) | 2,000,000 bytes | The Earth from its measured maps, walked, flown over or zoomed through, from quarks to the cosmic web |
 
 `index.html` reports the real byte count of every rung against its allowance, and where the bytes go.
+
+[`language/`](language/), *How to write a world*, takes the design apart: the sentence that all five worlds say, what a
+world is at each size (a number, a question, a family, a place, causes), and how a planet goes onto a floppy disk. It has
+no byte limit. Its demos run the worlds' own code: the 200-byte line's numbers, the 2 kB distance function, `plant.js`,
+`codec.js`, the invented relief of `land4.js`, and the tables of `flora4.js` and `fauna4.js`.
 
 Part I, the first ladder, was built by Claude Opus 5.5 and stands complete in [`opus-5.5/`](opus-5.5/), with its own
 README, sources and data notes; [`story/`](story/) tells how it was squeezed and stuffed. In December 2026 Opus 5.6 built
@@ -66,7 +71,7 @@ a step of 1.035 once became 1, and looking at anything stopped the page for good
   48 finely measured places, each a wavelet stream unpacked when you come near. What the maps are too coarse to hold is
   invented in proportion to how rough the land is there: noise in crests, ravines that run down the slope and branch,
   beds of rock where it is dry, dunes in the 33 seas of sand. The same text is compiled for the script and the shader.
-- **Nested maps round the eye** (`ground4.js`): eight sheets of 512 x 512 heights, each twice or four times wider than the last,
+- **Nested maps round the eye** (`ground4.js`): eight sheets of 512 x 512 heights, each four times wider than the last,
   redrawn on the graphics card as you move; the script reads three of them back and walks and plants on exactly what is
   drawn. Above 120 km a ray per pixel finds the round Earth instead (`globe4.js`), with the same heights and colours.
 - **Rivers** (`streams4.js`): rain is let run down those sheets, along the known courses of the 97 greatest rivers, and
@@ -75,6 +80,18 @@ a step of 1.035 once became 1, and looking at anything stopped the page for good
   kept to the warmth it bears; 13 ages with their own (`ages4.js`).
 - **In and out** (`micro4.js`, `cosmos4.js`, `worlds4.js`): below a centimetre each material has its own ladder of scenes down to
   quarks; beyond the Moon distances are kept as powers of ten, from the planets to the oldest light.
+- **Layers** (the panel in `hud4.js`, the switches in `main4.js`): shows any place taken apart, from the bare measured
+  heights through the invented relief, what covers it, trees, undergrowth and houses, and animals, to air and light.
+
+## The page on the language
+
+`source/language/`: `page.html` is the text, `main.js` pulls in one module for each demo, `gl.js` stands in for the engine's
+drawing layer so that the engine's own modules can be bundled as they are, `worker.js` packs and unpacks maps with the real
+codec beside the page. `data.mjs` cuts the page's two data files out of the Earth's, `scales.mjs` counts how many of the
+2 MB speak of things of each size (the measured maps level by level of their wavelets, the program's parts by hand), and
+`pics.js` draws the diagrams. The view in layers was photographed with the Earth's own **Layers**; the valley without
+its measurements in a test build of the 200 kB page: `madeup.js` keeps the course of the river and makes the walls and the
+woods round it by rule.
 
 ## Build
 
@@ -89,7 +106,7 @@ node tools/enc200.mjs 7.2 .75 1449 700          # packs the measured maps (see D
 node tools/bytes.mjs && python3 site/make.py   # counts the bytes, writes the index
 
 # 2 MB, in the folder with earth/ as s/
-QB=.15 Q1=203 QP=1.7128 node tools/enc2000.mjs             # packs the maps (from the arrays that earth-data/*.py make) into data/d2000.bin
+QB=.15 Q1=203 QP=1.7143 node tools/enc2000.mjs             # packs the maps (from the arrays that earth-data/*.py make) into data/d2000.bin
 node tools/build.mjs s/main4.js 4 d.html 0 --hash          # the program
 node tools/pack4.mjs d.html.js 2mb.html data/d2000.bin 0.00043 0.042 1.02 2.64 4718 8116 \
   78 38 386 0 10 4 26 14 3 1 98 178 372 22 84 392 12 6 28 326 7 42 48 2       # the page

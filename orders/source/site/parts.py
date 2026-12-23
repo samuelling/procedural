@@ -42,6 +42,8 @@ ALL = [
   'deeptime', 'Scale trees, 310 million years ago'),
  ('Finding your way', 'A compass ball that always knows up, down and north. A ruler of powers of ten, with something of each size on it. A map at four scales. 71 places, 16 stops in space, 15 landings on other worlds, and a way back to the start.',
   'map', 'The map at Torres del Paine'),
+ ('Layers', 'Press Layers and the world comes apart where you stand: first only the measured heights, then what the rules add, one thing at a time. Try it on foot, and again from space.',
+  'layers', 'One view in Patagonia, layer by layer'),
  ('Names and facts', 'Look at a tree, an animal, a peak, a star or a crystal, and it tells you its name and one thing worth knowing about it.',
   'pillars', 'The sandstone pillars of Zhangjiajie'),
  ('Sound', 'Nothing is recorded. Wind, surf, rain, running water, crickets, frogs, birds and towns are made while you listen, from the place, the hour and the season.',

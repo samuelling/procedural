@@ -8,6 +8,7 @@ HUES = {'Measured data': '#7fb3c8', 'The living world': '#a8c99a', 'Plants': '#a
         'The engine: drawing, moving, the readout': '#e8b25a', 'The engine': '#e8b25a', 'The picture': '#e8b25a', 'Map, compass and sound': '#d98f8a', 'Finding your way': '#d98f8a', 'Towns': '#c9a46c', 'Other times': '#b5b08a', 'Sound': '#e0b7a0', 'The page and its unpackers': '#8f978a', 'The page and its unpacker': '#8f978a', 'The page around it': '#8f978a', 'The page’s script': '#b5b08a', 'The shader’s tools': '#7fb3c8'}   # a group keeps its colour on every rung
 HUE = ['#7fb3c8', '#a8c99a', '#e8b25a', '#ab9bd8', '#c9a46c', '#d98f8a', '#8f978a', '#b5b08a']   # for the small rungs' own parts
 E = html.escape
+KIND = {'0.2kb': 'as a number', '2kb': 'as a question', '20kb': 'as a family', '200kb': 'as a place', '2mb': 'as causes'}   # what language/ calls each
 WALK = 1   # a rung that you move about in yourself
 R = [  # folder, allowance, built file, title, what it is, a word for how big, things of about that size, things to try, walk
  ('0.2kb', 200, '../out/0.2kb.html', 'One line',
@@ -28,7 +29,7 @@ R = [  # folder, allowance, built file, title, what it is, a word for how big, t
  ('2mb', 2000000, '../out/2mb.html', 'The Earth, from quarks to the cosmic web',
   'All of it: measured ground, real rivers, towns and stars, and what lives where. It opens in a forest, like the others. Walk, or fly up until the Earth is a dot, or zoom into a leaf down to its quarks.',
   'under one photo', ['A little more than a 3½-inch floppy disk (1.44 MB)', 'Less than one photo from your phone (2 to 5 MB)', 'Two minutes of a song as an MP3'],
-  ['<b>Go to…</b> has 71 places on the Earth, 16 in space, and 15 to stand on other worlds', 'Type any town’s name under <b>Go to…</b>, yours too, or tap the <b>Map</b>', 'Scroll or pinch: out to space, or in, through whatever is in front of you', '<b>Ages</b>, then <b>310 million years ago</b>, and look for the dragonflies', '<b>Life</b> counts what lives on a square kilometre, wherever you stand'], WALK),
+  ['<b>Go to…</b> has 71 places on the Earth, 16 in space, and 15 to stand on other worlds', 'Type any town’s name under <b>Go to…</b>, yours too, or tap the <b>Map</b>', 'Scroll or pinch: out to space, or in, through whatever is in front of you', '<b>Ages</b>, then <b>310 million years ago</b>, and look for the dragonflies', '<b>Life</b> counts what lives on a square kilometre, wherever you stand', '<b>Layers</b> takes the world apart and puts it together again (on a phone: <b>Go to…</b>, <b>Take it apart</b>)'], WALK),
 ]
 os.makedirs(OUT + 'thumbs', exist_ok=True)
 for f in os.listdir('thumbs'): shutil.copyfile('thumbs/' + f, OUT + 'thumbs/' + f)
@@ -49,6 +50,7 @@ for k, (folder, lim, src, title, line, like, refs, tries, walk) in enumerate(R):
 <p class="line">{E(line)}</p>
 <a class="go" href="{folder}/">Step in</a>
 <div class="fill">{jar(folder, size, lim)}<p><b>{n:,}</b> of {lim:,} bytes used. <button class="where" data-r="{folder}">See where they go</button></p></div>
+<p class="lang"><a href="language/#s-{folder}">How it is written: {KIND[folder]}</a></p>
 {more}</div></section>
 '''
 # every square's area is in proportion to its rung's allowance

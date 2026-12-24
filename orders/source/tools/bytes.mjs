@@ -37,7 +37,7 @@ export { rung, NAMES };
 const B = {};
 // ---- the two smallest, counted from the pages themselves
 B['0.2kb'] = JSON.parse(fs.readFileSync('site/bytes02.json')); B['2kb'] = JSON.parse(fs.readFileSync('site/bytes2.json'));
-const P20 = '0.00062 0.042 1.02 2.64 7678 6339  0 7 386 168 10 4 18 14 3 56 224 84 1 22 0 298 12 6 404 2 38 26 98 1', P200 = '0.00046 0.042 1.02 2.51 4718 8509  0 38 386 0 10 4 26 14 3 1 98 178 1 22 84 424 12 6 28 326 7 42 48 2';
+const P20 = '0.00055 0.039 1.02 2.64 7678 4569  0 7 386 172 10 4 20 14 3 56 224 84 1 22 2 402 12 6 340 2 38 26 98 1 0 42', P200 = '0.00044 0.038 1.02 2.51 4718 8509  0 38 386 0 10 4 26 14 3 1 98 178 1 22 84 424 12 6 28 326 7 42 48 2 212 292';
 B['20kb'] = rung('20 kB', 20000, 'p20.html', 's/main20.js', '2', P20); B['200kb'] = rung('200 kB', 200000, 'p200.html', 's/main3.js', '3', P200, JSON.parse(fs.readFileSync('data/d200.json')));
 if (fs.existsSync('p2000.html')) B['2mb'] = rung('2 MB', 2000000, 'p2000.html', 's/main4.js', '4', P200, JSON.parse(fs.readFileSync('data/d2000.json')));
 fs.writeFileSync('site/bytes.json', JSON.stringify(B)); for (const r in B) { console.log(B[r].name, B[r].used); for (const g of B[r].kids) console.log('  ', String(g.b).padStart(8), g.name, '|', (g.kids || []).slice(0, 5).map((x) => x.name + ' ' + x.b).join(', ')); }

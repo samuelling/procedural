@@ -34,7 +34,8 @@ the new ones do not: herds that breed, hunt and die by the year, fires, beaver p
 
 - **0.2 kB** is plain text.
 - **2 kB** is a gzip stream that is also an HTML page: the header's free fields hold a `<body hidden onload=…>` tag that
-  fetches the page again and unzips it. `tools/names.py` picks the one-letter names that squeeze best.
+  fetches the page again and unzips it. `tools/names.py` picks the one-letter names, and of several wordings that
+  mean the same the one, that squeeze best.
 - **20 kB and 200 kB** carry their own decompressor. The page is again a gzip stream, whose first few hundred bytes are
   a small decoder; the rest is the script, coded by predicting every bit from two dozen contexts of the bytes before it
   (`tools/cmpack.mjs`, tuned by `tools/cm4.c`). On these scripts it comes out about a sixth smaller than zopfli.
@@ -44,16 +45,20 @@ the new ones do not: herds that breed, hunt and die by the year, fires, beaver p
   adaptive binary coder (`engine/codec.js`, one function that both writes and reads), streams as steps, and every
   single tree of the valley floor as a yes or no in its 4 m cell with its height.
 
-- **2 MB** is not a gzip stream, because nothing in it would shrink further. It is a page of 2,168 bytes that ends in an
-  open comment; behind that stand the coded program (433 kB of script in 144 kB) and the maps, byte for byte. The page
+- **2 MB** is not a gzip stream, because nothing in it would shrink further. It is a page of 2,167 bytes that ends in an
+  open comment; behind that stand the coded program (477 kB of script in 157 kB) and the maps, byte for byte. The page
   fetches itself, unpacks the program in a worker while it shows how far it is, and hands it the maps.
 
-- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,997,338 bytes): a list
-  of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (636 kB of script, deflated to
-  274 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
+- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,997,032 bytes): a list
+  of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (639 kB of script, deflated to
+  273 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
   and whoever goes somewhere far away before it has arrived gets that place by itself, by asking for just those bytes. The
   maps are read by the coder that wrote them: one C source (`earth20/codec/codec.c`), compiled for the packing and to
   WebAssembly for the page, so that both come to the very same numbers.
+
+  Up to three helpers unpack beside the picture (`desk.js`). Now and then a browser lets one of them fall silent in the middle of its
+  work, without an error. So their time is taken: one that needs far longer than the whole Earth took is let go, and another takes its
+  place, is told what it had learnt and what still waits. If that one falls silent too, the journey ends all the same, with the coarse maps.
 
   Phones and tablets have less memory, and their browsers put out a page that takes too much. So where one touches the
   screen it unpacks with one helper instead of three, which gives back what it took after every piece of work; keeps one
@@ -78,6 +83,11 @@ Esc lets go. On glass: a stick comes up under the left thumb and follows it, pus
 thumb looks, finely when slow and quickly in a flick. `engine/hands.js` holds this for the valley, `main20.js` its own
 short version. `tools/hands.py` tries it with a real mouse and keyboard.
 
+Sound is on when you come in, from 2 kB up. No browser lets a page be heard before it has been touched: Chrome counts the click on the way
+in, Safari wants one in the world itself, so there the first tap, click or key begins it. The Sound button turns it off (at 2 kB a tap on
+the picture does), and from 20 kB up that word is kept in the name of the tab, for the other rungs too, until the tab is closed. Nobody
+hears a page that is not being looked at.
+
 `tools/poke.py` uses a packed page as a visitor would (rests the mouse on things, clicks, walks, presses every button) and
 says so if the picture stops. The packing shortens numbers and renames properties, so what works unpacked is not enough:
 a step of 1.035 once became 1, and looking at anything stopped the page for good.
@@ -95,6 +105,9 @@ a step of 1.035 once became 1, and looking at anything stopped the page for good
   drawn. Above 120 km a ray per pixel finds the round Earth instead (`globe4.js`), with the same heights and colours.
 - **Rivers** (`streams4.js`): rain is let run down those sheets, along the known courses of the 97 greatest rivers, and
   the streams that gather are drawn as ribbons.
+- **Falls** (`water4.js`; for the valley `water3.js`): where a stream meets ground that drops more than 12 metres and is steeper than it is wide,
+  it falls. The water runs over that very ground as it is drawn, from the lip to the foot, and leaves it only as far as its own throw
+  carries it; its strands run by the time each drop has been falling. So no fall can hang in the air, however coarse the ground is.
 - **Who grows and lives where** (`flora4.js`, `fauna4.js`, `small4.js`, `sea4.js`): 53 floras chosen by nearness and climate, each kind
   kept to the warmth it bears; 13 ages with their own (`ages4.js`).
 - **In** (`micro4.js`): from a hand's width down each material has its own ladder of scenes, one for about every power of
@@ -124,6 +137,9 @@ a copy of the 2 MB Earth, and everything that Earth does, this one does too. Wha
 - **Where no map reaches** (`towns4.js`, `ways4.js`): 54,838 towns stand where they stand, as large as their people make them, on one grid
   of streets that is bent until it winds. Eleven manners of building say how high the houses are, how close, and what their walls and
   roofs are made of. Beyond a kilometre and a half a row of five houses takes the place of the five, and trees behind it the place of theirs.
+- **Water beside walls** (`unpack.js`): banks are raised a little over the lakes and rivers of the maps, but not where the ground lies more than 8 m
+  lower, for there the water ends at a brink. (Without that the rule had filled gorges beside the water in 106 of the 134 places.) Where a
+  survey has rounded the cliff of a famous fall off into a ramp, the wall is set up again half way.
 - **The sea's level** can be turned (**Layers**): down to the ice age, up by all the ice there is, or away altogether.
 - `tools/bytes20.mjs` counts what the bytes say, and the same bytes again place by place.
 
@@ -143,7 +159,7 @@ woods round it by rule.
 cd source
 npm install                                    # esbuild, terser
 pip install zopfli playwright
-python3 tools/names.py 2kb/g8.glsl 2kb/main5.js out.html 420      # 2 kB: shrinks, renames for seven minutes, packs
+python3 tools/names.py 2kb/g10.glsl 2kb/main8.js out.html 420     # 2 kB: shrinks, tries names and wordings for seven minutes, packs
 bash tools/pack2.sh                            # 20 kB
 bash tools/pack3.sh                            # 200 kB: with data/d200.bin
 node tools/enc200.mjs 7.2 .75 1449 700          # packs the measured maps (see DATA.md for where they come from)
@@ -152,13 +168,13 @@ node tools/bytes.mjs && python3 site/make.py   # counts the bytes, writes the in
 # 2 MB, in the folder with earth/ as s/
 QB=.15 Q1=203 QP=1.7430 node tools/enc2000.mjs             # packs the maps (from the arrays that earth-data/*.py make) into data/d2000.bin
 node tools/build.mjs s/main4.js 4 d.html 0 --hash          # the program
-node tools/pack4.mjs d.html.js 2mb.html data/d2000.bin 0.00043 0.042 1.02 2.64 4718 8116 \
-  78 38 386 0 10 4 26 14 3 1 98 178 372 22 84 392 12 6 28 326 7 42 48 2       # the page
+node tools/pack4.mjs d.html.js 2mb.html data/d2000.bin 0.00040 0.042 1.02 2.63 4718 8116 \
+  78 38 386 0 10 4 26 14 3 1 98 178 418 22 84 392 12 6 28 326 7 58 48 2       # the page
 
 # 20 MB, in earth20/ (DATA.md says where the data come from; fetching all of it takes some hours and about 20 GB)
 bash e/earth.sh all                                        # the whole Earth: heights, sea floor and cover, taken apart and packed
 bash pl/more_pl.sh yosemite paris ...                      # the places of pl/places.txt: fetched and made ready
-(cd pl && python3 prep_vec.py) && (cd e && python3 prop.py && python3 summits.py && python3 pack_pl.py && python3 guide.py && python3 pack_names.py 55200)
+(cd pl && python3 prep_vec.py) && (cd e && python3 prop.py && python3 summits.py && python3 pack_pl.py && python3 guide.py && python3 pack_names.py 54990)
 bash tools/rel.sh                                          # the program, then rel/page.html and rel/world.bin
 ```
 

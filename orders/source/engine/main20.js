@@ -1,6 +1,6 @@
 import { cv, g, U, to, prog, quad } from './gl.js'; import { $vn } from './common.js'; import { gh, gw, sx } from './land20.js';
 import { bakeLeaves, bakeGround } from './tex.js'; import { tree, fern, grass, flower, upload } from './plant.js';
-import { ground, plants, forest, gather, bake, kinds, layers, trunk } from './world.js'; import { size, T, FS, CAS, SM, skymap, light, finish, renew } from './light.js'; import { water } from './water.js'; import { motes } from './motes.js'; import { listen, hear } from './sound20.js'; import { life, all } from './life20.js'; import { beasts, stone } from './beast.js';
+import { ground, plants, forest, gather, bake, kinds, layers, trunk } from './world.js'; import { size, T, FS, CAS, SM, skymap, light, finish, renew } from './light.js'; import { water } from './water.js'; import { motes } from './motes.js'; import { listen, press, hear } from './sound20.js'; import { life, all } from './life20.js'; import { beasts, stone } from './beast.js';
 import { sin, cos, tan, abs, min, max, floor, exp, sqrt, acos, hypot, PI, cl, mix, smooth, nrm, cross, dot, add } from './math.js';
 const B = document.body; B.hidden = 0; B.innerHTML = `<title>A wood</title><style>body{margin:0;overflow:hidden;color:#fff;font:14px system-ui}canvas{width:100vw;height:100vh;touch-action:none}p,i{position:fixed;bottom:0;left:1em}i{width:9em;height:9em;border-radius:50%;border:2px solid #fff6;z-index:1;pointer-events:none}input{width:5em}</style><p><button>fly</button> <button>sound</button> hour <input type=range max=24 step=.01> season <input type=range max=1 step=.001> rain <input type=range max=1 step=.01><br>click, then mouse and WASD, or two thumbs<i>`; B.append(cv);
 // ---- the kinds of thing that grow. A tree: height, trunk, bark, card, card size, cards to a twig, cone or not, then its levels
@@ -17,7 +17,7 @@ const FE = one(fern(1, 11, .95, 4)), SH = one(fern(5, 26, .62, 5, 1.5, .25)), ST
 const lay = (s, t, r, f, tree) => layers.push({ s, t, r, f, tree, id: layers.length, c: new Map() });
 const dist = (x, z) => abs(x - sx(z));
 lay(5.2, 41.6, 430, (x, z, r, put) => {
-  const s = dist(x, z), h = gh(x, z), n = $vn(x * .03, z * .03), o = $vn(x * .012 + 40, z * .012), c = $vn(x * .045 + 3, z * .045);
+  const s = dist(x, z), h = gh(x, z), o = $vn(x * .012 + 40, z * .012), c = $vn(x * .045 + 3, z * .045);
   if (s < 3.4 || r(3) > .93 - .75 * smooth(.62, .8, $vn(x * .025 + 80, z * .025))) return;
   const up = smooth(10, 45, h - gw(z)), k = r(4), sp = c > .5 + .1 * k || up > .5 && k < .7 ? (k < .8 ? 0 : 2) : s < 14 && k < .5 ? 2 : o > .5 ? (k < .62 ? 6 : k < .82 ? 4 : 2) : k < .45 ? 4 : k < .75 ? 2 : 6;
   put(TR[sp + (r(5) > .5)], x, h - .1, z, mix(.45, 1.12, r(6) ** .55), r(7) * 6.283, r(8));
@@ -37,12 +37,12 @@ lay(.42, 7.56, 17, (x, z, r, put) => {
 // ---- the hour, the season, the weather, and the eye
 const D = { hour: 7.5, year: .42, wet: 0, rain: 0, x: sx(12) + 3.4, z: 12, y: 0, g: 0, yaw: 0, pitch: -.03, scale: min(devicePixelRatio, 1.5), t: 0, fly: 0, auto: 1 }, K = {}, Cs = [], MM = [];
 U.$near = .12; U.$cs = CAS.map((r) => .5 / r); U.$sm = new Float32Array(48); let pv, pc, baked = 9, fr = 0, vf = 0, vs = 0, ms = 16, S, L, up_ = 0, vy = 0;
-const [ub, vb] = B.querySelectorAll('button'); B.querySelectorAll('input').forEach((e, i) => { const k = ['hour', 'year', 'rain'][i]; e.value = D[k]; e.oninput = () => D[k] = +e.value; }); ub.onclick = () => { D.auto = 0; ub.innerText = (D.fly ^= 1) ? 'walk' : 'fly'; if (D.fly) D.y = 6; }; vb.onclick = listen;
-onkeydown = onkeyup = (e) => { K[e.code] = e.type === 'keydown'; D.auto = 0; };
+const [ub, vb] = B.querySelectorAll('button'); B.querySelectorAll('input').forEach((e, i) => { const k = ['hour', 'year', 'rain'][i]; e.value = D[k]; e.oninput = () => D[k] = +e.value; }); ub.onclick = () => { D.auto = 0; ub.innerText = (D.fly ^= 1) ? 'walk' : 'fly'; if (D.fly) D.y = 6; }; vb.onclick = press; document.onvisibilitychange = listen;
+onkeydown = onkeyup = (e) => { K[e.code] = e.type === 'keydown'; D.auto = 0; listen(); };
 // as in Betamax: the mouse, held, looks; on glass a stick under the left thumb, and the right thumb looks, quicker in a flick
 const st = B.querySelector('i'), show = () => { st.hidden = !S; if (S) st.style = `left:${S[1] - 65}px;top:${S[2] - 65}px;background:radial-gradient(25px at ${63 + S[3] * 55}px ${63 - S[4] * 55}px,#fff8 98%,#0000)`; }, turn = (a, b) => { D.yaw += a * .0022; D.pitch = cl(D.pitch - b * .0022, -1.5, 1.5); }; show();
 cv.onpointerdown = (e) => { const p = [e.pointerId, e.clientX, e.clientY, 0, 0]; D.auto = 0; if (e.pointerType === 'mouse') L = p, cv.requestPointerLock(); else if (p[1] < innerWidth * .42) S = p, show(); else L = p; };
-onpointerup = onpointercancel = (e) => { if (S && S[0] === e.pointerId) S = 0, show(); };
+onpointerup = onpointercancel = ontouchend = onclick = (e) => { if (S && S[0] === e.pointerId) S = 0, show(); e.target === vb || listen(); };
 onpointermove = (e) => { const p = S && S[0] === e.pointerId ? S : L; if (document.pointerLockElement) turn(e.movementX, e.movementY); else if (p && e.buttons && p[0] === e.pointerId) { const a = e.clientX - p[1], b = e.clientY - p[2], d = hypot(a, b) || 1, k = (v) => v * (1 + min(abs(v), 30) * .04); if (p === S) { const o = max(0, d - 69) / d, m = min(d, 55) / d / 55; p[1] += a * o; p[2] += b * o; p[3] = a * m; p[4] = -b * m; K.run = d > 58; show(); } else turn(k(a), k(b)), p[1] = e.clientX, p[2] = e.clientY; } };
 const sun = (h, dec) => { const a = (h - 12) / 12 * PI; return nrm([-cos(dec) * sin(a), .7 * sin(dec) + .71 * cos(dec) * cos(a), .7 * cos(dec) * cos(a) - .71 * sin(dec)]); };
 const move = (dt) => {

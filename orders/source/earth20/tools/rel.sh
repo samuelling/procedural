@@ -1,7 +1,7 @@
 #!/bin/bash
 # rel.sh : the 20 MB rung as visitors get it: rel/page.html and rel/world.bin (run from the folder that holds s/, tools/ and data/)
 set -eo pipefail; mkdir -p rel; node tools/build.mjs s/main4.js 4 out.html 0 --hash | tail -1
-python3 -c "import zopfli.zlib as z; s=open('out.html.js','rb').read(); open('rel/prog.z','wb').write(z.compress(s,numiterations=15)[2:-4])"
+python3 -c "import zopfli.zlib as z; s=open('out.html.js','rb').read(); open('rel/prog.z','wb').write(z.compress(s,numiterations=60,blocksplittingmax=0)[2:-4])"
 node tools/pack20.mjs rel/prog.z rel/world.bin
 node - <<'J'
 const fs = require('fs'), { minify } = require('terser'); (async () => {

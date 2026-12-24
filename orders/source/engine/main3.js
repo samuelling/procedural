@@ -2,7 +2,7 @@
 import { cv, g, U, to, prog, quad } from './gl.js'; import { $vn } from './common.js'; import { cover, tall, riv, raw, X0, Z0, NW, NH, RIV, TREE, LIM, SKYL, Ice } from './land3.js';
 import { bakeLeaves, bakeGround } from './tex.js'; import { tree, fern, grass, flower, upload } from './plant.js'; import { boulder, litter, log } from './plant_more.js'; import { SP } from './kinds.js';
 import { plants, forest, gather, grow, bake, kinds, layers, trunk, LOD, wood } from './world.js'; import { ground, gh, wl, steep, hills, thaw } from './ground3.js';
-import { size, T, FS, CAS, SM, skymap, light, finish, renew } from './light.js'; import { water, spray, FALLS } from './water3.js'; import { motes } from './motes.js'; import { heaven, stars, catalogue, climbers } from './heaven.js'; import { hear } from './sound3.js'; import { start, step, arrive, tour } from './hud3.js'; import { PLACES } from './guide3.js'; import { stride } from './hands.js'; import { beasts, quad as quadK } from './beast3.js'; import { life, settle, seen, all, body } from './life.js'; import * as W from './fauna3.js';
+import { size, T, FS, CAS, SM, skymap, light, finish, renew } from './light.js'; import { water, spray, FALLS } from './water3.js'; import { motes } from './motes.js'; import { heaven, stars, catalogue, climbers } from './heaven.js'; import { hear } from './sound3.js'; import { start, step, arrive, tour } from './hud3.js'; import { PLACES } from './guide3.js'; import { stride } from './hands.js'; import { beasts, quad as quadK } from './beast3.js'; import { life, settle, seen, all, body } from './life.js'; import { quads, birds, fishes, parties, flocks } from './fauna3.js';
 import { sin, cos, tan, abs, min, max, floor, exp, sqrt, acos, hypot, PI, cl, mix, smooth, nrm, cross, dot, add, hash } from './math.js';
 const add_ = (o) => { o.row = kinds.length; kinds.push(o); return o; };
 const TR = SP.map((s, i) => add_({ tree: 1, sp: i, name: s.n, H: s.g[0], rad: s.g[1], m: [0, 1].map((l) => upload(tree(s.g, i * 7 + 11, l))) }));
@@ -38,7 +38,7 @@ lay(.42, 7.56, 18, (x, z, r, put) => {
   if (b < md * .96) return put((e < 3 ? GR[1] : GR[0]).row, x, h - .01, z, .55 + .6 * q, R6, q); if (b < smooth(.52, .7, a) * .5) return put(GR[2].row, x, h - .01, z, .7 + .6 * q, R6, q);
   if (b > .97 && md > .4 || b > .994 && c > .05 && h < 2600) return put(FL[a > .5 ? 1 : 0].row, x, h, z, .7 + .5 * q, R6, floor(a * 9 + q * .6) * .173 % 1); if (b > .72 && c > .2) put((q > .5 ? DL : DL2).row, x, h + .005, z, .6 + .9 * q, R6, q);
 });
-const habitat = (x, z) => { if (Ice.k > 0) return 'x'; const h = raw(x, z), k = steep(x, z), c = cover(x, z); return k > .9 ? 'r' : h > 2150 ? 'h' : c < .22 && k < .3 ? 'm' : 'w'; }; settle({ ...W, gh, water: wl, stream: riv, habitat });
+const habitat = (x, z) => { if (Ice.k > 0) return 'x'; const h = raw(x, z), k = steep(x, z), c = cover(x, z); return k > .9 ? 'r' : h > 2150 ? 'h' : c < .22 && k < .3 ? 'm' : 'w'; }; settle({ quads, birds, fishes, parties, flocks, gh, water: wl, stream: riv, habitat });
 // ---- the date, the hour, the weather, and the eye
 const D = { hour: 8.4, year: .39, wet: 0, rain: 0, cloud: .24, sky: 0, run: 0, ice: 0, names: 1, wind: .5, x: -60, z: 60, y: 0, g: 0, yaw: 1.35, pitch: .04, fov: 62, scale: 1, q: 1, t: 0, fly: 0, flash: 0, j: 0, v: 0, eye: 1.62 }, Cs = [], MM = [];
 U.$near = .12; U.$cs = CAS.map((r) => .5 / r); U.$sm = new Float32Array(48); U.$sw = [X0, Z0, 16, 0]; U.$ftr = LOD.far; let pv, pc, baked = 9, fr = 0, ms = 16, lid = 9;
@@ -84,7 +84,7 @@ let last = 0; const loop = (n) => {
 };
 bakeLeaves(); bakeGround(); start(D, go); arrive(PLACES[0]);
 if (DEV) {
-  D.zoo = (from = 0, step = 2.2) => { const G = [], f = [sin(D.yaw), -cos(D.yaw)]; W.quads.map((_, i) => { if (i < from) return; const k = body(W.quads, i, quadK, 'q'), a = (i - from - (W.quads.length - from - 1) / 2) * step; G.push({ k, x: D.x + f[0] * 4.5 - f[1] * a, z: D.z + f[1] * 4.5 + f[0] * a, dir: D.yaw + 1.2, s: 1, t: 1e9, m: 0, v: 0, ph: 0, f: 0, L: 0, to: D.yaw + 1.2 }); k.s.up = 1; k.s.shy = 0; }); all.set('zoo', G); };
+  D.zoo = (from = 0, step = 2.2) => { const G = [], f = [sin(D.yaw), -cos(D.yaw)]; quads.map((_, i) => { if (i < from) return; const k = body(quads, i, quadK, 'q'), a = (i - from - (quads.length - from - 1) / 2) * step; G.push({ k, x: D.x + f[0] * 4.5 - f[1] * a, z: D.z + f[1] * 4.5 + f[0] * a, dir: D.yaw + 1.2, s: 1, t: 1e9, m: 0, v: 0, ph: 0, f: 0, L: 0, to: D.yaw + 1.2 }); k.s.up = 1; k.s.shy = 0; }); all.set('zoo', G); };
   window.S = Object.assign(D, { go, arrive, PLACES, renew, loop, ready: 1, U, T, kinds, layers, render, gh, wl, raw, riv, cover, steep, FALLS, RIV, wood, seen, Ice, still: 1, pv: {} });
   D.view = (name, expr) => { const p = D.pv[name + expr] ||= prog(0, `uniform sampler2D ${name};uniform vec2 u_px;out vec4 o;void main(){vec4 t=texture(${name},gl_FragCoord.xy*u_px);${expr}}`); to(0, cv.width, cv.height); quad(p); };
 } else requestAnimationFrame(loop);

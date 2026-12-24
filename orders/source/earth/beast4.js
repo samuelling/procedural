@@ -130,7 +130,7 @@ export const beasts = (shadow) => { if (!row) return; g.disable(2884); use(shado
 // how a four-legged animal holds itself: f how far down the head is, ph where in its stride, v how fast (0 still, 1 walk, 2 and more run), look: turn of the head
 export const poseQuad = (k, ph, v, f, look, t) => {
   const A = [], run = smooth(1.3, 2.2, v), w = min(v, 1), a = (.38 + .30 * run) * w; A.push([.05 * run * sin(ph * 2 * PI)], [-.10 * run * sin(ph * 2 * PI)], [k.down * f + .05 * w * sin(ph * 4 * PI) + .25 * run, look * .5], [-k.down * f * .42 + .12 * f * abs(sin(t * 5)) * (1 - w), look * .6], [.15 * sin(t * 2.1), .35 * sin(t * 3.3)]);
-  for (let i = 0; i < 4; i++) { const front = i % 2, side = i >> 1, p = (ph + mix([.0, .25, .5, .75][i], [.0, .55, .1, .65][i], run)) * 2 * PI, s = sin(p), c = cos(p), fl = max(0, c) * w, b = 5 + i * 3; A[b] = [-a * s]; A[b + 1] = [front ? fl * .55 : -fl * .25]; A[b + 2] = [fl * .8]; }
+  for (let i = 0; i < 4; i++) { const front = i % 2, p = (ph + mix([.0, .25, .5, .75][i], [.0, .55, .1, .65][i], run)) * 2 * PI, s = sin(p), c = cos(p), fl = max(0, c) * w, b = 5 + i * 3; A[b] = [-a * s]; A[b + 1] = [front ? fl * .55 : -fl * .25]; A[b + 2] = [fl * .8]; }
   return A;
 };
 export const poseBird = (ph, glide, fold = 0) => { const a = sin(ph) * (1 - glide) * .85 + .12, b = sin(ph - 1.1) * (1 - glide) * .7; return [[], [], [0, 0, -a], [0, 0, -b], [0, 0, a], [0, 0, b]]; };

@@ -2,18 +2,23 @@
 // hour; water is heard by how far off it is; high up there is only wind. And going from one size to another has a tone: it falls as
 // things get larger, an octave to every power of ten, and never arrives.
 import { random as R, min, max, exp, PI, cl, sin, cos, floor, sqrt, abs, smooth } from './math.js';
-let A, N, bus, out, echo, brook, babble, surf, wash, roar, wind, leaves, rain, buzz, town, tone, oct = [];
+let A, off, N, bus, out, echo, brook, babble, surf, wash, roar, wind, leaves, rain, buzz, town, tone, oct = [];
 const param = (p, v, t = .4) => p.setTargetAtTime(v, A.currentTime, t), filt = (type, f, q = .7) => { const F = A.createBiquadFilter(); F.type = type; F.frequency.value = f; F.Q.value = q; return F; }, vol = (v) => { const G = A.createGain(); G.gain.value = v; return G; };
 const spot = (x, y, z, near = 6, wet = .25) => { const P = A.createPanner(); P.panningModel = 'HRTF'; P.distanceModel = 'inverse'; P.refDistance = near; P.positionX.value = x; P.positionY.value = y; P.positionZ.value = z; P.connect(out); P.connect(vol(wet)).connect(echo); return P; }, noise = (rate = 1) => { const s = A.createBufferSource(); s.buffer = N; s.loop = true; s.playbackRate.value = rate; s.start(0, R() * 3); return s; };
-export const on = () => A && A.state === 'running';
-export const listen = () => {
-  if (A) return A.state === 'running' ? A.suspend() : A.resume(); A = new AudioContext(); const S = A.sampleRate, k = S * 4 | 0; N = A.createBuffer(1, k, S); const d = N.getChannelData(0); let b = 0, c = 0; for (let i = 0; i < k; i++) { const w = R() * 2 - 1; b = .985 * b + .12 * w; c = .8 * c + .2 * w; d[i] = (b + c * .8 + w * .25) * .5; }
+export const on = () => A.state === 'running';
+const make = () => {
+  A = new AudioContext(); const S = A.sampleRate, k = S * 4 | 0; N = A.createBuffer(1, k, S); const d = N.getChannelData(0); let b = 0, c = 0; for (let i = 0; i < k; i++) { const w = R() * 2 - 1; b = .985 * b + .12 * w; c = .8 * c + .2 * w; d[i] = (b + c * .8 + w * .25) * .5; }
   bus = filt('lowpass', 2e4); out = vol(1.5); const press = A.createDynamicsCompressor(); press.threshold.value = -16; press.ratio.value = 5; out.connect(bus).connect(press).connect(A.destination);
   const I = A.createBuffer(2, S * 2.4 | 0, S); for (let ch = 0; ch < 2; ch++) { const e = I.getChannelData(ch); for (let i = 0; i < e.length; i++) { const t = i / S; e[i] = (R() * 2 - 1) * .11 * exp(-t * 2.6) * min(1, t * 14); } } echo = A.createConvolver(); echo.normalize = false; echo.buffer = I; const w = vol(.16); echo.connect(filt('lowpass', 3000)).connect(w).connect(out);
   const layer = (rate, place, ...F) => { let q = noise(rate); for (const f of F) q = q.connect(f); const G = vol(0); q.connect(G); const P = place ? A.createPanner() : 0; if (P) P.panningModel = 'HRTF', P.rolloffFactor = 0, G.connect(P).connect(out); else G.connect(out); return { gain: G.gain, P, F }; };
   brook = layer(1.1, 1, filt('bandpass', 900, .5), filt('highpass', 250)); babble = layer(.55, 1, filt('bandpass', 420, 3)); surf = layer(.7, 1, filt('lowpass', 700)); wash = layer(1.3, 1, filt('highpass', 1200)); roar = layer(.6, 1, filt('lowpass', 420)); wind = layer(.5, 0, filt('bandpass', 340, .6)); leaves = layer(1, 0, filt('bandpass', 2100, .5)); rain = layer(1.5, 0, filt('highpass', 2400)); buzz = layer(1.7, 0, filt('bandpass', 5200, 9)); town = layer(.35, 0, filt('lowpass', 260));
   tone = vol(0); const T = filt('lowpass', 1500); T.connect(tone).connect(out); tone.connect(echo); for (let i = 0; i < 7; i++) { const o = A.createOscillator(), G = vol(0); o.type = i > 3 ? 'sine' : 'triangle'; o.connect(G).connect(T); o.start(); oct.push([o.frequency, G.gain]); }
 };
+// On from the start where the browser allows it, for a click on the way in counts there, and else from the first tap or key. Quiet while nobody looks at the page. The
+// button (it alone has an id) turns the sound off and on, and its last word is kept in the name of the tab, so that it holds in the other worlds too.
+const wake = () => off === 'quiet' || document.hidden ? A.suspend() : A.resume();
+export const listen = () => { off = on() ? 'quiet' : ''; try { parent.name = off; } catch { } wake(); };
+try { off = parent.name; } catch { } make(); wake(); document.addEventListener('visibilitychange', wake); ['click', 'touchend', 'keydown'].map((n) => addEventListener(n, (e) => e.target.id || wake()));
 // one voice: notes of [start, length, from Hz, to Hz, loudness, buzz a second, how deep, wave]
 const say = (notes, x, y, z, loud, near = 7) => { const P = spot(x, y, z, near, .5), t0 = A.currentTime + .05; let end = 0; for (const [t, l, f, h, v = 1, bz = 0, dp = 0, wave = 'sine'] of notes) { const o = A.createOscillator(), G = vol(0), a = t0 + t, e = a + l; end = max(end, e); o.type = wave; o.frequency.setValueAtTime(f, a); o.frequency.exponentialRampToValueAtTime(max(20, h), e); G.gain.setValueAtTime(0, a); G.gain.linearRampToValueAtTime(v * loud, a + min(.03, l * .3)); G.gain.setValueAtTime(v * loud, a + l * .6); G.gain.linearRampToValueAtTime(0, e); if (bz) { const m = A.createOscillator(), g = vol(f * dp); m.frequency.value = bz; m.connect(g).connect(o.frequency); m.start(a); m.stop(e); } if (wave === 'sine') o.connect(G); else o.connect(filt('bandpass', max(f, h) * 1.3, .8)).connect(G); G.connect(P); o.start(a); o.stop(e); } setTimeout(() => P.disconnect(), (end - A.currentTime + 4) * 1e3); };
 const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i));

@@ -34,7 +34,7 @@ const PAT = {
   r: (p, q, b, u, n, H) => p[2] < -.4 * H && n[2] < -.55 && p[1] > .58 * H && abs(p[0]) < .15 * H ? W1 : q,                       // white behind
   z: (p, q, b, u, n, H) => { const s = b > 4 ? p[1] * 38 / H : b === 2 || b === 3 ? (p[2] * .7 + p[1] * .7) * 30 / H : p[2] * 26 / H + abs(p[1] / H - .6) * 9 * smooth(0, -.4, p[2] / H); return sin(s + 2 * $vn(p[1] * 9 / H, p[2] * 9 / H)) > 0 ? K1 : W1; },
   i: (p, q, b, u, n, H) => sin(p[2] * 30 / H + 5 * $vn(p[1] * 8 / H + 3, p[2] * 6 / H)) > .55 && u > .15 ? K1 : q,                   // tiger
-  j: (p, q, b, u, n, H) => { const [a, e] = cell(p[2] * 9 / H + 40, (p[1] + abs(p[0])) * 9 / H); return a > .16 && a < .36 && u > .1 ? K1 : a <= .16 ? M3(q, c(0x7a4a20), .4) : q; },   // rosettes
+  j: (p, q, b, u, n, H) => { const [a] = cell(p[2] * 9 / H + 40, (p[1] + abs(p[0])) * 9 / H); return a > .16 && a < .36 && u > .1 ? K1 : a <= .16 ? M3(q, c(0x7a4a20), .4) : q; },   // rosettes
   s: (p, q, b, u, n, H) => cell(p[2] * 13 / H + 40, (p[1] + abs(p[0])) * 13 / H)[0] < .24 && u > .15 ? M3(q, K1, .7) : q,            // dark spots
   o: (p, q, b, u, n, H) => cell(p[2] * 14 / H + 40, (p[1] + abs(p[0])) * 14 / H)[0] < .2 && u > .4 && b < 2 ? W1 : q,                // white spots
   g: (p, q, b, u, n, H) => cell((p[2] + abs(p[0])) * 15 / H + 40, p[1] * 13 / H)[1] < .16 && p[1] > .3 * H ? c(0xe8d4a8) : q,          // giraffe

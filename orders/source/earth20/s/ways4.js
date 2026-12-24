@@ -14,7 +14,7 @@ float pave(inout vec3 c,inout vec3 n,inout float rock,vec2 p,float z,float fw,fl
   // the smaller ways: drives, paths, steps, tracks, rails
   if(e<7.){
     if(k==15.){float r=smoothstep(a,-a,e);c=mix(c,as*(1.25+.5*vn(p*1.3)),r);on=r;}
-    else if(k<8.5||k==10.){float r=smoothstep(a,-a,e);vec3 q=mix(vec3(.30,.255,.185)*(.85+.3*vn(p*9.)),slabs(p,z,fw)*(k==7.?1.06:1.),max(tw,k==10.?1.:k==7.?.7:0.));if(k==10.&&fw<.2)q*=.7+.45*smoothstep(.1,.25,fract(s/.36));c=mix(c,q,r);on=r;if(k<7.5&&tw>.2){vec2 d=vec2(s-12.,e+1.5);lamp=exp(-dot(d,d)/26.)*$lw*tw*.8;}}
+    else if(k<8.5||k==10.){float r=smoothstep(a,-a,e);vec3 q=mix(vec3(.30,.255,.185)*(.85+.3*vn(p*9.)),slabs(p,z,fw)*(k==7.?1.06:.55+.45*tw),max(tw,k==10.?1.:k==7.?.7:0.));if(k==10.&&fw<.2)q*=.7+.45*smoothstep(.1,.25,fract(s/.36));c=mix(c,q,r);on=r;if(k<7.5&&tw>.2){vec2 d=vec2(s-12.,e+1.5);lamp=exp(-dot(d,d)/26.)*$lw*tw*.8;}}
     else if(k==9.){float r=smoothstep(.35+a,-.25,e+(vn(p*1.7)-.5)*.7);c=mix(c,mix(vec3(.25,.19,.125),vec3(.145,.10,.062),g)*(.75+.5*vn(p*3.1)),r*.92);on=r*.6;}
     else if(k==11.){float r=smoothstep(a+.2,-.1,e),u=smoothstep(.42,.22,abs(abs(dc)-.78)+(vn(p*2.3)-.5)*.15);c=mix(c,mix(vec3(.30,.24,.16),vec3(.19,.145,.095),g)*(.75+.5*vn(p*3.7)),r*mix(.25,.95,u));on=r*.5;}
     else{float r=smoothstep(a+.2,-.3,e);vec3 q=vec3(.215,.195,.175)*(.7+.6*vn(p*7.))*(fw<.05?.7+.6*vn(p*31.):1.);if(fw<.5){q=mix(q,vec3(.21,.185,.155),step(fract(s/.6),.42)*step(abs(dc),1.28)*smoothstep(.3,.1,fw));q=mix(q,vec3(.40,.37,.35),smoothstep(.05+fw,.03,abs(abs(dc)-.7175)));}c=mix(c,q,r);on=r;}}

@@ -28,7 +28,7 @@ export const riv = (x, z) => rivAt(Rv[0], x, z) || rivAt(Rv[1], x, z) || [120, -
 export const climate = (la, lo) => { const x = (lo + 180) * 2 - .5, y = (90 - la) * 2 - .5, A = CL.map((A) => lin(A, 720, 360, x, y)), [, c, s, p, pc, ps] = A; let m = A[0]; const q = sin(la / dg); if (Sea.dT) m += Sea.dT * (Sea.dT < -20 ? 1 : .62 + 1.05 * q * q); if (Sea.ice && Sea.iced(la, lo) > 0) m -= 26; return { m, c, s, amp: hypot(c, s), P: 2 ** (p + Sea.pl), pc, ps, warm: atan2(s, c) / (2 * PI) }; };
 export const temp = (C, h, year, lag = 0) => C.m + C.c * cos((year - lag) * 2 * PI) + C.s * sin((year - lag) * 2 * PI) - .006 * (h - 0);
 export const share = (A, w, h, la, lo) => lin(A, w, h, (lo + 180) / 360 * w - .5, (90 - la) / 180 * h - .5) / 255;
-let TL = 9999; export const setTree = (h) => { TL = h; U.$tl = h; };
+export const setTree = (h) => { U.$tl = h; };
 // on another world: only the anchor
 export const anchorOn = (la, lo, r) => { RE = r; U.$re = r; if (World.i < 0) return; An.la = la / dg; An.lo = lo / dg; sA = sin(An.la); cA = max(.02, cos(An.la)); tA = sA / cA; CB = cos(floor(la / 5 + .5) * 5 / dg); T1 = P2 = null; U.$an = [An.la, sA, cA, tA]; U.$cb = [CB, An.lo, 0, 0]; U.$k2 = [0, 0, 0, 1e9]; const og = new Float32Array(16), X = An.lo * CB * r, Z = -An.la * r; for (let k = 0; k < 8; k++) { const l = [61000, 7000, 310, 2600, 900, 3.1, 1, 1][k], f = (v) => (v / 256 - floor(v / 256)) * 256; og[k * 2] = f(X / l + k * 11.3); og[k * 2 + 1] = f(Z / l + k * 5.7); } U.$og = og; Erg.a = 0; U.$eh = [0, 0, 0, 0]; }; U.$re = RE;
 // ---- going somewhere: the maps for that place are brought in and the anchor put down

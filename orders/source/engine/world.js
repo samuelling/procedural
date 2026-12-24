@@ -125,10 +125,10 @@ export const bake = () => {                                       // take the pi
 const va = g.createVertexArray(), ib = g.createBuffer(); g.bindVertexArray(va); g.bindBuffer(34962, ib); [4, 5].map((i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, 5126, false, 32, (i - 4) * 16); g.vertexAttribDivisor(i, 1); });
 // ---- what grows where: square tiles, filled the first time they come near and forgotten when far
 export const layers = [];                                         // { s: cell, t: tile, r: reach, f: (x, z, random, emit) }
-let far = new Float32Array(8 * 60000), nf = 0; export const near = [];  // near: trees close by, for bumping into
+let far = new Float32Array(8 * 60000), nf = 0;
 export const LOD = { d: 26, m: 70 };
 export const gather = (C, dir) => {
-  for (const k of kinds) k.m.map((m) => m.k = m.up = 0); nf = 0; near.length = 0;
+  for (const k of kinds) k.m.map((m) => m.k = m.up = 0); nf = 0;
   for (const L of layers) {
     const R = L.r, t = L.t, n = ceil(R / t), ci = floor(C[0] / t), cj = floor(C[2] / t);
     for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
@@ -142,7 +142,6 @@ export const gather = (C, dir) => {
         const D = sqrt(d * d + dy * dy * .5); let s = q[a + 4];
         const put = (m, f) => m.k < 6e3 && m.L.set([x, y, z, s, q[a + 5], q[a + 6], f, kd.row], m.k++ * 8);
         if (kd.tree) {
-          if (d < 9) near.push([x, z, kd.rad * s]);
           const a1 = LOD.d, a2 = LOD.m, f1 = cl((D - a1) / 6), f2 = cl((D - a2) / 12);
           if (f1 < 1) put(kd.m[0], f1 ? -f1 : 1); if (f1 > 0 && f2 < 1) put(kd.m[1], f1 < 1 ? f1 : f2 ? -f2 : 1);
           if (f2 > 0 && nf < 60000) far.set([x, y, z, s, q[a + 5], q[a + 6], (f2 < 1 ? f2 : 1) * (d > R - 40 ? (R - d) / 40 : 1), kd.row], nf++ * 8);

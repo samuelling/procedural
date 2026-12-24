@@ -8,7 +8,7 @@ ALL = [
   'street', 'A lane in Kyoto, up to the Yasaka pagoda'),
  ('What everybody knows', 'Most famous buildings are stored like any other: an outline, a height, a roof. A few need more, so the Eiffel Tower, eight great bridges and the shells of Sydney’s opera house are put up from a few dozen numbers at most, with cables that hang in the curve a cable takes.',
   'landmark', 'Sydney Harbour'),
- ('Towns and suburbs', '54,800 real towns under their own names, in 238 lands. Where no houses were measured they are invented: as many as the town has people for, along streets that bend and end as streets do, and built the way people build there: red tiles round the Mediterranean, grey zinc in Paris, brick in England, wooden houses with yards in America.',
+ ('Towns and suburbs', '55,000 real towns under their own names, in 238 lands. Where no houses were measured they are invented: as many as the town has people for, along streets that bend and end as streets do, and built the way people build there: red tiles round the Mediterranean, grey zinc in Paris, brick in England, wooden houses with yards in America.',
   'suburb', 'Istanbul: the houses on the left are invented, those on the right are real'),
  ('Rivers', 'In the 134 places 6,400 rivers and brooks run in their real beds. Everywhere else rain runs down the measured ground and gathers into streams, traced afresh wherever you go, and the 97 greatest rivers keep to their real courses, about as wide as they are: brown with silt, black as tea, or clear.',
   'river', 'Iguazú, where Argentina meets Brazil'),
@@ -56,7 +56,7 @@ ALL = [
   'layers', 'One view in Patagonia, layer by layer'),
  ('Names and facts', 'Look at a tree, an animal, a building, a peak, a street, a star or a crystal, and it tells you its name, and often one thing worth knowing.',
   'named', 'Hagia Sophia in Istanbul, by the name it has there'),
- ('Sound', 'Nothing is recorded. Wind, surf, rain, running water, crickets, frogs, birds and towns are made while you listen, from the place, the hour and the season.',
+ ('Sound', 'Nothing is recorded. Wind, surf, rain, running water, crickets, frogs, birds and towns are made while you listen, from the place, the hour and the season. It is on when you come in, in Safari and on an iPhone from your first tap; the Sound button turns it off.',
   'sound', 'Milford Sound, New Zealand'),
 ]
 PARTS = [(a, b) for a, b, _, _ in ALL]; PIC = {a: (c, d) for a, _, c, d in ALL}

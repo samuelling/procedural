@@ -81,11 +81,13 @@ export const URB = G`
 uniform vec4 $uc[16],$ug,$ub,$rb,$wdg;uniform float $rh;
 // how built-up a place is, and how tall
 float pk_=0.;                                                        // open ground kept free of houses: parks, and the pyramids' desert
-vec2 urb(vec2 p){float d=0.,h=0.;pk_=0.;if($uc[0].z<=0.)return vec2(0);if($rh>0.){vec2 q=abs(p/$rb.zw+$rb.xy);if(max(q.x,q.y)<$rh)return vec2(0);}float n=1e9;for(int i=0;i<16;i++){vec4 c=$uc[i];if(c.z<=0.)break;float q=length(p-c.xy)/c.z;if(q>1.6)continue;if(c.w<-1e3){pk_=max(pk_,smoothstep(1.06,.94,q));continue;}if(n>1e8)n=vn(p/2300.+3.7)*.62+vn(p/610.+9.1)*.38-.5;if(c.w>0.){float e=smoothstep(1.18,.42,q+n*1.15);d=max(d,e);h=max(h,e*c.w*mix(.75,1.5,exp(-q*q*7.)));}else{float e=smoothstep(1.,.25,q+n*.3);d=max(d,min(1.,e*1.6));h+=e*-c.w;}}
+vec2 urb(vec2 p){float d=0.,h=0.;pk_=0.;if($uc[0].z<=0.)return vec2(0);if($rh>0.){vec2 q=abs(p/$rb.zw+$rb.xy);if(max(q.x,q.y)<$rh)return vec2(0);}float n=1e9;for(int i=0;i<16;i++){vec4 c=$uc[i];if(c.z<=0.)break;float q=length(p-c.xy)/c.z;if(q>1.6)continue;if(c.w<-1e3){pk_=max(pk_,smoothstep(1.06,.94,q));continue;}if(n>1e8)n=vn(p/2300.+3.7)*.62+vn(p/610.+9.1)*.38-.5;if(c.w>0.){float e=smoothstep(1.18,.42,q+n*1.15);d=max(d,e);h=max(h,min($ub.w,e*c.w*mix(.75,1.5,exp(-q*q*7.))));}else{float e=smoothstep(1.,.25,q+n*.3);d=max(d,min(1.,e*1.6));h+=e*-c.w;}}
   if($k2.z>0.){vec2 L=dll(p);float e=npe(L);if(e>0.){float b=nc(nq(L),0).a;d=mix(d,smoothstep(.10,.34,b)*(.62+.38*b),e);h=max(h,mix(6.5,12.,smoothstep(.5,1.,b))*e);}}return vec2(d*(1.-pk_),h);}      // (round a measured place houses stand where the satellite saw ground built over)
 // streets that wind: how far a place of the straight grid is moved along and across
 vec2 uwv(vec2 q){return $wdg.x*vec2(.55*sin(q.y/230.+$wdg.z)+.45*sin(q.y/120.+q.x/400.+$wdg.w),.62*sin(q.x/163.+$wdg.w)+.38*sin(q.x/71.+q.y/310.+$wdg.z));}
 vec2 grid(vec2 p){p-=$ug.xy;vec2 g=vec2(dot(p,$ug.zw),dot(p,vec2(-$ug.w,$ug.z))),q=g;if($wdg.x>0.)for(int i=0;i<6;i++)q=g-uwv(q);return q;}
+// what a town looks like from so far that no house can be told from the next: its roofs, by the manner of the country
+vec3 tiled(float t){float S=$ub.x;return S<.5||S>7.5?mix(vec3(.15,.145,.14),vec3(.24,.23,.215),t):S<1.5?S<.98?mix(vec3(.17,.12,.10),vec3(.15,.145,.14),t):S>1.2?mix(vec3(.16,.165,.16),vec3(.21,.16,.135),t):mix(vec3(.24,.12,.08),vec3(.20,.19,.18),t):S<2.5?mix(vec3(.13,.135,.145),vec3(.24,.24,.235),t):S<3.5?mix(vec3(.36,.30,.22),vec3(.28,.25,.21),t):S<4.5?mix(vec3(.25,.165,.12),vec3(.28,.265,.25),t):S<5.5?mix(vec3(.20,.22,.24),vec3(.26,.25,.235),t):mix(vec3(.31,.16,.09),vec3(.27,.235,.20),t);}
 vec2 dirg(vec2 q){if($wdg.x>0.)q+=uwv(q);return $ug.xy+vec2(q.x*$ug.z-q.y*$ug.w,q.x*$ug.w+q.y*$ug.z);}
 `;
 export const LAND = G`

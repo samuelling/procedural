@@ -48,9 +48,9 @@ the new ones do not: herds that breed, hunt and die by the year, fires, beaver p
   open comment; behind that stand the coded program (433 kB of script in 144 kB) and the maps, byte for byte. The page
   fetches itself, unpacks the program in a worker while it shows how far it is, and hands it the maps.
 
-- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,992,500 bytes): a list
-  of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (629 kB of script, deflated to
-  271 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
+- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,994,710 bytes): a list
+  of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (635 kB of script, deflated to
+  273 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
   and whoever goes somewhere far away before it has arrived gets that place by itself, by asking for just those bytes. The
   maps are read by the coder that wrote them: one C source (`earth20/codec/codec.c`), compiled for the packing and to
   WebAssembly for the page, so that both come to the very same numbers.
@@ -114,8 +114,9 @@ a copy of the 2 MB Earth, and everything that Earth does, this one does too. Wha
 - **Houses** (4.4 MB, 7 bytes each): an outline, a height, a roof and, where the map has them, colours. Walls, windows, doors, porches,
   chimneys and shop fronts are made by rule after the manner of the country. The Eiffel Tower, eight bridges and the shells
   of Sydney's opera are built from a few dozen numbers.
-- **Where no map reaches** (`towns4.js`, `ways4.js`): towns stand where the satellite saw them, as thick as it saw, on one grid of streets
-  that is bent until it winds.
+- **Where no map reaches** (`towns4.js`, `ways4.js`): 55,080 towns stand where they stand, as large as their people make them, on one grid
+  of streets that is bent until it winds. Eleven manners of building say how high the houses are, how close, and what their walls and
+  roofs are made of. Beyond a kilometre and a half a row of five houses takes the place of the five, and trees behind it the place of theirs.
 - **The sea's level** can be turned (**Layers**): down to the ice age, up by all the ice there is, or away altogether.
 - `tools/bytes20.mjs` counts what the bytes say, and the same bytes again place by place.
 

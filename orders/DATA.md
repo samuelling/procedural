@@ -59,7 +59,7 @@ galaxies but the nearest nine, everything smaller than a hand, the wormhole.
 
 # The measured data in the 20 MB rung (the Earth, house by house)
 
-`20mb/world.bin` (19,994,710 bytes) holds the program and all data. The scripts that fetch and pack them are in `source/earth20/`
+`20mb/world.bin` (19,997,122 bytes) holds the program and all data. The scripts that fetch and pack them are in `source/earth20/`
 (`e/` for the whole Earth, `pl/` for the places). Errors are root mean square.
 
 - **Houses, streets, paths, railways, bridges, waters and names** in the 134 places: **(c) OpenStreetMap contributors, Overture Maps
@@ -67,8 +67,9 @@ galaxies but the nearest nine, everything smaller than a hand, the wormhole.
   Esri Community Maps, Microsoft and Google Open Buildings. These data are under the
   [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), and so is the database made from them here: the pieces of
   `world.bin` whose names begin with `p_`. Taken over: outlines (to half a metre), heights (to a metre), the shape and height of roofs and
-  colours where they are noted, 8,690 street names, 10,063 other names, 37,572 km of ways. Where no height is noted, it is
-  guessed from the building's use, its size and its neighbours.
+  colours where they are noted, 8,690 street names, 10,064 other names, 37,572 km of ways. Where no height is noted, it is
+  guessed from the building's use, its size and its neighbours. Some 2,160 heights cannot be true (many were estimated from
+  pictures taken from above, which gives towers a third of their own; a few car parks were 140 m tall): there the number of floors decides.
 - **Heights of the 134 places**, kept every 8 m (22 of them every 12 m, four every 20 to 48 m), four nested squares, each next one
   twice as wide and as coarse: **(c) [Mapterhorn](https://mapterhorn.com/attribution)**, which puts together the open surveys of many
   countries (its page names them all, with their licences) over Copernicus DEM GLO-30 (credit above). For 79 places it has a national
@@ -86,7 +87,7 @@ galaxies but the nearest nine, everything smaller than a hand, the wormhole.
   30 arc-seconds; the rules make up what lies between.
 - **What covers the ground, every 1' (and about every 16 m in the places):** ESA WorldCover 2021 v200 (credit above), CC BY 4.0: shares of trees,
   fields, bare ground, shrubs, towns, ice, marsh and water.
-- **Towns:** GeoNames (geonames.org), CC BY 4.0: 55,080 towns in 238 lands, picked so that every stretch of land has its own.
+- **Towns:** GeoNames (geonames.org), CC BY 4.0: 54,838 towns in 238 lands, picked so that every stretch of land has its own.
 - Climate, city lights, the 97 great rivers, stars, the Moon and the planets: as in the 2 MB rung.
 
 From general knowledge, set by hand: the measures of the Eiffel Tower, of eight bridges and of Sydney's opera house (published ones,

@@ -60,12 +60,23 @@ def forum(p, r, q, la, lo):             # the Forum, the Palatine, the foot of t
     if 'basilica' in n and q.area > 800: return 24. if 'massenzio' in n else 2.
     if n and q.area > 200 and any(w in n for w in ('curia', 'domus', 'casa', 'antiquarium', 'museo', 'farnese', 'palazzo')): return 9.
     return .7 + (abs(math.sin(la * 91237 + lo * 71311)) ** 2) * (3.2 if q.area < 400 else 2.)
+# how high a building is, where what the map says of it cannot be true: heights guessed from pictures taken from above give towers a third of their own, and a few car parks are said to stand 140 metres tall. The number of its floors knows better
+FL = {**dict.fromkeys('apartments residential hotel dormitory house terrace'.split(), 3.1), **dict.fromkeys('office commercial university hospital college government public retail civic school'.split(), 3.9)}
+def tall_(r):
+    h, f, k = r['height'], r['num_floors'], r['class'] or ''
+    if not h: return h
+    raw = abs(h * 100 - round(h * 100)) > 1e-4                 # a guess has many decimals, what somebody wrote down has not
+    if f and 5 < f < 130 and h / f < (2.45 if raw else 1.9) and (raw or k in FL) and k not in ('greenhouse', 'fire_station', 'roof', 'service', 'church', 'industrial'): return f * (2.7 if k == 'parking' else FL.get(k, 3.4)) + 1.5
+    if k in ('parking', 'garage', 'garages', 'train_station', 'shed', 'warehouse', 'supermarket') and h > 60 and (h / f > 9.9 if f else not r['name'] or re.search('park|garage|station|headhouse', r['name'], re.I)): return f * 3.6 + 1.2 if f else 15.
+    return h
+# (and what is called a garage or a hut, but stands like a house of flats, looks like one)
+def use_(r, h, a): q = use(r); return 0 if q == 1 and h > 12 and a > 150 or q == 2 and h > 38 and a < 4000 else q
 def one(p):
     H = np.load(f'h/{p.k}.npy'); city = p.grp == 'c'; c = p.c / 8; kx = KX * math.cos(math.radians(p.ca)); eye = np.array([(p.lo - p.co) * kx, (p.ca - p.la) * KY]); R = 2550 if city else 2250 * min(c, 2); B = tab(p, 'building'); out = {}; parts = {}
     for r in tab(p, 'building_part'): parts.setdefault(r['building_id'], []).append(r)
     L, hk, big = [], [], []
     for r in B:
-        g = r['g']
+        r['height'] = tall_(r); g = r['g']
         if r['is_underground'] or g.geom_type not in ('Polygon', 'MultiPolygon'): continue
         for q in polys(g):
             dd = math.hypot(q.centroid.x - eye[0], q.centroid.y - eye[1])
@@ -104,7 +115,7 @@ def one(p):
             if ok: continue
         s = shape(q, .55 if d < 350 else 1.1 if d < 900 else 1.9 if d < 1600 else 2.6, 40 if r['name'] and q.area > 1500 else 16 if d < 350 else 10 if d < 900 else 7)
         if s is None: continue
-        BL.append(dict(s=s, h=h, m=r['min_height'] or 0, rf=RF.get(r['roof_shape'], 0), rh=r['roof_height'] or 0, c=col(r['facade_color']), rc=col(r['roof_color']), x=x, z=z, q=use(r)))
+        BL.append(dict(s=s, h=h, m=r['min_height'] or 0, rf=RF.get(r['roof_shape'], 0), rh=r['roof_height'] or 0, c=col(r['facade_color']), rc=col(r['roof_color']), x=x, z=z, q=use_(r, h, q.area)))
     out['b'] = BL
     # ---- streets and ways: drawn together by kind and name; bridges by themselves
     S = {}; RAW_ = []; r0 = 256 * p.c * 1.05; rin = sbox(-r0, -r0, r0, r0) if not city else sbox(-2700, -2700, 2700, 2700); rmid = sbox(*(np.array([-1, -1, 1, 1]) * 512 * p.c * 1.0)); rout = sbox(*(np.array([-1, -1, 1, 1]) * 1024 * p.c * .95))

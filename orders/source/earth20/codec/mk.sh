@@ -1,0 +1,2 @@
+cd /home/claude/w20/codec && gcc -O3 -march=native -ffp-contract=off -shared -fPIC -o codec.so codec.c -lm 2>&1 | grep -E "error|warning: impl" | head -20; clang --target=wasm32 -O3 -msimd128 -mbulk-memory -nostdlib -Wl,--no-entry -Wl,--export-memory -Wl,-z,stack-size=131072 -o codec.wasm codec.c 2>&1 | grep -E "error|undefined" | head; ls -la codec.so codec.wasm | awk '{print $5,$9}'
+cd /home/claude/w20 && node -e "const f=require('fs');f.writeFileSync('s/wasm64.js','export const WASM=\"'+f.readFileSync('codec/codec.wasm').toString('base64')+'\";\n')"

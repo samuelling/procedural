@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order of Magnitude: Part II</title>
-<meta name="description" content="One forest in 200 bytes, then ten times the room, four times over, up to the whole Earth in 2 MB.">
+<meta name="description" content="One forest in 200 bytes, then ten times the room, five times over, up to the whole Earth, house by house, in 20 MB.">
 <meta name="theme-color" content="#0b100b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b100b'/%3E%3Cg fill='%23e8b25a'%3E%3Ccircle cx='8' cy='3' r='1'/%3E%3Ccircle cx='6.5' cy='6' r='1'/%3E%3Ccircle cx='9.5' cy='6' r='1'/%3E%3Ccircle cx='5' cy='9' r='1'/%3E%3Ccircle cx='8' cy='9' r='1'/%3E%3Ccircle cx='11' cy='9' r='1'/%3E%3Ccircle cx='8' cy='12.6' r='1'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="thumbs/icon.png">
@@ -27,10 +27,10 @@ h1 { max-width: 7.7em; font-size: clamp(40px, 12vw, 76px); line-height: .94; tex
 .led.off iframe { visibility: hidden; }
 .cap { font-size: 15px; color: var(--dim); } .cap a { color: var(--lichen); }
 
-/* the five, drawn to scale; each leads to its rung */
-.sizes ol { --s: 62px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 26px 0 0; padding: 0; list-style: none; }
+/* the six, drawn to scale; each leads to its rung */
+.sizes ol { --s: 52px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 26px 0 0; padding: 0; list-style: none; }
 .sizes a { display: block; padding: 0 3px 12px; color: inherit; text-decoration: none; text-align: center; border-radius: 10px; }
-.sq { display: flex; align-items: flex-end; justify-content: center; height: var(--s); margin-bottom: 10px; } .sq i { display: block; width: max(1px, calc(var(--s) * var(--k))); height: max(1px, calc(var(--s) * var(--k))); background: var(--lichen); }
+.sq { display: flex; align-items: flex-end; justify-content: center; height: var(--s); margin-bottom: 10px; } .sq i { flex: none; display: block; width: max(1px, calc(var(--s) * var(--k))); height: max(1px, calc(var(--s) * var(--k))); background: var(--lichen); }
 .sizes b { display: block; font: 800 19px/1.1 var(--dot); letter-spacing: -.03em; white-space: nowrap; } .sizes small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.25; color: var(--dim); text-wrap: balance; }
 
 /* always at hand: the ladder as a bar */
@@ -73,6 +73,7 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 .mega { display: inline-block; padding: 10px 2px 8px 10px; color: var(--ink); text-decoration: none; font: 600 14px/1 var(--ui); white-space: nowrap; border-radius: 10px; }
 .mega b { margin: 0 3px 0 4px; color: #ecebe5; font: 400 25px/1 'Mega', 'Arial Black', Impact, sans-serif; letter-spacing: -.01em; vertical-align: -3px; text-shadow: 1.6px 1.2px 0 #f2369b; }
 .mega i { margin-left: .08em; color: #7db0ff; font: 600 .6em/1 var(--ui); letter-spacing: -.04em; vertical-align: .62em; text-shadow: 1.2px .9px 0 #f2369b; }
+@media (max-width: 719px) { .u { display: block; font-size: .78em; line-height: 1; } .sizes b { font-size: 21px; } .bar a { text-align: center; line-height: .95; } }
 @media (hover: hover) { .sizes a:hover b, .bar a:hover { color: var(--amber); } .pic:hover img { transform: scale(1.03); } .go:hover { background: #f3c878; } .links a:hover { border-color: var(--amber); } .mega:hover b { text-shadow: -1.6px 1.2px 0 #f2369b; } .grid summary:hover b { color: var(--amber); } }
 @media (hover: hover) and (pointer: fine) { .move .m { display: inline; } .move .t { display: none; } }
 @media (min-width: 720px) {
@@ -82,7 +83,7 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 @media (min-width: 960px) {
   .hero { min-height: 620px; } .hero .made { position: absolute; right: var(--pad); bottom: 6px; margin: 0; } .hero .wrap { padding-top: 66px; } .hero p { font-size: 18px; max-width: 31em; } h1 { font-size: 92px; }
   .led { position: absolute; inset: 0; height: auto; margin: 0; -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 36%, transparent 45%) 0 0 / 8px 8px; mask: radial-gradient(circle at 50% 50%, #000 0 36%, transparent 45%) 0 0 / 8px 8px; } .led iframe { left: auto; right: -6vw; top: 0; width: 78vw; height: 100%; min-height: 660px; transform: none; -webkit-mask: linear-gradient(90deg, transparent 22%, #000 62%); mask: linear-gradient(90deg, transparent 22%, #000 62%); }
-  .sizes ol { max-width: 760px; margin-top: 40px; } .sizes a { text-align: left; padding: 0 0 14px; } .sq { justify-content: flex-start; }
+  .sizes ol { max-width: 810px; margin-top: 40px; } .sizes a { text-align: left; padding: 0 0 14px; } .sq { justify-content: flex-start; }
   .bar { justify-content: flex-start; padding-left: max(var(--pad), calc((100vw - 1120px) / 2 + 20px)); } .bar a { flex: 0 0 auto; padding: 0 16px; } .bar .home { display: grid; margin-right: auto; padding-left: 0; color: var(--ink); }
   main { padding-top: 40px; } .rung { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 44px; align-items: start; } .pic { margin: 0; border-radius: 18px; } .rung h2 b { font-size: 64px; } .rung h2 { font-size: 30px; } .line { margin-top: 14px; }
   .go { display: inline-grid; padding: 0 34px; } .try { border: 0; margin-top: 18px; } .try summary { min-height: 0; margin-bottom: 8px; pointer-events: none; } .try summary::after { content: none !important; } .try ul { padding: 0; }
@@ -92,7 +93,7 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 </style></head><body>
 <header class="hero"><div class="led" aria-hidden="true"><iframe src="0.2kb/page.html" title="" tabindex="-1" scrolling="no"></iframe></div>
 <div class="wrap"><h1>Order of Magnitude: Part II</h1>
-<p>A forest in 200 bytes. Then ten times the room, four times over: a stream, a wood, a valley, and the whole Earth in 2 MB. Every page is made of rules when it opens. No pictures, 3D models or sounds are stored in any of them.</p>
+<p>A forest in 200 bytes. Then ten times the room, five times over: a stream, a wood, a valley, the Earth, and the Earth again with its streets and houses. Every page is made of rules when it opens. No pictures, 3D models or sounds are stored in any of them.</p>
 <p class="cap">That forest is the first one, running live. <a href="#r-0.2kb">See all 200 bytes of it</a>, or <a href="language/">take it apart word by word</a>.</p>
 <!--STRIP-->
 <p class="made"><a class="mega" href="https://megazine.org/" target="_blank" rel="noopener" aria-label="A MEGAzine production">a <b>MEGA<i>zine</i></b> production</a></p></div></header>
@@ -100,12 +101,12 @@ dialog { padding: 0; border: 0; background: #121a12; color: var(--ink); width: 1
 <main><div class="wrap">
 <!--ROWS-->
 <section class="rung tongue"><a class="pic" href="language/" tabindex="-1" aria-hidden="true"><img src="thumbs/language.webp" alt="" loading="lazy" width="1080" height="675"></a>
-<div class="txt"><h2>How to write a world</h2><p class="line">All five are written in one language. Take it apart: what stays the same at every size, what a world turns into each time it gets more room, and how a planet goes onto a floppy disk.</p><a class="go" href="language/">Take it apart</a></div></section>
+<div class="txt"><h2>How to write a world</h2><p class="line">All six are written in one language. Take it apart: what stays the same at every size, what a world turns into each time it gets more room, and how a planet goes onto a floppy disk.</p><a class="go" href="language/">Take it apart</a></div></section>
 <!--PARTS-->
-<div class="about"><section><h2>How big is a kilobyte?</h2><p>A byte holds one letter. A kilobyte (kB) is a thousand of them, about half a page of a book. A megabyte (MB) is a million, about a long novel. A phone that holds 128 GB could keep sixty-four thousand copies of the largest page here.</p><table><!--TABLE--></table></section>
+<div class="about"><section><h2>How big is a kilobyte?</h2><p>A byte holds one letter. A kilobyte (kB) is a thousand of them, about half a page of a book. A megabyte (MB) is a million, about a long novel. A phone that holds 128 GB could keep six thousand copies of the largest page here.</p><table><!--TABLE--></table></section>
 <section><h2>How it was done</h2><div class="links"><a href="language/">How to write a world</a><a href="opus-5.5/">Part I: the first ladder, by Opus 5.5</a><a href="story/">How Part I was squeezed and stuffed</a><a href="worlds/">Six invented worlds</a><a href="https://github.com/samuelling/procedural/tree/main/orders">The source on GitHub</a></div>
-<p>All five were built from nothing by Opus 5.6, each filled as near to its limit as it would go. The larger pages unpack themselves in the browser, so open them from the web and not as saved files.</p>
-<p class="small">The way back in the corner of each page is laid over it by a frame round it, which is not counted. The pictures on this page are screenshots of the worlds; the worlds hold none. Measured data: heights from ETOPO 2022 (NOAA), Copernicus DEM (© DLR and Airbus, provided under Copernicus by the EU and ESA) and USGS lidar; land cover from ESA WorldCover 2021; climate from CRU CL 2.0; towns from GeoNames; rivers from Natural Earth; city lights from NASA’s Black Marble; stars from the HYG catalogue; the Moon, Mars, Venus and Mercury from LOLA, MOLA, Magellan and MESSENGER. <a href="https://github.com/samuelling/procedural/blob/main/orders/DATA.md">All sources</a></p></section></div>
+<p>All six were built from nothing by Opus 5.6, each filled as near to its limit as it would go. The larger pages unpack themselves in the browser, so open them from the web and not as saved files.</p>
+<p class="small">The way back in the corner of each page is laid over it by a frame round it, which is not counted. The pictures on this page are screenshots of the worlds; the worlds hold none. Measured data: houses, streets and waters © OpenStreetMap contributors and others, through Overture Maps; heights from ETOPO 2022 (NOAA), Mapterhorn (Copernicus DEM, © DLR and Airbus, provided under Copernicus by the EU and ESA, and national surveys) and USGS lidar; the height of the woods from Meta and the World Resources Institute; land cover from ESA WorldCover 2021; climate from CRU CL 2.0; towns from GeoNames; great rivers from Natural Earth; city lights from NASA’s Black Marble; stars from the HYG catalogue; the Moon, Mars, Venus and Mercury from LOLA, MOLA, Magellan and MESSENGER. <a href="https://github.com/samuelling/procedural/blob/main/orders/DATA.md">All sources</a></p></section></div>
 <p class="made"><a class="mega" href="https://megazine.org/" target="_blank" rel="noopener" aria-label="A MEGAzine production">a <b>MEGA<i>zine</i></b> production</a></p>
 </div></main>
 <!--BYTES-->

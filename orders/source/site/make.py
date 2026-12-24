@@ -4,13 +4,13 @@ import os, shutil, html, json
 os.chdir(os.path.dirname(os.path.abspath(__file__))); OUT = '/home/claude/procedural/orders/'
 from parts import PARTS, PIC
 BYTES = json.load(open('bytes.json'))   # where each rung's bytes go, from tools/bytes.mjs and tools/bytes4.mjs
-HUES = {'Measured data': '#7fb3c8', 'The living world': '#a8c99a', 'Plants': '#a8c99a', 'The forest': '#a8c99a', 'Animals': '#d9a06a', 'Ground, water, towns and weather': '#c9a46c', 'Ground and water': '#8fa7b8', 'Sky, space and the very small': '#ab9bd8', 'Sky and weather': '#b7b2e0', 'Space': '#ab9bd8', 'The very small': '#c79bd0',
+HUES = {'Measured data': '#7fb3c8', 'Measured places': '#7fb3c8', 'The whole Earth': '#a8c99a', 'The program': '#e8b25a', 'The page and the list of its pieces': '#8f978a', 'The living world': '#a8c99a', 'Plants': '#a8c99a', 'The forest': '#a8c99a', 'Animals': '#d9a06a', 'Ground, water, towns and weather': '#c9a46c', 'Ground and water': '#8fa7b8', 'Sky, space and the very small': '#ab9bd8', 'Sky and weather': '#b7b2e0', 'Space': '#ab9bd8', 'The very small': '#c79bd0',
         'The engine: drawing, moving, the readout': '#e8b25a', 'The engine': '#e8b25a', 'The picture': '#e8b25a', 'Map, compass and sound': '#d98f8a', 'Finding your way': '#d98f8a', 'Towns': '#c9a46c', 'Other times': '#b5b08a', 'Sound': '#e0b7a0', 'The page and its unpackers': '#8f978a', 'The page and its unpacker': '#8f978a', 'The page around it': '#8f978a', 'The page’s script': '#b5b08a', 'The shader’s tools': '#7fb3c8'}   # a group keeps its colour on every rung
 HUE = ['#7fb3c8', '#a8c99a', '#e8b25a', '#ab9bd8', '#c9a46c', '#d98f8a', '#8f978a', '#b5b08a']   # for the small rungs' own parts
 E = html.escape
-KIND = {'0.2kb': 'as a number', '2kb': 'as a question', '20kb': 'as a family', '200kb': 'as a place', '2mb': 'as causes'}   # what language/ calls each
+KIND = {'0.2kb': 'as a number', '2kb': 'as a question', '20kb': 'as a family', '200kb': 'as a place', '2mb': 'as causes', '20mb': 'as a memory'}   # what language/ calls each
 WALK = 1   # a rung that you move about in yourself
-R = [  # folder, allowance, built file, title, what it is, a word for how big, things of about that size, things to try, walk
+R = [  # folder, allowance, built files (the page first, then what it fetches), title, what it is, a word for how big, things of about that size, things to try, walk
  ('0.2kb', 200, '../out/0.2kb.html', 'One line',
   'A walk through firs in the mist. Each tree’s place, size and paleness come from its number in the line; the clock walks you past them.',
   'a text message', ['A text message and a bit (one holds 160 letters)', 'More than the Atari 2600’s whole memory: 128 bytes'], [], 0),
@@ -30,17 +30,22 @@ R = [  # folder, allowance, built file, title, what it is, a word for how big, t
   'All of it: measured ground, real rivers, towns and stars, and what lives where. It opens in a forest, like the others. Walk, or fly up until the Earth is a dot, or zoom into a leaf down to its quarks.',
   'under one photo', ['A little more than a 3½-inch floppy disk (1.44 MB)', 'Less than one photo from your phone (2 to 5 MB)', 'Two minutes of a song as an MP3'],
   ['<b>Go to…</b> has 71 places on the Earth, 16 in space, and 15 to stand on other worlds', 'Type any town’s name under <b>Go to…</b>, yours too, or tap the <b>Map</b>', 'Scroll or pinch: out to space, or in, through whatever is in front of you', '<b>Ages</b>, then <b>310 million years ago</b>, and look for the dragonflies', '<b>Life</b> counts what lives on a square kilometre, wherever you stand', '<b>Layers</b> takes the world apart and puts it together again (on a phone: <b>Go to…</b>, <b>Take it apart</b>)'], WALK),
+ ('20mb', 20000000, ['/home/claude/w20/rel/page.html', '/home/claude/w20/rel/world.bin'], 'The Earth, house by house',
+  'The same Earth with ten times the room, nearly all of it spent on land. The whole of it is measured more than twice as finely, and 134 places far more finely still, the best of them every 8 metres, with their own woods, rivers and streets and 631,000 real houses. It opens in the woods above Yosemite Valley.',
+  'five photos', ['About five photos from your phone, or twenty seconds of video', 'The whole hard disk of an IBM PC AT of 1984', 'Fourteen 3½-inch floppy disks'],
+  ['<b>Go to…</b>, then <b>Show me round</b>, and sit back', 'Stand in a real street: Kyoto, Paris, Istanbul, Prague, Boston, Watertown. The name of the street is at the top', '<b>Go to…</b> has 154 places. Fly up from any of them, slowly', '<b>Layers</b>, then pull <b>Sea level</b> all the way down and rise into space', 'Look at the Matterhorn by the last light: <b>Sky</b>, and slide the hour', 'Everything the 2 MB Earth has is here too: quarks, stars, dinosaurs'], WALK),
 ]
 # Each page stays the file it is, as page.html, and is seen through a frame that has the way back laid over it. wide: how many points
 # wide a small screen is made out to be, for pages that know nothing of phones (or 'fill': as large as covers the screen)
 WIDE = {'0.2kb': 'fill', '2kb': 980, '20kb': 560}
 def frame(folder, src, title, back, say, wide=0):
-    os.makedirs(folder, exist_ok=True); src == folder + '/page.html' or shutil.copyfile(src, folder + '/page.html')
+    os.makedirs(folder, exist_ok=True)
+    for f in src if type(src) is list else [src]: g = folder + '/' + (os.path.basename(f) if type(src) is list else 'page.html'); f == g or shutil.copyfile(f, g)
     fit = '' if not wide else 'const fit=()=>{const w=innerWidth,h=innerHeight,' + ('u=Math.max(w,h*1.75)*1.03,v=u*4/7;f.style.cssText=`width:${u}px;height:${v}px;left:${(w-u)/2}px;top:${(h-v)/2}px`' if wide == 'fill' else f'k=Math.min(1,w/{wide});' + 'f.style.cssText=`width:${w/k}px;height:${h/k}px;transform:scale(${k})`') + '};onresize=fit;fit();'
     open(folder + '/index.html', 'w').write(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{E(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b100b">
-<!-- The page itself is page.html, byte for byte. This frame only adds the way back, and is not counted. -->
+<!-- The page itself is page.html, byte for byte{' (with world.bin, which it fetches)' if type(src) is list else ''}. This frame only adds the way back, and is not counted. -->
 <style>
 html,body{{margin:0;height:100%;overflow:hidden;background:#0b100b}}
 iframe{{position:fixed;border:0;transform-origin:0 0;left:env(safe-area-inset-left);top:env(safe-area-inset-top);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)){';background:#fff' if wide == 'fill' else ''}}}
@@ -57,13 +62,14 @@ a span{{overflow:hidden;max-width:14em;padding-left:9px}}a:focus-visible{{outlin
 os.makedirs(OUT + 'thumbs', exist_ok=True)
 for f in os.listdir('thumbs'): shutil.copyfile('thumbs/' + f, OUT + 'thumbs/' + f)
 def name(folder): return folder.replace('kb', ' kB').replace('mb', ' MB')
+def two(folder): return '<span>{}<span class="u"> {}</span></span>'.format(*name(folder).split())   # on a phone the unit goes under the number
 def jar(r, size, lim):   # the fill bar, one stripe per group of parts
     i = ''.join(f'<i style="width:{100 * g['b'] / lim:.3f}%;background:{HUES.get(g['name'], HUE[k % len(HUE)])}" title="{E(g['name'])}: {g['b']:,} bytes"></i>' for k, g in enumerate(BYTES[r]['kids']) if not g.get('free'))
     return f'<button class="jar" data-r="{r}" aria-label="What the {size} rung’s bytes are spent on">{i}</button>'
 rows = ''
 for k, (folder, lim, src, title, line, like, refs, tries, walk) in enumerate(R):
     frame(OUT + folder, src, f'{name(folder)}: {title}', f'../#r-{folder}', 'Order of Magnitude', WIDE.get(folder, 0))
-    n = os.path.getsize(src); assert n <= lim, (folder, n); pct = 100 * n / lim; size = name(folder); more = ''
+    n = sum(map(os.path.getsize, src if type(src) is list else [src])); assert n <= lim, (folder, n); pct = 100 * n / lim; size = name(folder); more = ''
     if folder == '0.2kb': more += f'<figure class="code"><figcaption>All of it</figcaption><code>{E(open(src).read().strip())}</code></figure>'
     if tries: more += '<details class="try"><summary>Things to try</summary><ul>' + ''.join(f'<li>{t}</li>' for t in tries) + '</ul></details>'
     if walk: more += '<p class="move"><span class="t">Left thumb walks, right thumb looks.</span><span class="m">Click, then look with the mouse and walk with <span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.</span> <span class="k"><kbd>Esc</kbd> lets go.</span></span></p>'
@@ -76,10 +82,10 @@ for k, (folder, lim, src, title, line, like, refs, tries, walk) in enumerate(R):
 <p class="lang"><a href="language/#s-{folder}">How it is written: {KIND[folder]}</a></p>
 {more}</div></section>
 '''
-# every square's area is in proportion to its rung's allowance
-strip = '<nav class="sizes" aria-label="The five rungs"><ol>' + ''.join(f'<li><a href="#r-{r[0]}"><span class="sq"><i style="--k:{(r[1] / 2e6) ** .5:.4f}"></i></span><b>{name(r[0])}</b><small>{E(r[5])}</small></a></li>' for r in R) + '</ol></nav>'
-bar = '<nav class="bar" aria-label="Jump to a rung"><a class="home" href="#top">Part II</a>' + ''.join(f'<a href="#r-{r[0]}">{name(r[0])}</a>' for r in R) + '</nav>'
-parts = f'<section class="all" id="parts"><h2>Everything in the Earth</h2><p>What two million bytes hold, in {len(PARTS)} parts. Open one to read about it.</p><div class="grid">' + ''.join(
+# every square's area is in proportion to its rung's allowance (the smallest two would be less than a dot, and are one)
+strip = '<nav class="sizes" aria-label="The six rungs"><ol>' + ''.join(f'<li><a href="#r-{r[0]}"><span class="sq"><i style="--k:{(r[1] / 2e7) ** .5:.4f}"></i></span><b>{two(r[0])}</b><small>{E(r[5])}</small></a></li>' for r in R) + '</ol></nav>'
+bar = '<nav class="bar" aria-label="Jump to a rung"><a class="home" href="#top">Part II</a>' + ''.join(f'<a href="#r-{r[0]}">{two(r[0])}</a>' for r in R) + '</nav>'
+parts = f'<section class="all" id="parts"><h2>Everything in the Earth</h2><p>What twenty million bytes hold, in {len(PARTS)} parts. Open one to read about it. The 2 MB Earth has the same parts but with coarser maps, and its houses and streets are all invented.</p><div class="grid">' + ''.join(
     f'<details><summary><img src="thumbs/in-{PIC[a][0]}.webp" alt="" loading="lazy" width="640" height="400"><span><b>{E(a)}</b><small>{E(PIC[a][1])}</small></span></summary><p>{E(b)}</p></details>' for a, b in PARTS) + '</div></section>'
 table = ''.join(f'<tr><th scope="row">{name(r[0])}</th><td>' + ''.join(f'<span>{E(t)}</span>' for t in r[6]) + '</td></tr>' for r in R)
 page = open('page.html').read()

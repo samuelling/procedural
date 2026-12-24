@@ -1,0 +1,113 @@
+// How a frame is made: shadows from three distances, surfaces into two sheets, then one pass that lights them all through
+// the mist, water on top, a blend with the frames before, and a lens at the end.
+import { cv, g, G, U, prog, use, tex, fbo, to, quad, mips, phone } from './gl.js'; import { SKY } from './sky.js'; import { add, nrm, cross, dot, mul, tan, floor, max, min, sin, cos } from './math.js';
+export const SM = phone ? 1280 : 2048; export const CAS = [11, 42, 190];
+let W, H; export const T = {};
+export const size = (w, h) => {
+  if (w === W && h === H) return; W = w; H = h; for (const k in T) for (const t of T[k]) g.deleteTexture(t.x), g.deleteFramebuffer(t.f);
+  const [a, n, d, l, m, h0, h1] = [32856, 32856, 33190, 34842, 34842, 34842, 34842].map((f, i) => tex(w, h, f, 0, 1, 1, i < 3)), b = tex(512, 256, 34842, 0, 10, 1);
+  T.t = [a, n, d, l, m, h0, h1, b]; T.f = [fbo([a, n], d), fbo([l]), fbo([m], d), fbo([h0]), fbo([h1]), fbo([b])];
+  Object.assign(U, { $a: a, $n: n, $d: d, $l: m, $h: h0, $b: b, $px: [1 / w, 1 / h] }); fresh = 4;
+};
+let fresh = 0; export const renew = () => fresh = 4;
+U.$sh = tex(SM, SM, 33190, 3, 1, 1); g.texParameteri(35866, 34892, 34894); g.texParameteri(35866, 34893, 515);
+export const FS = [0, 1, 2].map((i) => fbo([], U.$sh, i));
+U.$sk = tex(128, 64, 34842, 0, 8); g.texParameteri(3553, 10243, 33071); const FK = fbo([U.$sk]);
+const pSky = prog(0, SKY + G`out vec4 o;void main(){vec2 u=gl_FragCoord.xy/vec2(128,64);float a=(u.x-.5)*6.28318,b=u.y*PI;vec3 d=vec3(sin(a)*sin(b),cos(b),-cos(a)*sin(b));o=vec4(d.y<0.?mix(atm(vec3(d.x,0,d.z))*.5,vec3(.05,.045,.03)*($sc*max($sun.y,0.)+atm(vec3(0,1,0))*2.),smoothstep(0.,-.35,d.y)):sky(d,0.),1);}`);
+export const skymap = () => { to(FK); quad(pSky); mips(U.$sk); };
+// what the lighting and the water share: where a pixel is, whether the sun reaches a place
+export const VIEW = G`
+uniform vec3 $R,$P,$F;uniform vec2 $px;uniform vec4 $fog;uniform mat4 $sm[3];uniform sampler2DArrayShadow $sh;uniform sampler2D $sk;uniform float $near;uniform vec3 $li;
+vec3 ray(vec2 u){u=u*2.-1.;return $F+$R*u.x+$P*u.y;}
+float lin(float d){return $near/max(1.-d,1e-7);}
+float pcf(vec3 q,int i,float r,float b){                          // how much of the light gets past, six looks in a ring
+  q=q*.5+.5;float s=0.,a=ign(3.)*6.283;for(int k=0;k<6;k++){float t=a+float(k)*2.4;s+=texture($sh,vec4(q.xy+vec2(cos(t),sin(t))*sqrt((float(k)+.5)/6.)*r,i,q.z-b));}return s/6.;}
+${TIER > 2 ? G`uniform highp sampler2D $sh0;uniform vec4 $sw;                 // hidden below this height | where that map lies, its cell
+float hill(vec3 p){float y_=p.y+$cam.y;${TIER > 3 ? G`float L=dot(p.xz,p.xz),r=sqrt(L+($re+y_)*($re+y_));y_=(L+y_*(2.*$re+y_))/(r+$re);p.xz*=$re/r*(1.+L/(r*r)/6.);` : ''}                // (the map is flat and the world round)
+  vec2 q=(p.xz+$cam.xz-$sw.xy)/$sw.z-.5,m=vec2(textureSize($sh0,0)-1);if(any(lessThan(q,vec2(0)))||any(greaterThanEqual(q,m)))return 1.;vec2 i=floor(q),f=q-i;ivec2 k=ivec2(i);
+  float s=mix(mix(texelFetch($sh0,k,0).x,texelFetch($sh0,k+ivec2(1,0),0).x,f.x),mix(texelFetch($sh0,k+ivec2(0,1),0).x,texelFetch($sh0,k+1,0).x,f.x),f.y);return smoothstep(-7.${TIER > 3 ? G`-.009*length(p.xz)` : ''},1.,y_-s);}` : ''}
+float shd(vec3 p,float r){${TIER > 2 ? G`float w=hill(p);if(w<=0.)return 0.;` : ''}for(int i=0;i<3;i++){vec3 q=($sm[i]*vec4(p,1)).xyz;if(max(abs(q.x),abs(q.y))<.96${TIER > 3 ? G`&&q.z<1.` : ''})return pcf(q,i,r*$cs[i],.00012*float(1+i*3))${TIER > 2 ? G`*w` : ''};}return ${TIER > 2 ? G`w` : '1.'};}
+// how open to the sky a place is: how much of the sun comes through round about it
+float opn(vec3 p){${TIER > 3 ? G`vec3 q=($sm[2]*vec4(p+vec3(0,1.5,0),1)).xyz;return mix(mix($sha,1.,pcf(q,2,.025,.004)),1.,max(smoothstep(.80,.97,max(abs(q.x),abs(q.y))),step(1.,q.z)));` : G`return mix($sha,1.,pcf(($sm[2]*vec4(p+vec3(0,1.5,0),1)).xyz,2,.025,.004));`}}
+// where a place falls on the picture, and how far off it is
+vec3 scr(vec3 p){float f=dot(p,$F);return vec3(vec2(dot(p,$R)/dot($R,$R),dot(p,$P)/dot($P,$P))/f*.5+.5,f);}
+float mist(float y){return $fog.x*exp(-max(y-$fog.z,-8.)/$fog.y);}
+vec3 amb(vec3 n){return textureLod($sk,luv(n),4.6).rgb;}
+${TIER > 3 ? G`uniform vec4 $uw;                                  // the water over the eye: how far up its surface is, whether the eye is in it, how murky it is
+vec3 wk(){return mix(vec3(.17,.047,.030),vec3(.30,.100,.140),$uw.z);}
+// the sun through the waves draws moving nets of light
+float net_(vec2 q){float t=$T.x*.32,a=abs(vn(q*1.5+vec2(t,t*.6))-.5),b=abs(vn(q*2.3-vec2(t*.8,t))-.5);return .55+1.1*pow(1.-min(a,b)*2.,5.)*(.5+vn(q*.4+t));}
+vec3 dim(float d){return exp(-wk()*max(d,0.)*.75);}
+// what is left of a colour after a way through water, and the light that the water itself sends back
+vec3 sunk(vec3 c,vec3 V,float l){vec3 T=exp(-wk()*l),W=mix(vec3(.035,.30,.42),vec3(.05,.26,.17),$uw.z)*(amb(vec3(0,1,0))+$sc*max($li.y,.06)*.16)*dim($uw.x)*(.42+.58*smoothstep(-.7,.9,V.y));return c*T+W*(1.-T);}
+` : ''}// light scattered toward the eye along v (forward part 1) to depth z; w: how much gets through
+${TIER > 3 ? G`uniform float $pe;` : ''}vec4 air(vec3 v,float z){${TIER > 3 ? G`if($pe>0.)return vec4(0,0,0,1);` : ''}
+  float L=length(v),D=z*L,c=dot(v,$li)/L,t=0.,T=1.,E=min(D,150.);vec3 s=vec3(0),A=amb(vec3(0,1,0))*.8+amb(v/L)*.35,S=$sc*(hg2(c)*2.2+.045);
+  float j=ign(1.);
+  ${TIER > 3 ? G`if(mist($cam.y+min(v.y/L*E,0.))*E>2e-4)` : ''}for(float i=0.;i<$st;i++){float a=(i+j)/$st,b=a*a*E,d=2.*a*E/$st;vec3 p=v/L*b;float m=mist(p.y+$cam.y);m*=.45+1.1*vn((p.xz+$cam.xz)*.045+$T.x*.05);
+    float o=shd(p,0.);s+=T*(1.-exp(-m*d))*(S*o+A*($sha+(1.-$sha)*o));T*=exp(-m*d);}
+  if(D>E){${TIER > 2 ? G`for(float i=0.;i<5.;i++){float a=(i+j)/5.,b=E+a*a*(min(D,2e4)-E),d=2.*a*(min(D,2e4)-E)/5.;vec3 p=v/L*b;float m=mist(p.y+$cam.y)${TIER > 3 ? G`*exp(-b*3e-4)` : G`+1.2e-5`},o=hill(p);s+=T*(1.-exp(-m*d))*(S*o+A*mix(.5,1.,o));T*=exp(-m*d);}${TIER > 3 ? G`if(D>500.){vec3 Sc,Tr;thr(v/L,D,8.,Sc,Tr);s+=T*Sc;T*=Tr.y;}` : G`vec3 bl=exp(-vec3(.6,1.35,3.0)*1.3e-5*D);s=s*bl+(1.-bl)*(amb(vec3(0,1,0))*.55+S*.25);T*=bl.y;`}` : G`float m=mist($cam.y+v.y/L*min(D,900.)*.4)*.8+.00006,q=exp(-m*(D-E));s+=T*(1.-q)*(S*.75+A);T*=q;`}}
+  return vec4(s,T);
+}
+`;
+export const HG2 = G`uniform float $st,$sha;uniform float $cs[3];float hg2(float c){return .0796*.36/pow(1.64-1.6*c,1.5)*.6+.05;}`;
+const pLight = prog(0, HG2 + SKY + VIEW + G`
+uniform sampler2D $a,$n,$d;${TIER > 3 ? G`uniform float $nf;` : ''}out vec4 o;
+void main(){
+  ivec2 i=ivec2(gl_FragCoord.xy);vec2 u=gl_FragCoord.xy*$px;float d=texelFetch($d,i,0).x;vec3 v=ray(u),V=normalize(v),c;float z=min(lin(d)${TIER > 3 ? ',4e7' : ',6e4'});
+  ${TIER > 3 ? G`if($uw.y>.5&&d==1.){o=vec4(sunk(vec3(0),V,4e3),65504.);return;}` : ''}if(d==1.){${TIER > 3 ? G`vec3 W=V;if($cam.y<3e4)W.y=max(W.y,.003);c=sky(normalize(W),1.);` : G`c=sky(V,1.);`}float s=dot(V,$sun);c+=$sc*12.*smoothstep(.99994,.99997,s)*step(0.,V.y);}
+  else{
+    vec4 a=texelFetch($a,i,0),b=texelFetch($n,i,0);vec3 P=v*z,N=normalize(b.xyz*2.-1.),A=a.rgb*a.rgb;float tr=a.a,ao=b.a;
+    float nl=dot(N,$li),oc=0.,j=ign(2.);
+    for(float k=0.;k<8.;k++){float t=(k+j)*2.4,r=sqrt((k+.5)/8.)*min(.7/z,.12);vec2 q=u+vec2(cos(t),sin(t))*r*vec2($px.x/$px.y,1.);vec3 e=ray(q)*lin(texture($d,q).x)-P;float l=dot(e,e);oc+=max(0.,dot(e,N)-.015*z*.1-.01)/(l+.04)*step(l,2.5);}
+    ao*=clamp(1.-oc*.28,.12,1.);
+    float s=shd(P+N*.015*(1.+z*.02)+$li*.01,.03+z*.0006);${TIER > 3 ? G`if($cam.y+P.y<$ch0&&$cl.x>0.)s*=1.-.75*cloud(($cam.xz+P.xz+$li.xz*($ch0-$cam.y-P.y)/max($li.y,.12))/7e3+$cl.yz);` : ''}
+    ${TIER > 3 ? G`float dp=$uw.y>.5?$uw.x-P.y:0.;if(dp>0.){s*=net_(P.xz+$cam.xz+$li.xz*dp)*smoothstep(0.,.3,dp)*.9+.1;}` : ''}
+    // a short march over the screen catches the shadows of small things
+    if(z<60.&&nl>-.3){float w=.02+z*.012;vec3 q=P;for(int k=0;k<7;k++){q=P+$li*w*(float(k)+j+.3)/7.*(1.+tr);vec3 e=scr(q);float h=lin(texture($d,e.xy).x);if(h<e.z-.0008*z-.003&&h>e.z-.25-w){s*=.25;break;}}}
+    ${TIER > 3 ? G`if(abs(tr-.9412)<.003)c=A*mix(5.,.45,smoothstep(.05,-.1,$sun.y));else if(abs(tr-.9608)<.003)c=A*.30;else if(tr>.98){                                                   // the sea far off mirrors the sky in a million tilted facets
+      float ro=.13,cv=max(-V.y,.0);vec3 R=normalize(vec3(V.x,cv+.10,V.z)),H=normalize($li-V);float F=.02+.98*pow(1.-cv,5.*exp(-2.69*ro))/(1.+22.7*pow(ro,1.5)),t2=dot(H.xz,H.xz)/max(H.y*H.y,1e-4);
+      c=mix(A*($sc*s*max($li.y,0.)*.6+amb(vec3(0,1,0))),sky(R,0.),F)+$sc*s*(.02+.98*pow(1.-max(dot($li,H),0.),5.))*exp(-t2/(2.*ro*ro))/(6.283*ro*ro)/(4.*max(cv,.09)*max(H.y*H.y*H.y*H.y,.01))*smoothstep(0.,.05,$li.y);
+    }else{` : ''}
+    vec3 H=normalize($li-V);float ph=pow(max(0.,dot(V,$li)),6.),op=opn(P);
+    vec3 D=A*max(nl,0.)*(1.-tr*.3)+A*A*vec3(3.4,3.,1.2)*tr*(max(-nl,0.)*.55+.18+ph*.9);          // through a leaf the light turns yellower
+    float sp=tr>0.?.014*pow(max(0.,dot(N,H)),14.)*max(nl,0.):.012*(1.+$T.z*5.)*pow(max(0.,dot(N,H)),16.)*max(nl,0.);
+    vec3 B=(amb(N)*(.55+.45*N.y)+amb(vec3(0,1,0))*.16)*mix(${TIER > 3 ? G`mix(vec3(1),vec3(.66,.94,.46),$hs.z)` : G`vec3(.8,1.,.65)`},vec3(1),op)*op+$sc*max($li.y,0.)*${TIER > 3 ? G`mix(vec3(.028),vec3(.024,.040,.011),$hs.z)` : G`vec3(.030,.040,.016)`}*(1.-.5*N.y)*op;
+    c=$sc*s*(D*.318+sp)+A*B*ao*1.1+amb(reflect(V,N))*ao*op*.02*(1.+$T.z*2.);
+    ${TIER > 3 ? G`c+=A*ao*vec3(.55,.75,1.)*$nf;}` : ''}
+  }
+  ${TIER > 3 ? G`if($uw.y>.5){vec3 P=v*z;float dp=$uw.x-P.y;if(dp>0.)c=c*dim(dp);o=vec4(sunk(c,V,length(P)),min(z,6e4));return;}` : ''}vec4 f=air(v,d==1.?400.:z);${TIER > 3 ? G`if($pe>0.&&d==1.)c=vec3(.03,.044,.032);c=c*f.w+f.xyz;if(d<1.&&$cam.y>$ch0){vec4 k=cld(V,z*length(v));c=mix(c,k.rgb,k.a);}o=vec4(c,d==1.?65504.:min(z,6e4));` : G`o=vec4(c*f.w+f.xyz,z);`}
+}`);
+export const light = () => { to(T.f[1]); quad(pLight); };
+// blending with the past: follow each point back to where it was last frame, keep what still agrees with its neighbours
+// what is averaged is averaged as the eye will see it: scaled by the exposure and pressed below one, or a leaf before a bright cloud would flicker
+// in the big rung a pixel's depth comes with its light, and from high up from the round Earth itself; what it was before may also have turned ($mm)
+const pTaa = prog(0, G`uniform sampler2D $l,$h,$d,$b;uniform vec2 $px;uniform mat4 $pv;uniform vec3 $R,$P,$F,$mv;uniform float $near,$new,$dim;${TIER > 3 ? G`uniform mat3 $mm;uniform vec4 $gf;uniform vec2 $el;uniform float $mn;` : ''}out vec4 o;
+void main(){
+  ivec2 i=ivec2(gl_FragCoord.xy);vec2 u=gl_FragCoord.xy*$px;vec3 c=texelFetch($l,i,0).rgb,a=vec3(0),b=a;float d=1.,lum=dot(textureLod($b,vec2(.5),8.).rgb,vec3(.3,.6,.1)),e=texelFetch($h,ivec2(0),0).a,E=$new>0.?lum>0.?clamp($dim/max(lum,1e-4),$el.x,$el.y):1.:clamp(mix(e,$dim/max(lum,1e-4),.035),$el.x,$el.y),K=clamp(E,.04,1.),K0=clamp(e,.04,1.);if(bad(c))c=a;c*=K;
+  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec3 q=texelFetch($l,i+ivec2(x,y),0).rgb;${TIER > 3 ? G`if(bad(q))q=c/K;` : ''}q*=K;q/=1.+max(q.r,max(q.g,q.b));a+=q;b+=q*q;d=min(d,texelFetch($d,i+ivec2(x,y),0).x);}${TIER > 3 ? G`
+  vec3 v=$F+$R*(u.x*2.-1.)+$P*(u.y*2.-1.);float z=min($near/max(1.-d,1e-7),4e7);if($gf.x>1.5)z=texelFetch($l,i,0).a;else if($gf.x>.5){float l=length(v),r=$gf.y+$gf.z,f=r*v.y/l,q=f*f-$gf.z*(r+$gf.y);z=q>0.&&f<0.?$gf.z*(r+$gf.y)/(sqrt(q)-f)/l:$gf.w;}` : ''}
+  a/=9.;b=sqrt(max(b/9.-a*a,0.))*1.5+.002;c/=1.+max(c.r,max(c.g,c.b));
+  ${TIER > 3 ? G`vec3 p=$mm*(v*z)+$mv;` : G`vec2 k=u*2.-1.;vec3 p=($F+$R*k.x+$P*k.y)*min($near/max(1.-d,1e-7),6e4)+$mv;`}vec4 q=$pv*vec4(p,1);vec2 w=q.xy/q.w*.5+.5;
+  vec4 h=texture($h,w);float m=$mn;h.rgb/=max(1.-max(h.r,max(h.g,h.b)),.004);h.rgb*=K/K0;h.rgb/=1.+max(h.r,max(h.g,h.b));if($new>0.||q.w<0.||w.x<0.||w.y<0.||w.x>1.||w.y>1.)m=1.;
+  ${TIER > 3 ? G`if(bad(h.rgb))h.rgb=a;` : ''}vec3 hh=clamp(h.rgb,a-b,a+b);m=max(m,min(.25,length(h.rgb-hh)*.5));
+  o=vec4(mix(hh,c,m),E);
+}`);
+const pBloom = prog(0, G`uniform sampler2D $h;out vec4 o;void main(){vec2 u=gl_FragCoord.xy/vec2(512,256);vec3 s=vec3(0);float K=clamp(texelFetch($h,ivec2(0),0).a,.04,1.);for(int y=0;y<2;y++)for(int x=0;x<2;x++){vec3 c=texture($h,u+(vec2(x,y)-.5)*vec2(1./512.,1./256.)*.6).rgb;c/=max(1.-max(c.r,max(c.g,c.b)),.02)*K;s+=min(c,60.);}o=vec4(s/4.,1);}`);
+U.$dim = .165; U.$tn = [.18, 1.2, .30, 1.15];                            // how the lens draws: evening out of light and dark, strength of colour, darker corners, exposure
+const pLens = prog(0, G`uniform vec4 $tn;uniform sampler2D $h,$b;uniform vec2 $px;uniform float $ex;${TIER > 3 ? G`uniform float $gm;` : ''}out vec4 o;
+vec3 un(vec3 c){return c/max(1.-max(c.r,max(c.g,c.b)),.02);}
+void main(){
+  ivec2 i=ivec2(gl_FragCoord.xy);vec2 u=gl_FragCoord.xy*$px;vec3 c=texelFetch($h,i,0).rgb,n=(texelFetch($h,i+ivec2(1,0),0)+texelFetch($h,i-ivec2(1,0),0)+texelFetch($h,i+ivec2(0,1),0)+texelFetch($h,i-ivec2(0,1),0)).rgb*.25;
+  float E=texelFetch($h,ivec2(0),0).a,e=E*$ex;c=un(max(c+(c-n)*.35,0.))/clamp(E,.04,1.);
+  vec3 b=vec3(0);for(float k=1.;k<7.;k++)b+=textureLod($b,u+(vec2(ign(k),ign(k+9.))-.5)*exp2(k)/vec2(512,256),k).rgb/6.;
+  c=mix(c,b,.10)*e${TIER > 3 ? G`*$tn.w` : ''};${TIER > 2 ? G`float lu=dot(textureLod($b,u,5.).rgb+textureLod($b,u,6.5).rgb,vec3(.3,.6,.1))*.5*e;c*=clamp(pow(.13/max(lu,.004),${TIER > 3 ? G`$tn.x*(1.-$gm)` : '.3'}),.6,2.4);` : ''}${TIER > 3 ? G`
+  // by night the eye sees no colours but those of bright things, and a blue-grey world
+  float nl=dot(c,vec3(.2,.7,.25)),nv=smoothstep(1.2,7.,e)*smoothstep(.34,.05,nl);c=mix(c,nl*vec3(.52,.74,1.12),nv*.82)*(1.-.2*nv);` : ''}
+  c=c*mat3(.84,.12,.04,.05,.88,.07,.04,.10,.86);                                             // a film's colours: bright ones wash together
+  c=c*(2.7*c+.03)/(c*(2.5*c+.8)+.2);
+  c=mix(vec3(dot(c,vec3(.25,.65,.1))),c,${TIER > 3 ? G`$tn.y` : '1.16'});u-=.5;c*=1.-dot(u,u)*${TIER > 3 ? G`$tn.z` : '.45'};
+  o=vec4(pow(max(c,0.),vec3(1./2.2))+(ign(5.)-.5)/255.,1);
+}`);
+let odd = 5;
+export const finish = () => { U.$h = T.t[odd]; odd ^= 3; U.$new = fresh = max(0, fresh - 1); to(T.f[odd - 2]); quad(pTaa); U.$h = T.t[odd]; to(T.f[5]); quad(pBloom); mips(U.$b); to(0, cv.width, cv.height); quad(pLens); };

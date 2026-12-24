@@ -18,7 +18,7 @@ const show = (w) => {
 };
 $$('.w').forEach((b) => b.addEventListener('click', () => { const w = b.dataset.w; if (w === 'many' && on.many) hero = middle(); if (on[w]) for (const k of WORDS) on[k] = 1; on[w] ^= 1; gone = true; show(w); start(); }));
 $('#back').addEventListener('click', () => { for (const k of WORDS) on[k] = 1; show(last_); start(); });
-// ---- the same word on all five
+// ---- the same word on all six
 const tabs = $$('#same-tabs button'), box = $('#same'); let shown = '';
 function same(w) {
   if (shown === w) return; shown = w; tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.w === w))); const cards = [...box.children];

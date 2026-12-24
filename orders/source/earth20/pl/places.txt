@@ -1,0 +1,136 @@
+# key | name | group | standing lat lon | looking at lat lon | metres over the ground | hour | year (0 = 1 Jan) | view width | cell | line
+tunnel|Yosemite from Tunnel View|w|37.7157 -119.6770|37.7310 -119.6050|1|17|.4|60|8|El Capitan, Bridalveil Fall and Half Dome
+smoky|The Great Smoky Mountains|w|35.6361 -83.4900|35.6530 -83.4370|0|9|.44|60|8|Cove hardwoods and hemlock under Mount Le Conte, Tennessee
+redwood|Coast redwoods|w|41.3625 -124.0230|41.3700 -124.0150|0|10|.5|60|8|The tallest trees there are, fed by summer fog
+sequoia|Giant sequoias|w|36.5647 -118.7517|36.5680 -118.7480|0|10|.5|60|8|The heaviest living things on Earth, Sierra Nevada
+hoh|The Hoh rain forest|w|47.8640 -123.9290|47.8700 -123.9000|0|10|.45|60|8|Sitka spruce and maples hung with moss, Washington
+acadia|Jordan Pond|w|44.3212 -68.2540|44.3411 -68.2528|0|9.5|.75|60|8|Clear water and the Bubbles, Acadia, Maine
+franconia|Franconia Notch|w|44.1660 -71.6850|44.1600 -71.6440|0|9|.77|60|8|Echo Lake and Mount Lafayette in autumn, New Hampshire
+walden|Walden Pond|w|42.4407 -71.3398|42.4370 -71.3410|0|9|.76|60|8|Where Thoreau had his cabin, Concord, Massachusetts
+blackforest|The Black Forest|w|47.8960 8.1560|47.8740 8.0040|0|10|.42|60|8|Spruce, fir and beech above Lake Titisee
+eibsee|Eibsee|w|47.4605 10.9730|47.4211 10.9853|0|9.5|.47|62|8|A green lake among spruces, under the Zugspitze, Bavaria
+plitvice|The Plitvice lakes|w|44.8790 15.6170|44.8840 15.6120|0|10|.4|60|8|Sixteen lakes that spill into one another, Croatia
+koli|Koli|w|63.0968 29.8080|63.1100 29.9000|0|14|.73|60|8|Birches in autumn above Lake Pielinen, Finland
+arashiyama|Bamboo near Kyoto|w|35.0172 135.6718|35.0200 135.6690|0|10|.35|60|8|Arashiyama
+daintree|Cape Tribulation|w|-16.0850 145.4600|-16.0600 145.4300|0|9|.6|60|8|Where the oldest rainforest meets the reef, Queensland
+yosemite|Yosemite Valley|m|37.7433 -119.5893|37.7460 -119.5332|0|9.4|.4|60|8|The Merced River and Half Dome
+teton|The Tetons|m|43.7537 -110.6185|43.7411 -110.8024|0|7.6|.47|46|8|From the Snake River, Wyoming
+moraine|Moraine Lake|m|51.3278 -116.1805|51.3010 -116.2200|2|9|.55|64|8|The Valley of the Ten Peaks, Alberta
+stmary|Saint Mary Lake|m|48.6918 -113.5300|48.6700 -113.6500|0|8|.55|56|8|Glacier National Park, Montana
+rainier|Mount Rainier|m|46.7690 -121.7290|46.8523 -121.7603|0|8|.6|50|8|From Reflection Lakes: more ice than any other peak in the lower 48
+denali|Denali|m|63.4720 -150.8740|63.0692 -151.0070|0|20|.62|40|24|From Wonder Lake, Alaska
+craterlake|Crater Lake|m|42.9102 -122.1440|42.9386 -122.1466|0|16|.52|62|8|The deepest lake in the United States, in a volcano that fell in, Oregon
+lauterbrunnen|Lauterbrunnen|m|46.5985 7.9080|46.5750 7.9090|0|10|.45|62|8|Waterfalls over both walls of a valley cut by ice, Switzerland
+eiger|The Eiger|m|46.6260 8.0340|46.5776 8.0054|25|17|.5|50|8|From Grindelwald: 1,800 m of north face
+matterhorn|The Matterhorn|m|45.9806 7.7605|45.9764 7.6586|0|8|.6|44|8|From the Riffelsee
+aletsch|The Aletsch glacier|m|46.4265 8.0935|46.5000 8.0400|0|10|.6|62|12|Twenty kilometres of ice, from the Eggishorn
+oeschinen|Oeschinensee|m|46.5000 7.7215|46.4880 7.7500|0|10|.5|64|8|A lake dammed by a landslide, Bernese Oberland
+montblanc|Mont Blanc|m|45.9810 6.8890|45.8326 6.8652|0|9|.55|50|12|From Lac Blanc, above Chamonix
+trecime|Tre Cime di Lavaredo|m|46.6375 12.3095|46.6187 12.3028|0|18|.55|58|8|From the Locatelli hut, Dolomites
+braies|Lago di Braies|w|46.7010 12.0850|46.6700 12.0800|0|9.5|.47|62|8|Spruces, green water and the Croda del Becco, Dolomites
+funes|Val di Funes|m|46.6430 11.7150|46.6100 11.7300|8|18|.45|50|8|Santa Maddalena under the Odle peaks, South Tyrol
+neuschwanstein|Neuschwanstein|m|47.5546 10.7490|47.5576 10.7498|3|10|.77|60|8|The castle over the Pöllat gorge, Bavaria
+bled|Lake Bled|m|46.3590 14.0800|46.3650 14.1000|2|8|.42|60|8|An island with a church, a castle on a rock, Slovenia
+geiranger|Geirangerfjord|m|62.0918 7.2240|62.1130 7.1600|2|16|.5|62|8|From Flydalsjuvet, Norway
+preikestolen|Preikestolen|m|58.9863 6.1920|58.9950 6.2500|1|10|.55|66|8|Six hundred metres straight down to the Lysefjord, Norway
+reine|Reine|s|67.9320 13.0900|67.9480 13.0450|3|20|.5|60|8|Fishing huts under the peaks of Lofoten, Norway
+glencoe|Glen Coe|m|56.6680 -4.9860|56.6540 -5.0060|0|15|.72|62|8|The Three Sisters, Scottish Highlands
+storr|The Old Man of Storr|m|57.5085 -6.1780|57.5071 -6.1833|2|8|.4|60|8|Pinnacles left by a landslide, Isle of Skye
+buttermere|Buttermere|m|54.5410 -3.2790|54.5200 -3.2400|0|9|.45|60|8|Fells and stone walls, the Lake District
+everest|Everest from Kala Patthar|m|27.9958 86.8285|27.9881 86.9250|0|15.6|.8|44|12|Everest, Nuptse, and the ice of the Khumbu
+annapurna|The Annapurnas|m|28.4003 83.6899|28.5400 83.8100|1|6.8|.82|46|20|From Poon Hill at sunrise, Nepal
+k2|K2 from Concordia|m|35.7450 76.5130|35.8808 76.5158|0|9|.55|40|12|Where two glaciers meet, Karakoram
+fuji|Mount Fuji|m|35.5165 138.7560|35.3606 138.7274|3|7.5|.28|40|12|Across Lake Kawaguchi
+kamikochi|Kamikōchi|w|36.2480 137.6370|36.2892 137.6480|1|9|.78|60|8|The Azusa River and the Hotaka peaks, Japan
+huangshan|Huangshan|m|30.1350 118.1690|30.1280 118.1600|1|7|.3|60|8|Granite and pines above the clouds, Anhui
+zhangjiajie|Zhangjiajie|m|29.3470 110.4790|29.3550 110.4700|40|8|.4|56|8|Pillars of sandstone, Hunan
+guilin|Karst on the Li River|m|24.9260 110.4870|24.9400 110.4990|3|8|.4|62|8|Limestone cones, from Xianggong Hill, Guangxi
+milford|Milford Sound|m|-44.6716 167.9250|-44.6333 167.8553|2|10|.03|56|8|Mitre Peak rises 1,683 m straight out of the sea
+aoraki|Aoraki|m|-43.7180 170.0930|-43.5950 170.1418|0|9|.1|50|12|New Zealand’s highest mountain, from the Hooker Valley
+bluemts|The Blue Mountains|m|-33.7325 150.3120|-33.7450 150.3170|4|15.5|.1|62|8|The Three Sisters over a sea of eucalypts
+paine|Torres del Paine|m|-51.0790 -72.9880|-50.9880 -72.9700|2|8|.05|52|12|Granite, ice and Lake Pehoé at the end of Patagonia
+fitzroy|Fitz Roy|m|-49.2800 -72.9830|-49.2713 -73.0433|0|8|.1|56|8|From Laguna de los Tres, Patagonia
+machu|Machu Picchu|m|-13.1660 -72.5452|-13.1566 -72.5467|2|8.5|.5|60|8|The Inca city’s ridge, in cloud forest over the Urubamba
+cotopaxi|Cotopaxi|v|-0.6170 -78.4740|-0.6806 -78.4378|0|8|.95|50|8|From Limpiopungo, Ecuador
+roraima|Mount Roraima|r|5.1390 -60.8000|5.1430 -60.7620|60|15|.15|62|8|A table of the oldest rock, with its own plants, Venezuela
+simien|The Simien Mountains|m|13.2550 38.1000|13.2900 38.0700|1|9|.85|62|12|Geladas graze at the edge of the drop, Ethiopia
+drakensberg|The Amphitheatre|m|-28.6900 28.9300|-28.7450 28.8900|0|8|.2|60|12|Five kilometres of cliff, Drakensberg, South Africa
+kilimanjaro|Kilimanjaro|v|-2.6600 37.2600|-3.0674 37.3556|0|7.4|.13|30|48|Over the plains of Amboseli
+grandcanyon|The Grand Canyon|r|36.0617 -112.1077|36.1000 -112.0900|1|16.6|.35|62|12|A mile down through two billion years, from Mather Point
+zion|Zion|r|37.2690 -112.9478|37.2450 -112.9570|1|16|.77|64|8|From Angels Landing, Utah
+bryce|Bryce Canyon|r|37.6229 -112.1664|37.6240 -112.1550|1|8|.3|62|8|Hoodoos of pink limestone, Utah
+monument|Monument Valley|r|36.9833 -110.1121|36.9870 -110.0900|2|17.5|.7|56|8|The Mittens and Merrick Butte, Navajo Nation
+horseshoe|Horseshoe Bend|r|36.8791 -111.5104|36.8800 -111.5180|1|10|.35|74|8|The Colorado turns round a rock, Arizona
+yellowstone|The Grand Prismatic Spring|r|44.5210 -110.8420|44.5251 -110.8382|18|12|.55|60|8|The Midway basin, Yellowstone
+yellowcanyon|The Grand Canyon of the Yellowstone|f|44.7200 -110.4800|44.7180 -110.4960|1|10|.55|60|8|The Lower Falls, 94 m, from Artist Point
+deathvalley|Death Valley|d|36.4200 -116.8120|36.4100 -116.8400|1|7|.2|60|12|Badlands at Zabriskie Point, California
+saguaro|Saguaros|d|32.2500 -111.1700|32.2700 -111.1450|0|17|.28|60|8|The Sonoran Desert, Arizona
+meteora|Meteora|r|39.7220 21.6320|39.7160 21.6230|2|17.5|.35|60|8|Monasteries on pillars of rock, Greece
+cappadocia|Cappadocia|r|38.6470 34.8420|38.6560 34.8500|60|6.5|.55|62|8|Cones of soft tuff at Göreme, Turkey
+petra|Petra|r|30.3285 35.4444|30.3380 35.4310|1|9|.3|62|8|A city cut into sandstone, Jordan
+wadirum|Wadi Rum|d|29.5770 35.4200|29.5700 35.3900|2|17|.2|60|12|Red sand between walls of granite and sandstone, Jordan
+uluru|Uluru|d|-25.3190 131.0200|-25.3444 131.0369|0|17.6|.6|40|8|One rock, 348 m high
+taroko|Taroko Gorge|r|24.1728 121.5655|24.1712 121.5520|1|10|.8|66|8|Marble walls a thousand metres high, Taiwan
+fishriver|The Fish River Canyon|r|-27.5890 17.6120|-27.6000 17.5800|1|16.5|.4|64|12|Half a billion years deep, Namibia
+rio|Rio de Janeiro|c|-22.9519 -43.2105|-22.9486 -43.1577|26|9|.4|62|8|Sugarloaf and Guanabara Bay, from Corcovado
+iguazu|The Iguazú Falls|f|-25.6860 -54.4440|-25.6950 -54.4370|2|10|.2|62|8|Two hundred and seventy falls in a rainforest
+victoria|Victoria Falls|f|-17.9260 25.8580|-17.9240 25.8520|2|10|.35|64|8|The smoke that thunders, on the Zambezi
+niagara|Niagara Falls|f|43.0800 -79.0760|43.0775 -79.0750|3|10|.5|64|8|The Horseshoe Falls, from Ontario
+angel|Angel Falls|f|5.9790 -62.5290|5.9701 -62.5362|3|8|.6|60|8|The longest fall of all, 979 m, Venezuela
+skogafoss|Skógafoss|f|63.5285 -19.5120|63.5320 -19.5112|0|10|.5|60|8|Sixty metres of water, Iceland
+landmannalaugar|Landmannalaugar|v|63.9900 -19.0610|63.9780 -19.1000|2|17|.58|62|8|Hills of rhyolite in every colour, Iceland
+jokulsarlon|Jökulsárlón|i|64.0480 -16.1790|64.1000 -16.3000|1|10|.55|60|12|Icebergs from the Vatnajökull, on their way to the sea
+bromo|Bromo|v|-7.9081 112.9508|-7.9425 112.9530|1|5.9|.55|60|8|Craters within a crater, Java
+kilauea|Kīlauea|v|19.4200 -155.2880|19.4060 -155.2830|1|17|.3|62|8|The crater that keeps refilling, Hawaiʻi
+santorini|Santorini|s|36.4330 25.4230|36.4040 25.3960|2|18|.5|62|8|The rim of a volcano that blew itself apart
+napali|Nā Pali|s|22.1515 -159.6450|22.1760 -159.6580|2|16|.5|66|8|Kalalau: valleys cut by five million years of rain
+bigsur|Big Sur|s|36.3725 -121.9035|36.3400 -121.8930|4|16|.3|60|8|Bixby Creek and the Pacific, California
+moher|The Cliffs of Moher|s|52.9730 -9.4260|52.9600 -9.4400|2|17|.45|60|8|Two hundred metres to the Atlantic, Ireland
+faroe|Gásadalur|s|62.1080 -7.4330|62.1120 -7.4370|4|15|.5|60|8|A fall straight into the sea, Faroe Islands
+apostles|The Twelve Apostles|s|-38.6660 143.1040|-38.6600 143.0950|2|17.5|.1|60|8|Stacks of limestone, Victoria
+montstmichel|Mont-Saint-Michel|s|48.6310 -1.5080|48.6360 -1.5114|1|9|.45|50|8|An abbey on a rock in the tide
+halong|Hạ Long Bay|s|20.8700 107.0228|20.8850 107.0100|4|8.5|.3|60|12|Two thousand islands of limestone
+bartolome|Bartolomé|s|-0.2850 -90.5570|-0.2800 -90.5500|2|9|.6|62|8|Young lava in the Galápagos
+positano|Positano|s|40.6270 14.4890|40.6280 14.4830|6|9|.45|60|8|Houses down a cliff, Amalfi Coast
+capetown|Cape Town|c|-33.9180 18.4030|-33.9570 18.4030|2|9|.1|66|8|Table Mountain, from Signal Hill
+moreno|The Perito Moreno glacier|i|-50.4700 -73.0310|-50.4850 -73.0600|4|10|.1|64|8|Ice sixty metres high at the water’s edge, Patagonia
+ilulissat|Ilulissat|i|69.2020 -51.1200|69.1800 -51.1500|2|20|.55|60|12|Icebergs of the fastest glacier in Greenland
+svalbard|Svalbard|i|78.2180 15.6500|78.2400 15.5500|3|13|.55|60|12|Longyearbyen, under a Sun that does not set
+taylor|Taylor Valley|i|-77.6320 162.9200|-77.6500 162.7500|3|13|.95|60|24|Antarctica’s dry valley: almost no snow, no plants at all
+southgeorgia|South Georgia|i|-54.2830 -36.4950|-54.2950 -36.5400|3|11|.04|60|12|Grytviken, between glaciers and the sea
+brooks|The Arrigetch peaks|m|67.4300 -154.1200|67.4170 -154.1900|2|13|.6|60|12|Granite beyond the last trees, Brooks Range, Alaska
+sossusvlei|The Namib|d|-24.7390 15.3000|-24.7600 15.2900|2|8|.5|56|8|The highest dunes, red with iron, round Deadvlei
+merzouga|Dunes at Merzouga|d|31.1012 -3.9641|31.1450 -3.9780|0|16.4|.2|52|8|Erg Chebbi, the edge of the Sahara
+atacama|The Valley of the Moon|d|-22.9230 -68.2880|-22.9100 -68.2700|2|18|.3|60|8|The driest desert, under Licancabur, Chile
+lencois|Lençóis Maranhenses|d|-2.5300 -43.1200|-2.5150 -43.1000|14|9|.55|60|8|Rain ponds between white dunes, Brazil
+baikal|Lake Baikal|s|53.2060 107.3380|53.2040 107.3440|1|9|.6|60|12|Shaman Rock: the deepest and oldest lake
+nahuel|Nahuel Huapi|m|-41.0610 -71.4950|-41.0500 -71.5600|3|10.5|.05|62|12|A lake dug by ice, from Cerro Campanario, Patagonia
+kinabalu|Mount Kinabalu|m|5.9900 116.5300|6.0750 116.5580|3|7|.25|50|12|Granite over the rainforest, Borneo
+hallstatt|Hallstatt|m|47.5650 13.6490|47.5600 13.6500|3|9|.45|60|8|A village between the lake and the salt mountain, Austria
+aswan|The Nile at Aswan|s|24.0880 32.8870|24.0700 32.8820|3|16.5|.1|60|8|Granite islands and feluccas
+# cities: real houses
+watertown|Watertown|c|42.3646 -71.1838|42.3700 -71.1700|2|10|.45|64|8|A street near the Square, house by house. The Charles runs a short walk to the south
+harvard|Cambridge|c|42.3690 -71.1236|42.3740 -71.1170|2|10|.77|62|8|The Charles and Harvard's houses, Massachusetts
+boston|Boston|c|42.3575 -71.0925|42.3520 -71.0720|3|10|.45|60|8|Back Bay and Beacon Hill, across the Charles
+newyork|New York|c|40.7033 -73.9950|40.7090 -74.0100|3|17|.45|62|8|Lower Manhattan, from Brooklyn Bridge Park
+midtown|Central Park|c|40.7690 -73.9740|40.7630 -73.9760|2|10|.78|64|8|Midtown from the Pond, New York
+sanfran|San Francisco|c|37.8010 -122.4190|37.8080 -122.4090|2|10|.6|62|8|Down Hyde Street to the Bay and Alcatraz
+chicago|Chicago|c|41.8890 -87.6170|41.8870 -87.6260|2|9|.5|64|8|Its towers from across the harbour
+washington|Washington|c|38.8893 -77.0480|38.8895 -77.0352|2|8|.26|56|8|The Reflecting Pool and the Monument
+london|London|c|51.5010 -0.1220|51.5007 -0.1246|3|10|.45|60|8|Westminster, across the Thames
+paris|Paris|c|48.8620 2.2885|48.8584 2.2945|2|9|.4|60|8|The Eiffel Tower, from the Trocadéro
+rome|Rome|c|41.8925 12.4853|41.8902 12.4922|3|17|.4|62|8|The Forum and the Colosseum
+venice|Venice|c|45.4340 12.3390|45.4300 12.3430|3|9|.4|62|8|San Giorgio Maggiore, across the basin
+florence|Florence|c|43.7629 11.2650|43.7731 11.2560|2|9.5|.4|56|8|From Piazzale Michelangelo
+prague|Prague|c|50.0865 14.4114|50.0900 14.4000|3|8|.45|60|8|Charles Bridge and the Castle
+barcelona|Barcelona|c|41.4145 2.1527|41.4036 2.1744|3|9|.45|60|8|The Eixample and the Sagrada Família, from Park Güell
+amsterdam|Amsterdam|c|52.3730 4.8850|52.3700 4.8860|2|10|.4|64|8|Canals and gabled houses
+istanbul|Istanbul|c|41.0215 28.9740|41.0110 28.9780|4|17|.4|60|8|Hagia Sophia, from the Blue Mosque
+giza|The pyramids of Giza|c|29.9720 31.1290|29.9780 31.1330|3|16|.2|50|8|And Cairo up to their feet
+hongkong|Hong Kong|c|22.2759 114.1455|22.2900 114.1650|42|17|.9|62|8|From Victoria Peak
+tokyo|Tokyo|c|35.6595 139.7005|35.6620 139.6980|3|10|.27|64|8|Shibuya
+singapore|Singapore|c|1.2868 103.8545|1.2830 103.8600|3|18.35|.5|64|8|Marina Bay
+sydney|Sydney|c|-33.8590 151.2160|-33.8568 151.2153|4|9|.05|62|8|The Opera House and the Harbour Bridge
+kyoto|Kyoto|c|34.9949 135.7850|35.0000 135.7750|3|16.5|.88|60|8|The Yasaka pagoda and the lanes under Kiyomizu-dera
+dubai|Dubai|c|25.1950 55.2790|25.1972 55.2744|3|18|.1|66|8|Burj Khalifa, 828 m
+edinburgh|Edinburgh|c|55.9553 -3.1827|55.9486 -3.1999|3|9|.45|58|8|From Calton Hill

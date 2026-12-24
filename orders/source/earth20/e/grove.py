@@ -1,0 +1,11 @@
+# the photographer among great trees: near the given spot, where the trees round about are tallest and a gap (a stream, a path, a fallen giant) lets one look along
+import sys, math, pickle, numpy as np; sys.path.insert(0, '/home/claude/w20/pl'); from common import *; from prep_pl import at; from eye import layer, wet
+def grove(p, H, r, R=700):
+    kx = KX * math.cos(math.radians(p.ca)); x0, z0 = (p.lo - p.co) * kx, (p.ca - p.la) * KY; g = np.arange(-R, R + 1, 12.); X, Z = np.meshgrid(g, g); m = np.hypot(X, Z) <= R; X, Z = X[m] + x0, Z[m] + z0; T = lambda x, z: layer(r['t'], p, x, z, p.c * 2); TH = lambda x, z: layer(r['th'], p, x, z, p.c * 2); W = wet(p, r); hh = lambda x, z: at(H, p, x.ravel(), z.ravel()).reshape(x.shape)
+    a = np.arange(0, 2 * math.pi, .35); ring = lambda q: (X[:, None] + q * np.sin(a), Z[:, None] - q * np.cos(a)); tall = sum((TH(*ring(q)) * (T(*ring(q)) > .4)).mean(1) for q in (15, 35, 60)) / 3; cov = sum(T(*ring(q)).mean(1) for q in (20, 45)) / 2; own = T(X, Z); sl = np.hypot(hh(X + 8, Z) - hh(X - 8, Z), hh(X, Z + 8) - hh(X, Z - 8)) / 16; w = layer(W, p, X, Z, p.c)
+    # which way is there a gap to look along, with water in it perhaps
+    D = np.arange(8, 90, 8.); fx, fz = X[:, None, None] + np.sin(a)[None, :, None] * D, Z[:, None, None] - np.cos(a)[None, :, None] * D; op = (T(fx, fz) < .45).mean(2); wa = (layer(W, p, fx, fz, p.c) > .4).mean(2); up = np.nan_to_num(hh(fx, fz) - hh(X, Z)[:, None, None]).mean(2); v = np.where(op < .85, op, .4) + 1.2 * np.minimum(wa, .4) - .02 * np.abs(up); j = v.argmax(1); vb = v.max(1)
+    S = tall / 45 + .6 * np.clip(cov, 0, .85) + .5 * vb - .9 * np.clip(sl - .15, 0, 1) - 3 * (w > .3) - .25 * np.hypot(X - x0, Z - z0) / R; S[~np.isfinite(S)] = -9; i = int(np.argmax(S)); return dict(la=round(float(p.ca - Z[i] / KY), 6), lo=round(float(p.co + X[i] / kx), 6), yaw=float(a[j[i]]), tall=round(float(tall[i])), cover=round(float(cov[i]), 2), gap=round(float(vb[i]), 2), water=round(float(wa[i, j[i]]), 2), moved=round(float(np.hypot(X[i] - x0, Z[i] - z0))))
+if __name__ == '__main__':
+    for p in PL:
+        if p.k in sys.argv[1:]: H = np.load(f'/home/claude/w20/pl/h/{p.k}.npy'); r = pickle.load(open(f'/home/claude/w20/pl/r/{p.k}.pkl', 'rb')); print(p.k, grove(p, H, r))

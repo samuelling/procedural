@@ -57,11 +57,49 @@ the one-line facts. Invented: everything finer than the maps, streets and houses
 the surfaces of the outer moons, the belts of asteroids and ice, the cloud of comets, stars beyond the catalogue, all
 galaxies but the nearest nine, everything smaller than a hand, the wormhole.
 
+# The measured data in the 20 MB rung (the Earth, house by house)
+
+`20mb/world.bin` (19,992,500 bytes) holds the program and all data. The scripts that fetch and pack them are in `source/earth20/`
+(`e/` for the whole Earth, `pl/` for the places). Errors are root mean square.
+
+- **Houses, streets, paths, railways, bridges, waters and names** in the 134 places: **(c) OpenStreetMap contributors, Overture Maps
+  Foundation**, release 2026-12-16.0 ([sources and licences](https://docs.overturemaps.org/attribution)). Overture's buildings also draw on
+  Esri Community Maps, Microsoft and Google Open Buildings. These data are under the
+  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), and so is the database made from them here: the pieces of
+  `world.bin` whose names begin with `p_`. Taken over: outlines (to half a metre), heights (to a metre), the shape and height of roofs and
+  colours where they are noted, 8,690 street names, 10,063 other names, 37,572 km of ways. Where no height is noted, it is
+  guessed from the building's use, its size and its neighbours.
+- **Heights of the 134 places**, kept every 8 m (22 of them every 12 m, four every 20 to 48 m), four nested squares, each next one
+  twice as wide and as coarse: **(c) [Mapterhorn](https://mapterhorn.com/attribution)**, which puts together the open surveys of many
+  countries (its page names them all, with their licences) over Copernicus DEM GLO-30 (credit above). For 79 places it has a national
+  survey finer than 30 m. For the other 55, among them Everest, Patagonia, Rio, Istanbul and Hong Kong, it has only the
+  worldwide model with a point every 30 m, and the finer cells are drawn smoothly through those points. The packing puts
+  the heights off by about 3 m in the innermost square and 8 m in the outermost.
+  Changed by hand: summits that the radar had cut off were raised to the height the map gives them (round Fitz Roy, the
+  Torres del Paine, South Georgia, Everest, K2 and Annapurna), and 14 sea stacks were put back that it had missed (the Twelve
+  Apostles, Moher, Bartolome), where the satellites' map of water shows land.
+- **Woods in the places:** Canopy Height Maps, version 2, by the World Resources Institute and Meta (Brandt et al. 2026,
+  [arXiv:2603.06382](https://arxiv.org/abs/2603.06382)), CC BY 4.0: how much of the ground is under trees, and how tall they are. Which kinds
+  they are is chosen by region and climate.
+- **Land heights of the whole Earth every 1' (1.85 km), the sea floor every 4' (every 2' where it is shallow):** ETOPO 2022, 30
+  arc-second ice-surface version (NOAA, public domain). In the Alps the land is off by about 45 m when compared with the map every
+  30 arc-seconds; the rules make up what lies between.
+- **What covers the ground, every 1' (and about every 16 m in the places):** ESA WorldCover 2021 v200 (credit above), CC BY 4.0: shares of trees,
+  fields, bare ground, shrubs, towns, ice, marsh and water.
+- **Towns:** GeoNames (geonames.org), CC BY 4.0: 55,080 towns in 238 lands, picked so that every stretch of land has its own.
+- Climate, city lights, the 97 great rivers, stars, the Moon and the planets: as in the 2 MB rung.
+
+From general knowledge, set by hand: the measures of the Eiffel Tower, of eight bridges and of Sydney's opera house (published ones,
+rounded), and the manner in which each part of the world builds. Invented: walls, windows, doors, gardens, cars, people, street lamps;
+every house and street outside the measured places; all that is finer than the maps, as in the 2 MB rung.
+
 # The data in language/
 
 - `earth.bin`: the heights every 10' and the six climate maps, byte for byte as they lie in the 2 MB page.
 - `matterhorn.bin`: 26 x 26 km round the Matterhorn, every 45 m, off by 0.4 m, from Copernicus DEM GLO-30 (credit above). The
   2 MB page holds the same square in 35,686 bytes, off by 4 m.
+- The pictures of Boston, of the streets of Paris and of Watertown Square show the 20 MB rung: (c) OpenStreetMap contributors, Overture Maps
+  Foundation.
 
 # The other rungs
 

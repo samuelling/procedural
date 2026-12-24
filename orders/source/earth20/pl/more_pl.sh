@@ -1,0 +1,3 @@
+#!/bin/bash
+# everything for places added later: more_pl.sh key key ...
+cd /home/claude/w20/pl; python3 heights.py "$@" && python3 cover.py "$@" && for t in water segment land building building_part land_use infrastructure; do python3 ov.py $t "$@"; done; python3 prep_pl.py "$@"

@@ -1,9 +1,10 @@
 # Order of Magnitude: Part II
 
-One world, five sizes.
+One world, six sizes.
 
-The same subject at five sizes. Each rung is one HTML page that must fit its allowance whole: program, numbers and
-unpacker. No stored images, 3D models or sound files: everything seen and heard is made on arrival.
+The same subject at six sizes. Each rung must fit its allowance whole: program, numbers and unpacker. The first five are
+one HTML page each; the largest is a page and the one file that it fetches, counted together. No stored images, 3D models
+or sound files: everything seen and heard is made on arrival.
 
 | Rung | Allowance | What it is |
 |---|---|---|
@@ -12,21 +13,22 @@ unpacker. No stored images, 3D models or sound files: everything seen and heard 
 | [`20kb/`](20kb/) | 20,000 bytes | A wood to walk in: grown trees, grass, a stream, animals, hours, seasons, weather, sound |
 | [`200kb/`](200kb/) | 200,000 bytes | Yosemite Valley from measured heights (every 4 m) and real trees, its falls, animals, stars and ice ages |
 | [`2mb/`](2mb/) | 2,000,000 bytes | The Earth from its measured maps, walked, flown over or zoomed through, from quarks to the cosmic web |
+| [`20mb/`](20mb/) | 20,000,000 bytes | The same Earth, measured far more finely: all land every 1.85 km, and 134 places far more finely, the best of them every 8 m, with their own woods, rivers and streets and 631,000 real houses |
 
 `index.html` reports the real byte count of every rung against its allowance, and where the bytes go.
 
-Each rung is the file `page.html` in its folder, and that is what is counted. The folder's `index.html` is a frame round
+Each rung is the file `page.html` in its folder (for 20 MB with `world.bin` beside it), and that is what is counted. The folder's `index.html` is a frame round
 it that lays the way back over its corner; `page.html` can be opened by itself just as well.
 
-[`language/`](language/), *How to write a world*, takes the design apart: the sentence that all five worlds say, what a
-world is at each size (a number, a question, a family, a place, causes), and how a planet goes onto a floppy disk. It has
+[`language/`](language/), *How to write a world*, takes the design apart: the sentence that all six worlds say, what a
+world is at each size (a number, a question, a family, a place, causes, a memory), and how a planet goes onto a floppy disk. It has
 no byte limit. Its demos run the worlds' own code: the 200-byte line's numbers, the 2 kB distance function, `plant.js`,
 `codec.js`, the invented relief of `land4.js`, and the tables of `flora4.js` and `fauna4.js`.
 
 Part I, the first ladder, was built by Claude Opus 5.5 and stands complete in [`opus-5.5/`](opus-5.5/), with its own
 README, sources and data notes; [`story/`](story/) tells how it was squeezed and stuffed. In December 2026 Opus 5.6 built
-all five rungs again from nothing. What is described here is Part II. Some things that the first Earth did, the new one
-does not: herds that breed, hunt and die by the year, fires, beaver ponds, caves.
+all five rungs again from nothing and added a sixth. What is described here is Part II. Some things that the first Earth did,
+the new ones do not: herds that breed, hunt and die by the year, fires, beaver ponds, caves.
 
 ## How the pages fit
 
@@ -46,7 +48,14 @@ does not: herds that breed, hunt and die by the year, fires, beaver ponds, caves
   open comment; behind that stand the coded program (433 kB of script in 144 kB) and the maps, byte for byte. The page
   fetches itself, unpacks the program in a worker while it shows how far it is, and hands it the maps.
 
-Because a page has to fetch itself, the rungs from 2 kB up need a web address; they do not run from `file://`.
+- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,992,500 bytes): a list
+  of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (629 kB of script, deflated to
+  271 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
+  and whoever goes somewhere far away before it has arrived gets that place by itself, by asking for just those bytes. The
+  maps are read by the coder that wrote them: one C source (`earth20/codec/codec.c`), compiled for the packing and to
+  WebAssembly for the page, so that both come to the very same numbers.
+
+Because a page has to fetch itself or its data, the rungs from 2 kB up need a web address; they do not run from `file://`.
 
 ## The engine (from 20 kB up)
 
@@ -90,6 +99,26 @@ a step of 1.035 once became 1, and looking at anything stopped the page for good
 - **Layers** (the panel in `hud4.js`, the switches in `main4.js`): shows any place taken apart, from the bare measured
   heights through the invented relief, what covers it, trees, undergrowth and houses, and animals, to air and light.
 
+## The Earth, house by house (20 MB)
+
+`source/earth20/`, which stands by itself: `s/` is the program, `e/`, `pl/` and `codec/` make the data, `tools/` packs both. It began as
+a copy of the 2 MB Earth, and everything that Earth does, this one does too. What the new room went into:
+
+- **The whole Earth** (7.3 MB): land heights every 1.85 km and the sea floor every 7.4 km (twice as fine on the shelves), what covers the
+  land every 1.85 km, in pieces that are unpacked as you come near.
+- **134 places** (11.8 MB), each four nested squares of 512 by 512 cells, the inner one 4 km wide with a height every 8 m, each next
+  one twice as wide and as coarse, as sight is spread over the brain. (79 places come from national surveys that fine; the rest are
+  drawn from the worldwide map with a point every 30 m.) With them come the height and thickness of the
+  woods, what else covers the ground, rivers and lakes in their real beds, streets, paths and railways, houses, names (`unpack.js`
+  reads all of it in a worker and builds the houses' meshes).
+- **Houses** (4.4 MB, 7 bytes each): an outline, a height, a roof and, where the map has them, colours. Walls, windows, doors, porches,
+  chimneys and shop fronts are made by rule after the manner of the country. The Eiffel Tower, eight bridges and the shells
+  of Sydney's opera are built from a few dozen numbers.
+- **Where no map reaches** (`towns4.js`, `ways4.js`): towns stand where the satellite saw them, as thick as it saw, on one grid of streets
+  that is bent until it winds.
+- **The sea's level** can be turned (**Layers**): down to the ice age, up by all the ice there is, or away altogether.
+- `tools/bytes20.mjs` counts what the bytes say, and the same bytes again place by place.
+
 ## The page on the language
 
 `source/language/`: `page.html` is the text, `main.js` pulls in one module for each demo, `gl.js` stands in for the engine's
@@ -117,6 +146,12 @@ QB=.15 Q1=203 QP=1.7430 node tools/enc2000.mjs             # packs the maps (fro
 node tools/build.mjs s/main4.js 4 d.html 0 --hash          # the program
 node tools/pack4.mjs d.html.js 2mb.html data/d2000.bin 0.00043 0.042 1.02 2.64 4718 8116 \
   78 38 386 0 10 4 26 14 3 1 98 178 372 22 84 392 12 6 28 326 7 42 48 2       # the page
+
+# 20 MB, in earth20/ (DATA.md says where the data come from; fetching all of it takes some hours and about 20 GB)
+bash e/earth.sh all                                        # the whole Earth: heights, sea floor and cover, taken apart and packed
+bash pl/more_pl.sh yosemite paris ...                      # the places of pl/places.txt: fetched and made ready
+(cd pl && python3 prep_vec.py) && (cd e && python3 prop.py && python3 summits.py && python3 pack_pl.py && python3 guide.py && python3 pack_names.py 55200)
+bash tools/rel.sh                                          # the program, then rel/page.html and rel/world.bin
 ```
 
 The scripts were run from one working folder in which `engine/` was called `s/`; paths inside them say so.

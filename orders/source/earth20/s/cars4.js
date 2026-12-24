@@ -10,14 +10,14 @@ const LINE = [
   [-5.70, .46, -5.75, 1.20, -5.72, 2.40, -5.68, 2.85, -5.45, 3.02, .00, 3.04, 5.40, 2.96, 5.66, 1.25, 5.70, 1.10, 5.73, .90, 5.74, .70, 5.72, .46]].flat();
 // half its width, how high its belt is, half its roof, where its wheels are
 const DIM = [.90, .93, .60, 1.36, .94, 1.06, .67, 1.36, .87, .95, .61, 1.24, .98, 1.16, .84, 1.52, .98, 1.14, .68, 1.72, 1.27, 1.20, 1.22, 3.05];
-const vf = (k, a, n) => `const vec${n} ${k}[${a.length / n}]=vec${n}[${a.length / n}](${Array.from({ length: a.length / n }, (_, i) => `vec${n}(${a.slice(i * n, i * n + n).map((v) => v.toFixed(3)).join()})`).join()});`;
+const vf = (a, n) => `vec${n}[](${Array.from({ length: a.length / n }, (_, i) => `vec${n}(${a.slice(i * n, i * n + n).map((v) => v.toFixed(3)).join()})`).join()});`;      // (only numbers: a name in here would not be shortened with the others, and the released page would have no cars)
 // the mesh: along and round the body (part 0), round a wheel (1 to 4), or simply a place (5: a mirror); fine for those near by, then coarse
 let CM; export const carMesh = () => { if (CM) return CM; const v = []; const part = (J, S) => { const b = v.length / 4; for (let i = 0; i < 11; i++) for (let j = 0; j + 1 < J.length; j++) for (const [x, y] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) v.push(i + x, J[j + y], 0, 0); for (let w = 1; w < 5; w++) for (let i = 0; i < S; i++) { const a = i / S, c = (i + 1) / S; v.push(a, 1, 0, w, c, 1, 0, w, 0, 2, 0, w); if (S > 8) v.push(a, 0, 0, w, c, 0, 0, w, c, 1, 0, w, a, 0, 0, w, c, 1, 0, w, a, 1, 0, w); }
     if (S > 8) for (const s of [-1, 1]) for (const [x, y] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) v.push(s * (.90 + .17 * x), .93 + .13 * y, .74, 5, s * (.90 + .17 * x), .93 + .13 * y, .82 - .07 * x, 6); return [b, v.length / 4 - b]; };
   const J = Array.from({ length: 17 }, (_, i) => i - 8), near = part(J, 14), far = part([-8, -6, -5, -3, 0, 3, 5, 6, 8], 6), b = g.createBuffer(); g.bindBuffer(34962, b); g.bufferData(34962, new Float32Array(v), 35044); return CM = { b, near, far }; };
 export const carVAO = (inst) => { const m = carMesh(), a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(34962, m.b); g.enableVertexAttribArray(1); g.vertexAttribPointer(1, 4, 5126, false, 16, 0); if (inst) { g.bindBuffer(34962, inst); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 4, 5126, false, 16, 0); g.vertexAttribDivisor(0, 1); } g.bindVertexArray(null); return a; };
 export const CV = LAND + CLIP + ONTO + G`uniform mat4 $vp;uniform vec4 $rq,$ub;layout(location=1)in vec4 m;layout(location=0)in vec4 a_;out vec3 vP,vN;out vec4 vU,vT;flat out vec4 vS;
-${vf('LN', LINE, 2)}${vf('DM', DIM, 4)}
+const vec2 LN[]=${vf(LINE, 2)}const vec4 DM[]=${vf(DIM, 4)}
 vec3 bod(float i,float j,int T,out float Y){int o=T*12,k=int(clamp(floor(i),0.,10.));vec2 q=mix(LN[o+k],LN[o+k+1],clamp(i-float(k),0.,1.));vec4 d=DM[T];Y=q.y;float s=sign(j);j=abs(j);
   float e=q.x/(q.x>0.?LN[o+11].x:-LN[o].x),w=d.x*(1.-(T==5?.02:.15)*smoothstep(.74,1.03,e)-(T==5?.01:.09)*smoothstep(.8,1.03,-e)),u=smoothstep(.04,.40,Y-d.y),B=min(d.y,Y-.05),wb=w*.975,wt=mix(wb*.95,min(d.z,wb),u);
   vec2 P[9];P[0]=vec2(0,Y);P[1]=vec2(wt*.5,Y-.008);P[2]=vec2(wt*.86,Y-.028);P[3]=vec2(wt,Y-mix(.045,.085,u));P[4]=vec2(mix(wt,wb,.5),mix(P[3].y,B,.5));P[5]=vec2(wb,min(B,P[3].y-.005));P[6]=vec2(w,min(d.y-.16,P[5].y-.03));P[7]=vec2(w,min(.44,P[6].y-.03));P[8]=vec2(w*.94,min(.20,P[7].y-.03));
@@ -30,7 +30,7 @@ void main(){vec2 p=(a_.xy-$rq.xy)*$rq.zw,fw=vec2(cos(a_.z),sin(a_.z));bool mv=a_
   else{a=vec3(m.x,m.y+(d.y-.93),m.z);if(T>2)a.x*=1.08;if(T==5)a=vec3(0,1,0);n=vec3(0,.2,m.w<5.5?-1:1);vT=vec4(0);vU=vec4(a,2);}
   vS=r;if(T==5)vS.w=-1.;vec3 b=vec3(a.x*-fw.y+a.z*fw.x,a.y+a.z*pt,a.x*fw.x+a.z*fw.y);vN=vec3(n.x*-fw.y+n.z*fw.x,n.y,n.x*fw.x+n.z*fw.y);vP=onto(p+b.xz-$cam.xz,(g0+g1)*.5+b.y+.03)-vec3(0,$cam.y,0);gl_Position=$vp*vec4(vP,1);}`;
 export const CF = G`in vec3 vP,vN;in vec4 vU,vT;flat in vec4 vS;uniform vec4 $ub;uniform float $lw;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;
-${vf('DM', DIM, 4)}
+const vec4 DM[]=${vf(DIM, 4)}
 void main(){float q=vS.w,em=0.,z=length(vP),ao=1.;vec3 p=vU.xyz,N=normalize(vN),V=vP/z,R=reflect(V,N),c=q<0.?vec3(.50,.10,.07):q<.26?vec3(.60,.60,.585):q<.44?vec3(.022,.022,.024):q<.64?vec3(.23,.24,.25):q<.76?vec3(.10,.105,.11):q<.84?vec3(.035,.075,.20):q<.92?vec3(.28,.022,.022):q<.96?vec3(.05,.10,.07):vec3(.30,.24,.15);if($ub.z>.5&&vS.y>.62&&q>=0.)c=vec3(.75,.46,.03);
   if(vU.w>1.5)c=N.z*dot(V,N)<0.?c:vec3(.02);
   else if(vU.w>.5){float r=length(p.xy)*(p.z>1.?1.:1.);r=p.z>.99?length(p.xy):1.;c=r>.68?vec3(.014)+.012*step(r,.72):vec3(.30,.305,.31)*(.35+.65*step(.38,fract(atan(p.y,p.x)*.7958+vS.x)))*(r<.16?.6:1.);ao=.75;}

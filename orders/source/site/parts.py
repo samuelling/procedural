@@ -34,7 +34,7 @@ ALL = [
   'moon', 'Over Tycho, on the Moon'),
  ('A wormhole', 'Made up, but it bends the starlight as a real one would. It runs ahead of the Moon. Go in, and you come out a hundred thousand light years from home, above the Milky Way.',
   'wormhole', 'The wormhole, with other stars inside it'),
- ('Down to quarks', 'Zoom into whatever is in front of you. From a hand’s width down there is a scene for about every power of ten, some fifty in all: grass to its blades and cells, bark to its fibres, sand to its crystals, water to its plankton, bacteria and their viruses; then molecules, atoms, the nucleus, and three quarks.',
+ ('Down to quarks', 'Zoom into whatever is in front of you. From a hand’s width down there is a scene for about every power of ten, some fifty in all: grass to its blades and cells, bark to its fibres, feathers to their threads, sand to its crystals, water to its plankton, bacteria and their viruses; then molecules, atoms, the nucleus, and three quarks.',
   'quarks', 'Viruses on a bacterium, in a drop of lake water'),
  ('Out to the cosmic web', 'Out past the Moon, the planets on their real orbits, the belts of rock and ice, both Voyagers and the cloud of comets; then the stars at their measured distances, the Milky Way from outside, Andromeda, and the threads and walls of galaxies, to the oldest light. The near things are real; belts, comets and far galaxies are drawn by rule. Come back in, and you land where you left.',
   'cosmos', 'Three hundred million light years across: every point is a galaxy'),

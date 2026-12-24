@@ -7,7 +7,7 @@ export const size = (w, h) => {
   if (w === W && h === H) return; W = w; H = h; for (const k in T) for (const t of T[k]) g.deleteTexture(t.x), g.deleteFramebuffer(t.f);
   const [a, n, d, l, m, h0, h1] = [32856, 32856, 33190, 34842, 34842, 34842, 34842].map((f, i) => tex(w, h, f, 0, 1, 1, i < 3)), b = tex(512, 256, 34842, 0, 10, 1);
   T.t = [a, n, d, l, m, h0, h1, b]; T.f = [fbo([a, n], d), fbo([l]), fbo([m], d), fbo([h0]), fbo([h1]), fbo([b])];
-  Object.assign(U, { $a: a, $n: n, $d: d, $l: m, $b: b, $px: [1 / w, 1 / h] }); fresh = 4;
+  Object.assign(U, { $a: a, $n: n, $d: d, $l: m, $h: h0, $b: b, $px: [1 / w, 1 / h] }); fresh = 4;
 };
 let fresh = 0; export const renew = () => fresh = 4;
 U.$sh = tex(SM, SM, 33190, 3, 1, 1); g.texParameteri(35866, 34892, 34894); g.texParameteri(35866, 34893, 515);

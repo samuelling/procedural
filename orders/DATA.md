@@ -61,7 +61,7 @@ galaxies but the nearest nine, everything smaller than a hand, the wormhole.
 
 - `earth.bin`: the heights every 10' and the six climate maps, byte for byte as they lie in the 2 MB page.
 - `matterhorn.bin`: 26 x 26 km round the Matterhorn, every 45 m, off by 0.4 m, from Copernicus DEM GLO-30 (credit above). The
-  2 MB page holds the same square in 35,767 bytes, off by 4 m.
+  2 MB page holds the same square in 35,686 bytes, off by 4 m.
 
 # The other rungs
 

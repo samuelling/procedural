@@ -1,7 +1,7 @@
 // How a frame is made: shadows from three distances, surfaces into two sheets, then one pass that lights them all through
 // the mist, water on top, a blend with the frames before, and a lens at the end.
 import { cv, g, G, U, prog, use, tex, fbo, to, quad, mips, phone } from './gl.js'; import { SKY } from './sky.js'; import { add, nrm, cross, dot, mul, tan, floor, max, min, sin, cos } from './math.js';
-export const SM = phone ? 1280 : 2048; export const CAS = [11, 42, 190];
+export const SM = [2048, 1280, 768][phone]; export const CAS = [11, 42, 190];
 let W, H; export const T = {};
 export const size = (w, h) => {
   if (w === W && h === H) return; W = w; H = h; for (const k in T) for (const t of T[k]) g.deleteTexture(t.x), g.deleteFramebuffer(t.f);

@@ -1,6 +1,6 @@
 // Animals. Each is a list of tapering capsules hung on bones; the capsules are melted into one skin (a mesh taken from
 // their joint distance field), every point of the skin remembers its two nearest bones, and the bones walk.
-import { g, G, U, prog, use, tex } from './gl.js'; import { mesh, tube, upload, draw } from './plant.js'; import { face } from './fauna4.js'; import { INS, PF, LOD_ } from './world.js';
+import { g, G, U, prog, use, tex } from './gl.js'; import { mesh, tube, upload, draw, more } from './plant.js'; import { face } from './fauna4.js'; import { INS, PF, LOD_ } from './world.js';
 import { sin, cos, abs, min, max, floor, sqrt, PI, cl, mix, smooth, add, nrm, dot, rng } from './math.js';
 // a capsule: bone, one end (3), other end (3), radius there and there, how much thinner sideways, and up and down
 const field = (C, p, out, on = -1) => {                             // on: which capsules can matter here, a bit for each
@@ -123,7 +123,7 @@ export const place = (k, x, y, z, s, dir, tilt, A, lift = 0) => {
     const [ax = 0, ay = 0, az = 0] = A[i] || []; let R = turn(ax, ay, az); for (let j = 0; j < 3; j++) R[j * 4 + 3] = p[j] - R[j * 4] * p[0] - R[j * 4 + 1] * p[1] - R[j * 4 + 2] * p[2];
     if (i) R = m34(M[k.par[i]], R); else { const W = turn(tilt, dir, 0).map((v) => v * s); W[7] = lift; R = m34(W, R); } M.push(R); B.set(R, (row * BW + i * 3) * 4);
   });
-  k.L.set([x, y, z, s, 1.4 / k.H, .5, 1, row++], k.k++ * 8);
+  const o = more(k); k.L.set([x, y, z, s, 1.4 / k.H, .5, 1, row++], o);
 };
 export const sendBones = () => { if (row) g.bindTexture(3553, U.$bo.x), g.texSubImage2D(3553, 0, 0, 0, BW, row, 6408, 5126, B); };
 export const beasts = (shadow) => { if (!row) return; g.disable(2884); use(shadow ? pVS : pV); for (const k of kindsB) draw(k, k.L, k.k); };

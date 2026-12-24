@@ -1,18 +1,18 @@
 // The Earth from high up: one ball, met by a ray from every pixel, coloured from the same maps as the ground; its weather is a picture
 // of the whole sky, worked out once; on the night side its towns are alight. ($fl, $pe: the world taken apart, without its colours, without its air.)
-import { G, g, U, prog, quad, tex, fbo, to, mips } from './gl.js'; import { LAND, RE, open, ll } from './land4.js'; import { SKIN, SPK } from './ground4.js'; import { SKY } from './sky.js'; import { wave } from './codec.js'; import { T } from './light.js';
+import { G, g, U, phone, prog, quad, tex, fbo, to, mips } from './gl.js'; import { LAND, RE, open, ll } from './land4.js'; import { SKIN, SPK } from './ground4.js'; import { SKY } from './sky.js'; import { wave } from './codec.js'; import { T } from './light.js';
 import { sin, cos, cl, nrm, cross, dot, PI } from './math.js';
 // a value noise in three dimensions out of the flat table
 export const N3 = G`float n3(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);ivec3 k=ivec3(i);ivec2 a=k.xy+k.z*ivec2(37,17),b=a+ivec2(37,17);return mix(mix(mix(rnd(a).x,rnd(a+ivec2(1,0)).x,f.x),mix(rnd(a+ivec2(0,1)).x,rnd(a+1).x,f.x),f.y),mix(mix(rnd(b).x,rnd(b+ivec2(1,0)).x,f.x),mix(rnd(b+ivec2(0,1)).x,rnd(b+1).x,f.x),f.y),f.z);}
 float f3(vec3 p,int n){float s=0.,a=.5;for(int i=0;i<n;i++){s+=a*n3(p);p=p*2.03+vec3(11.3,7.1,5.7);a*=.5;}return s;}
 `;
 // ---- the weather: storms along the line, clear skies at 25 degrees, fronts wound round the lows of the higher latitudes, a hurricane or two
-U.$wx_ = tex(4096, 2048, 33323, 0, 10); g.texParameteri(3553, 10243, 33071); const WF = fbo([U.$wx_]); let pX;
+const WX = 4096 >> phone; U.$wx_ = tex(WX, WX / 2, 33323, 0, 10); g.texParameteri(3553, 10243, 33071); const WF = fbo([U.$wx_]); let pX;
 export const weather = (year) => {
   pX ||= prog(0, N3 + G`uniform sampler2D $ct;uniform float $yr;out vec4 o;
 vec3 turn_(vec3 e,vec3 c,float a){return e*cos(a)+cross(c,e)*sin(a)+c*dot(c,e)*(1.-cos(a));}
 vec3 nv(vec3 p){return vec3(n3(p),n3(p+vec3(17.1,3.3,9.7)),n3(p+vec3(5.9,23.7,1.3)))-.5;}
-void main(){vec2 u=gl_FragCoord.xy/vec2(4096,2048);float lo=(u.x-.5)*6.28318,la=(.5-u.y)*PI,D=degrees(la),w=0.,eye=1.,arm=0.,sn=sin(6.28318*($yr-.29)),Y=$yr*40.;vec3 e0=vec3(cos(la)*cos(lo),cos(la)*sin(lo),sin(la)),e=e0;
+void main(){vec2 u=gl_FragCoord.xy/vec2(${WX},${WX / 2});float lo=(u.x-.5)*6.28318,la=(.5-u.y)*PI,D=degrees(la),w=0.,eye=1.,arm=0.,sn=sin(6.28318*($yr-.29)),Y=$yr*40.;vec3 e0=vec3(cos(la)*cos(lo),cos(la)*sin(lo),sin(la)),e=e0;
   for(int i=0;i<30;i++){vec4 r=rnd(ivec2(i*3+int(Y),71));bool hu=i>26;float s=i%2==0?1.:-1.,a=radians(hu?s*(13.+9.*r.x):s*(41.+22.*r.x)),b=r.y*6.28318+float(i)*.7,R=hu?.050+.03*r.z:.14+.16*r.z;vec3 c=vec3(cos(a)*cos(b),cos(a)*sin(b),sin(a));float d=acos(clamp(dot(e0,c),-1.,1.));if(d>R*2.6)continue;float q=exp(-d*d/(R*R));
     e=turn_(e,c,-s*q*(hu?6.5:3.1)*(1.-.35*d/R));vec3 x=normalize(cross(c,vec3(0,0,1))),y=cross(c,x);float th=(atan(dot(e0,y),dot(e0,x))+r.w*6.28)*s,sp=.5+.5*cos(th*(hu?2.:1.)+(hu?7.:3.4)*log(d/R+.09)),g=.5+.5*cos(th-1.2-2.*d/R);
     if(hu){w=max(w,q);arm=max(arm,q*(.35+.75*sp)*1.4);eye=min(eye,smoothstep(.05,.12,d/R));}else arm=max(arm,q*pow(sp,3.)*(.35+.65*g)*smoothstep(.02,.3,d/R)*.62);}
@@ -21,7 +21,7 @@ void main(){vec2 u=gl_FragCoord.xy/vec2(4096,2048);float lo=(u.x-.5)*6.28318,la=
   float n=f3(vec3(e.xy*3.3,e.z*6.8)+Y*.2,8),m=f3(vec3(e.xy*17.,e.z*23.)+4.+Y*.1,7),k=(n-.5)*3.1+(m-.5)*1.3+c+arm-.02;
   float th=smoothstep(.46,.78,f3(vec3(e.xy*7.,e.z*19.)+31.,7))*.42*smoothstep(-.35,.1,c+(n-.5));                 // thin high ice, drawn out by the wind
   o=vec4(max(smoothstep(.04,1.15,k)*eye,th*(1.-w)),exp(-sq((D-3.-5.*sn)/13.)),0,1);}`); U.$yr = year; to(WF); g.disable(2929); quad(pX); mips(U.$wx_); };
-export const lights = () => { const A = wave(open('lights'), 2160, 1080, 5, 3.2, 1), a = new Uint8Array(2160 * 1080 * 4); A.forEach((v, i) => { a[i * 4] = cl(v / 15) * 255; a[i * 4 + 3] = 255; }); U.$nl = tex(2160, 1080, 32856, 0, 8); g.texSubImage2D(3553, 0, 0, 0, 2160, 1080, 6408, 5121, a); g.generateMipmap(3553); g.texParameteri(3553, 10243, 33071); };
+export const lights = () => { const A = wave(open('lights'), 2160, 1080, 5, 3.2, 1), a = Uint8Array.from(A, (v) => cl(v / 15) * 255); U.$nl = tex(2160, 1080, 33321, 0, 8); g.texSubImage2D(3553, 0, 0, 0, 2160, 1080, 6403, 5121, a); g.generateMipmap(3553); g.texParameteri(3553, 10243, 33071); };
 // the directions east, up and south at a place of the map, in the Earth's own axes (x through Greenwich on the line, z the north pole)
 export const ecef = (la, lo) => { la *= PI / 180; lo *= PI / 180; return [cos(la) * cos(lo), cos(la) * sin(lo), sin(la)]; };
 export const basis = (x, z) => { const u = ecef(...ll(x, z)), a = ecef(...ll(x + 900, z)), e = nrm(a.map((v, i) => v - u[i])), k = dot(e, u), E = nrm(e.map((v, i) => v - u[i] * k)); return [E, u, cross(E, u)]; };

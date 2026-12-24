@@ -64,10 +64,11 @@ export const grass = (seed, n, H, spread, w = .006) => {
 export const flower = (seed, k, H, S, mat) => { const M = mesh(), r = rng(seed); while (k--) card(M, [(r() - .5) * .3, H * (.7 + .5 * r()), (r() - .5) * .3], nrm([r() - .5, .3, r() - .5]), nrm([r() - .5, 0, r() - .5]), S, mat, .05, r(), r()); M.h = H; return M; };
 // to the graphics card: 13 numbers a vertex, 8 an instance (place, size | turn, shade, fade, kind)
 export const upload = (M) => {
-  const a = g.createVertexArray(); g.bindVertexArray(a);
-  g.bindBuffer(34962, g.createBuffer()); g.bufferData(34962, new Float32Array(M.v), 35044); let o = 0; [3, 4, 2, 4].map((n, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, n, 5126, false, 52, o); o += n * 4; });
-  g.bindBuffer(34963, g.createBuffer()); g.bufferData(34963, new Uint32Array(M.i), 35044);
-  const b = g.createBuffer(); g.bindBuffer(34962, b); [4, 5].map((i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, 5126, false, 32, (i - 4) * 16); g.vertexAttribDivisor(i, 1); });
-  return { a, b, n: M.i.length, h: M.h, r: M.r, L: new Float32Array(48e3), k: 0 };
+  const a = g.createVertexArray(), B = [0, 1, 2].map(() => g.createBuffer()), b = B[2]; g.bindVertexArray(a);
+  g.bindBuffer(34962, B[0]); g.bufferData(34962, new Float32Array(M.v), 35044); let o = 0; [3, 4, 2, 4].map((n, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, n, 5126, false, 52, o); o += n * 4; });
+  g.bindBuffer(34963, B[1]); g.bufferData(34963, new Uint32Array(M.i), 35044); g.bindBuffer(34962, b); [4, 5].map((i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, 5126, false, 32, (i - 4) * 16); g.vertexAttribDivisor(i, 1); });
+  return { a, b, B, n: M.i.length, h: M.h, r: M.r, L: [], k: 0 };
 };
+// a place for one more in the list of those that are drawn, which grows as it is needed; and what is no longer drawn is given back
+export const more = (m) => { const o = m.k++ * 8; if (o >= m.L.length) { const q = new Float32Array(o * 2 || 512); q.set(m.L); m.L = q; } return o; }, drop = (m) => { m.B.map((b) => g.deleteBuffer(b)); g.deleteVertexArray(m.a); };
 export const draw = (m, data, k) => { if (!k) return; g.bindVertexArray(m.a); if (data) g.bindBuffer(34962, m.b), g.bufferData(34962, data, 35048, 0, k * 8); g.drawElementsInstanced(4, m.n, 5125, 0, k); };

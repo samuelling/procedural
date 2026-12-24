@@ -61,7 +61,7 @@ export const wave = (bit, w, h, lv, q, g, A, far) => {
   const wr = !!A, W = [], H = []; A ||= new Float32Array(w * h); const Q = new Int32Array(w * h); let a = w, b = h; for (let l = 0; l < lv; l++) { W[l] = a; H[l] = b; if (wr) level(A, w, a, b, 0); a = a + 1 >> 1; b = b + 1 >> 1; }
   base(bit, A, w, a, b, q * g ** lv * .5, wr); bands.P = 0;
   for (let l = lv; l--;) { bands(bit, Q, A, w, W[l], H[l], l, q * g ** l, wr, far); const lw = W[l] + 1 >> 1, lh = H[l] + 1 >> 1; bands.P = { Q, S: w, x: 0, y: 0, o: [lw, lh * w, lh * w + lw] }; }
-  for (let l = lv; l--;) level(A, w, W[l], H[l], 1); wave.Q = Q; return A;
+  bands.P = 0; for (let l = lv; l--;) level(A, w, W[l], H[l], 1); return A;
 };
 // finer levels over a window of what is already known: C (cw to a row) is the coarse picture, x0, y0, w, h the window in its cells
 export const finer = (bit, C, cw, x0, y0, w, h, lv, q, g, D, veil) => {     // veil(A, w, h): which cells of the coarser picture need no finer detail

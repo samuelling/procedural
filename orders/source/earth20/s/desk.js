@@ -1,8 +1,8 @@
 // The hands beside the picture: a few workers that unpack what is asked of them, each having learnt first what such maps look like.
-import { unpacker } from './unpack.js'; import { WASM } from './wasm64.js'; import { need, has } from './store.js';
-const wasm = Uint8Array.from(atob(WASM), (c) => c.charCodeAt(0)), url = URL.createObjectURL(new Blob([`(${unpacker})()`], { type: 'text/javascript' })), many = Math.min(3, Math.max(1, (navigator.hardwareConcurrency || 4) >> 1)), hands = []; let id = 0; const wait = new Map();
+import { unpacker } from './unpack.js'; import { WASM } from './wasm64.js'; import { need, has } from './store.js'; import { lite } from './gl.js';
+const wasm = Uint8Array.from(atob(WASM), (c) => c.charCodeAt(0)), url = URL.createObjectURL(new Blob([`(${unpacker})()`], { type: 'text/javascript' })), many = lite ? 1 : Math.min(3, Math.max(1, (navigator.hardwareConcurrency || 4) >> 1)), hands = []; let id = 0; const wait = new Map();
 export const took = {};
-for (let i = 0; i < many; i++) { const w = new Worker(url); w.n = 0; w.onmessage = ({ data: d }) => { w.n--; const f = wait.get(d.id); wait.delete(d.id); if (d.fail) console.error('unpacking', d.fail); if (f) d.fail ? f[2](d.fail) : f[0](d); }; w.onerror = (e) => { console.error('unpacking', e.message); for (const [k, f] of wait) if (f[1] === w) wait.delete(k), f[2](e); w.n = 0; }; w.postMessage({ wasm }); hands.push(w); }
+for (let i = 0; i < many; i++) { const w = new Worker(url); w.n = 0; w.onmessage = ({ data: d }) => { w.n--; const f = wait.get(d.id); wait.delete(d.id); if (d.fail) console.error('unpacking', d.fail); if (f) d.fail ? f[2](d.fail) : f[0](d); }; w.onerror = (e) => { console.error('unpacking', e.message); for (const [k, f] of wait) if (f[1] === w) wait.delete(k), f[2](e); w.n = 0; }; w.postMessage({ wasm, lite }); hands.push(w); }
 const send = (w, d) => new Promise((ok, no) => { d.id = ++id; w.n++; wait.set(d.id, [ok, w, no]); w.postMessage(d); });
 // every hand learns before its first piece of a kind
 const learnt = new Map(), LESSON = { place: ['p_yosemite', { job: 'learn', c: 8 }] };

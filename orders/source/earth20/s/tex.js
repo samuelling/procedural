@@ -1,6 +1,6 @@
 // Pictures nobody stored: leaves, sprays, fronds and forest floor, drawn once by the graphics card when the page opens.
-import { g, G, U, prog, tex, fbo, to, quad, mips } from './gl.js';
-export const LS = 512, GS = 1024;
+import { g, G, U, phone, prog, tex, fbo, to, quad, mips } from './gl.js';
+export const LS = 512 >> phone, GS = [1024, 640, 320][phone];
 export { CARDS } from './kinds.js'; import { CARDS, GROUNDS } from './kinds.js';
 const F = G`
 uniform vec4 $q[4];layout(location=0)out vec4 a;layout(location=1)out vec4 b;
@@ -15,7 +15,7 @@ void lf(vec2 e,float an,float l,float h){                         // one leaf, f
   n=normalize(vec3(rt(vec2(K==1.?v:sign(v)*(.25+.25*abs(v))+(k-.5)*.6,(fract(k*7.)-.5)*.6),an),1));
 }
 void main(){
-  vec4 A=$q[0],B=$q[1];vec2 p=gl_FragCoord.xy/512.-vec2(.5,0);p.x*=$q[2].w;vec3 br=vec3(.10,.07,.045);
+  vec4 A=$q[0],B=$q[1];vec2 p=gl_FragCoord.xy/${LS}.-vec2(.5,0);p.x*=$q[2].w;vec3 br=vec3(.10,.07,.045);
   if($q[3].w<2.&&A.x>1.){p.x+=.035*sin(p.y*3.);float w=mix(.0075,.003,p.y);if(abs(p.x)<w&&p.y<.95){al=1.;z=.4;c=$q[3].w==1.&&B.x<20.?$q[3].xyz*.8:br;n.x=p.x/w;}}
   bool K=$q[3].w==2.;for(float i=0.;i<A.x;i++)for(float s=-1.;s<2.;s+=2.){
     float r=h1(i*2.+s),f=(i+(s>0.?.5:0.))/A.x,L=A.z*(1.-A.w*f)*smoothstep(-.25,.2,f)*(.8+.35*r),an=K?i*.698:(A.y+(r-.5)*.3)*s;
@@ -42,7 +42,7 @@ uniform vec4 $q[4];layout(location=0)out vec4 a;layout(location=1)out vec4 b;
 vec4 hh(ivec2 c,int n,int s){return rnd((c+n)%n*ivec2(3,5)+s*37);}
 float tf(vec2 p,int n){float s=0.,m=.5;for(int i=0;i<6;i++){vec2 q=p*float(n),g=floor(q),f=q-g;f=f*f*(3.-2.*f);ivec2 k=ivec2(g);s+=m*mix(mix(hh(k,n,9).x,hh(k+ivec2(1,0),n,9).x,f.x),mix(hh(k+ivec2(0,1),n,9).x,hh(k+1,n,9).x,f.x),f.y);n*=2;m*=.5;}return s;}
 void main(){
-  vec2 p=gl_FragCoord.xy/1024.;float K=$q[0].x,f=tf(p,6),f2=tf(p,24),h=f*.4;vec3 c=mix(vec3(.03,.02,.012),vec3(.075,.05,.03),f2);
+  vec2 p=gl_FragCoord.xy/${GS}.;float K=$q[0].x,f=tf(p,6),f2=tf(p,24),h=f*.4;vec3 c=mix(vec3(.03,.02,.012),vec3(.075,.05,.03),f2);
   for(int s=0;s<4;s++){
     int n=int($q[0].y+$q[0].z*float(s));vec2 q=p*float(n);ivec2 i=ivec2(q);
     for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){
@@ -59,11 +59,11 @@ void main(){
       else{u=d.y/1.3+.5;if(u<0.||u>1.||abs(d.x)>.2*(1.-u))continue;e=.3+.15*float(s)+.3*u;k=mix(vec3(.045,.085,.02),vec3(.12,.19,.045),r.w)*(.45+.8*u);}
       if(e>h)h=e,c=k;
     }}
-  a=vec4(sqrt(c),h);b=vec4(normalize(vec3(-vec2(dFdx(h),dFdy(h))*1024.*$q[0].w,1))*.5+.5,clamp(.45+h,0.,1.));
+  a=vec4(sqrt(c),h);b=vec4(normalize(vec3(-vec2(dFdx(h),dFdy(h))*${GS}.*$q[0].w,1))*.5+.5,clamp(.45+h,0.,1.));
 }`;
 const P2 = prog(0, F2);
 export const bakeGround = () => {
-  U.$ga = tex(GS, GS, 32856, GROUNDS.length, 11); U.$gn = tex(GS, GS, 32856, GROUNDS.length, 11);
+  U.$ga = tex(GS, GS, 32856, GROUNDS.length, 1 + Math.log2(GS) | 0); U.$gn = tex(GS, GS, 32856, GROUNDS.length, 1 + Math.log2(GS) | 0);
   GROUNDS.map((q, i) => { U.$q = [i, ...q, ...Array(12).fill(0)]; to(fbo([U.$ga, U.$gn], 0, i)); quad(P2); });
   mips(U.$ga); mips(U.$gn);
 };

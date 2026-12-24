@@ -59,7 +59,7 @@ galaxies but the nearest nine, everything smaller than a hand, the wormhole.
 
 # The measured data in the 20 MB rung (the Earth, house by house)
 
-`20mb/world.bin` (19,997,122 bytes) holds the program and all data. The scripts that fetch and pack them are in `source/earth20/`
+`20mb/world.bin` (19,997,422 bytes) holds the program and all data. The scripts that fetch and pack them are in `source/earth20/`
 (`e/` for the whole Earth, `pl/` for the places). Errors are root mean square.
 
 - **Houses, streets, paths, railways, bridges, waters and names** in the 134 places: **(c) OpenStreetMap contributors, Overture Maps

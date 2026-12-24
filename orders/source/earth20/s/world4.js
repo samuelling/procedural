@@ -1,7 +1,7 @@
 // Plants, stones and logs of the place you are in: its kinds are made when you arrive, each bark and autumn colour from a table; near as meshes, far as turned
 // pictures of themselves kept on the graphics card tile by tile, so a forest a mile deep costs the script nothing.
-import { cv, g, G, U, prog, use, tex, fbo, to, mips } from './gl.js'; import { hash, floor, ceil, min, max, sin, cos, sqrt, PI, cl, smooth, mix, hypot, mul, abs } from './math.js';
-import { upload, draw } from './plant.js'; import { BARK, FALL } from './kinds.js';
+import { cv, g, G, U, phone, prog, use, tex, fbo, to, mips } from './gl.js'; import { LS } from './tex.js'; import { hash, floor, ceil, min, max, sin, cos, sqrt, PI, cl, smooth, mix, hypot, mul, abs } from './math.js';
+import { upload, draw, more } from './plant.js'; import { BARK, FALL } from './kinds.js';
 export const TINT = G`
 uniform vec4 $sea,$au[${FALL.length / 4}];                        // autumn, leaves still up, spring, snow | a card's autumn colours, and whether it drops its leaves (1) or only browns (.5)
 bool sheds(int m){return $au[m*2].w>.7;}
@@ -24,7 +24,7 @@ void main(){
   p.xz+=b;p.y-=dot(b,b)*.5/max(p.y,.3);if(n.w>=0.)p+=vec3(sin($T.x*7.+w.z*70.),cos($T.x*6.+w.z*90.),0)*.012*f*u.y;
   vP=p+q.xyz-$cam;vU=u;vM=vec4(n.w,w.w,e.yz);vA=w.x;gl_Position=$vp*vec4(vP,1);
 }`;
-export const LOD_ = G`float lod(vec2 u){return clamp(log2(length(dFdx(u)+dFdy(u))*512.)*.45,0.,1.);}`;
+export const LOD_ = G`float lod(vec2 u){return clamp(log2(length(dFdx(u)+dFdy(u))*${LS}.)*.45,0.,1.);}`;
 export const PF = (B) => LOD_ + TINT + G`
 ${B ? G`in vec3 vC;` : ''}in vec3 vP,vN,vO;in vec2 vU;flat in vec4 vM;in float vA;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;
 uniform sampler2DArray $la,$ln;uniform vec4 $bk[${BARK.length / 4}];
@@ -65,7 +65,7 @@ void main(){
 const pP = prog(PV, PF());
 const pS = prog(PV, LOD_ + TINT + G`in vec3 vP;in vec2 vU;flat in vec4 vM;uniform sampler2DArray $la;void main(){if(vM.x>=0.&&texture($la,vec3(vU,vM.x)).a*1.15<mix(.5,rnd(ivec2(gl_FragCoord.xy)).y,lod(vU)))discard;}`);
 // ---- the far trees: each kind seen from eight sides and two heights, kept as a sheet of small pictures
-const AZ = 8, EL = 2, TW = 128, TH = 256;
+const AZ = 8, EL = 2, TW = [128, 96, 64][phone], TH = TW * 2;
 const IV = INS + G`uniform vec3 $dir;uniform vec4 $ik[24];uniform vec3 $fr;out vec3 vP;out vec2 vU;flat out vec4 vM,vI;       // $fr: from where, over how much, to where the pictures stand in for trees
 void main(){
   vec3 w=q.xyz-$cam;float far=length(w.xz),fa=clamp((sqrt(far*far+w.y*w.y*.5)-$fr.x)/$fr.y,0.,1.)*clamp(($fr.z-far)/80.,0.,1.);if(fa<=0.){gl_Position=vec4(2,2,2,1);return;}
@@ -90,7 +90,7 @@ const pI = prog(IV, IF), pIS = prog(IV, ITEX + G`uniform vec4 $sea;void main(){i
 const pB = prog(PV, PF().slice(0, -1) + G`o0.a=1.;o1.a=tr>0.?1.:0.;}`);
 let fB, bq = []; export const kinds = [];
 export const bake = (go, all) => {                                // take the pictures again when the leaves turn: one kind to a frame, or all at once
-  const K = kinds.filter((k) => k.tree), n = 4, t = (f, m) => tex(AZ * TW * 4, n * EL * TH, f, 0, m, 1); if (!fB) U.$nk = n, U.$ik = new Float32Array(96), fB = fbo([U.$ia = t(32856, 6), U.$in = t(32856, 6)], t(33190, 1)); if (go) bq = K.map(({ m: [m] }, i) => (U.$ik.set([max(m.r * 1.1, m.h * .262), m.h, m.r], i * 4), i)); if (!bq.length) return;
+  const K = kinds.filter((k) => k.tree), n = 4, t = (f, m) => tex(AZ * TW * 4, n * EL * TH, f, 0, m, 1); if (!fB) U.$nk = n, U.$ik = new Float32Array(96), fB = fbo([U.$ia = t(32856, 6), U.$in = t(32856, 6)], t(33189, 1)); if (go) bq = K.map(({ m: [m] }, i) => (U.$ik.set([max(m.r * 1.1, m.h * .262), m.h, m.r], i * 4), i)); if (!bq.length) return;
   to(fB); g.enable(2929); g.disable(2884); const keep = { ...U }, o = [0, 0, 0, 0]; Object.assign(U, { $cam: [0, 0, 0], $wind: o, $T: o, $sea: [...U.$sea.slice(0, 3), 0] });
   do { const i = bq.pop(), k = K[i], [q, h] = U.$ik.slice(i * 4); g.enable(3089); g.scissor(i % 4 * AZ * TW, (i >> 2) * EL * TH, AZ * TW, EL * TH); g.clearColor(.24, .3, .16, 0); g.clear(16640); g.clearColor(0, 0, 0, 0); g.disable(3089); for (let a = 0; a < AZ; a++) for (let l = 0; l < EL; l++) {
     const A = a / AZ * 2 * PI, E = l * .9, D = [-sin(A) * cos(E), -sin(E), -cos(A) * cos(E)], r = [cos(A), 0, -sin(A)], u = [-sin(A) * sin(E), cos(E), -cos(A) * sin(E)], f = -h / 2, z = 1 / (h + q * 2);
@@ -114,7 +114,7 @@ export const gather = (C, dir, quality = 1) => {
       for (let a = 0; a < q.length; a += 7) {
         const kd = kinds[q[a]], x = q[a + 1], y = q[a + 2], z = q[a + 3], d = hypot(x - C[0], z - C[2]), dy = y - C[1]; if (d > R) continue;
         const D = sqrt(d * d + dy * dy * .5); let s = q[a + 4];
-        const put = (m, f) => { if (m.k >= 6e3) return; const B = m.L, o = m.k++ * 8; B[o] = x; B[o + 1] = y; B[o + 2] = z; B[o + 3] = s; B[o + 4] = q[a + 5]; B[o + 5] = q[a + 6]; B[o + 6] = f; B[o + 7] = kd.row; };
+        const put = (m, f) => { if (m.k >= 6e3) return; const o = more(m), B = m.L; B[o] = x; B[o + 1] = y; B[o + 2] = z; B[o + 3] = s; B[o + 4] = q[a + 5]; B[o + 5] = q[a + 6]; B[o + 6] = f; B[o + 7] = kd.row; };
         if (kd.tree) {
           if (d < 9) near.push([x, z, kd.rad * s]);
           const f1 = cl((D - a1) / 6), f2 = cl((D - a2) / 12); if (f1 < 1) put(kd.m[0], f1 ? -f1 : 1); if (f1 > 0 && f2 < 1) put(kd.m[1], f1 < 1 ? f1 : f2 ? -f2 : 1);

@@ -1,13 +1,17 @@
 # packs places. python3 pack_pl.py [names] ; writes ../data/pl/<name>.bin
 import sys, json, pickle, os, time, math; sys.path[:0] = ['/home/claude/w20/e', '/home/claude/w20/pl']; from pk import *; from common import PL, N, LV; import cv2; from scipy import ndimage as nd
 M = 256; SCR = np.zeros(90_000_000, 'u1'); OUT = '/home/claude/w20/data/pl/'; os.makedirs(OUT, exist_ok=True)
-QG, QM = 1.8, .3; STEP = {8: 16, 12: 20, 20: 28, 24: 31, 48: 47}        # the same numbers stand in s/unpack.js
+QG, QM = 1.6, .3; OWN = {'nordwand': 4.5}; STEP = {8: 16, 12: 20, 20: 28, 24: 31, 48: 47}        # the same numbers stand in s/unpack.js
 def un(a, b, v): return C.un(int(a), int(b), int(v))
 def sn(a, b, v): return C.sn(int(a), int(b), int(v))
 def word(f, s):
     for c in s.encode('utf8'): C.ch(f, c)
     C.ch(f, 0)
 def nest(A, qs, qg, mask, nl=5): A = np.ascontiguousarray(A).astype('f4').copy(); C.nest(ptr(A), A.shape[1], A.shape[0], nl, f(qs), f(qg), f(mask), f(.7), ptr(SCR)); return A
+def agree(H):                # the middle of every wider square is made of the finer one's own broad shape, so that nothing between the two is lost
+    m = N // 4; H = np.ascontiguousarray(H).astype('f4').copy()
+    for k in range(LV - 1): O = H[k].copy(); L, a, b, c = (np.empty((N // 2, N // 2), 'f4') for _ in range(4)); C.split(ptr(O), ctypes.c_long(N), ctypes.c_long(N), 0, ptr(L), ptr(a), ptr(b), ptr(c)); H[k + 1][m:3 * m, m:3 * m] = L
+    return H
 def kinds(A, nb, tag):          # nested pictures of kinds, the coarsest first
     n = A.shape[1]; A = np.ascontiguousarray(A).astype('u1').copy()
     for k in range(len(A) - 1, -1, -1): a = A[k]; c = A[k + 1] if k + 1 < len(A) else None; C.kinds(ptr(a), n, n, ptr(c), n, n, n // 4, n // 4, nb, tag)
@@ -103,7 +107,7 @@ class Pk:
         if s.p.grp == 'c':                     # among houses the survey's ground is bumpy where they were taken away: smoothed, but not its cliffs
             for k, q in enumerate((2.0, 1.3, .8)):
                 S = cv2.GaussianBlur(H[k], (0, 0), q, borderType=cv2.BORDER_REPLICATE); g = np.hypot(*np.gradient(S)) / (s.p.c * 2 ** k); a = np.clip((.30 - g) / .15, 0, 1); a = cv2.GaussianBlur(a.astype('f4'), (0, 0), 1.5); H[k] = H[k] + (S - H[k]) * a
-        B = nest(H, STEP[int(s.p.c)], QG, QM); return B
+        B = nest(agree(H), OWN.get(s.p.k) or STEP[int(s.p.c)], QG, QM); return B
     def rest(s):
         r, p = s.r, s.p; C.calm(); un(1, 0, r['sea']); W0 = r['w'] > .5
         for k in range(LV): L, n = nd.label(W0[k]); W0[k] &= np.bincount(L.ravel(), minlength=n + 1)[L] >= (8 if k == 0 else 12)

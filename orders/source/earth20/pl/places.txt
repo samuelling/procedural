@@ -1,5 +1,6 @@
 # key | name | group | standing lat lon | looking at lat lon | metres over the ground | hour | year (0 = 1 Jan) | view width | cell | line
-tunnel|Yosemite from Tunnel View|w|37.7157 -119.6770|37.7310 -119.6050|1|17|.4|60|8|El Capitan, Bridalveil Fall and Half Dome
+nordwand|The Eiger|w|46.59594 7.97031|46.5776 8.0053|0|17|.53|50|8|1,800 m of north face, seen from the woods
+tunnel|Yosemite from Tunnel View|w|37.7157 -119.6770|37.7310 -119.6050|1|17|.44|60|8|El Capitan, Bridalveil Fall and Half Dome
 smoky|The Great Smoky Mountains|w|35.6361 -83.4900|35.6530 -83.4370|0|9|.44|60|8|Cove hardwoods and hemlock under Mount Le Conte, Tennessee
 redwood|Coast redwoods|w|41.3625 -124.0230|41.3700 -124.0150|0|10|.5|60|8|The tallest trees there are, fed by summer fog
 sequoia|Giant sequoias|w|36.5647 -118.7517|36.5680 -118.7480|0|10|.5|60|8|The heaviest living things on Earth, Sierra Nevada
@@ -21,7 +22,7 @@ rainier|Mount Rainier|m|46.7690 -121.7290|46.8523 -121.7603|0|8|.6|50|8|From Ref
 denali|Denali|m|63.4720 -150.8740|63.0692 -151.0070|0|20|.62|40|24|From Wonder Lake, Alaska
 craterlake|Crater Lake|m|42.9102 -122.1440|42.9386 -122.1466|0|16|.52|62|8|The deepest lake in the United States, in a volcano that fell in, Oregon
 lauterbrunnen|Lauterbrunnen|m|46.5985 7.9080|46.5750 7.9090|0|10|.45|62|8|Waterfalls over both walls of a valley cut by ice, Switzerland
-eiger|The Eiger|m|46.6260 8.0340|46.5776 8.0054|25|17|.5|50|8|From Grindelwald: 1,800 m of north face
+eiger|The Eiger from Grindelwald|m|46.6260 8.0340|46.5776 8.0054|25|17|.5|50|8|The mountain over its village
 matterhorn|The Matterhorn|m|45.9806 7.7605|45.9764 7.6586|0|8|.6|44|8|From the Riffelsee
 aletsch|The Aletsch glacier|m|46.4265 8.0935|46.5000 8.0400|0|10|.6|62|12|Twenty kilometres of ice, from the Eggishorn
 oeschinen|Oeschinensee|m|46.5000 7.7215|46.4880 7.7500|0|10|.5|64|8|A lake dammed by a landslide, Bernese Oberland

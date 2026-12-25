@@ -134,7 +134,7 @@ export const unpacker = () => {
   const STEP = { 8: 16, 12: 20, 20: 28, 24: 31, 48: 47 };
   const place = (b, c, first, d = {}) => {
     const n1 = b[0] | b[1] << 8 | b[2] << 16, [pI, pH] = put(b), pW = pH + nn * LV * 4, pK = pW + nn * LV, pT = pK + kk * LV, pU = pT + kk * LV * 4, pS = pU + kk * LV * 4; room(pS - H0 + 26e6);
-    first ? X.fresh() : X.back(2); X.rd(pI + 3); X.nest(pH, N, LV, 5, STEP[c], 1.8, .3, .7, pS); if (first) X.keep(2);
+    first ? X.fresh() : X.back(2); X.rd(pI + 3); X.nest(pH, N, LV, 5, d.st || STEP[c], 1.6, .3, .7, pS); if (first) X.keep(2);
     first ? X.fresh() : X.back(3); X.rd(pI + 3 + n1); X.calm(); const sea = X.un(1, 0, 0); kinds(pW, N, LV, 1, 1); const KD = []; for (let k = 0; k < LV; k++) for (let n = pools(B8(pW + k * nn, nn), () => {}); n--;) { const t = X.un(12, k, 0); KD.push([t, t ? 0 : X.sn(13, k, 0)]); } kinds(pK, K, LV, 4, 2); X.nest(pT, K, LV, 4, .25, 1, 0, .7, pS); X.nest(pU, K, LV, 4, 6, 1, 0, .7, pS);
     const lines = [], q = c / 8 * 4; for (let n = X.un(2, 0, 0); n--;) { const k = X.un(3, 0, 0), name = word(1), m = X.un(4, k, 0); let x = X.sn(5, 0, 0), z = X.sn(5, 1, 0), h = X.sn(6, 0, 0), w = X.un(7, k, 0), dx = 0, dz = 0; const P = [[x * q, z * q, h / 2, w]]; for (let i = 1; i < m; i++) { dx = X.sn(8, min(15, abs(dx)) * 4 + (dx > 0) * 2, 0); dz = X.sn(9, min(15, abs(dz)) * 4 + (dz > 0) * 2 + 64, 0); x += dx; z += dz; h -= X.un(10, k * 8 + min(7, floor((abs(dx) + abs(dz)) / 8)), 0); w += X.sn(11, k, 0); P.push([x * q, z * q, h / 2, w]); } lines.push({ k, name, P }); }
     const more = lists(c, d.S, d.lo > 129.5 && d.la > 30 && d.la < 46); if (first) X.keep(3); if (first === 2) return null;

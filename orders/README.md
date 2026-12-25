@@ -13,7 +13,7 @@ or sound files: everything seen and heard is made on arrival.
 | [`20kb/`](20kb/) | 20,000 bytes | A wood to walk in: grown trees, grass, a stream, animals, hours, seasons, weather, sound |
 | [`200kb/`](200kb/) | 200,000 bytes | Yosemite Valley from measured heights (every 4 m) and real trees, its falls, animals, stars and ice ages |
 | [`2mb/`](2mb/) | 2,000,000 bytes | The Earth from its measured maps, walked, flown over or zoomed through, from quarks to the cosmic web |
-| [`20mb/`](20mb/) | 20,000,000 bytes | The same Earth, measured far more finely: all land every 1.85 km, and 134 places far more finely, the best of them every 8 m, with their own woods, rivers and streets and 631,000 real houses |
+| [`20mb/`](20mb/) | 20,000,000 bytes | The same Earth, measured far more finely: all land every 1.85 km, and 135 places far more finely, the best of them every 8 m, with their own woods, rivers and streets and 631,000 real houses |
 
 `index.html` reports the real byte count of every rung against its allowance, and where the bytes go.
 
@@ -54,9 +54,9 @@ the new ones do not: herds that breed, hunt and die by the year, fires, beaver p
   open comment; behind that stand the coded program (477 kB of script in 157 kB) and the maps, byte for byte. The page
   fetches itself, unpacks the program in a worker while it shows how far it is, and hands it the maps.
 
-- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,995,227 bytes): a list
-  of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (671 kB of script, deflated to
-  288 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
+- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,996,219 bytes): a list
+  of 1,209 pieces, then the pieces in the order in which they are wanted. The program comes first (677 kB of script, deflated to
+  290 kB), then the least that a start needs. The world opens when the first 2.1 MB are here; the rest comes in behind it,
   and whoever goes somewhere far away before it has arrived gets that place by itself, by asking for just those bytes. The
   maps are read by the coder that wrote them: one C source (`earth20/codec/codec.c`), compiled for the packing and to
   WebAssembly for the page, so that both come to the very same numbers.
@@ -131,26 +131,34 @@ a copy of the 2 MB Earth, and everything that Earth does, this one does too. Wha
 
 - **The whole Earth** (7.3 MB): land heights every 1.85 km and the sea floor every 7.4 km (twice as fine on the shelves), what covers the
   land every 1.85 km, in pieces that are unpacked as you come near.
-- **134 places** (11.8 MB), each four nested squares of 512 by 512 cells, the inner one 4 km wide with a height every 8 m, each next
-  one twice as wide and as coarse, as sight is spread over the brain. (79 places come from national surveys that fine; the rest are
+- **135 places** (11.7 MB), each four nested squares of 512 by 512 cells, the inner one 4 km wide with a height every 8 m, each next
+  one twice as wide and as coarse, as sight is spread over the brain. (80 places come from national surveys that fine; the rest are
   drawn from the worldwide map with a point every 30 m.) With them come the height and thickness of the
   woods, what else covers the ground, rivers and lakes in their real beds, streets, paths and railways, houses, names (`unpack.js`
   reads all of it in a worker and builds the houses' meshes).
 - **Houses** (4.4 MB, 7 bytes each): an outline, a height, a roof and, where the map has them, colours. Walls, windows, doors, porches,
   chimneys and shop fronts are made by rule after the manner of the country. The Eiffel Tower, eight bridges and the shells
   of Sydney's opera are built from a few dozen numbers.
-- **Where no map reaches** (`towns4.js`, `ways4.js`): 54,838 towns stand where they stand, as large as their people make them, on one grid
+- **Where no map reaches** (`towns4.js`, `ways4.js`): 66,846 towns stand where they stand, as large as their people make them, on one grid
   of streets that is bent until it winds, each with an outline of its own. Nineteen manners of building, one for every country and a
   few for a stretch of coast, say how high the houses are, how close, and what their walls and roofs are made of. In every cell of 2 km
   where there are fields a place is drawn where roads meet, and at most of them a hamlet; the fields follow the season. Beyond a kilometre and a half a row of five houses takes the place of the five, and trees behind it the place of theirs.
 - **The relief between the points** (`land4.js`) is invented as in the 2 MB rung, but how strongly ridges and ravines
   cut the land, in every third of a degree, was measured on 28,948 terrain tiles (`fine/fine.py`). The page carries the result as a map of
   its own (48 kB).
+- **The start** (`e/guide.py`, `main4.js`): the edge of the woods below the north face of the Eiger, on a July afternoon. Its measured squares lie
+  on the wall itself and are kept nearly exactly (`OWN` in `e/pack_pl.py`: 1.5 m of error where others have 3). In the first forty seconds the hour
+  runs from five to a quarter to seven, unless one does something else.
+- **Squares that agree** (`agree` in `e/pack_pl.py`): the middle of every wider square is now made of the finer one's own broad shape. Sampled apart, the two
+  had differed by some 8 m on steep walls, and nothing in the file could mend that. The room this saved went to the Eiger and to 12,000 more towns.
+- **Walls from afar** (`ground4.js`): beyond 400 m the ground is shaded straight from the measured squares, as fine as a pixel there can show. Steep rock gets beds that
+  end in ledges, blocks, and couloirs between ribs, at four sizes; granite hardly any. Snow lies on the ledges and in the hollows, longer on the side
+  that has the sun behind it, and buries the ledges where it is deep.
 - **Below the sea's level** (`still` in `land4.js`): land is sea only where a sea can reach it, spread cell by cell from the middle of each
   ocean. So Death Valley, the polders of Amsterdam and the Danakil are dry, with salt on the lowest ground, and the Caspian, the Dead Sea
   and a few others keep levels of their own.
 - **Water beside walls** (`unpack.js`): banks are raised a little over the lakes and rivers of the maps, but not where the ground lies more than 8 m
-  lower, for there the water ends at a brink. (Without that the rule had filled gorges beside the water in 106 of the 134 places.) Where a
+  lower, for there the water ends at a brink. (Without that the rule had filled gorges beside the water in 106 of the places.) Where a
   survey has rounded the cliff of a famous fall off into a ramp, the wall is set up again half way.
 - **The sea's level** can be turned (**Layers**): down to the ice age, up by all the ice there is, or away altogether.
 - `tools/bytes20.mjs` counts what the bytes say, and the same bytes again place by place.

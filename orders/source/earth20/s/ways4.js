@@ -8,8 +8,9 @@ float way(vec2 p,int s,out vec3 w){w=vec3(0);cap_=0.;vec2 q=p/$rb.zw+$rb.xy;for(
 vec3 slabs(vec2 p,float z,float fw){vec3 c=vec3(.265,.255,.24)*(.82+.36*vn(p*.8));if(fw<.25){vec2 q=p/vec2(.9,.6);q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q);c*=mix(1.,(.88+.24*rnd(ivec2(floor(q))).x)*(1.-.35*max(step(f.x,.03),step(f.y,.045))),smoothstep(.25,.06,fw));}return c;}
 // b: how built-up it is here (from a third on also paved), g: how green. Gives back how much light falls from the lamps
 float pave(inout vec3 c,inout vec3 n,inout float rock,vec2 p,float z,float fw,float b,float g){
-  vec3 w;float e=way(p,1,w),k=w.x,a=fw*.7+.03,dc=e+w.y,s=w.z,lamp=0.,tw=smoothstep(.10,.28,b),nz=vn(p*.21),on=0.;
-  float pv=smoothstep(.42,.95,b);if(pv>.01){c=mix(c,slabs(p,z,fw)*.92,pv*.9);n*=1.-pv*.8;rock*=1.-pv;}
+  vec3 w,w0;float e=way(p,1,w),e0=way(p,0,w0),pv=smoothstep(.42,.95,b);if(min(e,e0)>=7.&&pv<=.01)return 0.;      // (nearly everywhere)
+  float k=w.x,a=fw*.7+.03,dc=e+w.y,s=w.z,lamp=0.,tw=smoothstep(.10,.28,b),nz=vn(p*.21),on=0.;
+  if(pv>.01){c=mix(c,slabs(p,z,fw)*.92,pv*.9);n*=1.-pv*.8;rock*=1.-pv;}
   vec3 as=mix(vec3(.066,.065,.066),vec3(.105,.102,.10),nz)*(.84+.32*vn(p*6.3));if(fw<.04)as*=1.+smoothstep(.04,.008,fw)*(vn(p*75.)+.8*vn(p*210.)-.9);
   // the smaller ways: drives, paths, steps, tracks, rails
   if(e<7.){
@@ -19,7 +20,7 @@ float pave(inout vec3 c,inout vec3 n,inout float rock,vec2 p,float z,float fw,fl
     else if(k==11.){float r=smoothstep(a+.2,-.1,e),u=smoothstep(.42,.22,abs(abs(dc)-.78)+(vn(p*2.3)-.5)*.15);c=mix(c,mix(vec3(.30,.24,.16),vec3(.19,.145,.095),g)*(.75+.5*vn(p*3.7)),r*mix(.25,.95,u));on=r*.5;}
     else{float r=smoothstep(a+.2,-.3,e);vec3 q=vec3(.215,.195,.175)*(.7+.6*vn(p*7.))*(fw<.05?.7+.6*vn(p*31.):1.);if(fw<.5){q=mix(q,vec3(.21,.185,.155),step(fract(s/.6),.42)*step(abs(dc),1.28)*smoothstep(.3,.1,fw));q=mix(q,vec3(.40,.37,.35),smoothstep(.05+fw,.03,abs(abs(dc)-.7175)));}c=mix(c,q,r);on=r;}}
   // the streets: a carriageway, its lines, and in towns a pavement on either side
-  e=way(p,0,w);k=w.x;dc=e+w.y;s=w.z;if(e<7.){
+  e=e0;w=w0;k=w.x;dc=e+w.y;s=w.z;if(e<7.){
     float r=smoothstep(a,-a,e);vec3 q=as;if(k==12.)q*=vec3(1.35,1.05,.95);if(fw<.6){float l=0.,us=step($ub.x,.5);vec3 y=mix(vec3(.62),vec3(.62,.42,.07),us);float d=abs(dc);
       if(k<4.5&&w.y>2.9&&cap_<.5){float da=step(fract(s/(us>.5?12.:8.)),us>.5&&tw>.4?2.:.4);l=smoothstep(.09+fw,.05,us>.5&&tw>.4?abs(d-.13):d)*da;q=mix(q,y,l*.75*(.6+.4*vn(p*3.)));if(w.y>5.5)q=mix(q,vec3(.6),smoothstep(.08+fw,.05,abs(d-w.y*.5))*step(fract(s/12.),.3)*.7);if(k<2.5)q=mix(q,vec3(.6),smoothstep(.09+fw,.05,abs(e+.35))*.7);}
       if(k==14.)q=mix(q,vec3(.34,.33,.32),smoothstep(.06+fw,.03,abs(d-.72)));}

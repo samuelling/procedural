@@ -59,7 +59,7 @@ galaxies but the nearest nine, everything smaller than a hand, the wormhole.
 
 # The measured data in the 20 MB rung (the Earth, house by house)
 
-`20mb/world.bin` (19,997,032 bytes) holds the program and all data. The scripts that fetch and pack them are in `source/earth20/`
+`20mb/world.bin` (19,994,482 bytes) holds the program and all data. The scripts that fetch and pack them are in `source/earth20/`
 (`e/` for the whole Earth, `pl/` for the places). Errors are root mean square.
 
 - **Houses, streets, paths, railways, bridges, waters and names** in the 134 places: **(c) OpenStreetMap contributors, Overture Maps
@@ -78,7 +78,10 @@ galaxies but the nearest nine, everything smaller than a hand, the wormhole.
   the heights off by about 3 m in the innermost square and 8 m in the outermost.
   Changed by hand: summits that the radar had cut off were raised to the height the map gives them (round Fitz Roy, the
   Torres del Paine, South Georgia, Everest, K2 and Annapurna), and 14 sea stacks were put back that it had missed (the Twelve
-  Apostles, Moher, Bartolome), where the satellites' map of water shows land.
+  Apostles, Moher, Bartolome), where the satellites' map of water shows land. The rain ponds between the dunes of Lençóis Maranhenses, which
+  come and go, were filled in where the ground is hollow.
+- **How strongly ridges and ravines cut the land:** measured on 28,948 tiles of the same Mapterhorn map (relief between about 0.6 and 2 km).
+  One number for every third of a degree is kept (48 kB), not the tiles.
 - **Woods in the places:** Canopy Height Maps, version 2, by the World Resources Institute and Meta (Brandt et al. 2026,
   [arXiv:2603.06382](https://arxiv.org/abs/2603.06382)), CC BY 4.0: how much of the ground is under trees, and how tall they are. Which kinds
   they are is chosen by region and climate.
@@ -88,6 +91,7 @@ galaxies but the nearest nine, everything smaller than a hand, the wormhole.
 - **What covers the ground, every 1' (and about every 16 m in the places):** ESA WorldCover 2021 v200 (credit above), CC BY 4.0: shares of trees,
   fields, bare ground, shrubs, towns, ice, marsh and water.
 - **Towns:** GeoNames (geonames.org), CC BY 4.0: 54,838 towns in 238 lands, picked so that every stretch of land has its own.
+- **Levels of eleven waters below the sea** (the Caspian, the Dead Sea, Lake Tiberias, the Salton Sea, Assal, Enriquillo and others): published figures, rounded, set by hand.
 - Climate, city lights, the 97 great rivers, stars, the Moon and the planets: as in the 2 MB rung.
 
 From general knowledge, set by hand: the measures of the Eiffel Tower, of eight bridges and of Sydney's opera house (published ones,

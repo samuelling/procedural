@@ -54,9 +54,9 @@ the new ones do not: herds that breed, hunt and die by the year, fires, beaver p
   open comment; behind that stand the coded program (477 kB of script in 157 kB) and the maps, byte for byte. The page
   fetches itself, unpacks the program in a worker while it shows how far it is, and hands it the maps.
 
-- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,997,032 bytes): a list
-  of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (639 kB of script, deflated to
-  273 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
+- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,994,482 bytes): a list
+  of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (671 kB of script, deflated to
+  288 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
   and whoever goes somewhere far away before it has arrived gets that place by itself, by asking for just those bytes. The
   maps are read by the coder that wrote them: one C source (`earth20/codec/codec.c`), compiled for the packing and to
   WebAssembly for the page, so that both come to the very same numbers.
@@ -140,13 +140,23 @@ a copy of the 2 MB Earth, and everything that Earth does, this one does too. Wha
   chimneys and shop fronts are made by rule after the manner of the country. The Eiffel Tower, eight bridges and the shells
   of Sydney's opera are built from a few dozen numbers.
 - **Where no map reaches** (`towns4.js`, `ways4.js`): 54,838 towns stand where they stand, as large as their people make them, on one grid
-  of streets that is bent until it winds. Eleven manners of building say how high the houses are, how close, and what their walls and
-  roofs are made of. Beyond a kilometre and a half a row of five houses takes the place of the five, and trees behind it the place of theirs.
+  of streets that is bent until it winds, each with an outline of its own. Nineteen manners of building, one for every country and a
+  few for a stretch of coast, say how high the houses are, how close, and what their walls and roofs are made of. In every cell of 2 km
+  where there are fields a place is drawn where roads meet, and at most of them a hamlet; the fields follow the season. Beyond a kilometre and a half a row of five houses takes the place of the five, and trees behind it the place of theirs.
+- **The relief between the points** (`land4.js`) is invented as in the 2 MB rung, but how strongly ridges and ravines
+  cut the land, in every third of a degree, was measured on 28,948 terrain tiles (`fine/fine.py`). The page carries the result as a map of
+  its own (48 kB).
+- **Below the sea's level** (`still` in `land4.js`): land is sea only where a sea can reach it, spread cell by cell from the middle of each
+  ocean. So Death Valley, the polders of Amsterdam and the Danakil are dry, with salt on the lowest ground, and the Caspian, the Dead Sea
+  and a few others keep levels of their own.
 - **Water beside walls** (`unpack.js`): banks are raised a little over the lakes and rivers of the maps, but not where the ground lies more than 8 m
   lower, for there the water ends at a brink. (Without that the rule had filled gorges beside the water in 106 of the 134 places.) Where a
   survey has rounded the cliff of a famous fall off into a ramp, the wall is set up again half way.
 - **The sea's level** can be turned (**Layers**): down to the ice age, up by all the ice there is, or away altogether.
 - `tools/bytes20.mjs` counts what the bytes say, and the same bytes again place by place.
+- **Audits** (`source/earth20/audit/`): `draw.py` draws scenes at random, by kind (streets, coasts, rivers, mountains, deserts, sea floor,
+  night, other ages, other worlds). An inspector who had not seen the building walked, turned and flew in each, and reported what looked
+  wrong; what was then changed were the rules, never the single place. Two rounds, 37 and 47 scenes, and the worst of the first again.
 
 ## The page on the language
 

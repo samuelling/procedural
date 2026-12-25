@@ -16,9 +16,9 @@ void main(){
   vec2 u=gl_PointCoord-.5;float d=length(u),z=dot(vP,$F),a=smoothstep(.5,.1,d);if(z>texture($l,gl_FragCoord.xy*$px).a)discard;
   vec3 A=amb(vec3(0,1,0)),c=$uw.y>.5?A*a*dim($uw.x)*.55:vK==3.?vec3(.5,.9,.1)*.05*a*a*pow(max(0.,sin($T.x*1.3+vP.x*3.+vP.z*7.)),6.):$sc*shd(vP,0.)*hg2(dot(normalize(vP),$li))*a*.8*pow(max(0.,dot(normalize(vP),$li)),6.)*(1.-opn(vP))*3.;
   o=vec4(c*smoothstep(.4,1.6,z),0);
-}`), pR = prog(V(1), G`in vec3 vP;flat in float vK;in vec2 vD;out vec4 o;uniform sampler2D $l;uniform vec2 $px;uniform vec3 $F;uniform float $rb;
+}`), pR = prog(V(1), G`in vec3 vP;flat in float vK;in vec2 vD;out vec4 o;uniform sampler2D $l;uniform vec2 $px;uniform vec3 $F;uniform float $rnb;
 void main(){vec2 u=gl_PointCoord-.5;u.y=-u.y;float z=dot(vP,$F),L=length(vD);if(z>texture($l,gl_FragCoord.xy*$px).a)discard;
   float a=vK==1.?smoothstep(1.7,.3,abs(u.x*vD.y-u.y*vD.x)/L*(L+2.))*smoothstep(.5,.2,abs(dot(u,vD/L)))*min(1.,20./L)*.8:smoothstep(.5,.15,length(u))*.85;
-  o=vec4(vec3(.80,.86,.92)*$rb,1.)*a*smoothstep(.3,1.4,z)*smoothstep(12.,9.,length(vP));}`);
+  o=vec4(vec3(.80,.86,.92)*$rnb,1.)*a*smoothstep(.3,1.4,z)*smoothstep(12.,9.,length(vP));}`);
 export const motes = () => { g.enable(3042); g.blendFunc(1, 1); use(pM); g.drawArrays(0, 0, 4000); g.disable(3042); U.$l = T.t[4]; };
-export const falling = (b) => { U.$rb = b; U.$l = T.t[3]; g.enable(3042); g.blendFunc(1, 771); use(pR); g.drawArrays(0, 0, 14000); g.disable(3042); };
+export const falling = (b) => { U.$rnb = b; U.$l = T.t[3]; g.enable(3042); g.blendFunc(1, 771); use(pR); g.drawArrays(0, 0, 14000); g.disable(3042); };

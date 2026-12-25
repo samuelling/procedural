@@ -3,6 +3,7 @@ import fs from 'fs'; import zlib from 'zlib'; const prog = process.argv[2], out 
 if (prog) add('prog', /\.z$/.test(prog) ? fs.readFileSync(prog) : zlib.deflateRawSync(fs.readFileSync(prog), { level: 9, memLevel: 9 }));      // (.z: deflated already, by a slower and better hand)
 // the pieces of the 2 MB page that are kept as they are
 const D = fs.readFileSync('data/d2000.bin'), T = fs.readFileSync('../w/s/names4.js', 'utf8'), NAMES = T.match(/NAMES = "([^"]*)"/)[1].split(' '), OLD = JSON.parse(T.match(/SPOTS = (\[\[.*?\]\])/)[1]), K = ['height', ...Array.from({ length: 72 }, (_, i) => 't' + i), ...NAMES.slice(1), ...OLD.map((s) => 'p_' + s[0])], old = {}; { let o = K.length * 3; K.map((k, i) => { const n = D.readUIntLE(i * 3, 3); old[k] = D.subarray(o, o + n); o += n; }); }
+if (fs.existsSync('data/over')) for (const f of fs.readdirSync('data/over')) old[f.slice(0, -4)] = fs.readFileSync('data/over/' + f);      // (measured better since then)
 const E = fs.existsSync('data/earth') ? new Set(fs.readdirSync('data/earth').map((f) => f.slice(0, -4))) : new Set(), ea = (k) => E.has(k) && add(k, fs.readFileSync(`data/earth/${k}.bin`)), pl = (k) => fs.existsSync(`data/pl/${k}.bin`) && add('p_' + k, fs.readFileSync(`data/pl/${k}.bin`));
 for (const k of NAMES) if (!'height tree water built crop shrub bare snow wet cities'.split(' ').includes(k)) add(k, old[k]);
 pl('yosemite'); pl(start.k); for (const k of ['h', 'c', 'hm_p', 'hf_p', 'cm_p', 'cf_p']) ea(k); add('towns', fs.readFileSync('data/towns.bin')); const first = P.length;

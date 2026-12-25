@@ -12,7 +12,7 @@ void main(){vec2 p=(gl_FragCoord.xy-256.)*$cm.z+$cm.xy,L=dll(p),n=vec2(L.y*$cb.x
   // rolling ground, invented; on the icy worlds it cracks into ridges, on Venus it lies in slabs, on Mars and Titan the wind has combed it
   float A=$wd.y,rf=.45+1.1*vn(n/9000.+$ok[3]);for(int i=0;i<12;i++){float l=9000./exp2(float(i)),t=float(i)*2.4,c=cos(t),y=sin(t);if(l<lm)break;vec2 q=vec2(c*n.x-y*n.y,y*n.x+c*n.y)/l+$ok[i]*1.7;float v=vn(q)-.5;if(K>4.5&&K<5.5&&i<7)v=.30*exp(-abs(v)*26.)-.05+v*.25;h+=v*A*rf;A*=.49;}
   if(K>1.5&&K<2.5){vec2 w=mat2(.9,.43,-.43,.9)*n;w.x+=14.*vn(n/90.+$ok[7]);float d=smoothstep(.42,.72,vn(n/2600.+$ok[5]));if(lm<24.){float s=fract(w.x/130.+.6*vn(n/700.+$ok[6]));h+=d*9.*(s<.72?s/.72:(1.-s)/.28);}if(lm<1.2)h+=.10*d*abs(sin(w.x*2.1+3.*vn(n*.21)));}
-  if(K>.5&&K<1.5&&lm<2.){vec2 q=n/3.1+$ok[8],k=floor(q);float m=9.,m2=9.,id=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 r=rnd(ivec2(k)+ivec2(x,y));float d=length(k+vec2(x,y)+r.xy-q);if(d<m){m2=m;m=d;id=r.z;}else m2=min(m2,d);}h+=.30*id-.30*smoothstep(.09,.0,m2-m);}
+  if(K>.5&&K<1.5&&lm<2.){vec2 q=n/3.1+$ok[8],k=floor(q);float m=9.,m2=9.,id=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 r=rnd(ivec2(k)+ivec2(x,y));float d=length(k+vec2(x,y)+r.xy-q);if(d<m){m2=m;m=d;id=r.z;}else m2=min(m2,d);}h+=.30*id-.30*smoothstep(.09,.0,m2-m);al=.2+.6*fract(id*7.3);}
   // craters: bowls with raised rims, the small ones without number
   if($wd.z>0.)for(int i=0;i<15;i++){float l=52000./exp2(float(i));if(l<lm*2.5)break;vec2 q=n/l+$ok[i];ivec2 c=ivec2(floor(q));for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 r=rnd(c+ivec2(x,y)+i*13);if(r.w>$wd.z)continue;float a=r.w/$wd.z,s=.10+.30*r.z*r.z;vec2 d=q-(vec2(c+ivec2(x,y))+.5+(r.xy-.5)*.45);float e=length(d)/s;if(e<2.6){float D=min(.34*s*l,2600.)*(.25+.75*a*a),rm=D*.22;h+=e<1.?-D+(D+rm)*e*e*(e>.4?1.:.0+e*2.5):rm*exp(-(e-1.)*3.)*(1.-smoothstep(2.,2.6,e));al+=a>.86?.5*exp(-e*1.3):0.;}}}
   o=vec4(h,-1e4,0,1);o1=vec4(-200,0,clamp(al,0.,1.),0);}`;
@@ -23,10 +23,10 @@ void main(){vec3 p=vQ,N=normalize(vN);float z=length(vP),fw=z*$ps,K=$we.x;vec2 L
   if(K>3.5&&K<4.5){float s=fb(n/2600.+$og[3]);c=mix(c,vec3(.60,.20,.04),smoothstep(.55,.7,s));c=mix(c,vec3(.03,.025,.02),smoothstep(.30,.22,s));c=mix(c,vec3(.80,.80,.72),smoothstep(.62,.75,b2)*.7);}      // Io: sulphur, its frost, and lava
   if(K>4.5&&K<5.5){float v=abs(vn(n/900.+$og[4])-.5);c=mix(c,vec3(.40,.20,.11),smoothstep(.05,.0,v)*.6);}
   if(K>1.5&&K<2.5&&$wd.w>=0.)c=mix(c,vec3(.80,.80,.82),smoothstep(1.36,1.42,abs($an.x+L.x)+.05*(b1-.5)));                 // the caps of Mars
-  c=mix(c,c*.62,smoothstep(.45,.9,k)*.7);if(K>.5&&K<1.5)c*=.75+.5*vn(floor(n/3.1+$ok_)*7.7);
+  c=mix(c,c*.62,smoothstep(.45,.9,k)*.7);
   float s1=fw<.5?vn(p.xz*2.3):.5,s2=fw<.08?vn(p.xz*17.):.5,s3=fw<.02?vn(p.xz*71.):.5;c*=.70+.28*s1+.20*s2+.12*s3;
   if(fw<.12){float peb=smoothstep(.70,.86,vn(p.xz*6.1+3.)*.55+vn(p.xz*19.)*.45);N=bump(vP,N,(s2-.5)*.014+(s3-.5)*.004+(s1-.5)*.06+peb*.022*smoothstep(.12,.04,fw));c*=1.+.22*peb;}
-  o0=vec4(sqrt(c),0);o1=vec4(N*.5+.5,1);}`.replace('$ok_', '$og[5]');
+  o0=vec4(sqrt(c),0);o1=vec4(N*.5+.5,1);}`;
 let pr, pf; other.f = () => World.i < 0 ? null : [pr ||= prog(0, RAWB), pf ||= prog(GV, GFB)];
 const size_ = [1440, 1440, 360, 360]; let loaded = -9;
 // comes down on world i: the map is brought in, the anchor put down, the air made its own

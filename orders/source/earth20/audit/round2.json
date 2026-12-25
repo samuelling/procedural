@@ -1,0 +1,716 @@
+[
+{
+"kind": "village street",
+"what": "in Mirnaya, Russia (1,367 people)",
+"go": [
+"in Mirnaya, Russia (1,367 people)",
+50.75339,
+116.0517,
+2.54,
+-0.03,
+0,
+9.43,
+0.705,
+""
+]
+},
+{
+"kind": "town street, Latin America",
+"what": "in Herculândia, Brazil (9,125 people)",
+"go": [
+"in Herculândia, Brazil (9,125 people)",
+-21.99843,
+-50.38539,
+2.04,
+-0.03,
+0,
+11.04,
+0.845,
+""
+]
+},
+{
+"kind": "real city from above",
+"what": "Hong Kong, at a random spot within 1.4 km of its middle",
+"go": [
+"Hong Kong, at a random spot within 1.4 km of its middle",
+22.29318,
+114.15108,
+5.39,
+-0.25,
+231,
+17.15,
+0.602,
+""
+]
+},
+{
+"kind": "small town street",
+"what": "in Sesheke, Zambia (29,922 people)",
+"go": [
+"in Sesheke, Zambia (29,922 people)",
+-17.47528,
+24.30488,
+1.53,
+-0.03,
+0,
+15.61,
+0.027,
+""
+]
+},
+{
+"kind": "town street, Africa",
+"what": "in Jan Kempdorp, South Africa (13,485 people)",
+"go": [
+"in Jan Kempdorp, South Africa (13,485 people)",
+-27.9215,
+24.82986,
+5.88,
+-0.03,
+0,
+13.17,
+0.876,
+""
+]
+},
+{
+"kind": "high mountains",
+"what": "high mountains, 32 km from Kuli, Russia",
+"go": [
+"high mountains, 32 km from Kuli, Russia",
+41.85833,
+46.925,
+5.49,
+-0.03,
+0,
+12.79,
+0.321,
+""
+]
+},
+{
+"kind": "sea coast",
+"what": "coast, 6 km from Samut Prakan, Thailand",
+"go": [
+"coast, 6 km from Samut Prakan, Thailand",
+13.575,
+100.54167,
+5.62,
+-0.03,
+0,
+12.73,
+0.113,
+""
+],
+"shore": 1
+},
+{
+"kind": "town by the sea, from above",
+"what": "over ʻEwa Beach-Iroquois Point, United States (21,088 people)",
+"go": [
+"over ʻEwa Beach-Iroquois Point, United States (21,088 people)",
+21.31593,
+-157.99176,
+2.29,
+-0.2,
+84,
+16.95,
+0.43,
+""
+]
+},
+{
+"kind": "desert",
+"what": "desert, 192 km from Aozou, Chad",
+"go": [
+"desert, 192 km from Aozou, Chad",
+23.475,
+18.025,
+0.88,
+-0.03,
+0,
+15.54,
+0.807,
+""
+]
+},
+{
+"kind": "another age",
+"what": "an age long ago where today is forest, 84 km from Sarmi, Indonesia",
+"go": [
+"an age long ago where today is forest, 84 km from Sarmi, Indonesia",
+-2.575,
+138.975,
+3.76,
+-0.03,
+0,
+15.38,
+0.652,
+""
+],
+"era": 1
+},
+{
+"kind": "real place, off the viewpoint",
+"what": "Wadi Rum: a random spot within 3.5 km",
+"go": [
+"Wadi Rum: a random spot within 3.5 km",
+29.57639,
+35.40945,
+5.04,
+-0.03,
+0.0,
+15.02,
+0.404,
+""
+]
+},
+{
+"kind": "town in winter",
+"what": "in Gornyak, Russia (15,668 people)",
+"go": [
+"in Gornyak, Russia (15,668 people)",
+50.99558,
+81.45762,
+2.99,
+-0.03,
+0,
+12.94,
+0.067,
+""
+]
+},
+{
+"kind": "farmland",
+"what": "fields, 7 km from Carrot River, Canada",
+"go": [
+"fields, 7 km from Carrot River, Canada",
+53.325,
+-103.65833,
+0.91,
+-0.03,
+0,
+8.07,
+0.295,
+""
+]
+},
+{
+"kind": "tundra",
+"what": "tundra, 110 km from Belush’ya Guba, Russia",
+"go": [
+"tundra, 110 km from Belush’ya Guba, Russia",
+72.44167,
+53.70833,
+2.7,
+-0.03,
+0,
+13.59,
+0.665,
+""
+]
+},
+{
+"kind": "from the air",
+"what": "from 1883 m, 374 km from Murzuk, Libya",
+"go": [
+"from 1883 m, 374 km from Murzuk, Libya",
+22.55833,
+13.65833,
+0.63,
+-0.35,
+1883,
+8.66,
+0.872,
+""
+]
+},
+{
+"kind": "town from above",
+"what": "over Ubatuba, Brazil (91,824 people)",
+"go": [
+"over Ubatuba, Brazil (91,824 people)",
+-23.43141,
+-45.06636,
+3.99,
+-0.18,
+116,
+9.48,
+0.556,
+""
+]
+},
+{
+"kind": "countryside, from above",
+"what": "fields, hamlets and roads, 19 km from New Prague, United States",
+"go": [
+"fields, hamlets and roads, 19 km from New Prague, United States",
+44.375,
+-93.575,
+3.16,
+-0.2,
+295,
+14.9,
+0.784,
+""
+]
+},
+{
+"kind": "waterfall",
+"what": "a fall near Milford Sound",
+"go": [
+"a fall near Milford Sound",
+-44.66676,
+167.9162,
+2.1,
+-0.03,
+0,
+8.6,
+0.936,
+""
+],
+"fall": 2
+},
+{
+"kind": "under the sea",
+"what": "on the sea floor about 9 m down, 29 km from Le Havre, France",
+"go": [
+"on the sea floor about 9 m down, 29 km from Le Havre, France",
+49.625,
+-0.24167,
+3.23,
+-0.03,
+0,
+15.28,
+0.029,
+""
+],
+"sink": 1
+},
+{
+"kind": "town street, Asia",
+"what": "in Kalas, India (14,858 people)",
+"go": [
+"in Kalas, India (14,858 people)",
+18.17383,
+74.78997,
+5.12,
+-0.03,
+0,
+8.92,
+0.954,
+""
+]
+},
+{
+"kind": "big town street",
+"what": "in Hargeysa, Somalia (477,876 people)",
+"go": [
+"in Hargeysa, Somalia (477,876 people)",
+9.56632,
+44.06871,
+3.7,
+-0.03,
+0,
+11.95,
+0.544,
+""
+]
+},
+{
+"kind": "temperate forest",
+"what": "broad-leaved or mixed forest, 13 km from Daxing’anling, China",
+"go": [
+"broad-leaved or mixed forest, 13 km from Daxing’anling, China",
+52.44167,
+124.775,
+3.99,
+-0.03,
+0,
+16.58,
+0.339,
+""
+]
+},
+{
+"kind": "town street, Europe",
+"what": "in Björlanda, Sweden (23,088 people)",
+"go": [
+"in Björlanda, Sweden (23,088 people)",
+57.76629,
+11.83345,
+2.77,
+-0.03,
+0,
+17.29,
+0.228,
+""
+]
+},
+{
+"kind": "from the air",
+"what": "from 8925 m, 24 km from Catanzaro, Italy",
+"go": [
+"from 8925 m, 24 km from Catanzaro, Italy",
+39.09167,
+16.65833,
+2.56,
+-0.35,
+8925,
+15.99,
+0.309,
+""
+]
+},
+{
+"kind": "rain forest",
+"what": "tropical rain forest, 50 km from Lambaréné, Gabon",
+"go": [
+"tropical rain forest, 50 km from Lambaréné, Gabon",
+-0.575,
+9.80833,
+1.15,
+-0.03,
+0,
+13.68,
+0.416,
+""
+]
+},
+{
+"kind": "sea coast",
+"what": "coast, 6 km from Lauro de Freitas, Brazil",
+"go": [
+"coast, 6 km from Lauro de Freitas, Brazil",
+-12.94167,
+-38.35833,
+1.11,
+-0.03,
+0,
+9.58,
+0.311,
+""
+],
+"shore": 1
+},
+{
+"kind": "town street, the Near East",
+"what": "in Bāft, Iran (34,517 people)",
+"go": [
+"in Bāft, Iran (34,517 people)",
+29.2321,
+56.59927,
+5.95,
+-0.03,
+0,
+13.26,
+0.614,
+""
+]
+},
+{
+"kind": "real city street",
+"what": "Singapore, at a random spot within 1.4 km of its middle",
+"go": [
+"Singapore, at a random spot within 1.4 km of its middle",
+1.27896,
+103.86562,
+5.48,
+0,
+0,
+17.08,
+0.675,
+""
+]
+},
+{
+"kind": "rain",
+"what": "rain over woods and fields, 27 km from Chengdu, China",
+"go": [
+"rain over woods and fields, 27 km from Chengdu, China",
+30.425,
+104.05833,
+5.23,
+-0.03,
+0,
+8.03,
+0.019,
+""
+],
+"sky": 2
+},
+{
+"kind": "lake shore",
+"what": "lake or wide river, 21 km from Cadiz, United States",
+"go": [
+"lake or wide river, 21 km from Cadiz, United States",
+36.70833,
+-87.975,
+0.78,
+-0.03,
+0,
+15.41,
+0.697,
+""
+],
+"shore": 1
+},
+{
+"kind": "conifer forest",
+"what": "northern conifer forest, 3 km from Sangar, Russia",
+"go": [
+"northern conifer forest, 3 km from Sangar, Russia",
+63.90833,
+127.50833,
+3.97,
+-0.03,
+0,
+15.98,
+0.244,
+""
+]
+},
+{
+"kind": "large city, invented, from above",
+"what": "over Pune, India (3,124,458 people)",
+"go": [
+"over Pune, India (3,124,458 people)",
+18.53695,
+73.85274,
+3.96,
+-0.22,
+96,
+8.3,
+0.896,
+""
+]
+},
+{
+"kind": "real place, off the viewpoint",
+"what": "Santorini: a random spot within 3.5 km",
+"go": [
+"Santorini: a random spot within 3.5 km",
+36.44277,
+25.4255,
+2.27,
+-0.03,
+0.0,
+11.32,
+0.43,
+""
+]
+},
+{
+"kind": "great river, from above",
+"what": "the St. Lawrence, 7 km from Cornwall, Canada",
+"go": [
+"the St. Lawrence, 7 km from Cornwall, Canada",
+45.0,
+-74.81,
+5.22,
+-0.2,
+213,
+13.22,
+0.525,
+""
+]
+},
+{
+"kind": "mountain country, from the air",
+"what": "wooded mountains from 2349 m, 4 km from Coscomatepec de Bravo, Mexico",
+"go": [
+"wooded mountains from 2349 m, 4 km from Coscomatepec de Bravo, Mexico",
+19.04167,
+-97.075,
+6.19,
+-0.25,
+2349,
+17.34,
+0.342,
+""
+]
+},
+{
+"kind": "town at night",
+"what": "in Trecate, Italy (19,430 people)",
+"go": [
+"in Trecate, Italy (19,430 people)",
+45.43251,
+8.73722,
+1.45,
+-0.03,
+40.0,
+21.52,
+0.376,
+""
+]
+},
+{
+"kind": "savanna",
+"what": "savanna: grass with scattered trees, 64 km from Matala, Angola",
+"go": [
+"savanna: grass with scattered trees, 64 km from Matala, Angola",
+-15.25833,
+15.275,
+4.31,
+-0.03,
+0,
+14.99,
+0.493,
+""
+]
+},
+{
+"kind": "town in the mountains, from above",
+"what": "over Waimea, United States (9,212 people)",
+"go": [
+"over Waimea, United States (9,212 people)",
+20.02198,
+-155.67308,
+5.44,
+-0.2,
+95,
+14.48,
+0.497,
+""
+]
+},
+{
+"kind": "glaciers",
+"what": "glaciers and rock, 99 km from Clyde River, Canada",
+"go": [
+"glaciers and rock, 99 km from Clyde River, Canada",
+69.95833,
+-70.725,
+5.14,
+-0.03,
+0,
+12.38,
+0.484,
+""
+]
+},
+{
+"kind": "suburb street",
+"what": "in Saint-Hyacinthe, Canada (50,326 people)",
+"go": [
+"in Saint-Hyacinthe, Canada (50,326 people)",
+45.6286,
+-72.9403,
+1.95,
+-0.03,
+0,
+14.02,
+0.616,
+""
+]
+},
+{
+"kind": "steppe",
+"what": "dry grass and shrubs, 77 km from Oshkosh, United States",
+"go": [
+"dry grass and shrubs, 77 km from Oshkosh, United States",
+42.00833,
+-101.89167,
+5.45,
+-0.03,
+0,
+16.62,
+0.844,
+""
+]
+},
+{
+"kind": "real place, off the viewpoint",
+"what": "Lençóis Maranhenses: a random spot within 3.5 km",
+"go": [
+"Lençóis Maranhenses: a random spot within 3.5 km",
+-2.52805,
+-43.11508,
+0.32,
+-0.03,
+0.0,
+13.98,
+0.439,
+""
+]
+},
+{
+"kind": "real city street",
+"what": "Rome, at a random spot within 1.4 km of its middle",
+"go": [
+"Rome, at a random spot within 1.4 km of its middle",
+41.89107,
+12.50422,
+0.12,
+0,
+0,
+8.25,
+0.227,
+""
+]
+},
+{
+"kind": "close up",
+"what": "zoomed into what is in front, 36 km from Uvinza, Tanzania",
+"go": [
+"zoomed into what is in front, 36 km from Uvinza, Tanzania",
+-5.25833,
+30.675,
+3.69,
+-0.45,
+0,
+12.54,
+0.137,
+""
+],
+"micro": 3.0
+},
+{
+"kind": "from very high",
+"what": "from 98 km, 125 km from Turkistan, Kazakhstan",
+"go": [
+"from 98 km, 125 km from Turkistan, Kazakhstan",
+42.225,
+67.775,
+6.22,
+-0.9,
+98103,
+14.48,
+0.613,
+""
+]
+},
+{
+"kind": "another world",
+"what": "standing on another world",
+"go": [
+"standing on another world",
+0.0,
+0.0,
+0.39,
+-0.03,
+0,
+16.07,
+0.377,
+""
+],
+"world": 0
+},
+{
+"kind": "wetland",
+"what": "marsh or swamp, 68 km from La Cruz de Río Grande, Nicaragua",
+"go": [
+"marsh or swamp, 68 km from La Cruz de Río Grande, Nicaragua",
+13.69167,
+-83.99167,
+4.8,
+-0.03,
+0,
+13.61,
+0.477,
+""
+]
+}
+]

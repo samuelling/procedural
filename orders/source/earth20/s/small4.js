@@ -50,4 +50,10 @@ lizard/thorny devil/c08040/e0c080/.035,lizard/perentie/8a6a40/d8c890/.15,snake/w
 lizard/Boyd’s forest dragon/6a6a40/c0b070/.08,frog/white-lipped tree frog/50a840/e8e8e0/.05,snake/green python/40b040/e0e060|Ulysses/1868f0/101010,Cairns birdwing/20a050/101010
 lizard/green gecko/50b040/a0d060,lizard/tuatara/6a6a50/a0a080/.06|red admiral/2a1a18/d04020
 lizard/day gecko/50c040/d03030,toad/cane toad/6a5030/c0a870/.09|Kamehameha butterfly/c05020/2a1a14
+lizard/crevice lizard/4a6a70/b0b0a0/.05,snake/milk snake/b83020/e8e0c0,toad/Mexican toad/7a6a48/c8b890|monarch/e07818/1a1a1a,two-tailed swallowtail/e8d040/1a1a1a
+lizard/horned lizard/a08058/d8c8a0/.04,snake/diamondback rattlesnake/9a8a70/c8bca0,toad/Texas toad/7a7050/c8c0a0|queen/a04818/1a1414
+lizard/western fence lizard/5a5248/3a6ab0,snake/southern Pacific rattlesnake/6a5c48/b0a080,frog/California tree frog/8a8478/d0c8b0/.03|painted lady/d88040/2a2018,anise swallowtail/e0c840/1a1a1a
+toad/Asiatic toad/6a5a40/b8a888,frog/black-spotted frog/5a8a40/e0dcc0,snake/king rat snake/3a3420/d0b040|swallowtail/e8d860/1a1a1a
+lizard/spiny-tailed lizard/b0a070/d8cca0/.06,snake/saw-scaled viper/a88858/d8c8a0,tortoise/star tortoise/2a2418/d8b850/.13|plain tiger/e08030/1a1a1a
+lizard/red-headed agama/3a50b0/d05030/.05,tortoise/spurred tortoise/c0a068/e0d0a0/.28,snake/royal python/3a2a18/c09860|African monarch/e08030/2a1a14
 |`.split('\n').map((s) => { const [a, b] = s.split('|'); return [a.split(',').filter(Boolean), b.split(',').filter(Boolean).map((t) => t.split('/'))]; });

@@ -17,7 +17,7 @@ const PV = INS + TINT + G`
 layout(location=0)in vec3 a;layout(location=1)in vec4 n;layout(location=2)in vec2 u;layout(location=3)in vec4 w;
 out vec3 vP,vN,vO;out vec2 vU;flat out vec4 vM;out float vA;
 void main(){
-  float c=cos(e.x),s=sin(e.x),k=w.y*q.w,f=gust(q.xz)*$wind.z;mat3 R=mat3(c,0,-s,0,1,0,s,0,c);vec3 p=a*q.w;
+  float c=cos(e.x),s=sin(e.x),k=w.y*q.w,f=gust(q.xz)*$wind.z;mat3 R=mat3(c,0,-s,0,1,0,s,0,c);vec3 p=a*q.w;if(n.w<-18.5&&n.w>-19.5)p.y*=1.-.5*$sea.w;
   if(n.w>=0.&&sheds(int(n.w+.5))&&w.z>$sea.y)p=vec3(0);                 // this leaf has fallen
   vO=p;p=R*p;vN=R*n.xyz;
   vec2 b=$wind.xy*k*(f*2.2+.5*f*sin($T.x*1.9+q.x+w.z*6.))+vec2(sin($T.x*2.3+w.z*40.),cos($T.x*2.9+w.z*50.))*k*.35*f;
@@ -31,14 +31,14 @@ uniform sampler2DArray $la,$ln;uniform vec4 $bk[${BARK.length / 4}];
 float wo(vec2 p){vec2 i=floor(p),f=p-i;float a=9.,b=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),d=g+rnd(ivec2(i+g)).xy-f;float l=dot(d,d);if(l<a){b=a;a=l;}else b=min(b,l);}return sqrt(b)-sqrt(a);}   // cells: how far from the nearest border
 float nt(vec2 p){vec2 i=floor(p),f=p-i;return textureLod($nt,(i+f*f*(3.-2.*f)+.5)/256.,0.).x;}
 void main(){
-  float r=ign(0.),m=vM.x,tr=0.,ao=vA,z=length(vP);if(vM.w>0.?r>vM.w:r<-vM.w)discard;if(z<.8&&$T.w<.5&&m>-20.&&r>smoothstep(.25,.8,z))discard;
+  float r=ign(0.),m=vM.x,tr=0.,ao=vA,z=length(vP);if(vM.w>0.?r>vM.w:r<-vM.w)discard;{float e=m>=0.?1.9:.8;if(z<e&&$T.w<.5&&m>-20.&&r>smoothstep(e*.3,e,z))discard;}
   vec3 N=normalize(vN),c;
   ${B ? G`if(m<-19.){vec2 p=(vO.zy+vO.x)*vA;float h=nt(p*vec2(130,50));ao=1.;c=vC*vC*(m==-20.?.75+.5*h:0.)+(m==-22.?mix(vec3(.10,.07,.045),vec3(.42,.34,.24),nt(p*60.)):vec3(.004));if(m==-20.)N=bump(vP,N,h*.0022/vA);tr=m==-20.?.06:0.;}else ` : ''}if(m>=0.){
     vec3 v=vec3(vU,m);vec4 t=texture($la,v);if(t.a*1.15<mix(.5,ign(9.),lod(vU)))discard;vec3 b=texture($ln,v).xyz*2.-1.;
     vec3 x=dFdx(vP),y=dFdy(vP);vec2 p=dFdx(vU),q=dFdy(vU);vec3 X=normalize(x*q.y-y*p.y+1e-6),Y=normalize(y*p.x-x*q.x+1e-6);float sg=sign(p.x*q.y-p.y*q.x);
     N=normalize(N*.9+(X*b.x+Y*b.y)*sg*.8);
     c=turn(t.rgb*t.rgb,int(m+.5),fract(vM.z+vM.y*.35))*(.72+.5*vM.y)*(.85+.3*vM.z);tr=$au[int(m+.5)*2].w>.2?.75:.3;if($au[int(m+.5)*2+1].w>.5)c*=1.35*mix(mix(vec3(1),vec3(1,.75,.12),step(.35,vM.z)),mix(vec3(.62,.42,1),vec3(1,.35,.12),step(.85,vM.z)),step(.62,vM.z));
-  }else if(m==-19.){float k=smoothstep(.3,.9,max($sea.x,$dry)+vM.y*.4);c=mix(mix(vec3(.045,.076,.021),vec3(.108,.148,.042),vM.y),mix(vec3(.24,.19,.07),vec3(.33,.27,.12),vM.y),k)*(.45+.75*vU.y);tr=.65;}
+  }else if(m==-19.){if(abs(vU.x-.5)>.5-.32*$sea.w)discard;float k=smoothstep(.3,.9,max($sea.x,$dry)+vM.y*.4);c=mix(mix(vec3(.045,.076,.021),vec3(.108,.148,.042),vM.y),mix(vec3(.24,.19,.07),vec3(.33,.27,.12),vM.y),k);if(vM.z>1.)c=mix(vec3(.052,.098,.022),vec3(.40,.30,.115),smoothstep(1.3,1.7,vM.z))*(.8+.4*vM.y);c*=.45+.75*vU.y;tr=.65;}
   else{
     vec3 k3=abs(vO);vec2 p=k3.x>k3.z?vO.zy:vO.xy;if(m>-20.&&vM.y<0.)p=vec2(abs(vU.x-.5)*-vM.y,vU.y);float h=0.,l=0.,bk=.015,mo=.9;
     if(m<-29.5){                                                   // corals, sponges and weed, each in a colour of its own
@@ -51,7 +51,7 @@ void main(){
         :s<2.5?1.-smoothstep(.70,.80,nt(p*vec2(5,46))+.12*nt(p*vec2(40,9)))                  // paper with dark bars
         :s<3.5?nt(vec2(u.x+nt(p*vec2(3,1.3))*3.,u.y))*.7+nt(vec2(u.x*3.3,u.y*2.))*.3         // long fibres
         :nt(u)*.5+nt(u*3.3)*.3+nt(u*11.)*.2;                                              // smooth, blotched
-      l=E.w>0.?smoothstep(E.w*.4,E.w,vO.y+w*2.):1.;h=mix(nt(u*.8+w)*.8,h,l);c=mix(D.rgb,E.rgb,h)*mix(.7,1.,l);if(s>1.&&s<3.)c*=.8+.3*nt(p*vec2(8,22));
+      l=E.w>0.?smoothstep(E.w*.4,E.w,vO.y+w*2.):1.;h=mix(nt(u*.8+w)*.8,h,l);c=mix(D.rgb,E.rgb,h)*mix(.7,1.,l);if(q==45){float d=abs(fract(vO.y/.33+vM.z)-.5)*.33;c=mix(c,vec3(.36,.35,.20),smoothstep(.02,.011,d));h=mix(h,1.6,smoothstep(.03,.0,d));}if(s>1.&&s<3.)c*=.8+.3*nt(p*vec2(8,22));
     }else{if(k3.y>max(k3.x,k3.z)*.6)p=vO.xz;h=nt(p*4.)*.5+nt(p*15.)*.3+nt(p*60.)*.2;c=mix($rk0.rgb,$rk1.rgb,h)*(.72+.56*nt(p*190.));c=mix(c,vec3(.13,.14,.10),smoothstep(.62,.75,nt(p*3.+7.)*.6+nt(p*21.)*.4)*.6*$mos);mo=.5*$mos;}     // granite
     if(z<3.){float f=smoothstep(3.,1.,z),q=nt(p*vec2(150.,41.))*.5+nt(p*vec2(390.,120.))*.32+nt(p*970.)*.18-.5;h+=q*.16*f;c*=1.+(q*1.4-.5*smoothstep(.36,.24,nt(p*vec2(47.,6.))))*f;}      // seen from near: its splinters and cracks
     if(z<25.)N=bump(vP,N,h*bk);
@@ -59,7 +59,7 @@ void main(){
     c=mix(c,mix(vec3(.025,.045,.008),vec3(.09,.14,.025),nt(p*120.)),k*mo);ao*=mix(1.,.6+.4*h,.7);c*=.8+.4*vM.z;
   }
   c*=1.-.35*$T.z*(m<0.?1.4:.6);
-  float sn=$sea.w*smoothstep(.25,.65,N.y+.3*(nt(vO.xz*9.+vO.y*5.)-.5))*(m>=0.?.85:1.);c=mix(c,vec3(.78,.82,.88),sn);tr*=1.-sn;
+  float sn=$sea.w*smoothstep(.25,.65,N.y+.3*(nt(vO.xz*9.+vO.y*5.)-.5))*(m>=0.?.9*smoothstep(.34,.62,nt(vO.xz*1.3+vO.y*2.1)*.7+nt(vO.xz*4.1+vO.y*6.)*.3):1.);if(m==-19.){sn*=.4;c=mix(c,vec3(.40,.31,.17)*(.7+.6*vM.y),$sea.w*.85);}c=mix(c,vec3(.78,.82,.88),sn);tr*=1.-sn;
   o0=vec4(sqrt(c),tr);o1=vec4(N*.5+.5,ao);
 }`;
 const pP = prog(PV, PF());
@@ -82,8 +82,8 @@ const IF = TINT + ITEX + G`layout(location=0)out vec4 o0;layout(location=1)out v
 void main(){
   float r=ign(0.);if(r>vI.y)discard;float u=ign(4.);vec4 t=cell($ia,u);if(t.a<.25+.35*ign(9.))discard;vec4 b=cell($in,u);
   vec3 n=normalize(b.xyz*2.-1.);n.xz=mat2(vI.z,-vI.w,vI.w,vI.z)*n.xz;
-  vec3 c=t.rgb*t.rgb*(.72+.56*vI.x);float tr=smoothstep(.3,.6,b.a)*.5;
-  float sn=$sea.w*smoothstep(.2,.6,n.y)*.8;c=mix(c,vec3(.78,.82,.88),sn);
+  vec3 c=t.rgb*t.rgb*(.72+.56*vI.x);float tr=smoothstep(.3,.6,b.a)*mix(.5,.12,smoothstep(250.,1100.,length(vP)));
+  float sn=$sea.w*smoothstep(.2,.6,n.y)*(.18+.5*vI.x)*mix(1.,.55,smoothstep(200.,1100.,length(vP)));c=mix(c,vec3(.78,.82,.88),sn);
   o0=vec4(sqrt(c),tr);o1=vec4(n*.5+.5,.45+.55*t.a*smoothstep(-.1,.75,vU.y));
 }`;
 const pI = prog(IV, IF), pIS = prog(IV, ITEX + G`uniform vec4 $sea;void main(){if(cell($ia,.5).a<.35)discard;}`);
@@ -117,13 +117,13 @@ export const gather = (C, dir, quality = 1) => {
         const put = (m, f) => { if (m.k >= 6e3) return; const o = more(m), B = m.L; B[o] = x; B[o + 1] = y; B[o + 2] = z; B[o + 3] = s; B[o + 4] = q[a + 5]; B[o + 5] = q[a + 6]; B[o + 6] = f; B[o + 7] = kd.row; };
         if (kd.tree) {
           if (d < 9) near.push([x, z, kd.rad * s]);
-          const f1 = cl((D - a1) / 6), f2 = cl((D - a2) / 12); if (f1 < 1) put(kd.m[0], f1 ? -f1 : 1); if (f1 > 0 && f2 < 1) put(kd.m[1], f1 < 1 ? f1 : f2 ? -f2 : 1);
+          const f1 = cl((D - a1) / 3), f2 = cl((D - a2) / 5); if (f1 < 1) put(kd.m[0], f1 ? -f1 : 1); if (f1 > 0 && f2 < 1) put(kd.m[1], f1 < 1 ? f1 : f2 ? -f2 : 1);
         } else { s *= smooth(R, R * .75, d); s > .02 && put(kd.m[0], 1); }
       }
     }
     if (L.c.size > 6000) for (const k of L.c.keys()) { L.c.delete(k); if (L.c.size < 4000) break; }
   }
-  U.$fr = [a2, 12, LOD.far * mix(.5, 1, quality)];
+  U.$fr = [a2, 5, LOD.far * mix(.5, 1, quality)];
 };
 // ---- the far forest: blocks of nine tiles, each made once, the nearest wanted first, a few thousandths of a second to a frame
 const F = new Map(), FT = 3; let job = null, want = [], wc = [1e9, 0]; export const wood = { n: 0 };

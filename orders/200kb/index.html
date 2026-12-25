@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>200 kB: Yosemite Valley</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b100b">
-<!-- The page itself is page.html, byte for byte. This frame only adds the way back, and is not counted. -->
+<!-- The page itself is page.html, byte for byte. This frame only adds the way back and, on an iPhone, lets Safari's bar fold away (../bar.js). It is not counted. -->
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#0b100b}
 iframe{position:fixed;border:0;transform-origin:0 0;left:env(safe-area-inset-left);top:env(safe-area-inset-top);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
@@ -13,4 +13,5 @@ a span{overflow:hidden;max-width:14em;padding-left:9px}a:focus-visible{outline:2
 <iframe src="page.html" title="200 kB: Yosemite Valley" allow="autoplay; fullscreen; geolocation"></iframe>
 <a href="../#r-200kb" aria-label="Back to Order of Magnitude"><span>Order of Magnitude</span></a>
 <script>const f=document.querySelector('iframe');f.onload=()=>f.contentWindow.focus()</script>
+<script src="../bar.js"></script>
 </body></html>

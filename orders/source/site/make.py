@@ -45,7 +45,7 @@ def frame(folder, src, title, back, say, wide=0):
     open(folder + '/index.html', 'w').write(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{E(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b100b">
-<!-- The page itself is page.html, byte for byte{' (with world.bin, which it fetches)' if type(src) is list else ''}. This frame only adds the way back, and is not counted. -->
+<!-- The page itself is page.html, byte for byte{' (with world.bin, which it fetches)' if type(src) is list else ''}. This frame only adds the way back and, on an iPhone, lets Safari's bar fold away (../bar.js). It is not counted. -->
 <style>
 html,body{{margin:0;height:100%;overflow:hidden;background:#0b100b}}
 iframe{{position:fixed;border:0;transform-origin:0 0;left:env(safe-area-inset-left);top:env(safe-area-inset-top);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)){';background:#fff' if wide == 'fill' else ''}}}
@@ -54,13 +54,15 @@ a::before{{content:"";flex:none;width:9px;height:9px;margin-left:3px;border:soli
 a span{{overflow:hidden;max-width:14em;padding-left:9px}}a:focus-visible{{outline:2px solid #e8b25a;outline-offset:2px}}@media(hover:hover){{a:hover{{background:#1d2a18;color:#f3dca6}}}}
 @media(max-width:700px){{a span{{animation:fold .5s 5s forwards}}a{{animation:slim .5s 5s forwards}}}}@keyframes fold{{to{{max-width:0;padding:0;opacity:0}}}}@keyframes slim{{to{{padding:0 14px}}}}
 </style></head><body>
-<iframe src="page.html" title="{E(title)}" allow="autoplay; fullscreen; geolocation"></iframe>
+<iframe src="page.html" title="{E(title)}" allow="autoplay; fullscreen; geolocation"{' scrolling="no"' if wide else ''}></iframe>
 <a href="{back}" aria-label="Back to {E(say)}"><span>{E(say)}</span></a>
 <script>const f=document.querySelector('iframe');{fit}f.onload=()=>f.contentWindow.focus()</script>
+<script src="../bar.js"></script>
 </body></html>
 """)
 os.makedirs(OUT + 'thumbs', exist_ok=True)
 for f in os.listdir('thumbs'): shutil.copyfile('thumbs/' + f, OUT + 'thumbs/' + f)
+shutil.copyfile('bar.js', OUT + 'bar.js')   # what the frames do on an iPhone
 def name(folder): return folder.replace('kb', ' kB').replace('mb', ' MB')
 def two(folder): return '<span>{}<span class="u"> {}</span></span>'.format(*name(folder).split())   # on a phone the unit goes under the number
 def jar(r, size, lim):   # the fill bar, one stripe per group of parts

@@ -18,7 +18,12 @@ or sound files: everything seen and heard is made on arrival.
 `index.html` reports the real byte count of every rung against its allowance, and where the bytes go.
 
 Each rung is the file `page.html` in its folder (for 20 MB with `world.bin` beside it), and that is what is counted. The folder's `index.html` is a frame round
-it that lays the way back over its corner; `page.html` can be opened by itself just as well.
+it that lays the way back over its corner and, on an iPhone, lets Safari's bar fold away over the world (`bar.js`, below); `page.html` can be opened by itself
+just as well.
+
+Safari makes its bar small only when a page is scrolled, and a world that fills the screen has nothing to scroll. So on an iPhone the frame's page is a little
+taller than the screen, behind the world, and while the bar is there a thumb that goes up (you begin to walk, or look up) is let through to Safari as well as
+to the world. After that nothing is. `page.html` is not touched for it.
 
 [`language/`](language/), *How to write a world*, takes the design apart: the sentence that all six worlds say, what a
 world is at each size (a number, a question, a family, a place, causes, a memory), and how a planet goes onto a floppy disk. It has

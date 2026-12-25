@@ -15,6 +15,7 @@ HOOK = open('/home/claude/w20/test/hook.js').read()
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); pg = b.new_page(viewport={'width': W, 'height': H}); pg.set_default_timeout(600000); pg.on('pageerror', lambda e: print('ERR', str(e)[:600], flush=True)); seen = set(); pg.on('console', lambda m: (seen.add(m.text[:60]), print('CON', m.text[:1500], flush=True)) if m.type in ('error', 'warning') and 'GPU stall' not in m.text and m.text[:60] not in seen else 0)
     pg.add_init_script(HOOK)
+    os.environ.get('PHONE') and pg.add_init_script('localStorage.phone=1')
     t0 = time.time(); pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('window.S && S.ready === 2', polling=500); print('ready', int(time.time() - t0), 's', flush=True); pg.evaluate('S.still=1;S.fix=1;S.scale=1;document.body.classList.add("only")')
     for a in sys.argv[3:]:
         k, js, lab = (a.split('|') + ['', ''])[:3]; t = time.time()

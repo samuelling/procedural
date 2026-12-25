@@ -7,7 +7,7 @@ const aniso = g.getExtension('EXT_texture_filter_anisotropic');
 g.getExtension('WEBGL_provoking_vertex')?.provokingVertexWEBGL(36429);      // (Apple's cards ask for the first corner; else the browser rewrites every list of triangles, each time it is drawn)
 // where one touches there is less memory: one hand to unpack with, one place kept (lite), and smaller pictures; smaller still if the page was put out for lack of it the last time (phone: 0, 1, 2)
 export let rec = null; try { rec = JSON.parse(sessionStorage.trip); } catch { }
-export const lite = matchMedia('(pointer:coarse)').matches || DEV && !!localStorage.phone, phone = lite + !!(rec && rec.n);
+export const lite = matchMedia('(pointer:coarse)').matches || DEV && !!localStorage.phone, pick = (() => { try { const v = +localStorage.detail20 || 0; v > 1 && lite && localStorage.removeItem('detail20'); return v; } catch { return 0; } })(), phone = Math.min(2, [+lite, 2, 0][pick] + !!(rec && rec.n));
 export const G = String.raw;
 export const U = {};                                       // the present value of every uniform, by name
 export const HEAD = `#version 300 es

@@ -54,7 +54,7 @@ the new ones do not: herds that breed, hunt and die by the year, fires, beaver p
   open comment; behind that stand the coded program (477 kB of script in 157 kB) and the maps, byte for byte. The page
   fetches itself, unpacks the program in a worker while it shows how far it is, and hands it the maps.
 
-- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,995,101 bytes): a list
+- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,995,227 bytes): a list
   of 1,208 pieces, then the pieces in the order in which they are wanted. The program comes first (671 kB of script, deflated to
   288 kB), then the least that a start needs. The world opens when the first 1.9 MB are here; the rest comes in behind it,
   and whoever goes somewhere far away before it has arrived gets that place by itself, by asking for just those bytes. The

@@ -54,7 +54,7 @@ the new ones do not: herds that breed, hunt and die by the year, fires, beaver p
   open comment; behind that stand the coded program (477 kB of script in 157 kB) and the maps, byte for byte. The page
   fetches itself, unpacks the program in a worker while it shows how far it is, and hands it the maps.
 
-- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,996,520 bytes): a list
+- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,997,268 bytes): a list
   of 1,209 pieces, then the pieces in the order in which they are wanted. The program comes first (677 kB of script, deflated to
   290 kB), then the least that a start needs. The world opens when the first 2.1 MB are here; the rest comes in behind it,
   and whoever goes somewhere far away before it has arrived gets that place by itself, by asking for just those bytes. The
@@ -164,11 +164,13 @@ a copy of the 2 MB Earth, and everything that Earth does, this one does too. Wha
   survey has rounded the cliff of a famous fall off into a ramp, the wall is set up again half way.
 - **The sea's level** can be turned (**Layers**): down to the ice age, up by all the ice there is, or away altogether.
 - `tools/bytes20.mjs` counts what the bytes say, and the same bytes again place by place.
-- **Detail** (`gl.js`, `hud4.js`, `main4.js`): on a touch screen the pictures painted on arrival (shadows, leaves, bark, far trees) are about half as wide,
-  and one measured place is kept in memory instead of four; the world is the same. The panel *Detail* chooses Light or Full instead.
-- **How sharp** (`main4.js`): Automatic finds out while one looks how many points the machine can draw. On a computer it keeps sixty frames a second where that
-  leaves a point for every pixel, and goes down to forty before it takes points away; on a phone the sharp picture comes first. What was too much once is
-  tried again later, more seldom every time, so that one stumble does not blur the picture for good.
+- **Detail** (`gl.js`, `hud4.js`, `main4.js`): *Full* is the default everywhere, with the largest shadows, leaves and far trees. It draws up to two points per
+  point of the screen, but no more than keeps some thirty frames a second, and never less than one. What still cannot keep up for a few seconds asks its owner,
+  once, whether to go lighter; nothing gets lighter unasked. *Automatic* gives way by itself to stay smooth: on a computer it tries for sixty frames a second,
+  goes down to forty before it takes points away, and tries again later what was once too much. *Light* spares the battery. On a touch screen one
+  measured place is kept in memory instead of four, and outside Full the pictures painted on arrival are about half as wide.
+- **When a phone runs out of memory** the browser throws the page out without a word. The page leaves a mark while it is looked at; finding it on the next start,
+  it comes back where one was going, on Automatic from then on, then with the smallest pictures, and after two failures in a row at the start.
 - **Audits** (`source/earth20/audit/`): `draw.py` draws scenes at random, by kind (streets, coasts, rivers, mountains, deserts, sea floor,
   night, other ages, other worlds). An inspector who had not seen the building walked, turned and flew in each, and reported what looked
   wrong; what was then changed were the rules, never the single place. Two rounds, 37 and 47 scenes, and the worst of the first again.

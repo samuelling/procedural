@@ -1,13 +1,13 @@
 // The Earth from high up: one ball, met by a ray from every pixel, coloured from the same maps as the ground; its weather is a picture
 // of the whole sky, worked out once; on the night side its towns are alight. ($fl, $pe: the world taken apart, without its colours, without its air.)
-import { G, g, U, phone, prog, quad, tex, fbo, to, mips } from './gl.js'; import { LAND, RE, open, ll } from './land4.js'; import { SKIN, SPK } from './ground4.js'; import { SKY } from './sky.js'; import { wave } from './codec.js'; import { T } from './light.js';
+import { G, g, U, phone, lite, prog, quad, tex, fbo, to, mips } from './gl.js'; import { LAND, RE, open, ll } from './land4.js'; import { SKIN, SPK } from './ground4.js'; import { SKY } from './sky.js'; import { wave } from './codec.js'; import { T } from './light.js';
 import { sin, cos, cl, nrm, cross, dot, PI } from './math.js';
 // a value noise in three dimensions out of the flat table
 export const N3 = G`float n3(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);ivec3 k=ivec3(i);ivec2 a=k.xy+k.z*ivec2(37,17),b=a+ivec2(37,17);return mix(mix(mix(rnd(a).x,rnd(a+ivec2(1,0)).x,f.x),mix(rnd(a+ivec2(0,1)).x,rnd(a+1).x,f.x),f.y),mix(mix(rnd(b).x,rnd(b+ivec2(1,0)).x,f.x),mix(rnd(b+ivec2(0,1)).x,rnd(b+1).x,f.x),f.y),f.z);}
 float f3(vec3 p,int n){float s=0.,a=.5;for(int i=0;i<n;i++){s+=a*n3(p);p=p*2.03+vec3(11.3,7.1,5.7);a*=.5;}return s;}
 `;
 // ---- the weather: storms along the line, clear skies at 25 degrees, fronts wound round the lows of the higher latitudes, a hurricane or two
-const WX = 4096 >> phone; U.$wx_ = tex(WX, WX / 2, 33323, 0, 10); g.texParameteri(3553, 10243, 33071); const WF = fbo([U.$wx_]); let pX;
+const WX = 4096 >> (phone || +lite); U.$wx_ = tex(WX, WX / 2, 33323, 0, 10); g.texParameteri(3553, 10243, 33071); const WF = fbo([U.$wx_]); let pX;
 export const weather = (year) => {
   pX ||= prog(0, N3 + G`uniform sampler2D $ct;uniform float $yr;out vec4 o;
 vec3 turn_(vec3 e,vec3 c,float a){return e*cos(a)+cross(c,e)*sin(a)+c*dot(c,e)*(1.-cos(a));}

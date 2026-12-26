@@ -54,7 +54,7 @@ the new ones do not: herds that breed, hunt and die by the year, fires, beaver p
   open comment; behind that stand the coded program (477 kB of script in 157 kB) and the maps, byte for byte. The page
   fetches itself, unpacks the program in a worker while it shows how far it is, and hands it the maps.
 
-- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,997,268 bytes): a list
+- **20 MB** is `page.html` (2,526 bytes, of which most is what it says while it starts) and `world.bin` (19,996,739 bytes): a list
   of 1,209 pieces, then the pieces in the order in which they are wanted. The program comes first (677 kB of script, deflated to
   290 kB), then the least that a start needs. The world opens when the first 2.1 MB are here; the rest comes in behind it,
   and whoever goes somewhere far away before it has arrived gets that place by itself, by asking for just those bytes. The
@@ -139,7 +139,7 @@ a copy of the 2 MB Earth, and everything that Earth does, this one does too. Wha
 - **Houses** (4.4 MB, 7 bytes each): an outline, a height, a roof and, where the map has them, colours. Walls, windows, doors, porches,
   chimneys and shop fronts are made by rule after the manner of the country. The Eiffel Tower, eight bridges and the shells
   of Sydney's opera are built from a few dozen numbers.
-- **Where no map reaches** (`towns4.js`, `ways4.js`): 66,846 towns stand where they stand, as large as their people make them, on one grid
+- **Where no map reaches** (`towns4.js`, `ways4.js`): 66,534 towns stand where they stand, as large as their people make them, on one grid
   of streets that is bent until it winds, each with an outline of its own. Nineteen manners of building, one for every country and a
   few for a stretch of coast, say how high the houses are, how close, and what their walls and roofs are made of. In every cell of 2 km
   where there are fields a place is drawn where roads meet, and at most of them a hamlet; the fields follow the season. Beyond a kilometre and a half a row of five houses takes the place of the five, and trees behind it the place of theirs.
@@ -169,6 +169,11 @@ a copy of the 2 MB Earth, and everything that Earth does, this one does too. Wha
   once, whether to go lighter; nothing gets lighter unasked. *Automatic* gives way by itself to stay smooth: on a computer it tries for sixty frames a second,
   goes down to forty before it takes points away, and tries again later what was once too much. *Light* spares the battery. On a touch screen one
   measured place is kept in memory instead of four, and outside Full the pictures painted on arrival are about half as wide.
+- **A controller** (`pad` in `hud4.js`; a PS5's, or any the browser lays out like it): the left stick walks, pressed in it runs; the right stick looks, squared
+  and with Betamax's dead zone. R2 goes in and L2 out through the sizes. Cross jumps, Circle ducks, in the air they go up and down; Triangle flies and lands,
+  Square clears the view, R3 levels it, L1 and R1 go from place to place, left and right on the cross turn the Sun, up and down the year. Options opens the places, Create the map; there
+  the left stick moves a ring, the cross goes from button to button, Cross takes, Circle closes, L1 and R1 turn to the next panel.
+- **While the rest comes in** (`boot20.js`): the world begins after 2 MB. If the line breaks later on, the download goes on from where it broke.
 - **When a phone runs out of memory** the browser throws the page out without a word. The page leaves a mark while it is looked at; finding it on the next start,
   it comes back where one was going, on Automatic from then on, then with the smallest pictures, and after two failures in a row at the start.
 - **Audits** (`source/earth20/audit/`): `draw.py` draws scenes at random, by kind (streets, coasts, rivers, mountains, deserts, sea floor,

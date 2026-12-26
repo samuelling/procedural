@@ -5,6 +5,7 @@ import { cv } from './gl.js'; import { abs, min, max, hypot, cl } from './math.j
 export const K = {}, H = { x: 0, z: 0, run: 0, jump: 0, duck: 0, s: null, glass: matchMedia('(pointer:coarse)').matches }; let D;
 export const locked = () => document.pointerLockElement === cv, free = () => locked() && document.exitPointerLock();
 const pull = () => TIER > 3 && (D.far || D.up && D.y > 1e6), turn = (a, b) => { const q = D.fov * 3.55e-5; if (pull()) { D.sx += a * q; D.sy -= b * q; return; } D.yaw += a * q; D.pitch = cl(D.pitch - b * q, -1.5, 1.5); }, look = new Map();
+export const gaze = (a, b) => { const s = pull() ? -1 : 1; turn(a * s, b * s); };      // (a stick turns the head, also where a drag would pull the ground along)
 export const hands = (state) => {
   D = state; onblur = () => { for (const k in K) K[k] = 0; };
   onkeydown = onkeyup = (e) => { if (e.target.type === 'search' || e.target.type === 'range' && /Arr/.test(e.code)) return; const d = e.type === 'keydown'; if (d && !e.repeat) { if (e.code === 'Space') H.jump = .15; if (e.code === 'KeyC') H.duck ^= 1; } if (e.code === 'Space') e.preventDefault(); K[e.code] = d; };

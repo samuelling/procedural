@@ -1,7 +1,7 @@
 // Finding your way through every size of thing: places, a map of any width, a ruler of the powers of ten, a gyroscope, names, the sky, and what it is that you are looking at.
 import { frame, panel, button, slider, choice, paint, announce, info, over, ox, el, sign, shut, dots, wide, nav } from './ui.js'; import { PLACES, OUT, WALK, PEAKS, LANDS, STARS, SIZES, AWAY } from './guide4.js';
 import { G, g, U, prog, quad, tex, fbo, to, cv, rec, lite, pick, outs, safe } from './gl.js'; import { LAND, An, RE, ll, xz, open, climate, temp, Sea, World, ready, TOWNS } from './land4.js'; import { SPOTS_ } from './worlds4.js'; import { SKIN, gh, wl, steep } from './ground4.js'; import { num, txt, words } from './codec.js'; import { RIVERS } from './streams4.js';
-import { ecef, basis, basisAt } from './globe4.js'; import { bodies, near as NEAR, catalogue, KPC, MPC, PC, GC, AU } from './cosmos4.js'; import { hands, pads, locked, free, drawHands, H } from './hands.js'; import { layers, kinds } from './world.js'; import { seen } from './life4.js'; import { CALLED } from './fauna4.js'; import { Town, urban, street } from './towns4.js'; import { streetAt, Real, there, built } from './real4.js';
+import { ecef, basis, basisAt } from './globe4.js'; import { bodies, near as NEAR, catalogue, KPC, MPC, PC, GC, AU } from './cosmos4.js'; import { hands, pads, locked, free, drawHands, H, K, gaze } from './hands.js'; import { layers, kinds } from './world.js'; import { seen } from './life4.js'; import { CALLED } from './fauna4.js'; import { Town, urban, street } from './towns4.js'; import { streetAt, Real, there, built } from './real4.js';
 import { Here } from './wild4.js'; import { sin, cos, tan, abs, min, max, floor, hypot, atan2, asin, sqrt, exp, PI, cl, mix, smooth, round, dot, add, nrm, cross } from './math.js';
 const log = Math.log10, R_ = PI / 180, thou = (v) => round(v).toLocaleString('en'), two = (v) => v >= 100 ? thou(+v.toPrecision(2)) : String(+v.toPrecision(2));
 // a length in words
@@ -86,7 +86,7 @@ export const start = (state, api) => {
       el('p', {}, el('small', {}, 'Full is the sharpest, with the largest shadows and leaves; if that is too much for this device, you will be asked. Automatic gives way by itself to stay smooth, and takes less memory on a phone. Light is easiest on the battery. The world is made anew when you change this, and you come back to where you are.'))); });
   flyb = button('Fly', () => { trip = null; if (D.far && D.foc >= 0) { D.aim = log(bodies[D.foc].R) - .2; return; } if (D.far || D.up) { travel([...near(D.la, D.lo).slice(0, 1), D.la, D.lo, D.yaw, -.03, 0, D.hour, D.year, near(D.la, D.lo)[1]]); return; } D.fly ^= 1; D.perch = 0; if (D.fly) D.y = max(D.y, 6); flyb.set(); }, 'F'); flyb.set = () => { flyb.textContent = D.fly ? 'Land' : 'Fly'; say(); };
   if (A.sound) { const b = button('Sound', A.sound); b.id = 'q'; setInterval(() => b.ariaPressed = A.heard(), 200); }
-  document.head.append(el('style', {}, 'h3{font:600 13px system-ui;margin:14px 0 6px;color:#f3dca6}.ru{position:fixed;right:0;width:46px;touch-action:none;cursor:ns-resize}.gy{position:fixed;width:64px;height:64px;border-radius:50%;cursor:pointer}'));
+  document.head.append(el('style', {}, 'h3{font:600 13px system-ui;margin:14px 0 6px;color:#f3dca6}.pad section :focus{outline:2px solid #f3dca6;outline-offset:2px}.ring{position:fixed;left:-13px;top:-13px;width:22px;height:22px;border:2px solid #f3dca6;border-radius:50%;box-shadow:0 0 0 2px #0009;pointer-events:none;z-index:9}.ru{position:fixed;right:0;width:46px;touch-action:none;cursor:ns-resize}.gy{position:fixed;width:64px;height:64px;border-radius:50%;cursor:pointer}'));
   // the ruler is dragged, the gyroscope tapped to set you level again
   rule = el('div', { className: 'ru', title: 'Drag to change size' }); gyro = el('div', { className: 'gy', title: 'Level, facing north' }); document.body.append(rule, gyro); const at = (e) => { const b = rule.getBoundingClientRect(); D.aim = mix(27, -16, cl((e.clientY - b.top) / max(b.height, 1))); trip = null; D.tour = 0; hold = 1; }; rule.onpointerdown = (e) => { rule.setPointerCapture(e.pointerId); at(e); }; rule.onpointermove = (e) => { if (e.buttons || e.pressure) at(e); }; rule.onpointerup = rule.onpointercancel = () => hold = 0;
   gyro.onclick = () => { trip = null; if (!D.far) D.level = 1; };
@@ -165,3 +165,35 @@ const ball = (F, R, P, M, X, orb, W) => {
   else { const pts = Array.from({ length: 49 }, (_, i) => at([sin(i * PI / 24), 0, -cos(i * PI / 24)])); for (const s of [0, 1]) { c.globalAlpha = s ? 1 : .4; c.strokeStyle = '#fff'; c.lineWidth = s ? 2 : 1; c.beginPath(); pts.map((p, i) => i && (p[2] > 0) === !!s ? (c.moveTo(pts[i - 1][0], pts[i - 1][1]), c.lineTo(p[0], p[1])) : 0); c.stroke(); } ['N', 'E', 'S', 'W'].map((t, i) => { const p = at([[0, 0, -1], [1, 0, 0], [0, 0, 1], [-1, 0, 0]][i], r + 1); c.globalAlpha = p[2] > -.2 ? 1 : .35; dots(c, t, p[0] - 3.6, p[1] - 5, 1.5, i ? '#fff' : '#ffb38a'); }); const u = at([0, 1, 0], r * .8); c.globalAlpha = 1; c.lineWidth = 2; c.strokeStyle = c.fillStyle = '#8fd0ff'; c.beginPath(); c.moveTo(x, y); c.lineTo(u[0], u[1]); c.stroke(); c.beginPath(); c.arc(u[0], u[1], u[2] < -.3 ? 4 : 2.5, 0, 7); c.fill(); }
   c.globalAlpha = 1; c.lineWidth = 1; c.shadowBlur = 0;
 };
+
+// ---- a PlayStation controller, or any other: the left stick walks (pressed in it runs), the right one looks, squared as in Betamax; Cross jumps, Circle ducks, and in the air they go up and down;
+// R2 goes in and L2 out through the sizes, Triangle flies and lands, Square clears the view, L1 and R1 go from place to place, the cross turns the Sun and the year; Options opens the places, Create the map.
+// In a panel: the left stick moves a ring and the cross goes from button to button, Cross takes, Circle closes, L1 and R1 turn to the next panel, the right stick scrolls
+let was_ = [], run_ = 0, on_ = 0, ring, rx = 0, ry = 0, ringed = 0, rep = 0, leg = 0, hop = 0;
+const dz = (v = 0) => abs(v) < .14 ? 0 : (v - Math.sign(v) * .14) / .86, sq = (v) => v * abs(v);
+export const pad = (dt) => {
+  const G = [...navigator.getGamepads?.() || []].filter((p) => p && p.connected), p = G.find((q) => q.mapping === 'standard') || G[0]; if (!p || document.hidden) return;
+  const a = [0, 1, 2, 3].map((i) => dz(p.axes[i])), v = (i) => p.buttons[i]?.value || 0, down = p.buttons.map((b) => b.pressed || b.value > .4), hit = (i) => down[i] && !was_[i], N = nav.children, S = document.querySelector('section:not([role])'), ask = document.querySelector('section'), any = down.some((d) => d) || a.some((d) => d);
+  if (!on_ && any) { on_ = 1; document.body.classList.add('pad'); announce('Controller', 'Sticks walk and look, R2 and L2 go in and out, Triangle flies, Options lists the places'); }
+  if (!on_) return; ring ||= document.body.appendChild(el('div', { className: 'ring', hidden: true }));
+  if (a.some((d) => d) || v(6) + v(7) > .05 || down.some((d, i) => d && !was_[i])) stop(); const shown = (i) => { free(); N[i].click(); const b = document.querySelector('section')?.getBoundingClientRect(); if (b) rx = b.x + b.width / 2, ry = b.y + 60, ringed = 0; };
+  if (ask) {
+    const F = [...ask.querySelectorAll('button,input,a')].filter((e) => e.offsetParent), c = document.activeElement, i = F.indexOf(c), slide = c.type === 'range';
+    if (a[0] || a[1]) ringed = 1, rx = cl(rx + sq(a[0]) * dt * 900, 0, innerWidth - 1), ry = cl(ry + sq(a[1]) * dt * 900, 0, innerHeight - 1);
+    ask.scrollTop += sq(a[3]) * dt * 1400; const d = [[0, -1], [0, 1], [-1, 0], [1, 0]].findIndex((q, k) => down[12 + k]); rep = d < 0 ? 0 : rep - dt;
+    if (d >= 0 && (rep <= 0 || hit(12 + d))) { rep = hit(12 + d) ? .35 : .09; ringed = 0; if (d > 1 && slide && i >= 0) { c.valueAsNumber += (d * 2 - 5) * max(+c.step || 1, (c.max - c.min) / 100); c.dispatchEvent(new Event('input')); } else {
+      const at = (e) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; }, o = i < 0 ? 0 : at(c), u = [[0, -1], [0, 1], [-1, 0], [1, 0]][d]; let m = 1e9, to_ = i < 0 ? F[0] : 0; if (o) for (const e of F) { const [x, y] = at(e), f = (x - o[0]) * u[0] + (y - o[1]) * u[1], s = abs((x - o[0]) * u[1] + (y - o[1]) * u[0]); if (f > 4 && f + s * 2.5 < m) m = f + s * 2.5, to_ = e; } if (to_) to_.focus(), to_.scrollIntoView({ block: 'nearest' }); } }
+    if (hit(0)) { const e = ringed ? document.elementFromPoint(rx, ry) : c; if (e) e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: rx, clientY: ry })); }
+    if (hit(1) || hit(9) || hit(8)) S ? shut() : ask.remove(); else if (S && (hit(4) || hit(5))) { const L = [...N].slice(0, 7); shown((L.findIndex((b) => /1|t/.test(b.ariaPressed)) + (hit(5) ? 1 : 6)) % 7); }
+    if (on_ === 2) H.x = H.z = H.run = 0, on_ = 1;
+  } else {
+    if (hit(10)) run_ = 1; if (hypot(a[0], a[1]) < .3) run_ = 0;
+    if (a[0] || a[1]) H.x = a[0], H.z = -a[1], H.run = run_, on_ = 2; else if (on_ === 2) H.x = H.z = H.run = 0, on_ = 1;
+    if (a[2] || a[3]) gaze(sq(a[2]) * dt * 1350, sq(a[3]) * dt * 900); const z = v(6) - v(7); if (abs(z) > .05) D.aim = null, A.zoom(z * dt * .8);
+    if (hit(0)) H.jump = .15; if (hit(1)) H.duck ^= 1; if (hit(3)) flyb.click(); if (hit(2)) document.body.classList.toggle('bare'); if (hit(11)) gyro.onclick();
+    if (hit(4) || hit(5)) { const L = PLACES.flatMap((q) => q[1]); leg = (leg + (hit(5) ? 1 : L.length - 1)) % L.length; announce(L[leg][0], ''); travel(L[leg]); }
+    const h = down[15] - down[14], y = down[12] - down[13]; if (h || y) D.hour += h * dt * 2.5, D.year = (D.year + y * dt * .06 + 1) % 1; if (hit(9)) shown(0); if (hit(8) || hit(17)) shown(1);
+  }
+  for (const [i, k] of [[0, 'Space'], [1, 'KeyC']]) if (down[i] !== was_[i]) K[k] = down[i] && !ask;
+  if (D.j < .05 && hop > .25) p.vibrationActuator?.playEffect?.('dual-rumble', { duration: 90, strongMagnitude: .5, weakMagnitude: .3 })?.catch?.(() => 0); hop = D.j < .05 ? 0 : max(hop, D.j);      // (feet on the ground again)
+  ring.hidden = !ask || !ringed; ring.style.transform = `translate(${rx}px,${ry}px)`; was_ = down; };

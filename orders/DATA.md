@@ -98,6 +98,28 @@ From general knowledge, set by hand: the measures of the Eiffel Tower, of eight 
 rounded), and the manner in which each part of the world builds. Invented: walls, windows, doors, gardens, cars, people, street lamps;
 every house and street outside the measured places; all that is finer than the maps, as in the 2 MB rung.
 
+# The measured data in the 200 MB rung (the seventh day)
+
+`200mb/world.bin` (21,252,434 bytes) is made like that of the 20 MB rung, from the same sources, with 14 more places (149 in all). Beside it lie
+pictures, WebP files that are fetched when they are needed. The scripts are in `source/earth200/` (`sat/`, `mats.py`, `leaves.py`).
+
+- **Colours of the land** (`x/<place>.webp`: four squares of 1,024 points, 4 to 32 km across at most places; the root of the share of light given back):
+  **ESA WorldCover 2021 Sentinel-2 composite** ((c) ESA WorldCover project / contains modified Copernicus Sentinel data (2021) processed by
+  ESA WorldCover consortium, CC BY 4.0); in the high mountains and the north, where a year's middle picture shows winter shade,
+  **[Sentinel-2 cloudless 2016](https://s2maps.eu) by EOX IT Services GmbH** (contains modified Copernicus Sentinel data 2016, CC BY 4.0).
+- **Air photos** (the inner two of those squares, and `x/<place>_n.webp`, a point for every metre or two at 56 places), brought to the satellite's
+  colours, with the light and shade of the slopes partly taken out: USGS The National Map, imagery (USA, public domain); (c) swisstopo, SWISSIMAGE;
+  IGN France, BD ORTHO (Licence Ouverte 2.0); PNOA (c) Instituto Geográfico Nacional de España (CC BY 4.0); PDOK/Beeldmateriaal, Luchtfoto
+  (the Netherlands, CC BY 4.0); Geospatial Information Authority of Japan (GSI), seamless photo; basemap.at (Austria, CC BY 4.0).
+- **Finer relief** (`x/<place>_r.webp`, 63 places, every 2 to 12 m; `x/<place>_w.webp`, all places, every 16 m at most of them): what
+  **(c) [Mapterhorn](https://mapterhorn.com/attribution)**'s heights add to the coarser ones in `world.bin`.
+- **Scanned surfaces** (`m/`): [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com), both CC0. Poly Haven: gray_rocks, dry_ground_rocks,
+  cliff_side, snow_02, bark_willow, pine_bark, bark_platanus, japanese_cedar_bark, white_stucco_02, red_brick_03, large_sandstone_blocks_01, concrete_wall_008,
+  clay_roof_tiles_02, roof_slates_02, asphalt_02, concrete_pavement, and the twigs of fir_sapling_medium, pine_sapling_medium and fern_02.
+  ambientCG: Ground023, Ground042, Grass004, Moss001, Rock020, Rock023, Rock026, and leaf sets 001, 002, 010, 011, 013, 014, 016, 018, 019, 022, 023, 024, 029 and 030.
+
+Away from the 149 places the land is coloured by the rules of the 20 MB rung, on scanned ground.
+
 # The data in language/
 
 - `earth.bin`: the heights every 10' and the six climate maps, byte for byte as they lie in the 2 MB page.
@@ -105,6 +127,7 @@ every house and street outside the measured places; all that is finer than the m
   2 MB page holds the same square in 35,686 bytes, off by 4 m.
 - The pictures of Boston, of the streets of Paris and of Watertown Square show the 20 MB rung: (c) OpenStreetMap contributors, Overture Maps
   Foundation.
+- The two pictures of the Eiger show the 200 MB rung: (c) swisstopo, Mapterhorn.
 
 # The other rungs
 

@@ -14,10 +14,11 @@ or sound files: everything seen and heard is made on arrival.
 | [`200kb/`](200kb/) | 200,000 bytes | Yosemite Valley from measured heights (every 4 m) and real trees, its falls, animals, stars and ice ages |
 | [`2mb/`](2mb/) | 2,000,000 bytes | The Earth from its measured maps, walked, flown over or zoomed through, from quarks to the cosmic web |
 | [`20mb/`](20mb/) | 20,000,000 bytes | The same Earth, measured far more finely: all land every 1.85 km, and 135 places far more finely, the best of them every 8 m, with their own woods, rivers and streets and 631,000 real houses |
+| [`200mb/`](200mb/) | 200,000,000 bytes | The seventh day: the same Earth at 149 places in the colours it has from above, relief as fine as every 2 m, 699,000 real houses, scanned leaves, bark and stone. The only rung that stores pictures |
 
 `index.html` reports the real byte count of every rung against its allowance, and where the bytes go.
 
-Each rung is the file `page.html` in its folder (for 20 MB with `world.bin` beside it), and that is what is counted. The folder's `index.html` is a frame round
+Each rung is the file `page.html` in its folder (for 20 MB with `world.bin` beside it, for 200 MB also the pictures in `x/` and `m/`), and that is what is counted. The folder's `index.html` is a frame round
 it that lays the way back over its corner and, on an iPhone, lets Safari's bar fold away over the world (`bar.js`, below); `page.html` can be opened by itself
 just as well.
 
@@ -123,6 +124,20 @@ a step of 1.035 once became 1, and looking at anything stopped the page for good
   walls. Whoever comes back in lands where they left.
 - **Layers** (the panel in `hud4.js`, the switches in `main4.js`): shows any place taken apart, from the bare measured
   heights through the invented relief, what covers it, trees, undergrowth and houses, and animals, to air and light.
+
+## The seventh day (200 MB)
+
+The engine of the 20 MB rung with pictures laid over it (`source/earth200/s/scan4.js`):
+
+- A place brings up to four files: its colours, the closer air photos, and two sheets of relief (`fine4.js` says which exist). The colours lie with the street
+  sheets in one array, because a shader may read only 16 textures. The ground is painted by the rules first; from 5 to 150 metres on, the picture's colour takes over, and
+  what is finer than its points stays as the rules drew it. Snow, roads, water and trees stay with the rules.
+- Relief is stored as what it adds to the coarser heights, one grey a point, sign(v) v².
+- Scanned surfaces replace the painted ones when they have come; the page starts without waiting for them. Leaf cards are put together from single
+  scanned leaves by the same rule that used to paint them.
+- A missing picture is no error: the rules paint there, as in the 20 MB rung.
+
+Build: `sat/sat.py`, `sat/inner.py`, `sat/relief.py`, `mats.py`, `leaves.py`, `sat/fine4.py`, then as for 20 MB, and `tools/bytes200.mjs`.
 
 ## The Earth, house by house (20 MB)
 

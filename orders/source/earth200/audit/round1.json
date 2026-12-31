@@ -1,0 +1,566 @@
+[
+{
+"kind": "real place, off the viewpoint",
+"what": "The Namib: a random spot within 3.5 km",
+"go": [
+"The Namib: a random spot within 3.5 km",
+-24.72205,
+15.30427,
+4.24,
+-0.03,
+60.0,
+16.2,
+0.999,
+""
+]
+},
+{
+"kind": "rain",
+"what": "rain over woods and fields, 57 km from Kyra, Russia",
+"go": [
+"rain over woods and fields, 57 km from Kyra, Russia",
+49.65833,
+111.19167,
+6.25,
+-0.03,
+0,
+8.06,
+0.734,
+""
+],
+"sky": 2
+},
+{
+"kind": "temperate forest",
+"what": "broad-leaved or mixed forest, 27 km from McCloud, United States",
+"go": [
+"broad-leaved or mixed forest, 27 km from McCloud, United States",
+41.325,
+-121.825,
+5.31,
+-0.03,
+0,
+17.19,
+0.254,
+""
+]
+},
+{
+"kind": "town in winter",
+"what": "in Yermakovskoye, Russia (8,910 people)",
+"go": [
+"in Yermakovskoye, Russia (8,910 people)",
+53.27607,
+92.40348,
+1.4,
+-0.03,
+0,
+11.31,
+0.032,
+""
+]
+},
+{
+"kind": "real city from above",
+"what": "Barcelona, at a random spot within 1.4 km of its middle",
+"go": [
+"Barcelona, at a random spot within 1.4 km of its middle",
+41.41109,
+2.17301,
+1.94,
+-0.25,
+125,
+14.93,
+0.963,
+""
+]
+},
+{
+"kind": "tundra",
+"what": "tundra, 134 km from Pevek, Russia",
+"go": [
+"tundra, 134 km from Pevek, Russia",
+68.50833,
+170.69167,
+6.28,
+-0.03,
+0,
+14.27,
+0.647,
+""
+]
+},
+{
+"kind": "conifer forest",
+"what": "northern conifer forest, 200 km from Chul’man, Russia",
+"go": [
+"northern conifer forest, 200 km from Chul’man, Russia",
+56.575,
+128.14167,
+1.26,
+-0.03,
+0,
+9.01,
+0.763,
+""
+]
+},
+{
+"kind": "farmland",
+"what": "fields, 14 km from Novoselitskoye, Russia",
+"go": [
+"fields, 14 km from Novoselitskoye, Russia",
+44.875,
+43.49167,
+5.91,
+-0.03,
+0,
+14.9,
+0.465,
+""
+]
+},
+{
+"kind": "town from above",
+"what": "over Dhrāngadhra, India (75,578 people)",
+"go": [
+"over Dhrāngadhra, India (75,578 people)",
+22.98862,
+71.47033,
+2.39,
+-0.18,
+118,
+13.16,
+0.824,
+""
+]
+},
+{
+"kind": "another age",
+"what": "an age long ago where today is forest, 10 km from Shemgang, Bhutan",
+"go": [
+"an age long ago where today is forest, 10 km from Shemgang, Bhutan",
+27.125,
+90.65833,
+1.27,
+-0.03,
+0,
+9.88,
+0.794,
+""
+],
+"era": 8
+},
+{
+"kind": "big town street",
+"what": "in Morogoro, Tanzania (471,409 people)",
+"go": [
+"in Morogoro, Tanzania (471,409 people)",
+-6.82089,
+37.66524,
+0.38,
+-0.03,
+0,
+16.85,
+0.108,
+""
+]
+},
+{
+"kind": "rain forest",
+"what": "tropical rain forest, 24 km from Sanggau, Indonesia",
+"go": [
+"tropical rain forest, 24 km from Sanggau, Indonesia",
+0.09167,
+110.39167,
+3.26,
+-0.03,
+0,
+16.93,
+0.976,
+""
+]
+},
+{
+"kind": "sea coast",
+"what": "coast, 30 km from Ayan, Russia",
+"go": [
+"coast, 30 km from Ayan, Russia",
+56.725,
+138.30833,
+4.2,
+-0.03,
+0,
+12.62,
+0.597,
+""
+],
+"shore": 1
+},
+{
+"kind": "another world",
+"what": "standing on another world",
+"go": [
+"standing on another world",
+0.0,
+0.0,
+0.73,
+-0.03,
+0,
+11.69,
+0.698,
+""
+],
+"world": 7
+},
+{
+"kind": "waterfall",
+"what": "a fall near Gásadalur",
+"go": [
+"a fall near Gásadalur",
+62.11,
+-7.435,
+2.09,
+-0.03,
+0,
+10.97,
+0.311,
+""
+],
+"fall": 1
+},
+{
+"kind": "town at night",
+"what": "in Binalonan, Philippines (8,145 people)",
+"go": [
+"in Binalonan, Philippines (8,145 people)",
+16.04785,
+120.58833,
+1.13,
+-0.03,
+0.0,
+23.27,
+0.383,
+""
+]
+},
+{
+"kind": "wetland",
+"what": "marsh or swamp, 16 km from Rolim de Moura do Guaporé, Brazil",
+"go": [
+"marsh or swamp, 16 km from Rolim de Moura do Guaporé, Brazil",
+-13.225,
+-62.30833,
+1.24,
+-0.03,
+0,
+8.97,
+0.491,
+""
+]
+},
+{
+"kind": "village street",
+"what": "in Budziska, Poland (846 people)",
+"go": [
+"in Budziska, Poland (846 people)",
+50.2043,
+18.28015,
+3.47,
+-0.03,
+0,
+13.53,
+0.305,
+""
+]
+},
+{
+"kind": "under the sea",
+"what": "on the sea floor about 26 m down, 65 km from Sulina, Romania",
+"go": [
+"on the sea floor about 26 m down, 65 km from Sulina, Romania",
+45.10833,
+30.475,
+0.43,
+-0.03,
+0,
+10.21,
+0.277,
+""
+],
+"sink": 1
+},
+{
+"kind": "real place, off the viewpoint",
+"what": "The Great Smoky Mountains: a random spot within 3.5 km",
+"go": [
+"The Great Smoky Mountains: a random spot within 3.5 km",
+35.61499,
+-83.49385,
+0.98,
+-0.03,
+0.0,
+16.88,
+0.023,
+""
+]
+},
+{
+"kind": "high mountains",
+"what": "high mountains, 10 km from Pālampur, India",
+"go": [
+"high mountains, 10 km from Pālampur, India",
+32.19167,
+76.60833,
+5.44,
+-0.03,
+0,
+16.6,
+0.393,
+""
+]
+},
+{
+"kind": "sea coast",
+"what": "coast, 35 km from Castell de Ferro, Spain",
+"go": [
+"coast, 35 km from Castell de Ferro, Spain",
+36.44167,
+-3.19167,
+1.75,
+-0.03,
+0,
+10.25,
+0.061,
+""
+],
+"shore": 1
+},
+{
+"kind": "real place, off the viewpoint",
+"what": "Hạ Long Bay: a random spot within 3.5 km",
+"go": [
+"Hạ Long Bay: a random spot within 3.5 km",
+20.88202,
+107.03061,
+0.92,
+-0.03,
+0.0,
+11.1,
+0.505,
+""
+]
+},
+{
+"kind": "suburb street",
+"what": "in Dovercourt-Wallace Emerson-Junction, Canada (36,625 people)",
+"go": [
+"in Dovercourt-Wallace Emerson-Junction, Canada (36,625 people)",
+43.67011,
+-79.44425,
+4.31,
+-0.03,
+0,
+12.52,
+0.018,
+""
+]
+},
+{
+"kind": "desert",
+"what": "desert, 22 km from Baghdādeh, Iran",
+"go": [
+"desert, 22 km from Baghdādeh, Iran",
+33.59167,
+58.225,
+2.79,
+-0.03,
+0,
+10.74,
+0.827,
+""
+]
+},
+{
+"kind": "lake shore",
+"what": "lake or wide river, 30 km from Grindrod, Canada",
+"go": [
+"lake or wide river, 30 km from Grindrod, Canada",
+50.575,
+-118.70833,
+6.12,
+-0.03,
+0,
+11.33,
+0.049,
+""
+],
+"shore": 1
+},
+{
+"kind": "real city street",
+"what": "Florence, at a random spot within 1.4 km of its middle",
+"go": [
+"Florence, at a random spot within 1.4 km of its middle",
+43.76473,
+11.26248,
+4.85,
+0,
+0,
+16.95,
+0.943,
+""
+]
+},
+{
+"kind": "steppe",
+"what": "dry grass and shrubs, 31 km from Akkol’, Kazakhstan",
+"go": [
+"dry grass and shrubs, 31 km from Akkol’, Kazakhstan",
+49.00833,
+53.40833,
+4.12,
+-0.03,
+0,
+17.29,
+0.844,
+""
+]
+},
+{
+"kind": "from very high",
+"what": "from 580 km, 103 km from Queenstown, South Africa",
+"go": [
+"from 580 km, 103 km from Queenstown, South Africa",
+-31.175,
+26.19167,
+4.09,
+-0.9,
+580020,
+14.43,
+0.967,
+""
+]
+},
+{
+"kind": "real city street",
+"what": "Paris, at a random spot within 1.4 km of its middle",
+"go": [
+"Paris, at a random spot within 1.4 km of its middle",
+48.86522,
+2.28007,
+0.47,
+0,
+0,
+9.28,
+0.393,
+""
+]
+},
+{
+"kind": "from the air",
+"what": "from 11480 m, 63 km from Seabra, Brazil",
+"go": [
+"from 11480 m, 63 km from Seabra, Brazil",
+-12.175,
+-42.29167,
+1.82,
+-0.35,
+11480,
+15.53,
+0.936,
+""
+]
+},
+{
+"kind": "savanna",
+"what": "savanna: grass with scattered trees, 73 km from Mutoko, Zimbabwe",
+"go": [
+"savanna: grass with scattered trees, 73 km from Mutoko, Zimbabwe",
+-16.74167,
+32.30833,
+1.36,
+-0.03,
+0,
+13.59,
+0.07,
+""
+]
+},
+{
+"kind": "close up",
+"what": "zoomed into what is in front, 18 km from Sapucaia, Brazil",
+"go": [
+"zoomed into what is in front, 18 km from Sapucaia, Brazil",
+-6.79167,
+-49.74167,
+3.35,
+-0.45,
+0,
+15.88,
+0.475,
+""
+],
+"micro": 1.1
+},
+{
+"kind": "large city, invented, from above",
+"what": "over Johannesburg, South Africa (9,418,183 people)",
+"go": [
+"over Johannesburg, South Africa (9,418,183 people)",
+-26.14773,
+28.07261,
+0.93,
+-0.22,
+210,
+14.87,
+0.3,
+""
+]
+},
+{
+"kind": "glaciers",
+"what": "glaciers and rock, 595 km from Olonkinbyen, Svalbard and Jan Mayen",
+"go": [
+"glaciers and rock, 595 km from Olonkinbyen, Svalbard and Jan Mayen",
+72.275,
+-25.74167,
+4.7,
+-0.03,
+0,
+10.51,
+0.579,
+""
+]
+},
+{
+"kind": "from the air",
+"what": "from 1075 m, 16 km from Sokol, Russia",
+"go": [
+"from 1075 m, 16 km from Sokol, Russia",
+59.475,
+39.84167,
+2.91,
+-0.35,
+1075,
+10.42,
+0.025,
+""
+]
+},
+{
+"kind": "small town street",
+"what": "in Lucala, Angola (19,422 people)",
+"go": [
+"in Lucala, Angola (19,422 people)",
+-9.27973,
+15.25151,
+3.9,
+-0.03,
+0,
+10.96,
+0.272,
+""
+]
+}
+]

@@ -1,0 +1,1 @@
+cd /home/claude/w20/codec; for D in "$@"; do gcc -O3 -march=native -ffp-contract=off -shared -fPIC $D -o codec.so codec.c 2>&1 | grep -i " error" ; echo "$D : $(cd ../e; python3 t1.py ${A:-70 1 .3 .7} | tail -1)"; done

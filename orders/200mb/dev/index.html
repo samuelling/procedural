@@ -1682,7 +1682,7 @@ var leafScans = (a, b) => {
 
 // s/scan4.js
 var get = async (u) => {
-  let r2 = await fetch(u);
+  let r2 = await fetch(u + location.search);
   if (!r2.ok) throw Error(u);
   return r2.blob();
 }, bmp = (b, ...a) => createImageBitmap(b, ...a, { premultiplyAlpha: "none", colorSpaceConversion: "none" }), LAY = ["leaves", "moss", "stones", "grass", "needles", "soil", "granite", "snow", "asphalt", "paving"], BARKS = ["b_furrow", "b_scale", "b_smooth", "b_string"], DEEP = [0.05, 0.04, 0.06, 0.03, 0.03, 0.035, 0.1, 0.02, 0.012, 0.012, 0.09, 0.07, 0.04, 0.05];

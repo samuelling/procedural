@@ -1,4 +1,4 @@
-# Order of Magnitude: Part II
+# Orders of Magnitude: World Edition
 
 One world, six sizes.
 
@@ -33,7 +33,7 @@ no byte limit. Its demos run the worlds' own code: the 200-byte line's numbers, 
 
 Part I, the first ladder, was built by Claude Opus 5.5 and stands complete in [`opus-5.5/`](opus-5.5/), with its own
 README, sources and data notes; [`story/`](story/) tells how it was squeezed and stuffed. In December 2026 Opus 5.6 built
-all five rungs again from nothing and added a sixth. What is described here is Part II. Some things that the first Earth did,
+all five rungs again from nothing and added a sixth. What is described here is the World Edition. Some things that the first Earth did,
 the new ones do not: herds that breed, hunt and die by the year, fires, beaver ponds, caves.
 
 ## How the pages fit

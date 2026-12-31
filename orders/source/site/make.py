@@ -75,7 +75,7 @@ def jar(r, size, lim):   # the fill bar, one stripe per group of parts
     return f'<button class="jar" data-r="{r}" aria-label="What the {size} rung’s bytes are spent on">{i}</button>'
 rows = ''
 for k, (folder, lim, src, title, line, like, refs, tries, walk) in enumerate(R):
-    frame(OUT + folder, src, f'{name(folder)}: {title}', f'../#r-{folder}', 'Order of Magnitude', WIDE.get(folder, 0))
+    frame(OUT + folder, src, f'{name(folder)}: {title}', f'../#r-{folder}', 'Orders of Magnitude', WIDE.get(folder, 0))
     n = sum(sum(os.path.getsize(f + '/' + q) for q in os.listdir(f) if q.endswith('.webp')) if os.path.isdir(f) else os.path.getsize(f) for f in (src if type(src) is list else [src])); assert n <= lim, (folder, n); pct = 100 * n / lim; size = name(folder); more = ''
     if folder == '0.2kb': more += f'<figure class="code"><figcaption>All of it</figcaption><code>{E(open(src).read().strip())}</code></figure>'
     if tries: more += '<details class="try"><summary>Things to try</summary><ul>' + ''.join(f'<li>{t}</li>' for t in tries) + '</ul></details>'
@@ -91,7 +91,7 @@ for k, (folder, lim, src, title, line, like, refs, tries, walk) in enumerate(R):
 '''
 # every square's area is in proportion to its rung's allowance (the smallest two would be less than a dot, and are one)
 strip = '<nav class="sizes" aria-label="The seven rungs"><ol>' + ''.join(f'<li><a href="#r-{r[0]}"><span class="sq"><i style="--k:{(r[1] / 2e8) ** .5:.4f}"></i></span><b>{two(r[0])}</b><small>{E(r[5])}</small></a></li>' for r in R) + '</ol></nav>'
-bar = '<nav class="bar" aria-label="Jump to a rung"><a class="home" href="#top">Part II</a>' + ''.join(f'<a href="#r-{r[0]}">{two(r[0])}</a>' for r in R) + '</nav>'
+bar = '<nav class="bar" aria-label="Jump to a rung"><a class="home" href="#top">World Edition</a>' + ''.join(f'<a href="#r-{r[0]}">{two(r[0])}</a>' for r in R) + '</nav>'
 parts = f'<section class="all" id="parts"><h2>Everything in the Earth</h2><p>What twenty million bytes hold, in {len(PARTS)} parts. Open one to read about it. The 200 MB Earth has all of them too and puts the colours of the real land on top. The 2 MB Earth has the same parts but with coarser maps, and its houses and streets are all invented.</p><div class="grid">' + ''.join(
     f'<details><summary><img src="thumbs/in-{PIC[a][0]}.webp" alt="" loading="lazy" width="640" height="400"><span><b>{E(a)}</b><small>{E(PIC[a][1])}</small></span></summary><p>{E(b)}</p></details>' for a, b in PARTS) + '</div></section>'
 table = ''.join(f'<tr><th scope="row">{name(r[0])}</th><td>' + ''.join(f'<span>{E(t)}</span>' for t in r[6]) + '</td></tr>' for r in R)

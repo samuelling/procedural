@@ -46,7 +46,7 @@ ${TIER > 3 ? G`uniform float $pe;` : ''}vec4 air(vec3 v,float z){${TIER > 3 ? G`
   float j=ign(1.);
   ${TIER > 3 ? G`if(mist($cam.y+min(v.y/L*E,0.))*E>2e-4)` : ''}for(float i=0.;i<$st;i++){float a=(i+j)/$st,b=a*a*E,d=2.*a*E/$st;vec3 p=v/L*b;float m=mist(p.y+$cam.y);m*=.45+1.1*vn((p.xz+$cam.xz)*.045+$T.x*.05);
     float o=shd(p,0.);s+=T*(1.-exp(-m*d))*(S*o+A*($sha+(1.-$sha)*o));T*=exp(-m*d);}
-  if(D>E){${TIER > 2 ? G`for(float i=0.;i<5.;i++){float a=(i+j)/5.,b=E+a*a*(min(D,2e4)-E),d=2.*a*(min(D,2e4)-E)/5.;vec3 p=v/L*b;float m=mist(p.y+$cam.y)${TIER > 3 ? G`*exp(-b*3e-4)` : G`+1.2e-5`},o=hill(p);s+=T*(1.-exp(-m*d))*(S*o+A*mix(.5,1.,o));T*=exp(-m*d);}${TIER > 3 ? G`if(D>500.){vec3 Sc,Tr;thr(v/L,D,8.,Sc,Tr);float k=smoothstep(2e3,9e3,$cam.y)*smoothstep(.02,-.3,v.y/L);s+=T*Sc*(1.-.42*k);T*=mix(Tr.y,1.,.3*k);}` : G`vec3 bl=exp(-vec3(.6,1.35,3.0)*1.3e-5*D);s=s*bl+(1.-bl)*(amb(vec3(0,1,0))*.55+S*.25);T*=bl.y;`}` : G`float m=mist($cam.y+v.y/L*min(D,900.)*.4)*.8+.00006,q=exp(-m*(D-E));s+=T*(1.-q)*(S*.75+A);T*=q;`}}
+  if(D>E){${TIER > 2 ? G`for(float i=0.;i<5.;i++){float a=(i+j)/5.,b=E+a*a*(min(D,2e4)-E),d=2.*a*(min(D,2e4)-E)/5.;vec3 p=v/L*b;float m=mist(p.y+$cam.y)${TIER > 3 ? G`*exp(-b*3e-4)` : G`+1.2e-5`},o=hill(p);s+=T*(1.-exp(-m*d))*(S*o+A*mix(.5,1.,o));T*=exp(-m*d);}${TIER > 3 ? G`if(D>500.){vec3 Sc,Tr;thr(v/L,D,8.,Sc,Tr);float k=smoothstep(2e3,9e3,$cam.y)*smoothstep(.02,-.3,v.y/L),q_=smoothstep(500.,1100.,D);s+=T*Sc*(1.-.42*k)*q_;T*=mix(1.,mix(Tr.y,1.,.3*k),q_);}` : G`vec3 bl=exp(-vec3(.6,1.35,3.0)*1.3e-5*D);s=s*bl+(1.-bl)*(amb(vec3(0,1,0))*.55+S*.25);T*=bl.y;`}` : G`float m=mist($cam.y+v.y/L*min(D,900.)*.4)*.8+.00006,q=exp(-m*(D-E));s+=T*(1.-q)*(S*.75+A);T*=q;`}}
   return vec4(s,T);
 }
 `;
@@ -70,13 +70,13 @@ void main(){
       c=mix(A*($sc*s*max($li.y,0.)*.6+amb(vec3(0,1,0))),sky(R,0.),F)+$sc*s*(.02+.98*pow(1.-max(dot($li,H),0.),5.))*exp(-t2/(2.*ro*ro))/(6.283*ro*ro)/(4.*max(cv,.09)*max(H.y*H.y*H.y*H.y,.01))*smoothstep(0.,.05,$li.y);
     }else{` : ''}
     vec3 H=normalize($li-V);float ph=pow(max(0.,dot(V,$li)),6.),op=opn(P);
-    vec3 D=A*max(nl,0.)*(1.-tr*.3)+A*A*vec3(3.4,3.,1.2)*tr*(max(-nl,0.)*.55+.18+ph*.9);          // through a leaf the light turns yellower
+    vec3 D=A*max(nl,0.)*(1.-tr*.3)+A*A*vec3(4.6,4.1,1.3)*tr*(max(-nl,0.)*.75+.16+ph*1.2);          // through a leaf the light turns yellower
     float sp=tr>0.?.014*pow(max(0.,dot(N,H)),14.)*max(nl,0.):.012*(1.+$T.z*5.)*pow(max(0.,dot(N,H)),16.)*max(nl,0.);
     vec3 B=(amb(N)*(.55+.45*N.y)+amb(vec3(0,1,0))*.16)*mix(${TIER > 3 ? G`mix(vec3(1),vec3(.66,.94,.46),$grn)` : G`vec3(.8,1.,.65)`},vec3(1),op)*op+$sc*max($li.y,0.)*${TIER > 3 ? G`mix(mix(vec3(.028),vec3(.042,.031,.020),$dsr),vec3(.024,.040,.011),$grn)` : G`vec3(.030,.040,.016)`}*(1.-.5*N.y)*op;
     c=$sc*s*(D*.318+sp)+A*B*ao*1.1+amb(reflect(V,N))*ao*op*.02*(1.+$T.z*2.);
     ${TIER > 3 ? G`c+=A*(ao*vec3(.55,.75,1.)*$nf+vec3(.34,.20,.085)*lam);}` : ''}
   }
-  ${TIER > 3 ? G`if($uw.y>.5){vec3 P=v*z;float dp=$uw.x-P.y;if(dp>0.)c=c*dim(dp);o=vec4(sunk(c,V,length(P)),min(z,6e4));return;}` : ''}vec4 f=air(v,d==1.?400.:z);${TIER > 3 ? G`if($pe>0.&&d==1.)c=vec3(.03,.044,.032);c=c*f.w+f.xyz;if(d<1.&&$cam.y>$ch0){vec4 k=cld(V,z*length(v));c=mix(c,k.rgb,k.a);}o=vec4(c,d==1.?65504.:min(z,6e4));` : G`o=vec4(c*f.w+f.xyz,z);`}
+  ${TIER > 3 ? G`if($uw.y>.5){vec3 P=v*z;float dp=$uw.x-P.y;if(dp>0.)c=c*dim(dp);o=vec4(sunk(c,V,length(P)),min(z,6e4));return;}` : ''}vec4 f=air(v,d==1.?400./length(v):z);${TIER > 3 ? G`if($pe>0.&&d==1.)c=vec3(.03,.044,.032);c=c*f.w+f.xyz;if(d<1.&&$cam.y>$ch0){vec4 k=cld(V,z*length(v));c=mix(c,k.rgb,k.a);}o=vec4(c,d==1.?65504.:min(z,6e4));` : G`o=vec4(c*f.w+f.xyz,z);`}
 }`);
 export const light = () => { to(T.f[1]); quad(pLight); };
 // blending with the past: follow each point back to where it was last frame, keep what still agrees with its neighbours
@@ -94,7 +94,7 @@ void main(){
   o=vec4(mix(hh,c,m),E);
 }`);
 const pBloom = prog(0, G`uniform sampler2D $h;out vec4 o;void main(){vec2 u=gl_FragCoord.xy/vec2(512,256);vec3 s=vec3(0);float K=clamp(texelFetch($h,ivec2(0),0).a,.04,1.);for(int y=0;y<2;y++)for(int x=0;x<2;x++){vec3 c=texture($h,u+(vec2(x,y)-.5)*vec2(1./512.,1./256.)*.6).rgb;c/=max(1.-max(c.r,max(c.g,c.b)),.02)*K;s+=min(c,60.);}o=vec4(s/4.,1);}`);
-U.$dim = .165; U.$tn = [.18, 1.2, .30, 1.15];                            // how the lens draws: evening out of light and dark, strength of colour, darker corners, exposure
+U.$dim = .165; U.$tn = [.16, 1.17, .24, 1.15];                            // how the lens draws: evening out of light and dark, strength of colour, darker corners, exposure
 const pLens = prog(0, G`uniform vec4 $tn;uniform sampler2D $h,$b;uniform vec2 $px;uniform float $ex;${TIER > 3 ? G`uniform float $gm;` : ''}out vec4 o;
 vec3 un(vec3 c){return c/max(1.-max(c.r,max(c.g,c.b)),.02);}
 void main(){
@@ -105,7 +105,7 @@ void main(){
   // by night the eye sees no colours but those of bright things, and a blue-grey world
   float nl=dot(c,vec3(.2,.7,.25)),nv=smoothstep(1.2,7.,e)*smoothstep(.34,.05,nl);c=mix(c,nl*vec3(.52,.74,1.12),nv*.82)*(1.-.2*nv);` : ''}
   c=c*mat3(.84,.12,.04,.05,.88,.07,.04,.10,.86);                                             // a film's colours: bright ones wash together
-  c=c*(2.7*c+.03)/(c*(2.5*c+.8)+.2);
+  {float gx=max(0.,c.g-max(c.r,c.b));c+=gx*vec3(.16,-.06,0.);}c=c*(2.7*c+.03)/(c*(2.55*c+.77)+.2);c=mix(c,c*c*(3.-2.*c),.22);
   c=mix(vec3(dot(c,vec3(.25,.65,.1))),c,${TIER > 3 ? G`$tn.y` : '1.16'});u-=.5;c*=1.-dot(u,u)*${TIER > 3 ? G`$tn.z` : '.45'};
   o=vec4(pow(max(c,0.),vec3(1./2.2))+(ign(5.)-.5)/255.,1);
 }`);

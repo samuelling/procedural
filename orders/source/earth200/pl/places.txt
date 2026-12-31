@@ -121,7 +121,7 @@ washington|Washington|c|38.8893 -77.0480|38.8895 -77.0352|2|8|.26|56|8|The Refle
 london|London|c|51.5010 -0.1220|51.5007 -0.1246|3|10|.45|60|8|Westminster, across the Thames
 paris|Paris|c|48.8620 2.2885|48.8584 2.2945|2|9|.4|60|8|The Eiffel Tower, from the Trocadéro
 rome|Rome|c|41.8925 12.4853|41.8902 12.4922|3|17|.4|62|8|The Forum and the Colosseum
-venice|Venice|c|45.4340 12.3390|45.4300 12.3430|3|9|.4|62|8|San Giorgio Maggiore, across the basin
+venice|Venice|c|45.4340 12.3390|45.4300 12.3430|3|9|.4|62|8|Down the Grand Canal to Santa Maria della Salute
 florence|Florence|c|43.7629 11.2650|43.7731 11.2560|2|9.5|.4|56|8|From Piazzale Michelangelo
 prague|Prague|c|50.0865 14.4114|50.0900 14.4000|3|8|.45|60|8|Charles Bridge and the Castle
 barcelona|Barcelona|c|41.4145 2.1527|41.4036 2.1744|3|9|.45|60|8|The Eixample and the Sagrada Família, from Park Güell
@@ -132,7 +132,7 @@ hongkong|Hong Kong|c|22.2759 114.1455|22.2900 114.1650|42|17|.9|62|8|From Victor
 tokyo|Tokyo|c|35.6595 139.7005|35.6620 139.6980|3|10|.27|64|8|Shibuya
 singapore|Singapore|c|1.2868 103.8545|1.2830 103.8600|3|18.35|.5|64|8|Marina Bay
 sydney|Sydney|c|-33.8590 151.2160|-33.8568 151.2153|4|9|.05|62|8|The Opera House and the Harbour Bridge
-kyoto|Kyoto|c|34.9949 135.7850|35.0000 135.7750|3|16.5|.88|60|8|The Yasaka pagoda and the lanes under Kiyomizu-dera
+kyoto|Kyoto|c|34.9949 135.7850|35.0000 135.7750|3|16.5|.88|60|8|The Yasaka pagoda over the roofs of Higashiyama, in autumn
 dubai|Dubai|c|25.1950 55.2790|25.1972 55.2744|3|18|.1|66|8|Burj Khalifa, 828 m
 edinburgh|Edinburgh|c|55.9553 -3.1827|55.9486 -3.1999|3|9|.45|58|8|From Calton Hill
 ashland|Ashland State Park|w|42.2455 -71.4790|42.2490 -71.4720|0|9|.76|60|8|A reservoir among oak and pine, Massachusetts

@@ -17,7 +17,7 @@ void thr(vec3 d,float tm,float n,out vec3 S,out vec3 T){
   float gd=b*b-y*(r+$re);if(b<0.&&gd>0.)e=min(e,-b-sqrt(gd));if(e<=a)return;bool up=y<4e3||d.y>0.;
   vec3 pr=$br*(.0597*(1.+c*c)+.040);float mv=.024*$hz,pm=mv*(hg(c,.76)*.9+.05);
   for(float i=0.;i<n;i++){float u=(i+.5)/n,w=up?u*u:1.-(1.-u)*(1.-u),dt=(e-a)*2.*(up?u:1.-u)/n,t=a+(e-a)*w,h=max(0.,sqrt(r*r+t*t+2.*b*t)-$re),x=exp(-h/$hs.x),m=exp(-h/$hs.y),mu=(r*$sun.y+t*c)/($re+h),s=ms(mu),dx=x*dt/$hs.x,dm=m*dt/$hs.y;
-    vec3 A=exp(-($br*(od+.5*dx+x*s)+mv*1.1*(om+.5*dm+m*s*.6)+vec3(.007,.0165,.0008)*s*.8*$hs.z));S+=A*smoothstep(-.05,.02,mu+sqrt(2.*h/$re))*(pr*dx+pm*dm*$hc);od+=dx;om+=dm;}
+    vec3 A=exp(-($br*(od+.5*dx+x*s)+mv*1.1*(om+.5*dm+m*s*.6)+vec3(.0065,.0125,.0009)*s*.55*$hs.z));S+=A*smoothstep(-.05,.02,mu+sqrt(2.*h/$re))*(pr*dx+pm*dm*$hc);od+=dx;om+=dm;}
   T=exp(-($br*od+mv*1.1*om));S=S*(tm>1e8?31.:26.)+(1.-T)*(vec3(.0012,.0020,.0036)*$hs.z+$hc*$wm+$zen*.42*smoothstep(.12,-.02,$sun.y));
 }
 vec3 atm(vec3 d){vec3 S,T;thr(d,1e9,14.,S,T);return S;}

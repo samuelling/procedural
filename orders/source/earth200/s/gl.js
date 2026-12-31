@@ -23,7 +23,7 @@ export const lib = ['', ''];                               // text put before ev
 export const prog = (v, f) => {
   const p = g.createProgram(); if (DEV) p.s = [];
   [v || G`void main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}`, f].map((t, i) => { const h = g.createShader(35633 - i); g.shaderSource(h, HEAD + lib[i] + t); g.compileShader(h); g.attachShader(p, h); if (DEV) p.s.push(h); });
-  g.linkProgram(p); return p;
+  g.linkProgram(p); if (DEV) (self.PG ||= []).push(p); return p;
 };
 export const use = (p) => {
   if (DEV && !p.u) { for (const h of p.s) if (!g.getShaderParameter(h, 35713)) { const L = g.getShaderInfoLog(h), n = +(L.match(/0:(\d+)/) || [])[1]; throw new Error(L + '\n' + g.getShaderSource(h).split('\n').slice(Math.max(0, n - 3), n + 2).join('\n')); } if (!g.getProgramParameter(p, 35714)) throw new Error(g.getProgramInfoLog(p)); }
@@ -54,3 +54,6 @@ export const fbo = (cols, depth, layer = 0) => {
 export const to = (f, w, h) => { g.bindFramebuffer(36160, f ? f.f : null); g.viewport(0, 0, f ? f.w : w, f ? f.h : h); };
 export const quad = (p) => { use(p); g.bindVertexArray(null); g.drawArrays(4, 0, 3); };
 export const mips = (t) => { g.bindTexture(t.t, t.x); g.generateMipmap(t.t); };
+
+// (for the workshop) other words in every program that has them, without starting anew: HOT('old', 'new')
+if (DEV) self.HOT = (a, b) => { let n = 0; for (const p of self.PG) { let c = 0; for (const h of p.s) { const t = g.getShaderSource(h); if (t.includes(a)) { g.shaderSource(h, t.replaceAll(a, () => b)); g.compileShader(h); if (!g.getShaderParameter(h, 35713)) throw Error(g.getShaderInfoLog(h)); c = 1; } } if (c) { g.linkProgram(p); p.u = 0; n++; } } return n; };

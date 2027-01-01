@@ -7303,7 +7303,7 @@ var FACE2 = ` vec3 face(vec3 q,float n){vec4 a=fract(n*vec4(13.7,37.1,71.3,113.9
   if (!kid) {
     let T4 = U.u_gT, b = [], q = r2(7), w = r2(8);
     r2(9) < (reg[0] === "e" ? 0.42 : 0.26) + U.u_gsn * 0.3 && b.push(0);
-    let ht = T4 < 7 && q < 0.1 + 0.03 * (7 - T4) ? 2 : T4 > 21 && q > 0.955 ? 3 : q > 0.45 && q < 0.45 + (m.f ? 0.03 : 0.085) ? 1 : 0;
+    let ht = window.HAT != null ? HAT : T4 < 7 && q < 0.1 + 0.03 * (7 - T4) ? 2 : T4 > 21 && q > 0.955 ? 3 : q > 0.45 && q < 0.45 + (m.f ? 0.03 : 0.085) ? 1 : 0;
     ht && !/f06|f10|m21|m15/.test(m.k) && (b.push(ht), P6[7] += 1024 * ht), w < 0.15 && b.push(4), P6.w = b;
   }
   if (n_++, d < 15 ? near6.push({ P: P6, x: dx, z: dz2, d, m }) : (Q2[men.indexOf(m) * 4 + tell(d)].push(...P6), wearing(P6, d)), d < 34) {

@@ -53,13 +53,13 @@ ${TIER > 3 ? G`uniform float $pe;` : ''}vec4 air(vec3 v,float z){${TIER > 3 ? G`
 `;
 export const HG2 = G`uniform float $st,$sha;uniform float $cs[3];float hg2(float c){return .0796*.36/pow(1.64-1.6*c,1.5)*.6+.05;}`;
 const pLight = prog(0, HG2 + SKY + VIEW + G`
-uniform sampler2D $a,$n,$d;${TIER > 3 ? G`uniform float $nf;` : ''}out vec4 o;
+uniform sampler2D $a,$n,$d;${TIER > 3 ? G`uniform float $nf,$sl;` : ''}out vec4 o;
 void main(){
   ivec2 i=ivec2(gl_FragCoord.xy);vec2 u=gl_FragCoord.xy*$px;float d=texelFetch($d,i,0).x;vec3 v=ray(u),V=normalize(v),c;float z=min(lin(d)${TIER > 3 ? ',4e7' : ',6e4'});
   ${TIER > 3 ? G`if($uw.y>.5&&d==1.){o=vec4(sunk(vec3(0),V,4e3),65504.);return;}` : ''}if(d==1.){${TIER > 3 ? G`vec3 W=V;if($cam.y<3e4)W.y=max(W.y,.003);c=sky(normalize(W),1.);` : G`c=sky(V,1.);`}float s=dot(V,$sun);c+=$sc*12.*smoothstep(.99994,.99997,s)*step(0.,V.y)*${TIER > 3 ? G`(1.-cvd)*(1.-cvd)` : '1.'};}
   else{
     vec4 a=texelFetch($a,i,0),b=texelFetch($n,i,0);vec3 P=v*z,N=normalize(b.xyz*2.-1.),A=a.rgb*a.rgb;float tr=a.a,ao=b.a;${TIER > 3 ? G`if(tr>.05&&tr<.79)A*=vec3(1.16,1.,.80);` : ''}${TIER > 3 ? G`float lam=0.;if(tr>.79&&tr<.93)lam=sq((tr-.8)/.12),tr=0.;` : ''}
-    float nl=dot(N,$li),oc=0.,j=ign(2.);
+    ${TIER > 3 ? G`if(tr>.98){float q_=$sl-$cam.y-dot(P.xz,P.xz)/(2.*$re);if(abs(P.y-q_)<8.+z*.006)P.y=q_;}` : ''}float nl=dot(N,$li),oc=0.,j=ign(2.);
     for(float k=0.;k<8.;k++){float t=(k+j)*2.4,r=sqrt((k+.5)/8.)*min(.7/z,.12);vec2 q=u+vec2(cos(t),sin(t))*r*vec2($px.x/$px.y,1.);vec3 e=ray(q)*lin(texture($d,q).x)-P;float l=dot(e,e);oc+=max(0.,dot(e,N)-.015*z*.1-.01)/(l+.04)*step(l,2.5);}
     ao*=clamp(1.-oc*.28,.12,1.);
     float s=shd(P+N*${TIER > 3 ? G`(.015+z*.0003+14.*smoothstep(250.,900.,z)*(1.-smoothstep(0.,.35,nl)))` : G`.015*(1.+z*.02)`}+$li*.01,.03+z*.0006);${TIER > 3 ? G`if($cam.y+P.y<$ch0&&$cl.x>0.){vec2 q_=P.xz+$li.xz*($ch0-$cam.y-P.y)/max($li.y,.12);if($cdw.x<1.)s*=1.-.75*(1.-$cdw.x)*cloud(($cam.xz+q_)/7e3+$cl.yz);if($cdw.x>0.)s*=1.-.84*$cdw.x*hpS(q_);}` : ''}
@@ -68,13 +68,13 @@ void main(){
     if(z<60.&&nl>-.3){float w=.02+z*.012;vec3 q=P;for(int k=0;k<7;k++){q=P+$li*w*(float(k)+j+.3)/7.*(1.+tr);vec3 e=scr(q);float h=lin(texture($d,e.xy).x);if(h<e.z-.0008*z-.003&&h>e.z-.25-w){s*=.25;break;}}}
     ${TIER > 3 ? G`if(abs(tr-.9412)<.003)c=A*mix(5.,.45,smoothstep(.05,-.1,$sun.y));else if(abs(tr-.9608)<.003)c=A*.30;else if(tr>.98){                                                   // the sea far off mirrors the sky in a million tilted facets
       float ro=.13,cv=max(-V.y,.0);vec3 R=normalize(vec3(V.x,cv+.10,V.z)),H=normalize($li-V);float F=.02+.98*pow(1.-cv,5.*exp(-2.69*ro))/(1.+22.7*pow(ro,1.5)),t2=dot(H.xz,H.xz)/max(H.y*H.y,1e-4);
-      vec3 r_=sky(R,-1.);if(cv<.35){float x=z*(.05+.03*ign(5.));vec3 q_=normalize(vec3(V.x,cv+.012+.05*ign(6.),V.z));for(int k=0;k<14;k++){vec3 e=scr(P+q_*x);if(e.y>1.||e.z<.2)break;float h=lin(texture($d,clamp(e.xy,.002,.998)).x);if(h<e.z&&h>e.z-x*.45){vec4 a_=texture($a,e.xy);vec3 n_=normalize(texture($n,e.xy).xyz*2.-1.);float m_=exp(-h*3.2e-5);r_=mix(r_,a_.rgb*a_.rgb*($sc*max(dot(n_,$li),0.)*.3+amb(n_)*.9)*m_+(1.-m_)*sky(normalize(vec3(V.x,.02,V.z)),-1.),.85);break;}x*=1.42;}}
+      vec3 r_=textureLod($sk,luv(R),.7).rgb;if(cv<.35){float x=z*(.05+.03*ign(5.));vec3 q_=normalize(vec3(V.x,cv+.012+.05*ign(6.),V.z));for(int k=0;k<14;k++){vec3 e=scr(P+q_*x);if(e.y>1.||e.z<.2)break;float h=lin(texture($d,clamp(e.xy,.002,.998)).x);if(h<e.z&&h>e.z-x*.45){vec4 a_=texture($a,e.xy);vec3 n_=normalize(texture($n,e.xy).xyz*2.-1.);float m_=exp(-h*3.2e-5);r_=mix(r_,a_.rgb*a_.rgb*($sc*max(dot(n_,$li),0.)*.3+amb(n_)*.9)*m_+(1.-m_)*sky(normalize(vec3(V.x,.02,V.z)),-1.),.85);break;}x*=1.42;}}
       c=mix(A*($sc*s*max($li.y,0.)*.6+amb(vec3(0,1,0))),r_,F)+$sc*s*(.02+.98*pow(1.-max(dot($li,H),0.),5.))*exp(-t2/(2.*ro*ro))/(6.283*ro*ro)/(4.*max(cv,.09)*max(H.y*H.y*H.y*H.y,.01))*smoothstep(0.,.05,$li.y);
     }else{` : ''}
     vec3 H=normalize($li-V);float ph=pow(max(0.,dot(V,$li)),6.),op=opn(P);
     vec3 D=A*max(nl,0.)*(1.-tr*.3)+A*A*vec3(4.6,4.1,1.3)*tr*(max(-nl,0.)*.75+.16+ph*1.2);          // through a leaf the light turns yellower
     float sp=tr>0.?.014*pow(max(0.,dot(N,H)),14.)*max(nl,0.):.012*(1.+$T.z*5.)*pow(max(0.,dot(N,H)),16.)*max(nl,0.);
-    ${TIER > 3 ? G`float o2=clamp((op-$sha)/(1.-$sha),0.,1.);` : ''}vec3 B=(amb(N)*(.55+.45*N.y)+amb(vec3(0,1,0))*.16)*${TIER > 3 ? G`mix(mix(vec3(1),vec3(1.12,1.01,.44),$grn),vec3(1),o2)` : G`mix(vec3(.8,1.,.65),vec3(1),op)`}*op+$sc*max($li.y,0.)*${TIER > 3 ? G`mix(mix(vec3(.028),vec3(.042,.031,.020),$dsr),vec3(.024,.040,.011),$grn)` : G`vec3(.030,.040,.016)`}*(1.-.5*N.y)*op;
+    ${TIER > 3 ? G`float o2=clamp((op-$sha)/(1.-$sha),0.,1.);if(abs(a.a-.0196)<.003)tr=0.,o2=1.;` : ''}vec3 B=(amb(N)*(.55+.45*N.y)+amb(vec3(0,1,0))*.16)*${TIER > 3 ? G`mix(mix(vec3(1),vec3(1.12,1.01,.44),$grn),vec3(1),o2)` : G`mix(vec3(.8,1.,.65),vec3(1),op)`}*op+$sc*max($li.y,0.)*${TIER > 3 ? G`mix(mix(vec3(.028),vec3(.042,.031,.020),$dsr),vec3(.024,.040,.011),$grn)` : G`vec3(.030,.040,.016)`}*(1.-.5*N.y)*op;
     c=$sc*s*(D*.318+sp)+A*B*ao*1.1+amb(reflect(V,N))${TIER > 3 ? G`*mix(mix(vec3(1),vec3(.90,1.02,.42),$grn),vec3(1),o2)` : ''}*ao*op*.02*(1.+$T.z*2.);
     ${TIER > 3 ? G`c+=A*(ao*vec3(.55,.75,1.)*$nf+vec3(.34,.20,.085)*lam);}` : ''}
   }

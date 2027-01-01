@@ -7,7 +7,7 @@ const MZ = [3700, 2000, 1200][phone], WAT = G`
 in vec3 vP;uniform sampler2D $l;uniform float $flow;out vec4 o;float murk=1.;
 vec3 wat(vec3 N,float z,vec4 b,float fo,float f3,float d1,vec3 tint,float ro){
   vec3 V=normalize(vP);float s=shd(vP,.05),op=opn(vP);vec3 sk=amb(vec3(0,1,0))*op;vec2 u=gl_FragCoord.xy*$px;float d=b.a-z;
-  vec2 uv=u+vec2(dot(N.xz,normalize($R.xz)),dot(N.xz,normalize($F.xz)))*vec2(-.10,.16)*min(d,.6)/(1.+z*.25);vec4 c=texture($l,uv);if(c.a<z)c=b;d=min((c.a-z)*length(vP)/z*max(-V.y,.04)*1.3,d1*1.6+.02);
+  vec2 uv=u+vec2(dot(N.xz,normalize($R.xz)),dot(N.xz,normalize($F.xz)))*vec2(-.10,.16)*min(d,.6)/(1.+z*.25);vec4 c=texture($l,uv);if(c.a<z)c=b;d=z>2400.?d1*1.6+.02:min((c.a-z)*length(vP)/z*max(-V.y,.04)*1.3,d1*1.6+.02);
   vec3 B=exp(-d*vec3(.75,.36,.42)*murk*(1.+tint.r*3.)),bd=c.rgb*(.45+.55*B)*B+(1.-B)*tint*($sc*s*.4*max($li.y,.1)*2.+sk);
   vec3 R=reflect(V,N);R.y=abs(R.y)+.001+ro*.35;R=normalize(R);vec3 r=mix(sky(R,0.),amb(R)*vec3(.35,.5,.25),(1.-op)*.85);
   float st=.14+z*.02,x=st*ign(3.);bool h_=false;if(z<${TIER > 3 ? MZ + '.' : '900.'})for(int i=0;i<30;i++){vec3 v=scr(vP+R*x);if(v.z<.2)break;vec2 cu=clamp(v.xy,.002,.998);vec4 y=texture($l,cu);if(y.a<v.z&&y.a>v.z-st*2.5-x*.12){r=mix(r,y.rgb,${TIER > 3 ? G`smoothstep(${MZ}.,${(MZ * .7).toFixed(1)},z)` : G`smoothstep(900.,300.,z)`});h_=true;break;}if(v.y>1.05)break;st*=1.2;x+=st;}
@@ -26,22 +26,22 @@ vec3 wave(vec2 p,float m,float a){vec3 r=vec3(0);mat2 R=mat2($wind.x,$wind.y,-$w
 const OPEN = G`float open_(vec2 p){return smoothstep(.62,.96,Tw(dll(p),2.).g);}`;
 const pN = prog(SEA + NET + ONTO + OPEN + G`out vec3 vP;out vec3 vW;out float vO;void main(){float c;vec2 p=net(c);float s=lvl(p),a=clamp((s-raw(p))/6.,0.,1.);if(s<-9e3){gl_Position=vec4(0,0,0,-1);return;}bool o=abs(s-$sl)<.01;vO=o?open_(p):0.;a*=o?mix(.12,$sw_,vO)*(1.-$si):.10;vW=vec3(p,s);if(c<12.)s+=wave(p,c*2.5,a).x*(1.-smoothstep(6.,12.,c));vP=onto(p-$cam.xz,s)-vec3(0,$cam.y,0);gl_Position=$vp*vec4(vP,1);}`, HG2 + SKY + SEA + VIEW + WAT + G`
 in vec3 vW;in float vO;void main(){
-  float z=dot(vP,$F);vec4 b=texelFetch($l,ivec2(gl_FragCoord.xy),0);if(z>2500.+1100.*ign(3.)||b.a<z)discard;vec2 p=vW.xy;if(z>500.&&hid(p,vW.z,vP))discard;float h=raw(p),d=vW.z-h;if(d<-.6)discard;bool o_=abs(vW.z-$sl)<.01;
+  float z=dot(vP,$F);vec4 b=texelFetch($l,ivec2(gl_FragCoord.xy),0);if(z>3500.||b.a<z)discard;vec2 p=vW.xy;if(z>500.&&hid(p,vW.z,vP))discard;float h=raw(p),d=vW.z-h;if(d<-.6)discard;bool o_=abs(vW.z-$sl)<.01;
   float sw=mix(.12,$sw_,vO),a=clamp(d/6.,0.,1.)*(o_?sw*(1.-$si):.10),e=length(vP)*max($px.y*2.,.002)/max(.12,-vP.y/length(vP));vec3 w=wave(p,max(e*2.,.3),a);float q=.02+z*.004;vec2 r=$wind.xy*$T.x*.5;
   vec2 rp=vec2(vn((p+r)*3.1)-vn((p+r+vec2(.12,0))*3.1),vn((p+r)*3.1)-vn((p+r+vec2(0,.12))*3.1))*1.2+vec2(vn((p-r.yx)*9.7)-vn((p-r.yx+vec2(.04,0))*9.7),vn((p-r.yx)*9.7)-vn((p-r.yx+vec2(0,.04))*9.7));
   float rf=mix(.35,1.,smoothstep(.35,.65,vn(p*.013+r*.02)))*min(1.,.3+$wind.z*1.4);vec3 N=normalize(vec3(-w.yz-rp*rf*.42*smoothstep(260.,20.,z),1.).xzy);if(dot(N,vP)>0.)N=normalize(N-vP*dot(N,vP)/dot(vP,vP)*1.02);
-  float f3=vn(p*3.1)*.6+vn(p*9.)*.4,t=$T.x,ds=o_&&d<2.6?d*14./max(length(vec2(raw(p+vec2(14,0))-h,raw(p+vec2(0,14))-h)),1e-3):d*22.,sh=o_?smoothstep(170.,40.,ds)*smoothstep(2.6,.8,d)*smoothstep(-.3,.1,d)*vO:smoothstep(.12,.0,d)*.4,br=sh*smoothstep(.55,.95,sin(ds*.24+t*.75+3.*vn(p*.05))*.5+.5+.35*(f3-.5)),fo=max(br*smoothstep(.30,.62,f3),smoothstep(.62,1.05,w.x/(.9*a+.05)*.55+f3*.55)*smoothstep(.45,.9,a*sw)*.8);
+  float f3=vn(p*3.1)*.6+vn(p*9.)*.4,t=$T.x,ds=o_&&d<2.6?d*14./max(length(vec2(raw(p+vec2(14,0))-h,raw(p+vec2(0,14))-h)),1e-3):d*22.,sh=o_?smoothstep(170.,40.,ds)*smoothstep(2.6,.8,d)*smoothstep(-.3,.1,d)*vO:smoothstep(.10,.0,d)*.14,br=sh*smoothstep(.55,.95,sin(ds*.24+t*.75+3.*vn(p*.05))*.5+.5+.35*(f3-.5)),fo=max(br*smoothstep(.30,.62,f3),smoothstep(.62,1.05,w.x/(.9*a+.05)*.55+f3*.55)*smoothstep(.45,.9,a*sw)*.8);
   if($uw.y>.5){                                                     // from below: a window onto the sky straight up, and round it a mirror of the deep
     vec3 V=normalize(vP),n=dot(N,V)>0.?-N:N,R=refract(V,n,1.33);float k=1.-max(dot(-V,n),0.),F=.02+.98*k*k*k*k*k;vec3 m=sunk(vec3(0),vec3(V.x,-V.y,V.z),4e3)*1.5,c=dot(R,R)<.5?m:mix(sky(normalize(R),0.)+$sc*3.*smoothstep(.985,.999,dot(normalize(R),$li)),m,F);
     o=vec4(sunk(c,V,length(vP)),z);return;}
-  vec4 lk=lake(p);if(!o_)murk=lk.w;vec3 c=wat(N,z,b,fo,f3,max(d,0.)+.05,o_?mix(vec3(.010,.050,.055),vec3(.004,.020,.036),smoothstep(2.,25.,d)):lk.rgb,clamp(e*.04,.0,.10)*rf+.012);
+  vec4 lk=lake(p);murk=o_?$swt.w:lk.w;vec3 c=wat(N,z,b,fo,f3,max(d,0.)+.05,o_?mix($swt.rgb,$swt.rgb*vec3(.4,.4,.65),smoothstep(2.,25.,d)):lk.rgb,clamp(e*.04,.0,.10)*rf+.012);
   if($si>.02&&o_){                                                    // the frozen sea: floes, ridges where they met, dark leads between
     vec2 g=p/41.+.35*(vec2(vn(p*.03),vn(p*.03+9.))-.5),i=floor(g),u=g-i;float a0=9.,b0=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 k=vec2(x,y),q=k+.15+.7*rnd(ivec2(i+k)).xy-u;float l=dot(q,q);if(l<a0){b0=a0;a0=l;}else b0=min(b0,l);}float e2=sqrt(b0)-sqrt(a0)+.05*(f3-.5),w0=.03+.22*(1.-$si),fl=smoothstep(w0,w0+.04+z*.0004,e2)*smoothstep(.05,.5,$si);
     vec3 M=normalize(vec3(vn(p*.35)-vn(p*.35+vec2(.12,0)),.30,vn(p*.35)-vn(p*.35+vec2(0,.12))));c=mix(c,vec3(.74,.80,.87)*(.82+.25*vn(p*.13))*(1.-.35*smoothstep(w0+.16,w0,e2)*vn(p*.8))*($sc*shd(vP,.05)*max(dot(M,$li),0.)*.318+amb(vec3(0,1,0))),fl);}
   if($lfz>.02&&!o_){                                                  // a lake under ice: clear and dark, cracked white, snow lying on it in drifts
     float s1=smoothstep(.62,.30,vn(p*.019+3.)*.65+vn(p*.11)*.35),bl=abs(vn(p*.045+$lfz)-.5)+.35*abs(vn(p*.17+7.)-.5),cr=smoothstep(.012+z*.00025,.0,bl)*smoothstep(700.,200.,z);
     vec3 M=normalize(vec3(vn(p*.35)-vn(p*.35+vec2(.12,0)),.5,vn(p*.35)-vn(p*.35+vec2(0,.12)))),L_=$sc*shd(vP,.05)*max(dot(M,$li),0.)*.318+amb(vec3(0,1,0));c=mix(c,mix(mix(c*.55+vec3(.16,.27,.33)*L_,vec3(.70,.80,.86)*L_,cr*.8),vec3(.78,.82,.87)*L_,s1*.92),$lfz*smoothstep(.0,.06,d+.06));}
-  vec4 f=air(vP/z,z);float in_=smoothstep(.0,.08,b.a-z);o=vec4(mix(b.rgb,c*f.w+f.xyz,in_),mix(b.a,z,step(.5,in_)));
+  vec4 f=air(vP/z,z);float in_=smoothstep(.0,.08,b.a-z)*smoothstep(3500.,2450.,z);o=vec4(mix(b.rgb,c*f.w+f.xyz,in_),mix(b.a,z,step(.5,in_)));
 }`);
 // ---- ribbons for the streams, veils for the falls
 let va = null, vb, ib, ni = 0, nr, made = -1; const build = () => {
@@ -56,7 +56,7 @@ let va = null, vb, ib, ni = 0, nr, made = -1; const build = () => {
 const FALL = CLIP + G`float fall_(vec2 p,float s,float w,float h){float v=min(7.,2.2+.12*w);return min(h,max(raw(p)+.3,h-4.9*s*s/v/v));}
 // a fall as the maps have it, fitted to the ground as it is drawn: the coarser its sheet, the earlier a wall begins there and the farther out it ends. Gives back the heights of its lip and its foot
 vec2 lip(inout vec2 t,vec2 d,inout float S,float w,float l){float q,r;q=$cc[lev(t,q)].z;t-=d*q;S+=q*3.;r=raw(t);return vec2(clamp(l,r-.5,r+(w>39.?99.:2.)),raw(t+d*S));}`;
-const pW = prog(FALL + G`layout(location=0)in vec3 a;layout(location=1)in vec4 b;layout(location=2)in vec2 c;uniform mat4 $vp;out vec3 vP;out vec4 vB;out vec2 vC;void main(){vP=a;vB=b;float m=1.;
+const pW = prog(FALL + G`layout(location=0)in vec3 a;layout(location=1)in vec4 b;layout(location=2)in vec2 c;uniform mat4 $vp;out vec3 vP;out vec4 vB;out vec2 vC;void main(){vP=a;vB=b;vC=c;float m=1.;{vec4 e=$vp*vec4(a-$cam,1);if(e.w<-120.||abs(e.x)>abs(e.w)*1.25+160.){vP-=$cam;gl_Position=e;return;}}
 if(b.w>8.){vec2 t=a.xz;float S=b.x;vec2 h=lip(t,c,S,b.z,a.y);float s=S*(b.w-9.),H=max(h.x-h.y,1.),w=b.z*.8+1.4;w+=min(w*1.3,14.)*clamp((h.x-fall_(t+c*s,s,b.z,h.x))/H,0.,1.)*min(1.,H/60.);float u=b.y*w*.5;vP.xz=t+c*s+vec2(-c.y,c.x)*u;vP.y=fall_(vP.xz,s,b.z,h.x);vB=vec4(h.x-vP.y,u,w,9.+clamp((h.x-vP.y)/H,0.,1.));}
 else{float r=raw(a.xz),d=b.w-2.*floor(b.w*.5+.05);m=smoothstep(.35,.6,d);float q;q=$cc[lev(a.xz,q)].z;vP.y=mix(min(a.y,r+.9+min(3.,b.z*.1)+(b.z>14.?q*.12+clamp(b.z-60.,0.,1100.)*.022:0.)),r+.3,m);vec3 e=vP-$cam;if(d<.6&&b.z<40.&&length(e)>500.&&hid(a.xz,vP.y,e))vP.y-=50.;}   // no stream stands higher over the ground than it is deep, and on a slope it lies on the rock
 vP-=$cam;float R=dot(vP.xz,vP.xz);vP.y-=R*7.85e-8;vC=c;vP*=1.-m*min(.3,.6/length(vP)+.012);      // (the net of the ground is coarser than its maps: what lies on the rock is drawn a little nearer, or it would lie in it)

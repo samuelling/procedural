@@ -12,10 +12,10 @@ blackforest|The Black Forest|w|47.8960 8.1560|47.8740 8.0040|0|10|.42|60|8|Spruc
 eibsee|Eibsee|w|47.4605 10.9730|47.4211 10.9853|0|9.5|.47|62|8|A green lake among spruces, under the Zugspitze, Bavaria
 plitvice|The Plitvice lakes|w|44.8790 15.6170|44.8840 15.6120|0|10|.4|60|8|Sixteen lakes that spill into one another, Croatia
 koli|Koli|w|63.0968 29.8080|63.1100 29.9000|0|14|.73|60|8|Birches in autumn above Lake Pielinen, Finland
-arashiyama|Bamboo near Kyoto|w|35.0172 135.6718|35.0200 135.6690|0|10|.35|60|8|Arashiyama
+arashiyama|Bamboo near Kyoto|w|35.0172 135.6718|35.0200 135.6690|0|10|.35|60|8|The path through the grove at Arashiyama
 daintree|Cape Tribulation|w|-16.0850 145.4600|-16.0600 145.4300|0|9|.6|60|8|Where the oldest rainforest meets the reef, Queensland
 yosemite|Yosemite Valley|m|37.7433 -119.5893|37.7460 -119.5332|0|9.4|.4|60|8|The Merced River and Half Dome
-teton|The Tetons|m|43.7537 -110.6185|43.7411 -110.8024|0|7.6|.47|46|8|From the Snake River, Wyoming
+teton|The Tetons|m|43.7537 -110.6185|43.7411 -110.8024|0|7.6|.47|46|8|Across the sagebrush to the Cathedral Group, Wyoming
 moraine|Moraine Lake|m|51.3278 -116.1805|51.3010 -116.2200|2|9|.55|64|8|The Valley of the Ten Peaks, Alberta
 stmary|Saint Mary Lake|m|48.6918 -113.5300|48.6700 -113.6500|0|8|.55|56|8|Glacier National Park, Montana
 rainier|Mount Rainier|m|46.7690 -121.7290|46.8523 -121.7603|0|8|.6|50|8|From Reflection Lakes: more ice than any other peak in the lower 48

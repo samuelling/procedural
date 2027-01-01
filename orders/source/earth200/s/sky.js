@@ -34,7 +34,15 @@ ${TIER > 3 ? G`// clouds: a sheet round the Earth, seen from under it or over it
 vec4 cld(vec3 d,float tm){float y=max($cam.y,1.),r=$re+y,b=r*d.y,Rc=$re+$ch0,q=b*b-(r-Rc)*(r+Rc);if(q<=0.||$cl.x<=0.)return vec4(0);q=sqrt(q);float t=r<Rc?-b+q:-b-q;if(t<=0.||t>tm)return vec4(0);
   vec2 p=($cam.xz+d.xz*t)/7e3+$cl.yz,e=$sun.xz*.10/(abs($sun.y)+.3);float n=cln(p),m=cln(p+e),a=smoothstep(1.02-$cl.x,1.32-$cl.x,n+.28),s=smoothstep(1.02-$cl.x,1.32-$cl.x,m+.28),co=dot(d,$sun),up=step(Rc,r),re=clamp(1.-(m-n)*mix(1.6,3.2,up)-(1.-up)*(n-.5)*1.1,.25,1.9);vec3 S,T;thr(d,t,5.,S,T);
   vec3 l=$sc*(.10+.25*exp(-2.5*s*$cl.w))*(1.+4.*pow(max(co,0.),24.)*(1.-a))*mix(1.,2.2,up)*re+$zen*.9*mix(1.,re,.35);return vec4(l/(1.+.4*a*$cl.w*step(r,Rc))*T+S,a*smoothstep(1.6e5,2e4,t)*.95);}
-` : ''}vec3 sky(vec3 d,float sharp){
+// the heaps of cloud (heaps4.js): a place halfway up them, looked up where it was seen from where the picture of the sky was made
+uniform sampler2DArray $cdm;uniform sampler2D $hp;uniform vec4 $cd0,$cd1,$cdw;uniform vec2 $cx;uniform vec3 $hli,$hsc;
+vec4 dom(vec4 q,vec2 x,float r,float i){vec2 v=x-q.xy;float p=length(v),e=atan(q.z+520.-p*p/(2.*r),p);vec3 u=vec3(atan(v.x,-v.y)/6.28318+.5,pow(max(e+.01,0.)/1.5808,.7),i),k=vec3(.8/vec2(textureSize($cdm,0).xy),0);vec4 c=.25*(textureLod($cdm,u+k,0.)+textureLod($cdm,u-k,0.)+textureLod($cdm,u+k*vec3(1,-1,0),0.)+textureLod($cdm,u-k*vec3(1,-1,0),0.));return c*c;}
+vec4 hps(vec3 d){float y=max($cam.y,1.),r=$re+y,D=$ch0+520.-y,k=(1.-d.y*d.y)/(2.*r),q=d.y*d.y+4.*k*D;if(q<=0.||D<=0.)return vec4(0);float t=2.*D/(d.y+sqrt(q));if(t<=0.||t>1.9e5)return vec4(0);
+  vec2 x=$cx+d.xz*t;vec4 c=vec4(0);if($cd0.w>0.)c+=$cd0.w*dom($cd0,x,r,0.);if($cd1.w>0.)c+=$cd1.w*dom($cd1,x,r,1.);if(c.a<.004)return vec4(0);vec3 S,T,l=c.rgb/c.a*vec3(4,1,1);thr(d,t,5.,S,T);
+  vec3 zn=mix(vec3(dot($zen,vec3(.3,.5,.2))),$zen,.55);l=$hsc*.30*l.x+zn*(1.25*l.y+.25*l.z)+($sc*max($hli.y,0.)*vec3(.040,.040,.034))*(l.z+.3);return vec4(l*T+S,c.a*smoothstep(1.85e5,5e4,t));}
+// whether a heap stands between a place on the ground and the sun
+float hpS(vec2 p){return smoothstep(.01,.30,textureLod($hp,($cx+p)/163840.,1.3).x);}
+float cvd=0.;` : ''}vec3 sky(vec3 d,float sharp){
   vec3 c=atm(d);
   if(sharp>.5&&d.y>-.05){
     ${TIER > 2 ? G`// faint stars without number (the bright ones are points of their own), and the Moon, lit from where the Sun is
@@ -43,7 +51,7 @@ vec4 cld(vec3 d,float tm){float y=max($cam.y,1.),r=$re+y,b=r*d.y,Rc=$re+$ch0,q=b
     ` : G`vec3 q=d*170.;ivec3 i=ivec3(q);vec4 r=rnd(i.xy+i.z*37);q=fract(q)-.2-.6*r.xyz;c+=step(.955,r.w)*.05*exp(-dot(q,q)*60.)*(1.+r.x*3.);
     c+=.3*smoothstep(.99992,.99995,dot(d,$moon))*(.5+.6*vn(d.xy*300.));`}
   }
-${TIER > 3 ? G`  c+=curt(d);vec4 k=cld(d,1e9);c=mix(c,k.rgb,k.a);
+${TIER > 3 ? G`  c+=curt(d);vec4 k=vec4(0);if($cdw.x<1.){k=cld(d,1e9);k.a*=1.-$cdw.x;c=mix(c,k.rgb,k.a);}cvd=k.a;if($cdw.x>0.){vec3 e=d;if(sharp<.5){e+=vec3(ign(21.)-.5,(ign(22.)-.5)*1.5,ign(23.)-.5)*(sharp<-.5?.24:.045);e.y=abs(e.y);e=normalize(e);}k=hps(e);k.a*=$cdw.x;c=mix(c,k.rgb,k.a);cvd=max(cvd,k.a);}
 ` : G`  if(d.y>.01){
     vec2 p=d.xz/(d.y+.09)*1.1+$cl.yz;float a=cloud(p),s=cloud(p+$sun.xz*.10/(abs($sun.y)+.3)),co=dot(d,$sun);
     vec3 l=$sc*(.10+.25*exp(-2.5*s*$cl.w))*(1.+4.*pow(max(co,0.),24.)*(1.-a))+atm(vec3(0,1,0))*.9;

@@ -42,13 +42,15 @@ export const tree = (S, seed, lod, age = 1) => {
   branch([0, -.25, 0], [0, 1, 0], H, R, 0, r(), 0);
   // the crown's outline, to know how deep in it a leaf sits
   const B = new Float32Array(24); let lo = H; leaves.map(([p]) => { const j = cl(floor(p[1] / H * 22), 0, 23); B[j] = max(B[j], sqrt(p[0] ** 2 + p[2] ** 2)); lo = min(lo, p[1]); });
-  leaves.map(([p, t, s, z, sw, ph], i) => {
-    if (lod && i % 2) return; if (lod) z *= 1.4;
+  const put = (p, t, s, z, sw, ph) => {
     const j = cl(floor(p[1] / H * 22), 1, 22), rad = max(B[j - 1], B[j], B[j + 1], .1), q = sqrt(p[0] ** 2 + p[2] ** 2) / rad, up = (p[1] - lo) / (H - lo), b = M.n;
     card(M, p, t, s, z, leaf, sw, ph, r());
     const o = nrm([p[0], cone ? rad * .5 : (up - .35) * rad * 1.8, p[2]]), ao = cl(.25 + .75 * smooth(.15, 1, max(q, up * 1.1 - .2)));
     for (let k = b; k < M.n; k++) { const e = k * 13; let n = [M.v[e + 3], M.v[e + 4], M.v[e + 5]]; if (dot(n, o) < 0) n = n.map((x) => -x); n = nrm(add(n.map((x) => x * .55), o)); M.v[e + 3] = n[0]; M.v[e + 4] = n[1]; M.v[e + 5] = n[2]; M.v[e + 9] = ao; }
-  });
+  };
+  // (a round crown, seen from near, has two smaller sprays where there was one, and they do not lie the same way)
+  leaves.map(([p, t, s, z, sw, ph], i) => { if (cone) { if (lod && i % 2) return; return put(p, t, s, lod ? z * 1.4 : z, sw, ph); } if (lod) return i % 3 ? put(p, t, s, z * 1.16, sw, ph) : 0;
+    put(p, t, s, z * .84, sw, ph); const u = nrm(add(t, s, (r() - .5) * 1.7)), v = nrm(cross(u, [r() - .5, 1.2, r() - .5])); put(add(p, t, z * (.15 + .4 * r())), u, v, z * .74, sw, ph); });
   M.h = H; M.r = max(...B); return M;
 };
 // a fern: a rosette of arching fronds; other cards make shrubs' and herbs' leaves the same way

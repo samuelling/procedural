@@ -1,16 +1,17 @@
 // Water: the sea and the lakes as nets at their own level, moved by waves; streams as ribbons down the courses that were found
 // for them, white where they drop; falls that come away from the cliff, break into comets and end in mist.
-import { g, G, U, prog, use, to } from './gl.js'; import { VIEW, HG2, T } from './light.js'; import { SKY } from './sky.js'; import { LAND } from './land4.js'; import { CLIP, NET, nets, ONTO, gh } from './ground4.js'; import { Flow } from './streams4.js'; import { min, max, hypot, mix, cl, smooth, abs, sqrt } from './math.js';
+import { g, G, U, prog, use, to, phone } from './gl.js'; import { VIEW, HG2, T } from './light.js'; import { SKY } from './sky.js'; import { LAND } from './land4.js'; import { CLIP, NET, nets, ONTO, gh } from './ground4.js'; import { Flow } from './streams4.js'; import { min, max, hypot, mix, cl, smooth, abs, sqrt } from './math.js';
 export const FALLS = Flow.falls;
 // ---- one water for all: what is seen through the surface at p with normal N, what is mirrored in it, the sun's glitter, foam
-const WAT = G`
+const MZ = [3700, 2000, 1200][phone], WAT = G`
 in vec3 vP;uniform sampler2D $l;uniform float $flow;out vec4 o;float murk=1.;
 vec3 wat(vec3 N,float z,vec4 b,float fo,float f3,float d1,vec3 tint,float ro){
   vec3 V=normalize(vP);float s=shd(vP,.05),op=opn(vP);vec3 sk=amb(vec3(0,1,0))*op;vec2 u=gl_FragCoord.xy*$px;float d=b.a-z;
   vec2 uv=u+vec2(dot(N.xz,normalize($R.xz)),dot(N.xz,normalize($F.xz)))*vec2(-.10,.16)*min(d,.6)/(1.+z*.25);vec4 c=texture($l,uv);if(c.a<z)c=b;d=min((c.a-z)*length(vP)/z*max(-V.y,.04)*1.3,d1*1.6+.02);
   vec3 B=exp(-d*vec3(.75,.36,.42)*murk*(1.+tint.r*3.)),bd=c.rgb*(.45+.55*B)*B+(1.-B)*tint*($sc*s*.4*max($li.y,.1)*2.+sk);
   vec3 R=reflect(V,N);R.y=abs(R.y)+.001+ro*.35;R=normalize(R);vec3 r=mix(sky(R,0.),amb(R)*vec3(.35,.5,.25),(1.-op)*.85);
-  float st=.14+z*.02,x=st*ign(3.);if(z<900.)for(int i=0;i<30;i++){vec3 v=scr(vP+R*x);if(v.z<.2)break;vec2 cu=clamp(v.xy,.002,.998);vec4 y=texture($l,cu);if(y.a<v.z&&y.a>v.z-st*2.5-x*.12){r=mix(r,y.rgb,smoothstep(900.,300.,z));break;}if(v.y>1.05)break;st*=1.2;x+=st;}
+  float st=.14+z*.02,x=st*ign(3.);bool h_=false;if(z<${TIER > 3 ? MZ + '.' : '900.'})for(int i=0;i<30;i++){vec3 v=scr(vP+R*x);if(v.z<.2)break;vec2 cu=clamp(v.xy,.002,.998);vec4 y=texture($l,cu);if(y.a<v.z&&y.a>v.z-st*2.5-x*.12){r=mix(r,y.rgb,${TIER > 3 ? 'smoothstep(' + MZ + '.,' + (MZ * .7).toFixed(1) + ',z)' : 'smoothstep(900.,300.,z)'});h_=true;break;}if(v.y>1.05)break;st*=1.2;x+=st;}
+  if(!h_){vec3 v=scr(R*1e5);if(v.z>0.&&v.y>0.&&v.y<1.&&v.x>0.&&v.x<1.){vec4 y=texture($l,v.xy);if(y.a<6e4&&y.a>x*.35+150.)r=mix(r,y.rgb,smoothstep(1.,.92,v.y)*smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v.x)*smoothstep(${MZ}.,${(MZ * .7).toFixed(1)},z));}}
   float F=.02+.98*pow(1.-max(dot(-V,N),0.),5.*exp(-2.69*ro))/(1.+22.7*pow(ro,1.5));vec3 H=normalize($li-V);float h=max(dot(N,H),0.),v2=ro*ro+.0009,t2=(1.-h*h)/(h*h);
   c.rgb=mix(bd,r,F)+$sc*s*(.02+.98*pow(1.-max(dot($li,H),0.),5.))*exp(-t2/(2.*v2))/(6.283*v2)/(4.*max(-V.y,.08)*h*h*h*h)*.8;
   return mix(c.rgb,vec3(.78,.82,.83)*($sc*s*.27+sk*.95)*(.7+.45*f3),fo*.92);}
@@ -66,9 +67,10 @@ void main(){
   vec3 V=normalize(vP);float z=dot(vP,$F),t=$T.x,md=vB.w<8.?floor(vB.w*.5+.05):0.,dr=vB.w-2.*md,w=vB.z*.5;if(z>min(vB.z*(dr>.6?300.:90.)+300.,3650.)&&dr<.95||$lfz>.4&&vB.z<14.&&dr<.95)discard;vec2 q=vec2(vB.y,vB.x),u=gl_FragCoord.xy*$px;vec4 b=texture($l,u);if(b.a<z)discard;if(vB.z>14.&&dr<8.){float s_=dat(vP.xz+$cam.xz).x;if(s_>.05&&raw(vP.xz+$cam.xz)+s_>vP.y+$cam.y-1.2)discard;}
   float s=shd(vP,.05),op=opn(vP);vec3 sk=amb(vec3(0,1,0))*op;
   if(dr>8.){                                                        // a fall: strands, and comets with a sharp head and a long tail
-    float fl=$flow,e=dr-9.,x=vB.y,v=t*20.-2.*sqrt(9.+20.*max(vB.x,0.)),W=vB.z*.5,a=abs(x)/W,r=vn(vec2(x*.9+3.,v*.03)),d=0.;
+    float fl=$flow,e=dr-9.,x=vB.y,v=t*20.-2.*sqrt(9.+20.*max(vB.x,0.)),W=vB.z*.5*mix(1.,.5,smoothstep(500.,2600.,z)*smoothstep(90.,40.,vB.z)),a=abs(x)/W,r=vn(vec2(x*.9+3.,v*.03)),d=0.;
     for(float k=0.;k<4.;k++){float c=.5+k*.75+k*k*.3,L=34./(1.+k*.7);vec2 q=vec2(x*c+r*1.6+k*7.3,v*(1.+.13*k)/L);float i=floor(q.x);vec4 h=rnd(ivec2(int(i),int(k)*9));float p=fract(q.y+h.x*7.),f=q.x-i-.5;d+=exp(-p*3.4)*smoothstep(0.,.05,p)*max(0.,1.-f*f*(3.2+p*2.))*(.5+.9*h.y)*.42;}
-    d=mix(d*(.55+.9*vn(vec2(x*5.,v*.35)))+smoothstep(.35,.0,e)*.55*(.6+.6*r),.12+1.25*vn(vec2(x*min(.6,260./z)+3.,vB.x*.012)),smoothstep(200.,1200.,z)*.85);
+    d=mix(d*(.55+.9*vn(vec2(x*5.,v*.35)))+smoothstep(.35,.0,e)*.55*(.6+.6*r),.10+1.25*vn(vec2(x*min(.6,260./z)+3.,vB.x*.014-t*.22))*(.55+.9*vn(vec2(x*min(1.6,700./z)+9.,vB.x*.045-t*.7))),smoothstep(200.,1200.,z)*.85);
+    {float H_=vB.x/max(e,.04);d*=mix(1.,.24,smoothstep(.08,.95,e)*smoothstep(70.,260.,H_)*smoothstep(39.,12.,vB.z));d*=mix(1.,smoothstep(.34,.60,vn(vec2(x*.30+5.,vB.x*.02))*.6+vn(vec2(x*1.05+9.,vB.x*.05))*.4)*(.35+.65*smoothstep(.02,.14,e)),.96*smoothstep(8.,14.,vB.z)*smoothstep(160.,80.,vB.z)*smoothstep(70.,35.,H_));}      // a thin fall from high up comes apart on the way, and little of it reaches the foot
     d*=smoothstep(1.,.30,a+(r-.5)*.9*(.3+e))*mix(.3,1.5,fl)*(1.-.35*e)*step(.02,fl);float A=(1.-exp(-d*2.6))*(1.-smoothstep(.93,1.,e)*.6);
     vec3 c=vec3(.90,.93,.96)*($sc*s*(.13+.16*max(0.,$li.y)+.5*hg2(dot(V,$li)))*(.65+.5*d)+sk*.95);vec4 f=air(vP/z,z);o=vec4(c*f.w+f.xyz,1)*A;return;}
   if(dr>.5){float a=abs(vB.y)/(w+.4)/(.5+.9*vn(vec2(vB.x*.045,w))),n=vn(q*vec2(2.,.5)+vec2(0,t*3.))*.6+vn(q*vec2(6.,1.6)+vec2(0,t*7.))*.4,A=smoothstep(1.1,.5,a+(n-.5)*.8)*smoothstep(.5,.72,dr)*clamp($flow*2.,.15,1.)*(.45+.55*n)*(.45+.95*vn(vec2(vB.y*9./(w+1.),vB.x*.03)));   // a cascade over rock

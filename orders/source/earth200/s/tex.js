@@ -44,7 +44,7 @@ void main(){
 }`;
 const P = prog(0, F);
 export const bakeLeaves = () => {
-  if (TIER < 4 || !U.$la) { const n = 1 + Math.log2(LS), D = CARDS.length; U.$la = tex(LS, LS, 32856, D, n, 1); U.$ln = tex(LS, LS, 32856, D, n, 1); }
+  if (TIER < 4 || !U.$la) { const n = 1 + Math.log2(LS), D = CARDS.length; U.$la = tex(LS, LS, 32856, D, n, 1); U.$ln = tex(LS, LS, 32856, D, n, 1); if (TIER > 3 && g.getExtension('EXT_texture_filter_anisotropic')) [U.$la, U.$ln].map((t, i) => { g.bindTexture(t.t, t.x); g.texParameteri(t.t, 34046, [8, 4, 2][phone] >> i); }); }
   CARDS.map((c, i) => { if (TIER > 3) { if (!c.want || c.done) return; c.done = 1; } U.$q = c; U.$lq = SC && SCAN[LK[i]] || [-1, -1, 1, 0]; const f = fbo([U.$la, U.$ln], 0, i); to(f); quad(P); if (TIER > 3) g.deleteFramebuffer(f.f); });
   mips(U.$la); mips(U.$ln);
 };

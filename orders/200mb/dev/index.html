@@ -8772,7 +8772,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
     D3.la = cl(la2, -89.9, 89.9), D3.lo += e, D3.hour += e / 15, D3.y = r2 - RE;
   }
   tick(0);
-  let { hour: hour2, year } = D3, w = max(2, floor(innerWidth * D3.scale)), h = max(2, floor(innerHeight * D3.scale)), t = D3.t, ow = max(w, floor(innerWidth * D3.shown)), oh = max(h, floor(innerHeight * D3.shown));
+  let { year } = D3, hour2 = (D3.hour % 24 + 24) % 24, w = max(2, floor(innerWidth * D3.scale)), h = max(2, floor(innerHeight * D3.scale)), t = D3.t, ow = max(w, floor(innerWidth * D3.shown)), oh = max(h, floor(innerHeight * D3.shown));
   (cv.width !== ow || cv.height !== oh) && (cv.width = ow, cv.height = oh), size(w, h, ow, oh);
   let space2 = World.i >= 0 ? 0 : smooth(Math.log(LOW), Math.log(HIGH), Math.log(max(D3.y, 1))), nearby = D3.y < 2500, lag = year - 0.085, a2 = 2 * PI;
   U.u_now = [cos(year * a2), sin(year * a2)];
@@ -8793,7 +8793,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
     D3.roof = we === 1 ? k : (D3.roof || 0) + (k - (D3.roof || 0)) * min(1, dt * 0.9), U.u_dim = 0.165 * (1 - 0.45 * D3.roof);
   }
   D3.sky0 = D3.sky, D3.cloud += ((wi_ ? 0 : [mix(0.06, 0.3, wet_) * (0.55 + 1.15 * u_vn(D3.la * 1.7 + D3.lo * 0.9, year * 26 + 3)), 0.46, 1.04][D3.sky] * (D3.sky > 1 ? 1 : mix(1, 0.5, smooth(1200, 4e3, D3.y)))) - D3.cloud) * we, D3.rain += ((D3.sky === 2 && !wi_ ? 0.9 : 0) - D3.rain) * we * 0.7, D3.wet += (D3.rain * (1 - icy2) - D3.wet) * min(1, dt * 0.25), D3.lay = cl(D3.lay + dt * (D3.rain * icy2 * 0.05 - 0.03 * (1 - icy2) * (D3.lay > 0))), D3.T = Tm + (4 + 5 * (1 - wet_)) * cos((hour2 - 15) * PI / 12) * (1 - 0.7 * D3.rain), D3.gust = D3.wind * (1 + D3.rain * 0.9), D3.rain > 0.6 && Tm > 9 && !D3.up && Math.random() < dt / 13 && (D3.flash = D3.bolt = 1), D3.flash *= exp(-dt * 9) * (Math.random() < 0.12 ? 0.3 : 1);
-  let BT = basisAt(D3.la, D3.lo), BB = D3.up ? BT : basis(D3.x, D3.z), H5 = heaven(year, hour2, D3.la, D3.lo), wi = World.i, Mq = wi >= 0 ? BB.map((e) => {
+  let BT = basisAt(D3.la, D3.lo), BB = D3.up ? BT : basis(D3.x, D3.z), H5 = heaven(year, D3.hour, D3.la, D3.lo), wi = World.i, Mq = wi >= 0 ? BB.map((e) => {
     let A4 = axesOf(wi);
     return [0, 1, 2].map((k) => A4[0][k] * e[0] + A4[1][k] * e[1] + A4[2][k] * e[2]);
   }) : BB.map((b) => {
@@ -8804,7 +8804,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
     let k = 111320 * cos(D3.la * PI / 180), q = wi < 0 && !D3.age && !D3.far && SCREENS.map(([a3, b, r2, n3]) => [(b - D3.lo) * k, (D3.la - a3) * 111132, r2, n3]).filter((q2) => hypot(q2[0], q2[1]) < 2500).sort((a3, b) => hypot(a3[0], a3[1]) - hypot(b[0], b[1]))[0];
     U.u_scz = q || [0, 0, 1, 0];
   }
-  U.u_hr = D3.hour, U.u_lw = smooth(0.06, -0.05, s[1]), U.u_ex = 1.12 * mix(0.42, 1, max(space2, smooth(-0.16, 0.02, s[1]))) * (wi < 0 ? 1 + 0.42 * smooth(-0.02, 0.16, s[1]) * (1 - space2) : 1), U.u_el = [0.02, D3.far ? 0.25 : mix(190, mix(3.2, 0.25, smooth(-0.45, 0.05, s[1])), space2)], U.u_nf = 9e-4 * smooth(-0.04, -0.16, s[1]), U.u_moon = moon, U.u_sun = s, U.u_li = nt ? moon[1] > 0.02 ? moon : [0.3, 0.9, 0.3] : s, U.u_sc = nt ? [0.55 * mo, 0.75 * mo, mo] : [0, 1, 2].map((k) => 20 * exp(-((U.u_br[k] + (wi >= 0 ? 0.012 : 0.0375) * U.u_hz) * m * 0.85) * (wi >= 0 ? 2 - U.u_hc[k] : 1)) * (U.u_br[0] ? day : s[1] > -0.01 ? 1 : 0)), wi >= 0 && nt && (U.u_sc = [1e-4, 1e-4, 12e-5]);
+  U.u_hr = hour2, U.u_lw = smooth(0.06, -0.05, s[1]), U.u_ex = 1.12 * mix(0.42, 1, max(space2, smooth(-0.16, 0.02, s[1]))) * (wi < 0 ? 1 + 0.42 * smooth(-0.02, 0.16, s[1]) * (1 - space2) : 1), U.u_el = [0.02, D3.far ? 0.25 : mix(190, mix(3.2, 0.25, smooth(-0.45, 0.05, s[1])), space2)], U.u_nf = 9e-4 * smooth(-0.04, -0.16, s[1]), U.u_moon = moon, U.u_sun = s, U.u_li = nt ? moon[1] > 0.02 ? moon : [0.3, 0.9, 0.3] : s, U.u_sc = nt ? [0.55 * mo, 0.75 * mo, mo] : [0, 1, 2].map((k) => 20 * exp(-((U.u_br[k] + (wi >= 0 ? 0.012 : 0.0375) * U.u_hz) * m * 0.85) * (wi >= 0 ? 2 - U.u_hc[k] : 1)) * (U.u_br[0] ? day : s[1] > -0.01 ? 1 : 0)), wi >= 0 && nt && (U.u_sc = [1e-4, 1e-4, 12e-5]);
   {
     let e = s[1] + 0.031, q = 1 / (max(e, 0) + 0.15 * max(93.9 - acos(cl(e)) * 57.3, 1) ** -1.253) * 0.85;
     U.u_hsc = nt || wi >= 0 ? U.u_sc.map((v) => v * 0.7) : [0, 1, 2].map((k) => 20 * exp(-(U.u_br[k] * 0.72 + 0.0131 * U.u_hz) * q) * smooth(-0.045, -0.012, s[1]));
@@ -8868,7 +8868,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
       cold2 && (held += dt);
       let th2 = t - held;
       dt && nearby && wi < 0 && D3.pl > 4 && (life(cold2 ? 1e-6 : dt, C, th2, day, smooth(4, 12, temp(C02, D3.g, year)), () => {
-        Town.T = temp(C02, D3.g, year), crowd(C, F8, th2, D3.hour, Pl), shoals(C, th2, Pl, C02.m, D3.dive, D3.age);
+        Town.T = temp(C02, D3.g, year), crowd(C, F8, th2, hour2, Pl), shoals(C, th2, Pl, C02.m, D3.dive, D3.age);
       }), wings(C, th2, Pl, day, D3.T, D3.rain, D3.age > 280 && D3.age < 330, D3.age)), U.u_vp = vp, ok && D3.pl > 2 && grow(C, D3.hold ? 1e4 : grown-- > 0 ? 11 : 3), tick(1), gt("hill");
       let L4 = U.u_li, X5 = nrm(cross([0, 1, 0.01], L4)), Y = cross(L4, X5);
       g.disable(2929), D3.no & 16 || hills(L4, C, D3.y), heaps(dt, t, C, D3.cloud, wi < 0 && D3.cloud > 0.01 && D3.cloud < 0.8 && D3.rain < 0.05 && D3.pl > 3, D3.tall ?? cl(0.45 + 0.035 * D3.T * (0.4 + 0.6 * cl(D3.cloud * 4)), 0.42, 1.15) * mix(0.75, 1, smooth(9, 14, hour2)), D3.veil ?? 0.3, s[1] > -0.045 ? s : U.u_li, D3.hold), g.enable(2929), g.depthFunc(515), skymap(), gt("shad");

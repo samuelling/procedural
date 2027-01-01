@@ -911,15 +911,15 @@ var unpacker = () => {
       }
       let W22 = h.k ? min7(wide3, sqrt5(h.A) * 0.9) : min7(h.u, h.v), rise3 = rf < 2 ? 0 : h.rh || (rf === 8 ? min7(4.2, h.h * 0.3) : rf === 5 || rf === 6 ? min7(W22 * 0.5, h.h * 0.8) : rf === 4 ? min7(W22 * 0.5, h.h * 0.6) : min7(W22 * (S3 === 6 || S3 === 2 ? 0.22 : 0.36), h.h * 0.5, 6));
       if (rise3 = min7(rise3, h.h * 0.97), Q32 && !h.rh && rf > 1 && rf < 4 && (rise3 = min7(W22 * (S3 === 2 ? 0.38 : S3 === 6 || S3 === 3 ? 0.2 : 0.55), h.h * (S3 === 2 ? 0.6 : 0.5), 13)), S3 === 0 && sm && rf > 1 && rf < 4 && !h.rh && (top += rise3 * 0.5 + 0.5), go3 && (K_ = skel(P6, WW, 1e9) || pw && skel(P6, WW.fill(1), 1e9))) {
-        let Tm = K_.T, pt2 = Q32 ? S3 === 2 ? 0.7 : S3 === 6 || S3 === 3 ? 0.42 : 1.05 : S3 === 6 || S3 > 1 && S3 < 5 ? 0.42 : S3 === 5 ? 0.5 : S3 ? 0.8 : 0.6, lm = min7(Q32 ? 13 : S3 === 1 ? 7 : S3 === 5 ? 5.5 : 4.6, h.h * 0.55), co = old && !Q32 && Tm > 12.5 && h.h > 6 && s3 * 7.3 % 1 < 0.7 ? min7(12.5, max6(8.5, Tm * 0.62)) : 0, K22 = co && skel(P6, WW, co);
-        K22 && !K22.CAP.length && (K22 = null), K22 && (K_ = K22, CT = 1);
+        let Tm = K_.T, pt2 = Q32 ? S3 === 2 ? 0.7 : S3 === 6 || S3 === 3 ? 0.42 : 1.05 : S3 === 6 || S3 > 1 && S3 < 5 ? 0.42 : S3 === 5 ? 0.5 : S3 ? 0.8 : 0.6, lm = min7(Q32 ? 13 : S3 === 1 ? 7 : S3 === 5 ? 5.5 : 4.6, h.h * 0.55), co = old && !Q32 && Tm > 12.5 && h.h > 6 && s3 * 7.3 % 1 < 0.7 ? min7(12.5, max6(8.5, Tm * 0.62)) : 0, K22 = co && skel(P6, Array(np).fill(1), co);
+        K22 && !K22.CAP.length && (K22 = null), K22 && (K_ = K22, CT = 1, WW.fill(1));
         let q = CT ? co / 2 : Tm;
         if (rf === 8) {
           let a = min7(1.7, q * 0.5), y1 = min7(3.6, h.h * 0.3), s_ = min7(0.16, 1.4 / max6(0.5, q - a)), y2 = y1 + (q - a) * s_;
           HS2 = [[0, 0, y1 / a], [a, y1, s_]], CT && HS2.push([q, y2, -s_], [co - a, y1, -y1 / a]), rise3 = y2;
         } else {
           let s_ = h.rh && !CT ? h.rh / Tm : pt2;
-          !h.rh && q * s_ > lm && (CT || q * s_ < lm * 1.4 ? s_ = lm / q : (K22 = skel(P6, WW, lm / s_)) && K22.CAP.length ? K_ = K22 : s_ = lm / q), rise3 = s_ * min7(q, K_.T), HS2 = [[0, 0, s_]], CT && HS2.push([q, rise3, -s_]);
+          !h.rh && q * s_ > lm && (CT || q * s_ < lm * 2.3 ? s_ = lm / q : (K22 = skel(P6, WW, lm / s_)) && K22.CAP.length ? K_ = K22 : s_ = lm / q), rise3 = s_ * min7(q, K_.T), HS2 = [[0, 0, s_]], CT && HS2.push([q, rise3, -s_]);
         }
         !h.r && !Q32 && (top += rise3 * 0.45);
       } else go3 && rf > 1 && !h.k && rise3 < 0.1 && (rise3 = min7(W22 * 0.3, h.h * 0.4, 5));

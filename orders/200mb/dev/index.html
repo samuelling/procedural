@@ -2120,9 +2120,9 @@ var LIB = {
   olive: [10, 0.65, 0.3, 0.5, 8, 0.7, 0.06, 0.01, 0.6, 0.6, 0, 0.85, 0.15, 0.18, 0.122, 0],
   baobab: [5, 0.8, 0.24, 0.4, 5, 1.1, 0.1, 0.024, 0.7, 0.6, 0, 0.9, 0.08, 0.15, 0.045, 0, 0.5, 0.42, 0.1, 1, 0.42, 0.3, 0.08, 0],
   heath: [16, 0.55, 0.2, 0.55, 22, 0.6, 0.014, 42e-4, 0.4, 0.4, 0, 0.45, 0.07, 0.09, 0.045, 1],
-  manzanita: [7, 0.7, 0.3, 0.45, 5, 0.95, 0.062, 0.024, 0.5, 0.5, 0, 0.8, 0.115, 0.155, 0.075, 0],
+  manzanita: [5, 0.75, 0.32, 0.4, 4, 0.95, 0.125, 0.046, 0.5, 0.5, 0, 0.8, 0.115, 0.155, 0.075, 0],
   hazel: [6, 0.85, 0.38, 0.5, 3, 0.8, 0.105, 0.04, 0.6, 0.8, 0, 0.95, 0.095, 0.165, 0.05, 0, 0.6, 0.46, 0.08, 1, 0.5, 0.34, 0.07, 0],
-  sage: [11, 0.55, 0.24, 0.5, 9, 0.7, 0.026, 7e-3, 0.6, 0.5, 0, 0.6, 0.165, 0.185, 0.15, 0],
+  sage: [8, 0.55, 0.26, 0.45, 6, 0.7, 0.055, 0.014, 0.6, 0.5, 0, 0.6, 0.165, 0.185, 0.15, 0],
   fern: [13, 1.05, 0.3, 0.9, 10, 0.95, 0.032, 85e-4, 0.25, 0.5, 0, 0.6, 0.09, 0.165, 0.032, 1, 0.4, 0.25, 0.07, 0.5, 0.33, 0.18, 0.05, 0],
   frond: [22, 1.1, 0.22, 0.8, 14, 1.1, 0.018, 6e-3, 0.25, 0.5, 0, 0.46, 0.06, 0.125, 0.03, 1],
   spike: [1, 0, 0.02, 0, 1, 0, 0.97, 0.04, 0.15, 0.7, 0, 0.12, 0.11, 0.15, 0.08, 0],
@@ -2131,10 +2131,14 @@ var LIB = {
   flower: [7, 0, 0.02, 0, 1, 0, 0.42, 0.15, 1.1, 0.45, 0, 1, 0.75, 0.72, 0.68, 2, 0, 0, 0, 0, 0, 0, 0, 1],
   kelp: [1, 0, 0.02, 0, 1, 0, 0.96, 0.085, 0.5, 0.7, 0, 0.3, 0.23, 0.165, 0.035, 0],
   fan: [15, 0.95, 0.46, 0.55, 22, 0.85, 0.05, 36e-4, 0.3, 0.4, 0, 0.85, 0.34, 0.07, 0.2, 1],
+  // the same leaves on a shrub: its sprays are half as long, its leaves are not
+  laurelb: [4, 0.8, 0.36, 0.4, 3, 0.85, 0.22, 0.06, 0.6, 0.7, 0, 0.95, 0.042, 0.088, 0.032, 0],
+  hazelb: [4, 0.85, 0.4, 0.45, 3, 0.8, 0.2, 0.074, 0.6, 0.8, 0, 0.95, 0.095, 0.165, 0.05, 0, 0.6, 0.46, 0.08, 1, 0.5, 0.34, 0.07, 0],
+  willowb: [6, 0.6, 0.36, 0.45, 5, 0.55, 0.17, 0.017, 0.7, 0.7, 0, 0.8, 0.115, 0.17, 0.08, 0, 0.58, 0.5, 0.12, 1, 0.5, 0.4, 0.08, 0],
   lupine: [15, 1.2, 0.115, 0.62, 2, 1.1, 0.06, 0.024, 0.6, 0.6, 0, 0.42, 0.13, 0.085, 0.4, 0]
 }, LK = Object.keys(LIB), leafNo = (k) => LK.indexOf(k), CARDS = LK.map((k) => {
   let c2 = LIB[k].slice(0, 16);
-  return c2[15] === 0 && /^(oak|redoak|holm|poplar|birch|beech|maple|lime|ash|willow|gum|broad|laurel|nothofagus|olive|hazel|manzanita|thorn)$/.test(k) && (c2[0] += 1, c2[4] += 1, c2[6] *= 0.84, c2[7] *= 0.86), c2;
+  return c2[15] === 0 && /^(oak|redoak|holm|poplar|birch|beech|maple|lime|ash|willow|gum|broad|laurel|nothofagus|olive|hazel|thorn)$/.test(k) && (c2[0] += 1, c2[4] += 1, c2[6] *= 0.84, c2[7] *= 0.86), c2;
 }), FALL = LK.flatMap((k) => [...LIB[k].slice(16), 0, 0, 0, 0, 0, 0, 0, 0].slice(0, 8)), BARK = [
   [22, 7, 0, 0.016, 0.085, 0.075, 0.068, 0.6, 0.27, 0.245, 0.22, 0],
   [5.5, 2.3, 1, 0.05, 0.04, 0.028, 0.022, 0.12, 0.31, 0.17, 0.095, 5],
@@ -2213,7 +2217,7 @@ var LIB = {
 };
 
 // s/tex.js
-var LS = 512 >> phone, GS = [lite ? 640 : 1024, 512, 512][phone], L_ = "oak redoak maple beech birch hazel lime willow laurel broad elm ivy".split(" "), lf_ = (k) => [L_.indexOf(k), -1, 1, 0], sp_ = (i, w, m = 1) => [-1, i, w, m], SCAN = { oak: lf_("oak"), redoak: lf_("redoak"), maple: lf_("maple"), beech: lf_("beech"), birch: lf_("birch"), nothofagus: lf_("birch"), hazel: lf_("hazel"), poplar: lf_("lime"), lime: lf_("lime"), ash: lf_("elm"), willow: lf_("willow"), gum: lf_("willow"), olive: lf_("willow"), laurel: lf_("laurel"), holm: lf_("laurel"), manzanita: lf_("laurel"), baobab: lf_("laurel"), broad: lf_("broad"), leaf: lf_("maple"), fir: sp_(0, 0.85), spruce: sp_(1, 0.68), redwood: sp_(0, 0.8), pine: sp_(2, 1.5), scots: sp_(2, 1.35), cypress: sp_(6, 1.1), cedar: sp_(5, 1.2), frond: sp_(4, 2.1, 0) }, SC = 0;
+var LS = 512 >> phone, GS = [lite ? 640 : 1024, 512, 512][phone], L_ = "oak redoak maple beech birch hazel lime willow laurel broad elm ivy".split(" "), lf_ = (k) => [L_.indexOf(k), -1, 1, 0], sp_ = (i, w, m = 1) => [-1, i, w, m], SCAN = { oak: lf_("oak"), redoak: lf_("redoak"), maple: lf_("maple"), beech: lf_("beech"), birch: lf_("birch"), nothofagus: lf_("birch"), hazel: lf_("hazel"), hazelb: lf_("hazel"), laurelb: lf_("laurel"), willowb: lf_("willow"), sage: lf_("willow"), poplar: lf_("lime"), lime: lf_("lime"), ash: lf_("elm"), willow: lf_("willow"), gum: lf_("willow"), olive: lf_("willow"), laurel: lf_("laurel"), holm: lf_("laurel"), manzanita: lf_("laurel"), baobab: lf_("laurel"), broad: lf_("broad"), leaf: lf_("maple"), fir: sp_(0, 0.85), spruce: sp_(1, 0.68), redwood: sp_(0, 0.8), pine: sp_(2, 1.5), scots: sp_(2, 1.35), cypress: sp_(6, 1.1), cedar: sp_(5, 1.2), frond: sp_(4, 2.1, 0) }, SC = 0;
 U.u_lq = [-1, -1, 1, 0];
 U.u_lfa = tex(1, 1, 32856);
 U.u_lfb = tex(1, 1, 32856);
@@ -3415,19 +3419,31 @@ var NEAR2 = { far: [7.5, 5, 3.6][phone], fine: [2.6, 1.8, 1.2][phone], most: [36
     }
     leaf([0, 0.985, 0], [0, 1, 0], Z, L4(0.97), hw, tx(r2()), r2(), rows, rb2, cols);
   };
-  if (K5 === "frond" && !big3) feather(27, (f) => 0.15 * pow(sin(PI * (0.13 + 0.85 * f)), 0.75), [1.35, 0.85], (h) => one3(7, h), 0.135);
+  if (K5 === "frond" && !big3) feather(27, (f) => 0.15 * pow(sin(PI * (0.13 + 0.85 * f)), 0.75), [1.35, 0.85], (h) => one3(7, 0.51 + 0.23 * h), 0.125);
   else if (K5 === "fern" || K5 === "frond") feather(big3 ? 19 : 15, big3 ? (f) => 0.215 * pow(sin(PI * (0.14 + 0.84 * f)), 0.7) : (f) => 0.31 * pow(1 - f, 0.8) + 0.02, big3 ? [1.3, 0.9] : [1.15, 0.8], (h) => pix(...MINI[h < 0.5 ? 0 : 1], h * 57 % 1 < 0.5 ? 1 : -1), big3 ? 0.15 : 0.17, { w: big3 ? 5e-3 : 6e-3, rows: 4, rb: 2 });
   else if (K5 === "palm") feather(34, (f) => 0.31 * pow(sin(PI * (0.16 + 0.8 * f)), 0.6), [1.1, 0.55], () => strap, 0.052, { w: 0.01, rows: 5, rb: 2, y0: 0.1 });
   else if (a0 === 1)
     leaf([0, 0.01, 0], [0, 1, 0], Z, 0.97, K5 === "spike" ? 0.042 : K5 === "big" ? 0.18 : 0.46, K5 === "leaf" ? (u, v) => [0.5, v / 12] : K5 === "big" ? one3(9, 0.1) : strap, 0.5, 8, 3);
   else if (K5 === "flower") {
-    for (let i = 0; i < 9; i++) {
-      let a = i * 0.698 + (r2() - 0.5) * 0.2;
-      leaf([sin(a) * 0.04, 0.5 + cos(a) * 0.04, 0.02 * (i % 3)], nrm([sin(a), cos(a), 0.25 + 0.2 * r2()]), Z, 0.4 + 0.07 * r2(), 0.33, strap, r2(), 3, 1);
+    let [n3, w, l, up] = [[15, 0.15, 0.48, 0.05], [5, 0.6, 0.42, 0.35], [5, 0.46, 0.46, 0.95], [4, 0.78, 0.5, 0.45]][big3 || 0];
+    for (let i = 0; i < n3; i++) {
+      let a = (i + 0.35 * (r2() - 0.5)) / n3 * 2 * PI, x = sin(a), y = cos(a);
+      leaf([x * 0.05, 0.5 + y * 0.05, 0.012 * (i % 3)], nrm([x, y, up]), nrm([-x * up, -y * up, 1]), l * (0.9 + 0.2 * r2()), w, strap, r2(), 3, 1);
+    }
+    let D4 = [0.17, 0.09, 0.05, 0.08][big3 || 0];
+    for (let q = 0; q < 2; q++) for (let i = 0; i < 7; i++) {
+      let a = (i + q * 0.5) * 0.898, x = sin(a), y = cos(a), e = q ? 2.2 : 0.8;
+      leaf([x * D4 * 0.5 * (1 - q), 0.5 + y * D4 * 0.5 * (1 - q), 0.03], nrm([x, y, e]), nrm([-x * e, -y * e, 1]), D4 * (q ? 0.8 : 0.7), 0.42, () => [-4, 0], r2(), 2, 1);
+    }
+    for (let [M5, R6] of [[A4, 6], [B6, 2]]) {
+      let b = M5.n;
+      for (let j = 0; j <= R6; j++) for (let u of [-1, 1])
+        M5.v.push(0, 0.5, 0, 0.5, 0, 1, 0, 0, 0, 0, 1, u, j / R6, 0.02, -3, 0), M5.n++;
+      for (let j = 0; j < R6; j++) M5.i.push(b + j * 2, b + j * 2 + 2, b + j * 2 + 1, b + j * 2 + 1, b + j * 2 + 2, b + j * 2 + 3);
     }
     for (let i = 0; i < 6; i++) {
-      let a = i * 1.05;
-      leaf([0, 0.5, 0.03], nrm([sin(a), cos(a), 1.6]), nrm([-sin(a), -cos(a), 0.7]), 0.1, 0.62, () => [-4, 0], r2(), 2, 1);
+      let a = i * 2.4;
+      leaf([0.06 + 0.11 * i, -9, 0], nrm([sin(a), 1.1, cos(a)]), nrm([-sin(a), 1, -cos(a)]), 1.5 - 0.15 * i, 0.11, () => [-5, 0], r2(), 3, 1);
     }
   } else if (/fir|spruce|redwood/.test(K5)) {
     let pl2 = K5 === "spruce" ? 3 : 2, w = K5 === "redwood" ? 0.0115 : 0.0145, jit = (v, q) => nrm(add(v, [r2() - 0.5, r2() - 0.5, r2() - 0.5], q)), lay4 = (p, d, l, n3, kb) => {
@@ -3439,8 +3455,8 @@ var NEAR2 = { far: [7.5, 5, 3.6][phone], fine: [2.6, 1.8, 1.2][phone], most: [36
     for (let j = 0; j < 7; j++) for (let s of [-1, 1]) {
       let y = 0.03 + 0.136 * (j + (s > 0 ? 0.45 : 0)), l = 0.46 * (1 - 0.82 * y) * (0.85 + 0.3 * r2()), g3 = (0.95 + 0.2 * (r2() - 0.5)) * s, d = nrm([sin(g3), cos(g3), (r2() - 0.5) * 0.35]), p = stalk(y), n3 = nrm([(r2() - 0.5) * 0.4, 0.1, 1]), E = nrm(cross(d, n3));
       twig([p, add(p, d, l * 0.96)], 28e-4, 12e-4, 3, 3), lay4(p, d, l, n3, 1.3);
-      for (let x = 0.045, i = 0; x < l - 0.025; x += 0.047, i++) for (let t of [-1, 1]) {
-        let e = 0.88 * t + (r2() - 0.5) * 0.25, v = nrm(comb(d, cos(e), E, sin(e), n3, (r2() - 0.5) * 0.3 - 0.06)), ll2 = min(0.15, (l - x) * 0.55 + 0.025) * (0.75 + 0.5 * r2()), a = add(p, d, x + 0.012 * t);
+      for (let x = 0.04, i = 0; x < l - 0.025; x += 0.034 + 0.024 * r2(), i++) for (let t of [-1, 1]) {
+        let e = 0.88 * t + (r2() - 0.5) * 0.5, v = nrm(comb(d, cos(e), E, sin(e), n3, (r2() - 0.5) * 0.55 - 0.08)), ll2 = min(0.15, (l - x) * 0.55 + 0.025) * (0.5 + 0.8 * r2()), a = add(p, d, x + 0.02 * (r2() - 0.5));
         lay4(a, v, ll2, n3, (i + (t > 0)) % 2 ? 1.9 : 0);
       }
     }
@@ -3463,12 +3479,23 @@ var NEAR2 = { far: [7.5, 5, 3.6][phone], fine: [2.6, 1.8, 1.2][phone], most: [36
       twig([p, add(p, d, l)], 24e-4, 1e-3, 3, 3);
       for (let i = 1; i < l / 0.035; i++) tuft(add(p, d, i * 0.035), d);
     }
-  } else if (/cypress|cedar|heath/.test(K5)) {
-    let q = K5 === "cedar" ? CED : CYP, h = K5 === "heath", hw = q[4] / 507;
+  } else if (/cypress|cedar/.test(K5)) {
+    let q = K5 === "cedar" ? CED : CYP, hw = q[4] / 507 * 1.1, ln2 = K5 === "cedar" ? 0.2 : 0.165, spray2 = (p, d, n3, l, kb) => leaf(p, d, n3, l, hw, pix(...q, r2() < 0.5 ? 1 : -1), r2(), 3, kb ? 1 : 0, 3, kb);
+    twig([0, 0.33, 0.66, 0.95].map(stalk), 55e-4, 18e-4), spray2(stalk(0.84), [0, 1, 0], Z, ln2, 1);
+    for (let j = 0; j < 7; j++) for (let s of [-1, 1]) {
+      let y = 0.02 + 0.132 * (j + (s > 0 ? 0.5 : 0)), g3 = (0.82 + 0.3 * (r2() - 0.5)) * s, l = 0.42 * (1 - 0.74 * y) * (0.8 + 0.4 * r2()), d = nrm([sin(g3), cos(g3), (r2() - 0.5) * 0.5]), p = stalk(y), n3 = nrm([(r2() - 0.5) * 0.6, (r2() - 0.5) * 0.3, 1]), E = nrm(cross(d, n3));
+      twig([p, add(p, d, l)], 26e-4, 12e-4, 3, 3), spray2(add(p, d, l - 0.05), d, n3, ln2 * 1.05, 1.15);
+      for (let x = 0.03, i = 0; x < l - 0.04; x += 0.04 + 0.02 * r2(), i++) for (let t of [-1, 1]) {
+        let e = (0.72 + 0.4 * (r2() - 0.5)) * t;
+        spray2(add(p, d, x), nrm(comb(d, cos(e), E, sin(e), n3, (r2() - 0.5) * 0.7)), nrm(add(n3, [r2() - 0.5, r2() - 0.5, 0], 0.9)), ln2 * (0.65 + 0.5 * r2()) * (1 - 0.35 * x / l), (i + (t > 0)) % 2 ? 1.6 : 0);
+      }
+    }
+  } else if (K5 === "heath") {
+    let q = CYP, hw = q[4] / 507;
     twig([0, 0.33, 0.66, 0.95].map(stalk), 55e-4, 18e-4), leaf(stalk(0.66), [0, 1, 0], Z, 0.36, hw, pix(...q), r2(), 3, 1);
-    for (let j = 0, n3 = h ? 11 : 8; j < n3; j++) for (let s of [-1, 1]) for (let m = 0; m < 2; m++) {
-      let y = (j + (s > 0 ? 0.5 : 0) + m * 0.25) / n3 * 0.86, g3 = (K5 === "cedar" ? 0.85 : 0.72) * (1 + 0.4 * (r2() - 0.5)) * s * (m ? 0.7 : 1), l = (h ? 0.26 : K5 === "cedar" ? 0.42 : 0.36) * (1 - 0.55 * y) * (m ? 0.72 : 1) * (0.8 + 0.4 * r2());
-      leaf(stalk(y), nrm([sin(g3), cos(g3), (m ? 0.5 : 0.12) * (r2() - 0.5) * 2]), nrm([(r2() - 0.5) * 1.1, (r2() - 0.5) * 0.5, 1]), l, hw * 1.1, pix(...q, r2() < 0.5 ? 1 : -1), r2(), 3, 1);
+    for (let j = 0; j < 11; j++) for (let s of [-1, 1]) for (let m = 0; m < 2; m++) {
+      let y = (j + (s > 0 ? 0.5 : 0) + m * 0.25) / 11 * 0.86, g3 = 0.72 * (1 + 0.4 * (r2() - 0.5)) * s * (m ? 0.7 : 1), l = 0.26 * (1 - 0.55 * y) * (m ? 0.72 : 1) * (0.8 + 0.4 * r2());
+      leaf(stalk(y), nrm([sin(g3), cos(g3), (m ? 0.5 : 0.12) * (r2() - 0.5) * 2]), nrm([(r2() - 0.5) * 1.1, (r2() - 0.5) * 0.5, 1]), l, hw * 1.1, pix(...q, r2() < 0.5 ? 1 : -1), r2(), 2, 1, 2);
     }
   } else if (K5 === "acacia") {
     twig([0, 0.33, 0.66, 0.95].map(stalk), 5e-3, 16e-4);
@@ -3491,15 +3518,15 @@ var NEAR2 = { far: [7.5, 5, 3.6][phone], fine: [2.6, 1.8, 1.2][phone], most: [36
     }
   }
   return { v: A4.v.concat(B6.v), i: A4.i.concat(B6.i.map((q) => q + A4.n)), a: A4.i.length, b: B6.i.length };
-}, HANG = { willow: [1, 0.2, 0.16, 0.22, 0.4, 0.6, 0.05, 0.6], poplar: [0.7, 0.2, 0.16, 0.14, 1, 0.9, 0.1, 0.7], gum: [1.9, 0, 0.12, 0.25, 0.45, 0.5, 0.02, 0.1], beech: [0.18, 1.1, 0.2, 0.12, 0.3, 0.35, 0.16, 0.25], maple: [0.5, 0.9, 0.18, 0.28, 0.35, 0.5, 0.16, 0.5], laurel: [0.25, 0.7, 0.26, 0.14, 0.15, 0.55, 0.04, 0.45], holm: [0.15, 0.5, 0.22, -0.12, 0.12, 0.8, 0.06, 0.8], olive: [0.1, 0.25, 0.15, 0.05, 0.2, 0.9, 0, 0.9], broad: [0.45, 0.7, 0.24, 0.26, 0.2, 0.5, 0.05, 0.3], manzanita: [0, 0.1, 0.12, 0.05, 0.1, 1, 0.02, 0.2], lime: [0.5, 0.8, 0.16, 0.16, 0.4, 0.5, 0.08, 0.4], bamboo: [0.8, 0.5, 0.16, 0.25, 0.5, 0.5, 0.02, 0.3], sage: [0, 0.2, 0.2, 0.05, 0.15, 0.8, 0, 0.5], lupine: [0, 0, 0.5, -0.2, 0.1, 0.5, 0, 0], palm: [0.35, 0.25, 0.42, 0.4, 0.18, 0.2, 0, 0.2], frond: [0.1, 0, 0.1, 0.22, 0.1, 0.12, 0.04, 0.2], fern: [0.14, 0, 0.1, 0.22, 0.15, 0.15, 0.05, 0.2], spike: [0, 0, 0.3, 0.1, 0.03, 0, 0, 0], big: [0, 0, 0.22, 0.3, 0.05, 0, 0.1, 0.2], leaf: [0, 0, 0.18, 0.3, 0, 0, 0.3, 0.1], flower: [0, 0, 0.12, 0.18, 0.2, 0.3, 0.05, 0], cypress: [0.45, 0, 0.06, 0.18, 0.1, 0.2, 0, 0.1], cedar: [0.55, 0, 0.06, 0.22, 0.1, 0.2, 0, 0.1], acacia: [0.05, 0.6, 0.12, 0.1, 0.2, 0.4, 0, 0.1], larch: [0, 0, 0, 0, 0.1, 0, 0, 0], heath: [0, 0, 0.05, 0.1, 0.05, 0.3, 0, 0] }, hang = (K5, n3) => HANG[K5] || (n3 === 1 ? [0.06, 0, 0, 0.05, 0.06, 0, 0, 0.1] : [0.35, 0.8, 0.2, 0.18, 0.3, 0.5, 0.08, 0.4]), LEAF = leafNo("leaf"), NV = TINT2 + ` layout(location=0)in vec4 a0;layout(location=1)in vec4 a1;layout(location=2)in vec4 a2;layout(location=3)in vec4 a3;layout(location=4)in vec4 i0;layout(location=5)in vec4 i1;layout(location=6)in vec4 i2;layout(location=7)in vec4 i3;layout(location=8)in vec4 i4;layout(location=9)in vec4 i5;uniform mat4 u_vp;uniform vec4 u_wind,u_nka,u_nkb,u_nkc;uniform vec3 u_nko;uniform float u_to;out vec3 vP,vN,vS,vA,vD;out vec4 vL;flat out vec4 vM;out vec2 vO;float gu(vec2 p,float T){return vn(p*.035-u_wind.xy*T*.32)*.8+.35*vn(p*.13-u_wind.xy*T*.9);}vec3 sway(float T,float K,float t,float y,float f){float ph=i4.x;vec2 b=u_wind.xy*K*(f*2.2+.5*f*sin(T*1.9+i4.z+ph*6.))+vec2(sin(T*2.3+ph*40.),cos(T*2.9+ph*50.))*K*.35*f;return vec3(b.x,-dot(b,b)*.5/max(y,.3),b.y)+vec3(sin(T*7.+ph*70.),cos(T*6.+ph*90.),0)*.012*f*t;}void main(){float L=i0.w,t=a0.y,be=i5.y,h=a0.w,ph=i4.x;int k=int(u_nkc.x);vec3 sd=i2.xyz,al=normalize(i1.xyz-vec3(0,2.*be*t,0)),up=normalize(cross(sd,al)),P=i0.xyz+u_nko+(sd*a0.x+i1.xyz*t+up*a0.z)*L-vec3(0,be*t*t*L,0);float K=i1.w+t*.06*L,f=gu(i4.zw,u_T.x)*u_wind.z,y=i5.x+(i1.y*t-be*t*t)*L;vec3 go=sway(u_T.x,K,t,y,f);P+=go;vD=go-sway(u_to,K,t,y,gu(i4.zw,u_to)*u_wind.z);float gone=0.;vec3 a=vec3(0,1,0),n=a,S=vec3(1,0,0);vL=vec4(a3.zw,a2.w,a3.x);vO=vec2(i3.w,0);if(a3.z<-.5&&a3.z>-1.5){n=normalize(sd*a2.x+al*a2.y+up*a2.z);P+=n*a3.y*L;a=al;}else{a=normalize(sd*a1.x+al*a1.y+up*a1.z-vec3(0,u_nka.x*(.5+h),0));n=sd*a2.x+al*a2.y+up*a2.z;if(u_nka.y>0.){n*=n.y<0.?-1.:1.;n+=vec3(0,u_nka.y,0);}n+=(vec3(fract(h*17.3+ph*3.),fract(h*31.7+ph*7.),fract(h*47.1+ph*5.))-.5)*u_nkb.y;S=normalize(cross(a,n)+vec3(1e-5,0,2e-5));n=cross(S,a);float w_=h*60.+ph*20.,w=u_nkb.x*f*sin(u_T.x*(5.+4.*h)+w_),dw=w-u_nkb.x*f*sin(u_to*(5.+4.*h)+w_),cu=u_nka.w*(.5+h);if(u_nkc.y>1.5)cu=(h+ph*1.7<1.3?1.:-.8)*(.25+.9*fract(ph*13.7));vec3 m=n*cos(w)+S*sin(w);S=S*cos(w)-n*sin(w);n=m;float u=a2.w,v=a3.x,l=a1.w*L,wd=a3.y*l,fo=u_nkc.y>1.5?u_nka.z+.5*(fract(ph*29.)-.3):u_nka.z;P+=a*l*v*(1.-cu*cu*.3*v*v)+n*(-cu*l*v*v+abs(u)*fo*wd+u_nkb.z*wd*u*sin(v*8.+h*40.+ph*30.))+S*u*wd*(1.-.5*fo*fo);vD-=n*u*wd*dw;n=normalize(normalize(n+a*2.*cu*v)+i3.xyz*.3);vO.y=fo;if(u_nkc.y>1.5)P.y+=.012;if(sheds(k)&&ph*.75+h*.25>u_sea.y)gone=1.;if(u_nkc.y>1.5&&fract(ph*7.7)<u_sea.w*1.12-.1)gone=1.;}vP=P;vN=n;vS=S;vA=a;vM=vec4(h,i2.w,ph,i4.y);gl_Position=gone>0.?vec4(2,2,2,1):u_vp*vec4(P,1);}`, TXT = `in vec3 vP,vN,vS,vA,vD;in vec4 vL;flat in vec4 vM;in vec2 vO;uniform sampler2D u_lfa,u_lfb;uniform vec4 u_nka,u_nkb,u_nkc,u_nkv;vec4 look(){if(u_nkc.y>1.5){float q=fract(vM.z*9.7),w=fract(vM.z*23.1)*6.99;int r_=int(w);float R=r_>5?10.:float(r_);return texture(u_lfa,vec2((floor(q*3.99)+.5+vL.z*.49*(fract(q*57.)<.5?1.:-1.))/4.,(R+1.-clamp(vL.w,.005,.995))/12.));}return vL.x>1.5?texture(u_lfb,vec2(vL.x-2.,vL.y)):vL.x<-1.5?vec4(vec3(.5),abs(vL.z)<(vL.x<-3.?1.:sqrt(min(1.,4.5*(1.-vL.w)))*min(1.,.45+vL.w*2.4))?1.:0.):texture(u_lfa,vL.xy);}float fine(){vec2 a=vL.xy*vec2(vL.x>1.5?2048.:1024.,vL.x>1.5?1024.:3072.);return vL.x<-1.5?0.:clamp(log2(max(length(dFdx(a)),length(dFdy(a))))*.45-.2,0.,1.);}`, pN = prog(NV, TINT2 + TXT + `layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;layout(location=2)out vec4 o2;uniform vec4 u_nkq;float nt(vec2 p){vec2 i=floor(p),f=p-i;return textureLod(u_nt,(i+f*f*(3.-2.*f)+.5)/256.,0.).x;}void main(){float z=length(vP),r=ign(21.),kf=fine();if(r<smoothstep(u_nkv.z,u_nkv.w,z)||r>=smoothstep(u_nkv.x,u_nkv.y,z)||u_T.w<.5&&ign(0.)>smoothstep(.10,.28,z))discard;vec3 N=normalize(vN),c;float tr=0.,ao=vO.x,h=vM.x,hue=vM.y,ph=vM.z;if(vL.x<-.5&&vL.x>-1.5){float q=nt(vec2(vL.y*9.,vL.w*40.));c=mix(vec3(.085,.062,.042),vec3(.16,.125,.075),q)*(.7+.5*hue);if(u_nkq.w==1.||u_nkc.w>.5)c=mix(c,u_nkq.rgb*1.15,u_nkc.w>.5?.75:.35);}else{vec4 t=look();if(t.a*(1.+.35*kf)<mix(.5,ign(9.),kf*.9))discard;bool nd=vL.x>1.5;float u=vL.z,v=vL.w;int k=int(u_nkc.x);c=u_nkq.rgb*t.rgb*t.rgb*(nd?4.2:4.)*(.70+.58*fract(h*17.+ph*3.));if(vL.x<-3.)c=vec3(.60,.38,.03)*(.6+.8*fract(h*9.));float n2=fract(h*23.7+ph*11.)*.7+.15;if(nd)c*=mix(.60,1.12,smoothstep(0.,.9,v));c=turn(c,k,clamp(fract(ph+hue*.35)+(fract(h*37.)-.5)*.35,0.,.999))*(.84+.22*hue)*(.85+.3*ph)*mix(vec3(.84,.96,1.06),vec3(1.34,1.14,.78),n2*.75+.15*hue);tr=u_au[k*2].w>.2?.75:.3;if(u_nkq.w==1.)tr=.36;if(u_au[k*2+1].w>.5&&vL.x>-3.)c*=1.35*mix(mix(vec3(1),vec3(1,.75,.12),step(.35,ph)),mix(vec3(.62,.42,1),vec3(1,.35,.12),step(.85,ph)),step(.62,ph));vec3 S=normalize(vS),A=normalize(vA);if(nd)N=normalize(N*.75+S*u*.8+A*(t.g-.5)*.5);else{N=normalize(N-S*sign(u)*vO.y*1.5*smoothstep(0.,.10,abs(u))*(1.-.55*abs(u)));float q=(v*8.-abs(u)*1.6)*6.283;if(vL.x>-.5)N=normalize(N+(A+S*sign(u)*.3)*sin(q)*.10*smoothstep(4.,1.5,z)*smoothstep(.05,.25,abs(u)));else c*=1.-.14*smoothstep(.2,.9,sin(u*26.));}c*=1.-.12*smoothstep(.10,.0,abs(u))*float(!nd);if(dot(N,vP)>0.){N=-N;float l=dot(c,vec3(.3,.6,.1));c=mix(c,l*vec3(1.12,1.18,.92)*1.35+.01,.55*u_nkb.w);}ao*=mix(.62,1.,smoothstep(0.,.35,v));}c*=1.-.21*u_T.z;float sn=u_sea.w*smoothstep(.2,.6,N.y+.35*(nt(vP.xz*23.+u_cam.xz*23.)-.5));c=mix(c,vec3(.78,.82,.88),sn);tr*=1.-sn;o0=vec4(sqrt(c),tr<.04?0.:tr);o1=vec4(N*.5+.5,ao);o2=vec4(sign(vD)*sqrt(min(abs(vD)*20.,1.))*.5+.5,1);}`), pNS = prog(NV, TXT + `void main(){if(rnd(ivec2(gl_FragCoord.xy)+7).x<smoothstep(u_nkv.z,u_nkv.w,length(vP)))discard;if(vL.x<-1.5||vL.x>-.5){if(look().a<.45)discard;}}`), F4 = 24, S_ = /* @__PURE__ */ new Map(), at2 = [1e9, 0, 0], tick = 0, rim = 1, slot = (k, big3) => {
-  let key3 = k + (big3 ? 100 : 0), s = S_.get(key3);
+}, HANG = { willow: [1, 0.2, 0.16, 0.22, 0.4, 0.6, 0.05, 0.6], poplar: [0.7, 0.2, 0.16, 0.14, 1, 0.9, 0.1, 0.7], gum: [1.9, 0, 0.12, 0.25, 0.45, 0.5, 0.02, 0.1], beech: [0.18, 1.1, 0.2, 0.12, 0.3, 0.35, 0.16, 0.25], maple: [0.5, 0.9, 0.18, 0.28, 0.35, 0.5, 0.16, 0.5], laurel: [0.25, 0.7, 0.26, 0.14, 0.15, 0.55, 0.04, 0.45], holm: [0.15, 0.5, 0.22, -0.12, 0.12, 0.8, 0.06, 0.8], olive: [0.1, 0.25, 0.15, 0.05, 0.2, 0.9, 0, 0.9], broad: [0.45, 0.7, 0.24, 0.26, 0.2, 0.5, 0.05, 0.3], manzanita: [0, 0.1, 0.12, 0.05, 0.1, 1, 0.02, 0.2], lime: [0.5, 0.8, 0.16, 0.16, 0.4, 0.5, 0.08, 0.4], bamboo: [0.8, 0.5, 0.16, 0.25, 0.5, 0.5, 0.02, 0.3], sage: [0, 0.2, 0.2, 0.05, 0.15, 0.8, 0, 0.5], lupine: [0, 0, 0.5, -0.2, 0.1, 0.5, 0, 0], palm: [0.35, 0.25, 0.42, 0.4, 0.18, 0.2, 0, 0.2], frond: [0.1, 0, 0.1, 0.22, 0.1, 0.12, 0.04, 0.2], fern: [0.14, 0, 0.1, 0.22, 0.15, 0.15, 0.05, 0.2], spike: [0, 0, 0.3, 0.1, 0.03, 0, 0, 0], big: [0, 0, 0.22, 0.3, 0.05, 0, 0.1, 0.2], leaf: [0, 0, 0.18, 0.3, 0, 0, 0.3, 0.1], flower: [0, 0, 0.12, 0.18, 0.2, 0.3, 0.05, 0], cypress: [0.45, 0, 0.06, 0.18, 0.1, 0.2, 0, 0.1], cedar: [0.55, 0, 0.06, 0.22, 0.1, 0.2, 0, 0.1], acacia: [0.05, 0.6, 0.12, 0.1, 0.2, 0.4, 0, 0.1], larch: [0, 0, 0, 0, 0.1, 0, 0, 0], heath: [0, 0, 0.05, 0.1, 0.05, 0.3, 0, 0] }, hang = (K5, n3) => HANG[K5] || HANG[K5.slice(0, -1)] || (n3 === 1 ? [0.12, 0, 0, -0.5, 0.06, 0, 0, 0.1] : [0.35, 0.8, 0.2, 0.18, 0.3, 0.5, 0.08, 0.4]), LEAF = leafNo("leaf"), FLW = leafNo("flower"), NV = TINT2 + ` layout(location=0)in vec4 a0;layout(location=1)in vec4 a1;layout(location=2)in vec4 a2;layout(location=3)in vec4 a3;layout(location=4)in vec4 i0;layout(location=5)in vec4 i1;layout(location=6)in vec4 i2;layout(location=7)in vec4 i3;layout(location=8)in vec4 i4;layout(location=9)in vec4 i5;uniform mat4 u_vp;uniform vec4 u_wind,u_nka,u_nkb,u_nkc;uniform vec3 u_nko;uniform float u_to;out vec3 vP,vN,vS,vA,vD;out vec4 vL;flat out vec4 vM;out vec2 vO;float gu(vec2 p,float T){return vn(p*.035-u_wind.xy*T*.32)*.8+.35*vn(p*.13-u_wind.xy*T*.9);}vec3 sway(float T,float K,float t,float y,float f){float ph=i4.x;vec2 b=u_wind.xy*K*(f*2.2+.5*f*sin(T*1.9+i4.z+ph*6.))+vec2(sin(T*2.3+ph*40.),cos(T*2.9+ph*50.))*K*.35*f;return vec3(b.x,-dot(b,b)*.5/max(y,.3),b.y)+vec3(sin(T*7.+ph*70.),cos(T*6.+ph*90.),0)*.012*f*t;}void main(){float L=i0.w,t=a0.y,be=i5.y,h=a0.w,ph=i4.x;int k=int(u_nkc.x);vec3 sd=i2.xyz,al=normalize(i1.xyz-vec3(0,2.*be*t,0)),up=normalize(cross(sd,al)),P=i0.xyz+u_nko+(sd*a0.x+i1.xyz*t+up*a0.z)*L-vec3(0,be*t*t*L,0),foot=P;bool st=a3.z<-2.5&&a3.z>-3.5,fl=u_nkc.y==3.;if(fl){vec3 m=i0.xyz+u_nko+i1.xyz*.5*L;if(up.y<0.)up=-up,sd=-sd;up=normalize(up+vec3(0,1,0));al=normalize(al-up*dot(al,up));sd=cross(al,up);foot=vec3(mix(m.xz,i4.zw-u_cam.xz,.45),i0.y+u_nko.y-i5.x).xzy;float s=st?a3.x:t<-5.?a0.x:1.;P=m+(sd*a0.x+al*(t-.5)+up*a0.z)*L;if(st||t<-5.){P=mix(foot,m,s)+vec3(sin(ph*40.),0,cos(ph*40.))*s*(1.-s)*.12*(m.y-foot.y);t=s;}}float K=i1.w+t*.06*L,f=gu(i4.zw,u_T.x)*u_wind.z,y=max(i5.x+(i1.y*t-be*t*t)*L,.02);if(fl)K*=t*t;vec3 go=sway(u_T.x,K,t,y,f);P+=go;vD=go-sway(u_to,K,t,y,gu(i4.zw,u_to)*u_wind.z);float gone=0.;vec3 a=vec3(0,1,0),n=a,S=vec3(1,0,0);vL=vec4(a3.zw,a2.w,a3.x);vO=vec2(i3.w,0);if(st){a=normalize(i0.xyz+u_nko-foot);S=normalize(cross(a,P)+1e-5);n=cross(S,a);P+=S*a2.w*.0013;}else if(a3.z<-.5&&a3.z>-1.5){n=normalize(sd*a2.x+al*a2.y+up*a2.z);P+=n*a3.y*L;a=al;}else{a=normalize(sd*a1.x+al*a1.y+up*a1.z-vec3(0,u_nka.x*(.5+h),0));n=sd*a2.x+al*a2.y+up*a2.z;if(u_nka.y>0.){n*=n.y<0.?-1.:1.;n+=vec3(0,u_nka.y,0);}n+=(vec3(fract(h*17.3+ph*3.),fract(h*31.7+ph*7.),fract(h*47.1+ph*5.))-.5)*u_nkb.y;S=normalize(cross(a,n)+vec3(1e-5,0,2e-5));n=cross(S,a);float w_=h*60.+ph*20.,w=u_nkb.x*f*sin(u_T.x*(5.+4.*h)+w_),dw=w-u_nkb.x*f*sin(u_to*(5.+4.*h)+w_),cu=u_nka.w<-.3?-u_nka.w*(h-.35):u_nka.w*(.5+h);if(u_nkc.y==2.)cu=(h+ph*1.7<1.3?1.:-.8)*(.25+.9*fract(ph*13.7));vec3 m=n*cos(w)+S*sin(w);S=S*cos(w)-n*sin(w);n=m;float u=a2.w,v=a3.x,l=a1.w*L,wd=a3.y*l,fo=u_nkc.y==2.?u_nka.z+.5*(fract(ph*29.)-.3):u_nka.z;P+=a*l*v*(1.-cu*cu*.3*v*v)+n*(-cu*l*v*v+abs(u)*fo*wd+u_nkb.z*wd*u*sin(v*8.+h*40.+ph*30.))+S*u*wd*(1.-.5*fo*fo);vD-=n*u*wd*dw;n=normalize(normalize(n+a*2.*cu*v)+i3.xyz*.3);vO.y=fo;if(u_nkc.y==2.)P.y+=.012;if(sheds(k)&&ph*.75+h*.25>u_sea.y)gone=1.;if(u_nkc.y==2.&&fract(ph*7.7)<u_sea.w*1.12-.1)gone=1.;}vP=P;vN=n;vS=S;vA=a;vM=vec4(h,i2.w,ph,i4.y);gl_Position=gone>0.?vec4(2,2,2,1):u_vp*vec4(P,1);}`, TXT = `in vec3 vP,vN,vS,vA,vD;in vec4 vL;flat in vec4 vM;in vec2 vO;uniform sampler2D u_lfa,u_lfb;uniform vec4 u_nka,u_nkb,u_nkc,u_nkv;vec4 look(){if(u_nkc.y==2.){float q=fract(vM.z*9.7),w=fract(vM.z*23.1)*6.99;int r_=int(w);float R=r_>5?10.:float(r_);return texture(u_lfa,vec2((floor(q*3.99)+.5+vL.z*.49*(fract(q*57.)<.5?1.:-1.))/4.,(R+1.-clamp(vL.w,.005,.995))/12.));}return vL.x>1.5?texture(u_lfb,vec2(vL.x-2.,vL.y)):vL.x<-1.5?vec4(vec3(.5),abs(vL.z)<(vL.x<-2.5&&vL.x>-4.5?1.:sqrt(min(1.,4.5*(1.-vL.w)))*min(1.,.45+vL.w*2.4))?1.:0.):texture(u_lfa,vL.xy);}float fine(){vec2 a=vL.xy*vec2(vL.x>1.5?2048.:1024.,vL.x>1.5?1024.:3072.);return vL.x<-1.5?0.:clamp(log2(max(length(dFdx(a)),length(dFdy(a))))*.45-.2,0.,1.);}`, pN = prog(NV, TINT2 + TXT + `layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;layout(location=2)out vec4 o2;uniform vec4 u_nkq;float nt(vec2 p){vec2 i=floor(p),f=p-i;return textureLod(u_nt,(i+f*f*(3.-2.*f)+.5)/256.,0.).x;}void main(){float z=length(vP),r=ign(21.),kf=fine();if(r<smoothstep(u_nkv.z,u_nkv.w,z)||r>=smoothstep(u_nkv.x,u_nkv.y,z)||u_T.w<.5&&ign(0.)>smoothstep(.10,.28,z))discard;vec3 N=normalize(vN),c;float tr=0.,ao=vO.x,h=vM.x,hue=vM.y,ph=vM.z;if(vL.x<-.5&&vL.x>-1.5){float q=nt(vec2(vL.y*9.,vL.w*40.));c=mix(vec3(.085,.062,.042),vec3(.16,.125,.075),q)*(.7+.5*hue);if(u_nkq.w==1.||u_nkc.w>.5)c=mix(c,u_nkq.rgb*1.15,u_nkc.w>.5?.75:.35);}else{vec4 t=look();if(t.a*(1.+.35*kf)<mix(.5,ign(9.),kf*.9))discard;bool nd=vL.x>1.5;float u=vL.z,v=vL.w;int k=int(u_nkc.x);c=u_nkq.rgb*t.rgb*t.rgb*(nd?4.2:4.)*(.70+.58*fract(h*17.+ph*3.));bool pe=vL.x<-1.5&&vL.x>-2.5&&u_nkc.y==3.,gr=vL.x<-4.5||vL.x<-2.5&&vL.x>-3.5;if(vL.x<-3.5&&!gr)c=vec3(.60,.38,.03)*(.6+.8*fract(h*9.))*(.5+.5*v);if(gr)c=vec3(.075,.135,.038)*(.7+.5*hue);float n2=fract(h*23.7+ph*11.)*.7+.15;if(nd)c*=mix(.60,1.12,smoothstep(0.,.9,v));c=turn(c,k,clamp(fract(ph+hue*.35)+(fract(h*37.)-.5)*.35,0.,.999))*(.84+.22*hue)*(.85+.3*ph)*mix(vec3(.84,.96,1.06),vec3(1.34,1.14,.78),n2*.75+.15*hue);tr=u_au[k*2].w>.2?.75:.3;if(u_nkq.w==1.)tr=.36;if(u_nkc.y==3.)tr=.6;if(pe)c*=1.35*(.72+.28*smoothstep(0.,.6,v))*mix(mix(vec3(1),vec3(1,.75,.12),step(.35,ph)),mix(vec3(.62,.42,1),vec3(1,.35,.12),step(.85,ph)),step(.62,ph));vec3 S=normalize(vS),A=normalize(vA);if(nd)N=normalize(N*.75+S*u*.8+A*(t.g-.5)*.5);else{N=normalize(N-S*sign(u)*vO.y*1.5*smoothstep(0.,.10,abs(u))*(1.-.55*abs(u)));float q=(v*8.-abs(u)*1.6)*6.283;if(vL.x>-.5)N=normalize(N+(A+S*sign(u)*.3)*sin(q)*.10*smoothstep(4.,1.5,z)*smoothstep(.05,.25,abs(u)));else c*=1.-.14*smoothstep(.2,.9,sin(u*26.));}c*=1.-.12*smoothstep(.10,.0,abs(u))*float(!nd);if(dot(N,vP)>0.){N=-N;float l=dot(c,vec3(.3,.6,.1));c=mix(c,l*vec3(1.12,1.18,.92)*1.35+.01,.55*u_nkb.w);}ao*=mix(.62,1.,smoothstep(0.,.35,v));}c*=1.-.21*u_T.z;float sn=u_sea.w*smoothstep(.2,.6,N.y+.35*(nt(vP.xz*23.+u_cam.xz*23.)-.5));c=mix(c,vec3(.78,.82,.88),sn);tr*=1.-sn;o0=vec4(sqrt(c),tr<.04?0.:tr);o1=vec4(N*.5+.5,ao);o2=vec4(sign(vD)*sqrt(min(abs(vD)*20.,1.))*.5+.5,1);}`), pNS = prog(NV, TXT + `void main(){if(rnd(ivec2(gl_FragCoord.xy)+7).x<smoothstep(u_nkv.z,u_nkv.w,length(vP)))discard;if(vL.x<-1.5||vL.x>-.5){if(look().a<.45)discard;}}`), F4 = 24, S_ = /* @__PURE__ */ new Map(), at2 = [1e9, 0, 0], tick = 0, rim = 1, slot = (k, big3) => {
+  let key3 = k + big3 * 100, s = S_.get(key3);
   if (s) return s;
   let M5 = sprig(k, big3), a = g.createVertexArray(), B6 = [0, 1, 2].map(() => g.createBuffer()), K5 = LK[k], H5 = hang(K5, CARDS[k][15]);
   return g.bindVertexArray(a), g.bindBuffer(34962, B6[0]), g.bufferData(34962, new Float32Array(M5.v), 35044), [0, 1, 2, 3].map((i) => {
     g.enableVertexAttribArray(i), g.vertexAttribPointer(i, 4, 5126, !1, 64, i * 16);
   }), g.bindBuffer(34963, B6[1]), g.bufferData(34963, new Uint16Array(M5.i), 35044), g.bindBuffer(34962, B6[2]), [4, 5, 6, 7, 8, 9].map((i) => {
     g.enableVertexAttribArray(i), g.vertexAttribPointer(i, 4, 5126, !1, F4 * 4, (i - 4) * 16), g.vertexAttribDivisor(i, 1);
-  }), S_.set(key3, s = { k, a, B: B6, M: [M5.a, M5.b], nv: M5.v.length / 16, L: new Float32Array(F4 * 64), n: 0, ka: H5.slice(0, 4), kb: H5.slice(4), kc: [k, k === LEAF ? 2 : 0, 0, +/frond|fern|palm|big/.test(K5)], q: CARDS[k].slice(12, 16) }), M5.v = M5.i = 0, s;
+  }), S_.set(key3, s = { k, a, B: B6, M: [M5.a, M5.b], nv: M5.v.length / 16, L: new Float32Array(F4 * 64), n: 0, ka: H5.slice(0, 4), kb: H5.slice(4), kc: [k, k === LEAF ? 2 : k === FLW ? 3 : 0, 0, +/frond|fern|palm|big/.test(K5)], q: CARDS[k].slice(12, 16) }), M5.v = M5.i = 0, s;
 }, buf2 = new Float32Array(F4 * 512), closeBy = (C, kinds2, Q3, on2, fresh2) => {
   let R6 = NEAR2.now = on2 && U.u_lfa.w > 1 ? NEAR2.far * Q3 * rim : 0;
   if (!R6) {
@@ -3524,7 +3551,7 @@ var NEAR2 = { far: [7.5, 5, 3.6][phone], fine: [2.6, 1.8, 1.2][phone], most: [36
           if (a * a + b * b + d * d > t * t) continue;
           let k = K5[j + 16];
           if (BARE.includes(k)) continue;
-          let o = slot(k, LK[k] === "frond" && l > 1.9), A4 = o.n * F4;
+          let o = slot(k, LK[k] === "frond" ? +(l > 1.9) : k === FLW ? (K5[j + 12] > 0.35) + (K5[j + 12] > 0.62) + (K5[j + 12] > 0.85) : 0), A4 = o.n * F4;
           if (A4 + F4 > o.L.length) {
             let w = new Float32Array(o.L.length * 2);
             w.set(o.L), o.L = w;
@@ -3889,11 +3916,11 @@ var head = (M5, r2, p, k, l, mat, a0, a1, bend, sw2) => {
   big: (s) => fern(s, 9, 1.15, leafNo("big"), 2.2, 0.35),
   spike: (s) => fern(s, 26, 0.85, leafNo("spike"), 1.4, 0.05),
   palmetto: (s) => fern(s, 9, 1.25, leafNo("palm"), 1.5, 0.35),
-  laurel: (s) => bush(2.3, 0.05, "laurel", 0.5, 9, s),
+  laurel: (s) => bush(2.3, 0.05, "laurelb", 0.5, 9, s),
   manz: (s) => bush(0.95, 0.022, "manzanita", 0.34, 9, s),
   sage: (s) => bush(0.95, 0.025, "sage", 0.3, 11, s, 1.4),
-  bush: (s) => bush(2.7, 0.035, "hazel", 0.5, 11, s),
-  willowb: (s) => bush(1.3, 0.02, "willow", 0.4, 12, s, 1.5),
+  bush: (s) => bush(2.7, 0.035, "hazelb", 0.5, 11, s),
+  willowb: (s) => bush(1.3, 0.02, "willowb", 0.4, 12, s, 1.5),
   heath: (s) => bush(0.45, 0.01, "heath", 0.22, 13, s, 1.6),
   juniperb: (s) => bush(1, 0.04, "cypress", 0.34, 11, s, 0.2),
   stonepineb: (s) => bush(1.8, 0.06, "scots", 0.5, 10, s, 0.4),
@@ -4841,7 +4868,7 @@ var round2 = Math.round, lowest = (x, z, r2) => min(gh(x + r2, z), gh(x - r2, z)
   }
   let UN = F9[3].split(";").map((s, i) => {
     let [form, name, d, at4] = s.split(",");
-    return want2({ sword: "frond", fern: "fern", big: "big", spike: "spike", palmetto: "palm", laurel: "laurel", manz: "manzanita", sage: "sage", bush: "hazel", willowb: "willow", heath: "heath", juniperb: "cypress", stonepineb: "scots", bamboob: "bamboo", cycad: "frond", horset: "larch" }[form] || "fern"), { f: form, o: one4(form, () => UNDER[form](i * 9 + 5), name), d: +d, at: +at4, i, herb: /fern|sword|big|spike|horset|cycad/.test(form) };
+    return want2({ sword: "frond", fern: "fern", big: "big", spike: "spike", palmetto: "palm", laurel: "laurelb", manz: "manzanita", sage: "sage", bush: "hazelb", willowb: "willowb", heath: "heath", juniperb: "cypress", stonepineb: "scots", bamboob: "bamboo", cycad: "frond", horset: "larch" }[form] || "fern"), { f: form, o: one4(form, () => UNDER[form](i * 9 + 5), name), d: +d, at: +at4, i, herb: /fern|sword|big|spike|horset|cycad/.test(form) };
   });
   Here.under = UN, want2("leaf"), want2("flower"), want2("lupine");
   let ST2 = [3, 4, 5, 6].map((s) => one4("st" + s, () => boulder(s), "a boulder", 0)), GR = [[46, 0.42, 0.3, 6e-3], [40, 0.6, 0.3, 6e-3], [22, 0.24, 0.3, 6e-3], [30, 0.46, 0.62, 75e-4], [64, 0.085, 0.34, 42e-4], [64, 0.58, 0.85, 0.015]].map((a2, i) => one4("gr" + i, () => grass(10 + i, ...a2), "grass")), FL = [one4("fl", () => flower(9, 7, 0.4, 0.036, leafNo("flower")), "wildflowers"), one4("fl2", () => flower(8, 5, 0.3, 0.055, leafNo("flower")), "wildflowers")], ndl = L4.reduce((s, q) => s + fit2(q) * (LIB[q.v ? q.v[0].leaf : ARCH[q.form][3]][15] === 1), 0) / max(0.01, L4.reduce((s, q) => s + fit2(q), 0)), main = L4.find((q) => LIB[q.v[0].leaf][15] !== 1), DL = [one4("dl", () => litter(17, 9, 0.5, 0.11, leafNo("leaf")), "fallen leaves"), one4("dn" + (L4[0] ? L4[0].v[0].leaf : ""), () => litter(18, 5, 0.5, 0.2, L4[0] ? leafNo(L4[0].v[0].leaf) : leafNo("leaf")), "fallen twigs")], LG = [one4("lg", () => log3(5, -7), "a fallen trunk", 0), one4("lg2", () => log3(6, -4), "a fallen trunk", 0)], SB2 = low() < -0.8 && C.m > -3, reef = SB2 && C.m > 20.2, kg = la2 < -28 || la2 > 22 && lo2 < -105, kb = lo2 > 10 && lo2 < 45 && (la2 > 52 || lo2 > 26), kelp = SB2 && C.m > 5 && C.m < (kg ? 18.5 : 15.5), med = lo2 > -8 && lo2 < 37 && la2 > 30 && C.m > 14, of = (k2, name, n3) => Array.from({ length: n3 }, (_, i) => one4("sea" + k2 + i, () => REEF[k2](i * 7 + 3), name, 0));

@@ -6415,7 +6415,7 @@ var NB = 22, ROW = 352, MAX = phone ? 8 : lite ? 12 : 16, MOST = phone ? 260 : l
     let x = P6[0] - CX, z = P6[1] - CZ, d = hypot(x, z) || 1;
     d < 1.1 && (P6[0] += x / d * (1.1 - d), P6[1] += z / d * (1.1 - d)), Q2[men.indexOf(m) * 4 + tell(max(d, 0.1))].push(...P6);
   }
-  near6 = [];
+  window.NEAR = near6.map(({ P: P6, m, d }) => [m.k, ...P6, d]), near6 = [];
 }, SP2 = [0.92, 1.08, 1.22, 1.36, 1.55], fill = (id, s02, s1, lam, t, put5) => {
   for (let c2 = 0; c2 < 20; c2++) {
     let v = SP2[c2 % 5] * (c2 % 10 < 5 ? 1 : -1), D4 = 10 / lam, a = floor((s02 - v * t) / D4) - 1, b = floor((s1 - v * t) / D4);

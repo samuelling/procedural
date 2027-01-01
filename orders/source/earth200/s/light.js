@@ -55,7 +55,7 @@ const pLight = prog(0, HG2 + SKY + VIEW + G`
 uniform sampler2D $a,$n,$d;${TIER > 3 ? G`uniform float $nf;` : ''}out vec4 o;
 void main(){
   ivec2 i=ivec2(gl_FragCoord.xy);vec2 u=gl_FragCoord.xy*$px;float d=texelFetch($d,i,0).x;vec3 v=ray(u),V=normalize(v),c;float z=min(lin(d)${TIER > 3 ? ',4e7' : ',6e4'});
-  ${TIER > 3 ? G`if($uw.y>.5&&d==1.){o=vec4(sunk(vec3(0),V,4e3),65504.);return;}` : ''}if(d==1.){${TIER > 3 ? G`vec3 W=V;if($cam.y<3e4)W.y=max(W.y,.003);c=sky(normalize(W),1.);` : G`c=sky(V,1.);`}float s=dot(V,$sun);c+=$sc*12.*smoothstep(.99994,.99997,s)*step(0.,V.y)*${TIER > 3 ? '(1.-cvd)*(1.-cvd)' : '1.'};}
+  ${TIER > 3 ? G`if($uw.y>.5&&d==1.){o=vec4(sunk(vec3(0),V,4e3),65504.);return;}` : ''}if(d==1.){${TIER > 3 ? G`vec3 W=V;if($cam.y<3e4)W.y=max(W.y,.003);c=sky(normalize(W),1.);` : G`c=sky(V,1.);`}float s=dot(V,$sun);c+=$sc*12.*smoothstep(.99994,.99997,s)*step(0.,V.y)*${TIER > 3 ? G`(1.-cvd)*(1.-cvd)` : '1.'};}
   else{
     vec4 a=texelFetch($a,i,0),b=texelFetch($n,i,0);vec3 P=v*z,N=normalize(b.xyz*2.-1.),A=a.rgb*a.rgb;float tr=a.a,ao=b.a;${TIER > 3 ? G`if(tr>.05&&tr<.79)A*=vec3(1.16,1.,.80);` : ''}${TIER > 3 ? G`float lam=0.;if(tr>.79&&tr<.93)lam=sq((tr-.8)/.12),tr=0.;` : ''}
     float nl=dot(N,$li),oc=0.,j=ign(2.);

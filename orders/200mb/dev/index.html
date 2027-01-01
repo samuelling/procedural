@@ -1275,29 +1275,29 @@ var unpacker = () => {
         for (let y = 4; y < 508; y++) for (let x = 4; x < 508; x++) {
           let i = y * 512 + x, l = L4[i];
           if (l < -9e3) continue;
-          let lo2 = l, gx = 0, gz = 0;
+          let lo2 = l, gx2 = 0, gz2 = 0;
           for (let v = -3; v < 4; v++) for (let u = -3; u < 4; u++) {
             let h = L4[i + v * 512 + u];
             if (h > -9e3 && h < l - 7) {
               let w = (l - h) / (u * u + v * v);
-              gx += u * w, gz += v * w, lo2 = min7(lo2, h);
+              gx2 += u * w, gz2 += v * w, lo2 = min7(lo2, h);
             }
           }
-          let g3 = sqrt5(gx * gx + gz * gz);
+          let g3 = sqrt5(gx2 * gx2 + gz2 * gz2);
           if (lo2 > l - 7 || !g3) continue;
-          gx /= g3, gz /= g3;
-          let o = L4[(y + Math.round(gz * 1.5)) * 512 + x + Math.round(gx * 1.5)];
-          o > l - 4 && o > -9e3 || B6.push([x, y, gx, gz, l, l - lo2]);
+          gx2 /= g3, gz2 /= g3;
+          let o = L4[(y + Math.round(gz2 * 1.5)) * 512 + x + Math.round(gx2 * 1.5)];
+          o > l - 4 && o > -9e3 || B6.push([x, y, gx2, gz2, l, l - lo2]);
         }
         B6.sort((a, b2) => b2[5] - a[5]);
-        for (let [x, y, gx, gz, l, h] of B6) {
+        for (let [x, y, gx2, gz2, l, h] of B6) {
           if (FF.length > 150) break;
           let ok = 1;
           for (let v = -2; v < 3 && ok; v++) for (let u = -2; u < 3; u++) if (at3[(y + v) * 512 + x + u]) {
             ok = 0;
             break;
           }
-          ok && (at3[y * 512 + x] = 1, FF.push([(x - 256 + gx * 0.7) * c2, (y - 256 + gz * 0.7) * c2, gx, gz, l, h]));
+          ok && (at3[y * 512 + x] = 1, FF.push([(x - 256 + gx2 * 0.7) * c2, (y - 256 + gz2 * 0.7) * c2, gx2, gz2, l, h]));
         }
       }
       for (let i = 0; i < 262144; i++) D4[i] = W6[i] ? 999 : 0;
@@ -2237,8 +2237,8 @@ var ERGS = [[31.14, -3.985, 4.2, 12, 42, 200, 0.55], [29.86, -6.2, 16, 7, 45, 20
 U.u_ep = U.u_eg = U.u_eo = U.u_eh = [0, 0, 0, 0];
 var On = null, anchor = (la2, lo2) => {
   An.la = la2 / dg, An.lo = lo2 / dg, sA = sin(An.la), cA = max(0.02, cos(An.la)), tA = sA / cA, CB = cos(floor(la2 / 5 + 0.5) * 5 / dg);
-  let gx = (lo2 + 180) / 360, gy = (90 - la2) / 180;
-  split(B0, gx * 2160 - 0.5, gy * 1080 - 0.5), split(A0, gx * EW - 0.03125, gy * EH - 0.03125), survey(la2, lo2), P22 = null;
+  let gx2 = (lo2 + 180) / 360, gy = (90 - la2) / 180;
+  split(B0, gx2 * 2160 - 0.5, gy * 1080 - 0.5), split(A0, gx2 * EW - 0.03125, gy * EH - 0.03125), survey(la2, lo2), P22 = null;
   let sp = spotAt(la2, lo2);
   sp && (P22 = got.get(sp.k) || null, P22 ? (B2[0] = (lo2 - sp.lo) * KX * cos(sp.la / dg) / sp.c, B2[1] = (sp.la - la2) * M2 / sp.c, K2[0] = dg * KX * cos(sp.la / dg) / sp.c, K2[1] = dg * M2 / sp.c) : Late.f && bring(sp).then(() => Late.f(sp)));
   let X4 = An.lo * CB * RE, Z = -An.la * RE;
@@ -2913,8 +2913,8 @@ var INS2 = `layout(location=4)in vec4 q;layout(location=5)in vec4 e;uniform mat4
   if (!q) {
     let a = [], n3 = Math.round(L4.t / L4.s);
     for (let v = 0; v < n3; v++) for (let u = 0; u < n3; u++) {
-      let gx = X4 * n3 + u, gz = Z * n3 + v, r2 = (k) => hash(gx, gz, k + L4.id * 50);
-      L4.f((gx + 0.15 + 0.7 * r2(1)) * L4.s, (gz + 0.15 + 0.7 * r2(2)) * L4.s, r2, (kind, x, y, z, s, rot2, hue) => a.push(kind, x, y, z, s, rot2, hue));
+      let gx2 = X4 * n3 + u, gz2 = Z * n3 + v, r2 = (k) => hash(gx2, gz2, k + L4.id * 50);
+      L4.f((gx2 + 0.15 + 0.7 * r2(1)) * L4.s, (gz2 + 0.15 + 0.7 * r2(2)) * L4.s, r2, (kind, x, y, z, s, rot2, hue) => a.push(kind, x, y, z, s, rot2, hue));
     }
     L4.g && L4.g(X4 * L4.t, Z * L4.t, L4.t, (...v) => a.push(...v)), L4.c.set(key3, q = new Float32Array(a)), q.f = L4.lv?.() || 0;
   }
@@ -4818,13 +4818,40 @@ U.u_ck = [1, 1, 0, 0];
 U.u_zz = 0;
 
 // s/water4.js
-var FALLS = Flow.falls, MZ = [3700, 2e3, 1200][phone], WAT = ` in vec3 vP;uniform sampler2D u_l;uniform float u_flow;out vec4 o;float murk=1.;vec3 wat(vec3 N,float z,vec4 b,float fo,float f3,float d1,vec3 tint,float ro){vec3 V=normalize(vP);float s=shd(vP,.05),op=opn(vP);vec3 sk=amb(vec3(0,1,0))*op;vec2 u=gl_FragCoord.xy*u_px;float d=b.a-z;vec2 uv=u+vec2(dot(N.xz,normalize(u_R.xz)),dot(N.xz,normalize(u_F.xz)))*vec2(-.10,.16)*min(d,.6)/(1.+z*.25);vec4 c=texture(u_l,uv);if(c.a<z)c=b;d=z>2400.?d1*1.6+.02:min((c.a-z)*length(vP)/z*max(-V.y,.04)*1.3,d1*1.6+.02);vec3 B=exp(-d*vec3(.75,.36,.42)*murk*(1.+tint.r*3.)),bd=c.rgb*(.45+.55*B)*B+(1.-B)*tint*(u_sc*s*.4*max(u_li.y,.1)*2.+sk);vec3 R=reflect(V,N);R.y=abs(R.y)+.001+ro*.35;R=normalize(R);vec3 r=mix(sky(R,0.),amb(R)*vec3(.35,.5,.25),(1.-op)*.85);float st=.14+z*.02,x=st*ign(3.);bool h_=false;if(z<${MZ + "."})for(int i=0;i<30;i++){vec3 v=scr(vP+R*x);if(v.z<.2)break;vec2 cu=clamp(v.xy,.002,.998);vec4 y=texture(u_l,cu);if(y.a<v.z&&y.a>v.z-st*2.5-x*.12){r=mix(r,y.rgb,${`smoothstep(${MZ}.,${(MZ * 0.7).toFixed(1)},z)`});h_=true;break;}if(v.y>1.05)break;st*=1.2;x+=st;}if(!h_){vec3 v=scr(R*1e5);if(v.z>0.&&v.y>0.&&v.y<1.&&v.x>0.&&v.x<1.){vec4 y=texture(u_l,v.xy);if(y.a<6e4&&y.a>x*.35+150.)r=mix(r,y.rgb,smoothstep(1.,.92,v.y)*smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v.x)*smoothstep(${MZ}.,${(MZ * 0.7).toFixed(1)},z));}}float F=.02+.98*pow(1.-max(dot(-V,N),0.),5.*exp(-2.69*ro))/(1.+22.7*pow(ro,1.5));vec3 H=normalize(u_li-V);float h=max(dot(N,H),0.),v2=ro*ro+.0009,t2=(1.-h*h)/(h*h);c.rgb=mix(bd,r,F)+u_sc*s*(.02+.98*pow(1.-max(dot(u_li,H),0.),5.))*exp(-t2/(2.*v2))/(6.283*v2)/(4.*max(-V.y,.08)*h*h*h*h)*.8;return mix(c.rgb,vec3(.78,.82,.83)*(u_sc*s*.27+sk*.95)*(.7+.45*f3),fo*.92);}`, WV = Array.from({ length: 11 }, (_, i) => {
+var FALLS = Flow.falls, MZ = [3700, 2e3, 1200][phone], WAT = ` in vec3 vP;uniform sampler2D u_l;uniform float u_flow;out vec4 o;float murk=1.;vec3 wat(vec3 N,float z,vec4 b,float fo,float f3,float d1,vec3 tint,float ro){vec3 V=normalize(vP);float s=shd(vP,.05),op=opn(vP);vec3 sk=amb(vec3(0,1,0))*op;vec2 u=gl_FragCoord.xy*u_px;float d=b.a-z;vec2 uv=u+vec2(dot(N.xz,normalize(u_R.xz)),dot(N.xz,normalize(u_F.xz)))*vec2(-.10,.16)*min(d,.6)/(1.+z*.25);vec4 c=texture(u_l,uv);if(c.a<z)c=b;d=z>2400.?d1*1.6+.02:min((c.a-z)*length(vP)/z*max(-V.y,.04)*1.3,d1*1.6+.02);vec3 B=exp(-d*vec3(.75,.36,.42)*murk*(1.+tint.r*3.)),bd=c.rgb*(.45+.55*B)*B+(1.-B)*tint*(u_sc*s*.4*max(u_li.y,.1)*2.+sk);vec3 R=reflect(V,N);R.y=abs(R.y)+.001+ro*.35;R=normalize(R);vec3 r=mix(sky(R,0.),amb(R)*vec3(.35,.5,.25),(1.-op)*.85);float st=.14+z*.02,x=st*ign(3.);bool h_=false;if(z<${MZ + "."})for(int i=0;i<30;i++){vec3 v=scr(vP+R*x);if(v.z<.2)break;vec2 cu=clamp(v.xy,.002,.998);vec4 y=texture(u_l,cu);if(y.a<v.z&&y.a>v.z-st*2.5-x*.12){r=mix(r,y.rgb,${`smoothstep(${MZ}.,${(MZ * 0.7).toFixed(1)},z)`});h_=true;break;}if(v.y>1.05)break;st*=1.2;x+=st;}if(!h_){vec3 v=scr(R*1e5);if(v.z>0.&&v.y>0.&&v.y<1.&&v.x>0.&&v.x<1.){vec4 y=texture(u_l,v.xy);if(y.a<6e4&&y.a>x*.35+150.)r=mix(r,y.rgb,smoothstep(1.,.92,v.y)*smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v.x)*smoothstep(${MZ}.,${(MZ * 0.7).toFixed(1)},z));}}float F=.02+.98*pow(1.-max(dot(-V,N),0.),5.*exp(-2.69*ro))/(1.+22.7*pow(ro,1.5));vec3 H=normalize(u_li-V);float h=max(dot(N,H),0.),v2=ro*ro+.0009,t2=(1.-h*h)/(h*h);c.rgb=mix(bd,r,F)+u_sc*s*(.02+.98*pow(1.-max(dot(u_li,H),0.),5.))*exp(-t2/(2.*v2))/(6.283*v2)/(4.*max(-V.y,.08)*h*h*h*h)*.8;return mix(c.rgb,vec3(.78,.82,.83)*(u_sc*s*.27+sk*.95)*(.7+.45*f3),fo*.92);}`;
+U.u_wfa = new Float32Array(128);
+U.u_wfn = [0, 0, 0, 0];
+U.u_wfq = [1, 0];
+var gn = -1, gx = 0, gz = 0, Row = [], row = () => {
+  let C = U.u_cam;
+  if (gn === Flow.n && hypot(C[0] - gx, C[2] - gz) < 60) return;
+  gn = Flow.n, gx = C[0], gz = C[2];
+  let L4 = Flow.falls.filter((f) => f.w > 39 && f.h > 24 && hypot(f.x - gx, f.z - gz) < 2600).map((f) => ({ f, d: hypot(f.x - gx, f.z - gz), e: 1e9 })).sort((a, b) => a.d - b.d);
+  if (Row = [], U.u_wfn[0] = 0, L4.length < 6) return;
+  let c2 = L4[0], R6 = 0, n3 = min(16, L4.length);
+  for (; Row.length < n3; ) {
+    Row.push(c2.f);
+    for (let a of L4) a.e = min(a.e, hypot(a.f.x - c2.f.x, a.f.z - c2.f.z));
+    c2 = L4.reduce((a, b) => b.e > a.e ? b : a), R6 = c2.e;
+  }
+  let X4 = Row.reduce((a, f) => a + f.x, 0) / n3, Z = Row.reduce((a, f) => a + f.z, 0) / n3, q = 0;
+  Row.map((f, i) => {
+    let X_ = f.x - f.tx, Z_ = f.z - f.tz, D4 = hypot(X_, Z_) || 1;
+    U.u_wfa.set([f.x, f.z, f.h, R6, X_ / D4, Z_ / D4, f.top, f.w], i * 8), q = max(q, hypot(f.x - X4, f.z - Z));
+  }), U.u_wfn = [n3, X4, Z, q + 420];
+  let m = 1e9, k = 0;
+  for (let r2 of Flow.lines) if (r2[0][3] > 30) for (let p of r2) {
+    let d = hypot(p[0] - X4, p[1] - Z);
+    d < m && (m = d, k = r2.mud || 0);
+  }
+  U.u_wfq = [min(2.2, 0.9 + 0.02 * L4.length), k];
+}, FOAM = `uniform vec4 u_wfa[32],u_wfn;vec2 foam_(vec2 p,float y,float n3){if(u_wfn.x<1.||distance(p,u_wfn.yz)>u_wfn.w)return vec2(0);float F=0.,T_=0.,t=u_T.x;vec2 D=vec2(1e-4,0);for(int i=0;i<int(u_wfn.x);i++){vec4 a=u_wfa[i*2],b=u_wfa[i*2+1];vec2 q=p-a.xy;float u=dot(q,b.xy),v=dot(q,vec2(-b.y,b.x))/(a.w*.8+16.),s=exp(-v*v);if(y<b.z-a.z*.5)F+=s*smoothstep(-a.z*.6,0.,u)*exp(-max(u,0.)/(a.z*1.6));else T_+=s*smoothstep(-a.z*3.4,-a.z*.5,u);D+=s*b.xy;}D=normalize(D);vec2 g=p-D*t*1.7,e=vec2(dot(p,vec2(-D.y,D.x)),dot(p,D)-t*6.);F=min(F,1.15);T_=min(T_,1.);float n=vn(g*.045+.8*vn(g*.11))*.5+vn(g*.17)*.3+n3*.2,m=vn(vec2(e.x*.22,e.y*.045))*.55+vn(vec2(e.x*.7,e.y*.16))*.3+n3*.15;return vec2(smoothstep(.97-.80*F,1.22-.80*F,n*1.3)*smoothstep(0.,.08,F),smoothstep(1.02-.52*T_,1.24-.52*T_,m*1.4)*smoothstep(0.,.2,T_)*.85);}`, WV = Array.from({ length: 11 }, (_, i) => {
   let l = 62 * 0.66 ** i, a = (i * 2.4 % 2 - 1) * (0.25 + i * 0.09), k = 6.2832 / l;
   return [k * Math.cos(a), k * Math.sin(a), Math.sqrt(9.8 * k), 0.011 * l];
 }).flat();
 U.u_wv = new Float32Array(WV);
 U.u_sw_ = 1;
-var SEA = LAND + CLIP + `uniform vec4 u_wv[11],u_wind;uniform float u_sw_,u_si,u_lfz;float lvl(vec2 p){float w;int l=lev(p,w);ivec2 k=ivec2(floor((p-u_cc[l].xy)/u_cc[l].z+256.-.5));float m=-1e4;for(int i=0;i<4;i++)m=max(m,texelFetch(u_ch,ivec3(clamp(k+ivec2(i&1,i>>1),ivec2(0),ivec2(511)),int(u_cc[l].w)),0).y);return m;}vec3 wave(vec2 p,float m,float a){vec3 r=vec3(0);mat2 R=mat2(u_wind.x,u_wind.y,-u_wind.y,u_wind.x);for(int i=0;i<11;i++){vec4 v=u_wv[i];float l=6.283/length(v.xy);if(l<m)break;float A=v.w*a*min(1.,.25+a)*(l>20.?a:1.);vec2 k=R*v.xy;float f=dot(p,k)-v.z*u_T.x+float(i*i)*1.7+3.*vn(p*.011+float(i)),s=sin(f),q=exp(s-1.);r+=vec3(q*A*1.6-A*.75,k*A*1.6*q*cos(f));}return r;}`, OPEN = `float open_(vec2 p){return smoothstep(.62,.96,Tw(dll(p),2.).g);}`, pN2 = prog(SEA + NET + ONTO + OPEN + `out vec3 vP;out vec3 vW;out float vO;void main(){float c;vec2 p=net(c);float s=lvl(p),a=clamp((s-raw(p))/6.,0.,1.);if(s<-9e3){gl_Position=vec4(0,0,0,-1);return;}bool o=abs(s-u_sl)<.01;vO=o?open_(p):0.;a*=o?mix(.12,u_sw_,vO)*(1.-u_si):.10;vW=vec3(p,s);if(c<12.)s+=wave(p,c*2.5,a).x*(1.-smoothstep(6.,12.,c));vP=onto(p-u_cam.xz,s)-vec3(0,u_cam.y,0);gl_Position=u_vp*vec4(vP,1);}`, HG2 + SKY + SEA + VIEW + WAT + ` in vec3 vW;in float vO;void main(){float z=dot(vP,u_F);vec4 b=texelFetch(u_l,ivec2(gl_FragCoord.xy),0);if(z>3500.||b.a<z)discard;vec2 p=vW.xy;if(z>500.&&hid(p,vW.z,vP))discard;float h=raw(p),d=vW.z-h;if(d<-.6)discard;bool o_=abs(vW.z-u_sl)<.01;float sw=mix(.12,u_sw_,vO),a=clamp(d/6.,0.,1.)*(o_?sw*(1.-u_si):.10),e=length(vP)*max(u_px.y*2.,.002)/max(.12,-vP.y/length(vP));vec3 w=wave(p,max(e*2.,.3),a);float q=.02+z*.004;vec2 r=u_wind.xy*u_T.x*.5;vec2 rp=vec2(vn((p+r)*3.1)-vn((p+r+vec2(.12,0))*3.1),vn((p+r)*3.1)-vn((p+r+vec2(0,.12))*3.1))*1.2+vec2(vn((p-r.yx)*9.7)-vn((p-r.yx+vec2(.04,0))*9.7),vn((p-r.yx)*9.7)-vn((p-r.yx+vec2(0,.04))*9.7));float rf=mix(.35,1.,smoothstep(.35,.65,vn(p*.013+r*.02)))*min(1.,.3+u_wind.z*1.4);vec3 N=normalize(vec3(-w.yz-rp*rf*.42*smoothstep(260.,20.,z),1.).xzy);if(dot(N,vP)>0.)N=normalize(N-vP*dot(N,vP)/dot(vP,vP)*1.02);float f3=vn(p*3.1)*.6+vn(p*9.)*.4,t=u_T.x,ds=o_&&d<2.6?d*14./max(length(vec2(raw(p+vec2(14,0))-h,raw(p+vec2(0,14))-h)),1e-3):d*22.,sh=o_?smoothstep(170.,40.,ds)*smoothstep(2.6,.8,d)*smoothstep(-.3,.1,d)*vO:smoothstep(.10,.0,d)*.14,br=sh*smoothstep(.55,.95,sin(ds*.24+t*.75+3.*vn(p*.05))*.5+.5+.35*(f3-.5)),fo=max(br*smoothstep(.30,.62,f3),smoothstep(.62,1.05,w.x/(.9*a+.05)*.55+f3*.55)*smoothstep(.45,.9,a*sw)*.8);if(u_uw.y>.5){vec3 V=normalize(vP),n=dot(N,V)>0.?-N:N,R=refract(V,n,1.33);float k=1.-max(dot(-V,n),0.),F=.02+.98*k*k*k*k*k;vec3 m=sunk(vec3(0),vec3(V.x,-V.y,V.z),4e3)*1.5,c=dot(R,R)<.5?m:mix(sky(normalize(R),0.)+u_sc*3.*smoothstep(.985,.999,dot(normalize(R),u_li)),m,F);o=vec4(sunk(c,V,length(vP)),z);return;}vec4 lk=lake(p);murk=o_?u_swt.w:lk.w;vec3 c=wat(N,z,b,fo,f3,max(d,0.)+.05,o_?mix(u_swt.rgb,u_swt.rgb*vec3(.4,.4,.65),smoothstep(2.,25.,d)):lk.rgb,clamp(e*.04,.0,.10)*rf+.012);if(u_si>.02&&o_){vec2 g=p/41.+.35*(vec2(vn(p*.03),vn(p*.03+9.))-.5),i=floor(g),u=g-i;float a0=9.,b0=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 k=vec2(x,y),q=k+.15+.7*rnd(ivec2(i+k)).xy-u;float l=dot(q,q);if(l<a0){b0=a0;a0=l;}else b0=min(b0,l);}float e2=sqrt(b0)-sqrt(a0)+.05*(f3-.5),w0=.03+.22*(1.-u_si),fl=smoothstep(w0,w0+.04+z*.0004,e2)*smoothstep(.05,.5,u_si);vec3 M=normalize(vec3(vn(p*.35)-vn(p*.35+vec2(.12,0)),.30,vn(p*.35)-vn(p*.35+vec2(0,.12))));c=mix(c,vec3(.74,.80,.87)*(.82+.25*vn(p*.13))*(1.-.35*smoothstep(w0+.16,w0,e2)*vn(p*.8))*(u_sc*shd(vP,.05)*max(dot(M,u_li),0.)*.318+amb(vec3(0,1,0))),fl);}if(u_lfz>.02&&!o_){float s1=smoothstep(.62,.30,vn(p*.019+3.)*.65+vn(p*.11)*.35),bl=abs(vn(p*.045+u_lfz)-.5)+.35*abs(vn(p*.17+7.)-.5),cr=smoothstep(.012+z*.00025,.0,bl)*smoothstep(700.,200.,z);vec3 M=normalize(vec3(vn(p*.35)-vn(p*.35+vec2(.12,0)),.5,vn(p*.35)-vn(p*.35+vec2(0,.12)))),L_=u_sc*shd(vP,.05)*max(dot(M,u_li),0.)*.318+amb(vec3(0,1,0));c=mix(c,mix(mix(c*.55+vec3(.16,.27,.33)*L_,vec3(.70,.80,.86)*L_,cr*.8),vec3(.78,.82,.87)*L_,s1*.92),u_lfz*smoothstep(.0,.06,d+.06));}vec4 f=air(vP/z,z);float in_=smoothstep(.0,.08,b.a-z)*smoothstep(3500.,2450.,z);o=vec4(mix(b.rgb,c*f.w+f.xyz,in_),mix(b.a,z,step(.5,in_)));}`), va = null, vb, ib, ni = 0, nr, made2 = -1, build = () => {
+var SEA = LAND + CLIP + `uniform vec4 u_wv[11],u_wind;uniform float u_sw_,u_si,u_lfz;float lvl(vec2 p){float w;int l=lev(p,w);ivec2 k=ivec2(floor((p-u_cc[l].xy)/u_cc[l].z+256.-.5));float m=-1e4;for(int i=0;i<4;i++)m=max(m,texelFetch(u_ch,ivec3(clamp(k+ivec2(i&1,i>>1),ivec2(0),ivec2(511)),int(u_cc[l].w)),0).y);return m;}vec3 wave(vec2 p,float m,float a){vec3 r=vec3(0);mat2 R=mat2(u_wind.x,u_wind.y,-u_wind.y,u_wind.x);for(int i=0;i<11;i++){vec4 v=u_wv[i];float l=6.283/length(v.xy);if(l<m)break;float A=v.w*a*min(1.,.25+a)*(l>20.?a:1.);vec2 k=R*v.xy;float f=dot(p,k)-v.z*u_T.x+float(i*i)*1.7+3.*vn(p*.011+float(i)),s=sin(f),q=exp(s-1.);r+=vec3(q*A*1.6-A*.75,k*A*1.6*q*cos(f));}return r;}`, OPEN = `float open_(vec2 p){return smoothstep(.62,.96,Tw(dll(p),2.).g);}`, pN2 = prog(SEA + NET + ONTO + OPEN + `out vec3 vP;out vec3 vW;out float vO;void main(){float c;vec2 p=net(c);float s=lvl(p),a=clamp((s-raw(p))/6.,0.,1.);if(s<-9e3){gl_Position=vec4(0,0,0,-1);return;}bool o=abs(s-u_sl)<.01;vO=o?open_(p):0.;a*=o?mix(.12,u_sw_,vO)*(1.-u_si):.10;vW=vec3(p,s);if(c<12.)s+=wave(p,c*2.5,a).x*(1.-smoothstep(6.,12.,c));vP=onto(p-u_cam.xz,s)-vec3(0,u_cam.y,0);gl_Position=u_vp*vec4(vP,1);}`, HG2 + SKY + SEA + VIEW + WAT + FOAM + ` in vec3 vW;in float vO;void main(){float z=dot(vP,u_F);vec4 b=texelFetch(u_l,ivec2(gl_FragCoord.xy),0);if(z>3500.||b.a<z)discard;vec2 p=vW.xy;if(z>500.&&hid(p,vW.z,vP))discard;float h=raw(p),d=vW.z-h;if(d<-.6)discard;bool o_=abs(vW.z-u_sl)<.01;float sw=mix(.12,u_sw_,vO),a=clamp(d/6.,0.,1.)*(o_?sw*(1.-u_si):.10),e=length(vP)*max(u_px.y*2.,.002)/max(.12,-vP.y/length(vP));vec3 w=wave(p,max(e*2.,.3),a);float q=.02+z*.004;vec2 r=u_wind.xy*u_T.x*.5;vec2 rp=vec2(vn((p+r)*3.1)-vn((p+r+vec2(.12,0))*3.1),vn((p+r)*3.1)-vn((p+r+vec2(0,.12))*3.1))*1.2+vec2(vn((p-r.yx)*9.7)-vn((p-r.yx+vec2(.04,0))*9.7),vn((p-r.yx)*9.7)-vn((p-r.yx+vec2(0,.04))*9.7));float rf=mix(.35,1.,smoothstep(.35,.65,vn(p*.013+r*.02)))*min(1.,.3+u_wind.z*1.4);vec3 N=normalize(vec3(-w.yz-rp*rf*.42*smoothstep(260.,20.,z),1.).xzy);if(dot(N,vP)>0.)N=normalize(N-vP*dot(N,vP)/dot(vP,vP)*1.02);float f3=vn(p*3.1)*.6+vn(p*9.)*.4,t=u_T.x,ds=o_&&d<2.6?d*14./max(length(vec2(raw(p+vec2(14,0))-h,raw(p+vec2(0,14))-h)),1e-3):d*22.,sh=o_?smoothstep(170.,40.,ds)*smoothstep(2.6,.8,d)*smoothstep(-.3,.1,d)*vO:smoothstep(.10,.0,d)*.14,br=sh*smoothstep(.55,.95,sin(ds*.24+t*.75+3.*vn(p*.05))*.5+.5+.35*(f3-.5)),fo=max(br*smoothstep(.30,.62,f3),smoothstep(.62,1.05,w.x/(.9*a+.05)*.55+f3*.55)*smoothstep(.45,.9,a*sw)*.8);vec2 fm_=foam_(p,vW.z,f3);fo=max(fo,max(fm_.x,fm_.y));if(u_uw.y>.5){vec3 V=normalize(vP),n=dot(N,V)>0.?-N:N,R=refract(V,n,1.33);float k=1.-max(dot(-V,n),0.),F=.02+.98*k*k*k*k*k;vec3 m=sunk(vec3(0),vec3(V.x,-V.y,V.z),4e3)*1.5,c=dot(R,R)<.5?m:mix(sky(normalize(R),0.)+u_sc*3.*smoothstep(.985,.999,dot(normalize(R),u_li)),m,F);o=vec4(sunk(c,V,length(vP)),z);return;}vec4 lk=lake(p);murk=o_?u_swt.w:lk.w;vec3 c=wat(N,z,b,fo,f3,max(d,0.)+.05,o_?mix(u_swt.rgb,u_swt.rgb*vec3(.4,.4,.65),smoothstep(2.,25.,d)):lk.rgb,clamp(e*.04,.0,.10)*rf+.012);if(u_si>.02&&o_){vec2 g=p/41.+.35*(vec2(vn(p*.03),vn(p*.03+9.))-.5),i=floor(g),u=g-i;float a0=9.,b0=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 k=vec2(x,y),q=k+.15+.7*rnd(ivec2(i+k)).xy-u;float l=dot(q,q);if(l<a0){b0=a0;a0=l;}else b0=min(b0,l);}float e2=sqrt(b0)-sqrt(a0)+.05*(f3-.5),w0=.03+.22*(1.-u_si),fl=smoothstep(w0,w0+.04+z*.0004,e2)*smoothstep(.05,.5,u_si);vec3 M=normalize(vec3(vn(p*.35)-vn(p*.35+vec2(.12,0)),.30,vn(p*.35)-vn(p*.35+vec2(0,.12))));c=mix(c,vec3(.74,.80,.87)*(.82+.25*vn(p*.13))*(1.-.35*smoothstep(w0+.16,w0,e2)*vn(p*.8))*(u_sc*shd(vP,.05)*max(dot(M,u_li),0.)*.318+amb(vec3(0,1,0))),fl);}if(u_lfz>.02&&!o_){float s1=smoothstep(.62,.30,vn(p*.019+3.)*.65+vn(p*.11)*.35),bl=abs(vn(p*.045+u_lfz)-.5)+.35*abs(vn(p*.17+7.)-.5),cr=smoothstep(.012+z*.00025,.0,bl)*smoothstep(700.,200.,z);vec3 M=normalize(vec3(vn(p*.35)-vn(p*.35+vec2(.12,0)),.5,vn(p*.35)-vn(p*.35+vec2(0,.12)))),L_=u_sc*shd(vP,.05)*max(dot(M,u_li),0.)*.318+amb(vec3(0,1,0));c=mix(c,mix(mix(c*.55+vec3(.16,.27,.33)*L_,vec3(.70,.80,.86)*L_,cr*.8),vec3(.78,.82,.87)*L_,s1*.92),u_lfz*smoothstep(.0,.06,d+.06));}vec4 f=air(vP/z,z);float in_=smoothstep(.0,.08,b.a-z)*smoothstep(3500.,2450.,z);o=vec4(mix(b.rgb,c*f.w+f.xyz,in_),mix(b.a,z,step(.5,in_)));}`), va = null, vb, ib, ni = 0, nr, made2 = -1, build = () => {
   made2 = Flow.n;
   let V4 = [], I2 = [], add3 = (P6, A4) => {
     let b = V4.length / 9;
@@ -4860,11 +4887,15 @@ var SEA = LAND + CLIP + `uniform vec4 u_wv[11],u_wind;uniform float u_sw_,u_si,u
   va || (va = g.createVertexArray(), vb = g.createBuffer(), ib = g.createBuffer(), g.bindVertexArray(va), g.bindBuffer(34962, vb), [3, 4, 2].map((n3, i) => {
     g.enableVertexAttribArray(i), g.vertexAttribPointer(i, n3, 5126, !1, 36, [0, 12, 28][i]);
   }), g.bindBuffer(34963, ib)), g.bindVertexArray(va), g.bindBuffer(34962, vb), g.bufferData(34962, new Float32Array(V4), 35044), g.bufferData(34963, new Uint32Array(I2), 35044), ni = I2.length;
-}, FALL2 = CLIP + `float fall_(vec2 p,float s,float w,float h){float v=min(7.,2.2+.12*w);return min(h,max(raw(p)+.3,h-4.9*s*s/v/v));}vec2 lip(inout vec2 t,vec2 d,inout float S,float w,float l){float q,r;q=u_cc[lev(t,q)].z;t-=d*q;S+=q*3.;r=raw(t);return vec2(clamp(l,r-.5,r+(w>39.?99.:2.)),raw(t+d*S));}`, pW3 = prog(FALL2 + `layout(location=0)in vec3 a;layout(location=1)in vec4 b;layout(location=2)in vec2 c;uniform mat4 u_vp;out vec3 vP;out vec4 vB;out vec2 vC;void main(){vP=a;vB=b;vC=c;float m=1.;{vec4 e=u_vp*vec4(a-u_cam,1);if(e.w<-120.||abs(e.x)>abs(e.w)*1.25+160.){vP-=u_cam;gl_Position=e;return;}}if(b.w>8.){vec2 t=a.xz;float S=b.x;vec2 h=lip(t,c,S,b.z,a.y);float s=S*(b.w-9.),H=max(h.x-h.y,1.),w=b.z*.8+1.4;w+=min(w*1.3,14.)*clamp((h.x-fall_(t+c*s,s,b.z,h.x))/H,0.,1.)*min(1.,H/60.);float u=b.y*w*.5;vP.xz=t+c*s+vec2(-c.y,c.x)*u;vP.y=fall_(vP.xz,s,b.z,h.x);vB=vec4(h.x-vP.y,u,w,9.+clamp((h.x-vP.y)/H,0.,1.));}else{float r=raw(a.xz),d=b.w-2.*floor(b.w*.5+.05);m=smoothstep(.35,.6,d);float q;q=u_cc[lev(a.xz,q)].z;vP.y=mix(min(a.y,r+.9+min(3.,b.z*.1)+(b.z>14.?q*.12+clamp(b.z-60.,0.,1100.)*.022:0.)),r+.3,m);vec3 e=vP-u_cam;if(d<.6&&b.z<40.&&length(e)>500.&&hid(a.xz,vP.y,e))vP.y-=50.;}vP-=u_cam;float R=dot(vP.xz,vP.xz);vP.y-=R*7.85e-8;vC=c;vP*=1.-m*min(.3,.6/length(vP)+.012);gl_Position=u_vp*vec4(vP,1);}`, HG2 + SKY + CLIP + VIEW + WAT + ` in vec4 vB;in vec2 vC;uniform float u_lfz;float wv(vec2 p,float t){return vn(p*vec2(1.6,.8)+vec2(0,t*.9))*.5+vn(p*vec2(4.3,2.6)+vec2(t*.3,t*1.7))*.28+vn(p*vec2(11.,8.)+vec2(0,t*3.))*.12;}void main(){vec3 V=normalize(vP);float z=dot(vP,u_F),t=u_T.x,md=vB.w<8.?floor(vB.w*.5+.05):0.,dr=vB.w-2.*md,w=vB.z*.5;if(z>min(vB.z*(dr>.6?300.:90.)+300.,3650.)&&dr<.95||u_lfz>.4&&vB.z<14.&&dr<.95)discard;vec2 q=vec2(vB.y,vB.x),u=gl_FragCoord.xy*u_px;vec4 b=texture(u_l,u);if(b.a<z)discard;if(vB.z>14.&&dr<8.){float s_=dat(vP.xz+u_cam.xz).x;if(s_>.05&&raw(vP.xz+u_cam.xz)+s_>vP.y+u_cam.y-1.2)discard;}float s=shd(vP,.05),op=opn(vP);vec3 sk=amb(vec3(0,1,0))*op;if(dr>8.){float fl=u_flow,e=dr-9.,x=vB.y,v=t*20.-2.*sqrt(9.+20.*max(vB.x,0.)),W=vB.z*.5*mix(1.,.5,smoothstep(500.,2600.,z)*smoothstep(90.,40.,vB.z)),a=abs(x)/W,r=vn(vec2(x*.9+3.,v*.03)),d=0.;for(float k=0.;k<4.;k++){float c=.5+k*.75+k*k*.3,L=34./(1.+k*.7);vec2 q=vec2(x*c+r*1.6+k*7.3,v*(1.+.13*k)/L);float i=floor(q.x);vec4 h=rnd(ivec2(int(i),int(k)*9));float p=fract(q.y+h.x*7.),f=q.x-i-.5;d+=exp(-p*3.4)*smoothstep(0.,.05,p)*max(0.,1.-f*f*(3.2+p*2.))*(.5+.9*h.y)*.42;}d=mix(d*(.55+.9*vn(vec2(x*5.,v*.35)))+smoothstep(.35,.0,e)*.55*(.6+.6*r),.10+1.25*vn(vec2(x*min(.6,260./z)+3.,vB.x*.014-t*.22))*(.55+.9*vn(vec2(x*min(1.6,700./z)+9.,vB.x*.045-t*.7))),smoothstep(200.,1200.,z)*.85);{float H_=vB.x/max(e,.04);d*=mix(1.,.24,smoothstep(.08,.95,e)*smoothstep(70.,260.,H_)*smoothstep(39.,12.,vB.z));d*=mix(1.,smoothstep(.34,.60,vn(vec2(x*.30+5.,vB.x*.02))*.6+vn(vec2(x*1.05+9.,vB.x*.05))*.4)*(.35+.65*smoothstep(.02,.14,e)),.96*smoothstep(8.,14.,vB.z)*smoothstep(160.,80.,vB.z)*smoothstep(70.,35.,H_));}d*=smoothstep(1.,.30,a+(r-.5)*.9*(.3+e))*mix(.3,1.5,fl)*(1.-.35*e)*step(.02,fl);float A=(1.-exp(-d*2.6))*(1.-smoothstep(.93,1.,e)*.6);vec3 c=vec3(.90,.93,.96)*(u_sc*s*(.13+.16*max(0.,u_li.y)+.5*hg2(dot(V,u_li)))*(.65+.5*d)+sk*.95);vec4 f=air(vP/z,z);o=vec4(c*f.w+f.xyz,1)*A;return;}if(dr>.5){float a=abs(vB.y)/(w+.4)/(.5+.9*vn(vec2(vB.x*.045,w))),n=vn(q*vec2(2.,.5)+vec2(0,t*3.))*.6+vn(q*vec2(6.,1.6)+vec2(0,t*7.))*.4,A=smoothstep(1.1,.5,a+(n-.5)*.8)*smoothstep(.5,.72,dr)*clamp(u_flow*2.,.15,1.)*(.45+.55*n)*(.45+.95*vn(vec2(vB.y*9./(w+1.),vB.x*.03)));vec4 f=air(vP/z,z);o=vec4(mix(b.rgb,vec3(.8,.84,.87)*(u_sc*s*.26+sk*.9)*(.6+.6*n)*f.w+f.xyz,A),b.a);if(dr>.72)return;b=o;}float sl=clamp(dr,0.,.6),e=.04+z*.004,a=wv(q,t),k=(.05+.9*sl)/(1.+z*.02),d=b.a-z;vec2 nn=vec2(a-wv(q+vec2(e,0),t),a-wv(q+vec2(0,e),t))/e*k,X=vec2(vC.y,-vC.x);vec3 N=normalize(vec3(X*nn.x+vC*nn.y,1.).xzy);vec2 fq=q*vec2(1.,.45)+vec2(0,t*.9);fq+=.55*vec2(vn(fq*.9+3.),vn(fq*.9+9.))-.27;float f1=abs(vn(fq*vec2(2.2,1.5))*2.-1.),f2=abs(vn(fq*vec2(5.3,3.1)+7.)*2.-1.),f3=vn(fq*vec2(17.,9.)),fm=(1.-f1)*.55+(1.-f2)*.33+f3*.24,ft=mix(1.04,.46,smoothstep(.02,.42,sl))-.10*smoothstep(.5,.1,d);if(md>.5)murk=md>1.5?7.:14.;vec3 c=wat(N,z,b,smoothstep(ft,ft+.22,fm)*(z<200.?1.:.8),f3,9.,md>1.5?vec3(.022,.012,.005):md>.5?vec3(.120,.076,.037):vec3(.014,.030,.026),.012+min(.06,z*.0002));float in_=smoothstep(.0,.10,d);vec4 f=air(vP/z,z);o=vec4(mix(b.rgb,c*f.w+f.xyz,in_),mix(b.a,z,step(.5,in_)));}`), pS6 = prog(FALL2 + `uniform mat4 u_vp;uniform vec3 u_R,u_P;uniform vec4 u_wind,u_fa[24];uniform float u_flow;out vec3 vP;out vec2 vU;out float vA;void main(){int i=gl_InstanceID;vec4 f=u_fa[(i/220)*2],h=u_fa[(i/220)*2+1];vec4 r=rnd(ivec2(i,7)),q=rnd(ivec2(i,91));vec2 t=f.xz;float s_=1.,y_=f.y+f.w*(1.-r.w),lv=1.;if(f.w<.1){vec2 e=t+h.xy*h.z;lv=smoothstep(1.3,.45,length(vec2(raw(e+vec2(9,0))-raw(e-vec2(9,0)),raw(e+vec2(0,9))-raw(e-vec2(0,9))))/18.);vec2 o=lip(t,h.xy,h.z,h.w,f.y);{float g_=clamp((o.x-o.y)*.3,12.,70.);lv*=smoothstep(.95,.4,(raw(e)-raw(e+h.xy*g_))/g_);}s_=h.z*(1.-r.w);y_=fall_(t+h.xy*s_,s_,h.w,o.x);f=vec4(t+h.xy*h.z,o.y,max(o.x-o.y,0.)).xzyw;h.w=clamp(h.w/3.,.3,2.);}float l=5.+7.*r.x,p=fract(u_T.x/l+r.y),S=clamp(f.w*.11,1.2,34.)*(.35+p*1.3)*(.6+.8*q.x),k=clamp(f.w*.16,2.,46.),up=step(.72,q.w);vec3 c=vec3((q.y-.5)*k*1.5,p*p*k*1.1+k*.1,(q.z-.2)*k*1.6*(.4+p));c.xz=mat2(-h.y,h.x,h.x,h.y)*c.xz;c+=f.xyz+vec3(u_wind.x,.1,u_wind.y)*p*l*2.2*min(1.,f.w/60.);c=mix(c,vec3(t+h.xy*s_,y_).xzy+vec3(u_wind.x,-.6,u_wind.y)*p*l*1.6*min(1.,f.w/60.)+vec3(h.x,0,h.y)*(1.+p*f.w*.12),up);S*=mix(1.,.55,up);vec2 s=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.;vU=s;vA=smoothstep(0.,.15,p)*pow(1.-p,1.4)*clamp(u_flow*1.5,.05,1.)*clamp(f.w/90.*h.w,.12,1.)*mix(.16,.09,up)*lv;vP=c-u_cam+(normalize(u_R)*s.x+normalize(u_P)*s.y)*S;gl_Position=f.w<1.?vec4(2,2,2,1):u_vp*vec4(vP,1);}`, HG2 + SKY + VIEW + ` in vec3 vP;in vec2 vU;in float vA;uniform sampler2D u_l;out vec4 o;void main(){float z=dot(vP,u_F),d=texture(u_l,gl_FragCoord.xy*u_px).a,l=dot(vU,vU);if(l>1.)discard;vec3 V=normalize(vP);float a=vA*(1.-l)*(1.-l)*clamp((d-z)/6.,0.,1.)*smoothstep(.5,8.,z)*(.6+.8*vn(vU*2.+vP.xy*.1));float s=shd(vP,.2),c=degrees(acos(clamp(dot(V,-u_li),-1.,1.))),x=(c-40.4)/1.9;vec3 b=vec3(exp(-sq((x-.82)*3.6)),exp(-sq((x-.52)*3.8)),exp(-sq((x-.2)*3.6)));x=(c-53.5)/-3.2;b+=.35*vec3(exp(-sq((x-.82)*3.6)),exp(-sq((x-.52)*3.8)),exp(-sq((x-.2)*3.6)));o=vec4((vec3(.92,.95,.98)*(u_sc*s*(.10+hg2(dot(V,u_li))*.9)+amb(vec3(0,1,0))*.8)+u_sc*s*b*.30)*a,a);}`), FA = U.u_fa = new Float32Array(96), spray = () => {
-  let C = U.u_cam, L4 = Flow.falls.map((f) => [hypot(f.x - C[0], f.z - C[2]), f]).filter((a) => a[0] < 25 * a[1].h + 200).sort((a, b) => a[0] - b[0]).slice(0, Flow.falls.length > 20 ? 9 : 6), B6 = Flow.blow || [];
+}, FALL2 = CLIP + `float fall_(vec2 p,float s,float w,float h){float v=min(7.,2.2+.12*w);return min(h,max(raw(p)+.3,h-4.9*s*s/v/v));}vec2 lip(inout vec2 t,vec2 d,inout float S,float w,float l){float q,r;q=u_cc[lev(t,q)].z;t-=d*q;S+=q*3.;r=raw(t);return vec2(clamp(l,r-.5,r+(w>39.?99.:2.)),raw(t+d*S));}`, pW3 = prog(FALL2 + `layout(location=0)in vec3 a;layout(location=1)in vec4 b;layout(location=2)in vec2 c;uniform mat4 u_vp;out vec3 vP;out vec4 vB;out vec2 vC;void main(){vP=a;vB=b;vC=c;float m=1.;{vec4 e=u_vp*vec4(a-u_cam,1);if(e.w<-120.||abs(e.x)>abs(e.w)*1.25+160.){vP-=u_cam;gl_Position=e;return;}}if(b.w>8.){vec2 t=a.xz;float S=b.x;vec2 h=lip(t,c,S,b.z,a.y);float s=S*(b.w-9.),H=max(h.x-h.y,1.),w=b.z>39.?b.z*1.12:b.z*.8+1.4;w+=min(w*1.3,14.)*clamp((h.x-fall_(t+c*s,s,b.z,h.x))/H,0.,1.)*min(1.,H/60.);float u=b.y*w*.5;vP.xz=t+c*s+vec2(-c.y,c.x)*u;vP.y=fall_(vP.xz,s,b.z,h.x);vB=vec4(h.x-vP.y,u,w,9.+clamp((h.x-vP.y)/H,0.,1.));}else{float r=raw(a.xz),d=b.w-2.*floor(b.w*.5+.05);m=smoothstep(.35,.6,d);float q;q=u_cc[lev(a.xz,q)].z;vP.y=mix(min(a.y,r+.9+min(3.,b.z*.1)+(b.z>14.?q*.12+clamp(b.z-60.,0.,1100.)*.022:0.)),r+.3,m);vec3 e=vP-u_cam;if(d<.6&&b.z<40.&&length(e)>500.&&hid(a.xz,vP.y,e))vP.y-=50.;}vP-=u_cam;float R=dot(vP.xz,vP.xz);vP.y-=R*7.85e-8;vC=c;vP*=1.-m*min(.3,.6/length(vP)+.012);gl_Position=u_vp*vec4(vP,1);}`, HG2 + SKY + CLIP + VIEW + WAT + ` in vec4 vB;in vec2 vC;uniform float u_lfz;uniform vec4 u_wfn;uniform vec2 u_wfq;float wv(vec2 p,float t){return vn(p*vec2(1.6,.8)+vec2(0,t*.9))*.5+vn(p*vec2(4.3,2.6)+vec2(t*.3,t*1.7))*.28+vn(p*vec2(11.,8.)+vec2(0,t*3.))*.12;}void main(){vec3 V=normalize(vP);float z=dot(vP,u_F),t=u_T.x,md=vB.w<8.?floor(vB.w*.5+.05):0.,dr=vB.w-2.*md,w=vB.z*.5;if(z>min(vB.z*(dr>.6?300.:90.)+300.,3650.)&&dr<.95||u_lfz>.4&&vB.z<14.&&dr<.95)discard;vec2 q=vec2(vB.y,vB.x),u=gl_FragCoord.xy*u_px;vec4 b=texture(u_l,u);if(b.a<z)discard;if(vB.z>14.&&dr<8.){float s_=dat(vP.xz+u_cam.xz).x;if(s_>.05&&raw(vP.xz+u_cam.xz)+s_>vP.y+u_cam.y-1.2)discard;}float s=shd(vP,.05),op=opn(vP);vec3 sk=amb(vec3(0,1,0))*op;if(dr>8.){float fl=u_flow,e=dr-9.,x=vB.y,v=t*20.-2.*sqrt(9.+20.*max(vB.x,0.)),W=vB.z*.5*mix(1.,.5,smoothstep(500.,2600.,z)*smoothstep(90.,40.,vB.z)),a=abs(x)/W,r=vn(vec2(x*.9+3.,v*.03)),d=0.;for(float k=0.;k<4.;k++){float c=.5+k*.75+k*k*.3,L=34./(1.+k*.7);vec2 q=vec2(x*c+r*1.6+k*7.3,v*(1.+.13*k)/L);float i=floor(q.x);vec4 h=rnd(ivec2(int(i),int(k)*9));float p=fract(q.y+h.x*7.),f=q.x-i-.5;d+=exp(-p*3.4)*smoothstep(0.,.05,p)*max(0.,1.-f*f*(3.2+p*2.))*(.5+.9*h.y)*.42;}d=mix(d*(.55+.9*vn(vec2(x*5.,v*.35)))+smoothstep(.35,.0,e)*.55*(.6+.6*r),.10+1.25*vn(vec2(x*min(.6,260./z)+3.,vB.x*.014-t*.22))*(.55+.9*vn(vec2(x*min(1.6,700./z)+9.,vB.x*.045-t*.7))),smoothstep(200.,1200.,z)*.85);{float H_=vB.x/max(e,.04);d*=mix(1.,.24,smoothstep(.08,.95,e)*smoothstep(70.,260.,H_)*smoothstep(39.,12.,vB.z));d*=mix(1.,smoothstep(.34,.60,vn(vec2(x*.30+5.,vB.x*.02))*.6+vn(vec2(x*1.05+9.,vB.x*.05))*.4)*(.35+.65*smoothstep(.02,.14,e)),.96*smoothstep(8.,14.,vB.z)*smoothstep(160.,80.,vB.z)*smoothstep(70.,35.,H_));}if(vB.z>39.&&u_wfn.x>0.){float y_=vB.x,g_=vn(vec2(x*.16+7.,y_*.012-t*.20)),b1=vn(vec2(x*.10+3.,y_*.028-t*.52)),b2=vn(vec2(x*.31+1.,y_*.055-t*1.)),b3=vn(vec2(x*.95,y_*.10-t*1.7)),k_=smoothstep(60.,900.,z),st=mix(vn(vec2(x*2.6+r,y_*.05-t*1.2)),.5,k_),wh=smoothstep(.0,1.,(y_-1.5*g_)/(3.+15.*g_*g_)),q_=b1*.42+b2*.30+b3*.18+st*.10;float A=smoothstep(1.,.72,a+(b2-.5)*.25)*min(1.,fl*1.6+.25)*mix(1.,smoothstep(.22,.5,q_+.22*fl),smoothstep(.15,.9,e)*.8)*(1.-smoothstep(.90,1.,e)*.85);vec3 L_=u_sc*s*(.15+.17*max(0.,u_li.y)+.45*hg2(dot(V,u_li))),gs_=u_wfq.y>1.5?vec3(.060,.034,.014):u_wfq.y>.5?vec3(.27,.165,.080):vec3(.045,.190,.155);vec3 c=mix(gs_*(L_*1.6+sk*.9)+sk*.10,vec3(.90,.93,.96)*(L_*(.30+1.05*q_)+sk*(.55+.55*q_)),wh*.94);vec4 f=air(vP/z,z);o=vec4(c*f.w+f.xyz,1)*A;return;}d*=smoothstep(1.,.30,a+(r-.5)*.9*(.3+e))*mix(.3,1.5,fl)*(1.-.35*e)*step(.02,fl);float A=(1.-exp(-d*2.6))*(1.-smoothstep(.93,1.,e)*.6);vec3 c=vec3(.90,.93,.96)*(u_sc*s*(.13+.16*max(0.,u_li.y)+.5*hg2(dot(V,u_li)))*(.65+.5*d)+sk*.95);vec4 f=air(vP/z,z);o=vec4(c*f.w+f.xyz,1)*A;return;}if(dr>.5){float a=abs(vB.y)/(w+.4)/(.5+.9*vn(vec2(vB.x*.045,w))),n=vn(q*vec2(2.,.5)+vec2(0,t*3.))*.6+vn(q*vec2(6.,1.6)+vec2(0,t*7.))*.4,A=smoothstep(1.1,.5,a+(n-.5)*.8)*smoothstep(.5,.72,dr)*clamp(u_flow*2.,.15,1.)*(.45+.55*n)*(.45+.95*vn(vec2(vB.y*9./(w+1.),vB.x*.03)));vec4 f=air(vP/z,z);o=vec4(mix(b.rgb,vec3(.8,.84,.87)*(u_sc*s*.26+sk*.9)*(.6+.6*n)*f.w+f.xyz,A),b.a);if(dr>.72)return;b=o;}float sl=clamp(dr,0.,.6),e=.04+z*.004,a=wv(q,t),k=(.05+.9*sl)/(1.+z*.02),d=b.a-z;vec2 nn=vec2(a-wv(q+vec2(e,0),t),a-wv(q+vec2(0,e),t))/e*k,X=vec2(vC.y,-vC.x);vec3 N=normalize(vec3(X*nn.x+vC*nn.y,1.).xzy);vec2 fq=q*vec2(1.,.45)+vec2(0,t*.9);fq+=.55*vec2(vn(fq*.9+3.),vn(fq*.9+9.))-.27;float f1=abs(vn(fq*vec2(2.2,1.5))*2.-1.),f2=abs(vn(fq*vec2(5.3,3.1)+7.)*2.-1.),f3=vn(fq*vec2(17.,9.)),fm=(1.-f1)*.55+(1.-f2)*.33+f3*.24,ft=mix(1.04,.46,smoothstep(.02,.42,sl))-.10*smoothstep(.5,.1,d);if(md>.5)murk=md>1.5?7.:14.;vec3 c=wat(N,z,b,smoothstep(ft,ft+.22,fm)*(z<200.?1.:.8),f3,9.,md>1.5?vec3(.022,.012,.005):md>.5?vec3(.120,.076,.037):vec3(.014,.030,.026),.012+min(.06,z*.0002));float in_=smoothstep(.0,.10,d);vec4 f=air(vP/z,z);o=vec4(mix(b.rgb,c*f.w+f.xyz,in_),mix(b.a,z,step(.5,in_)));}`), pS6 = prog(FALL2 + `uniform mat4 u_vp;uniform vec3 u_R,u_P;uniform vec4 u_wind,u_fa[24],u_wfn;uniform vec2 u_wfq;uniform float u_flow,u_wfs;out vec3 vP;out vec2 vU;out float vA;void main(){int i=gl_InstanceID;vec4 f=u_fa[(i/220)*2],h=u_fa[(i/220)*2+1];float big=f.w<.1&&h.w>39.&&u_wfn.x>0.?1.:0.;vec4 r=rnd(ivec2(i,7)),q=rnd(ivec2(i,91));vec2 t=f.xz;float s_=1.,y_=f.y+f.w*(1.-r.w),lv=1.;if(f.w<.1){vec2 e=t+h.xy*h.z;lv=smoothstep(1.3,.45,length(vec2(raw(e+vec2(9,0))-raw(e-vec2(9,0)),raw(e+vec2(0,9))-raw(e-vec2(0,9))))/18.);vec2 o=lip(t,h.xy,h.z,h.w,f.y);{float g_=clamp((o.x-o.y)*.3,12.,70.);lv*=smoothstep(.95,.4,(raw(e)-raw(e+h.xy*g_))/g_);}s_=h.z*(1.-r.w);y_=fall_(t+h.xy*s_,s_,h.w,o.x);f=vec4(t+h.xy*h.z,o.y,max(o.x-o.y,0.)).xzyw;h.w=clamp(h.w/3.,.3,2.);}float l=5.+7.*r.x,p=fract(u_T.x/l+r.y),S=clamp(f.w*.11,1.2,34.)*(.35+p*1.3)*(.6+.8*q.x),k=clamp(f.w*.16,2.,46.),up=step(.72,q.w);vec3 c=vec3((q.y-.5)*k*1.5,p*p*k*1.1+k*.1,(q.z-.2)*k*1.6*(.4+p));c.xz=mat2(-h.y,h.x,h.x,h.y)*c.xz;c+=f.xyz+vec3(u_wind.x,.1,u_wind.y)*p*l*2.2*min(1.,f.w/60.);c=mix(c,vec3(t+h.xy*s_,y_).xzy+vec3(u_wind.x,-.6,u_wind.y)*p*l*1.6*min(1.,f.w/60.)+vec3(h.x,0,h.y)*(1.+p*f.w*.12),up);S*=mix(1.,.55,up);if(big>.5){float K=f.w*u_wfq.x,g=pow(p,1.25);S=f.w*(.26+.75*p)*(.65+.7*q.x)*step(r.z,.40);c=f.xyz+vec3(-h.y,0,h.x)*(q.y-.5)*u_wfs*2.4+vec3(h.x,0,h.y)*f.w*((q.z-.35)*.7+.5*g)+vec3(0,g*K*(.45+.75*r.w)+.06*f.w,0)+vec3(u_wind.x,0,u_wind.y)*g*f.w*.9;up=0.;}vec2 s=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.;vU=s;vA=smoothstep(0.,.15,p)*pow(1.-p,1.4)*clamp(u_flow*1.5,.05,1.)*clamp(f.w/90.*h.w,.12,1.)*mix(.16,.09,up)*mix(lv,.9,big);vP=c-u_cam+(normalize(u_R)*s.x+normalize(u_P)*s.y)*S;gl_Position=f.w<1.?vec4(2,2,2,1):u_vp*vec4(vP,1);}`, HG2 + SKY + VIEW + ` in vec3 vP;in vec2 vU;in float vA;uniform sampler2D u_l;out vec4 o;void main(){float z=dot(vP,u_F),d=texture(u_l,gl_FragCoord.xy*u_px).a,l=dot(vU,vU);if(l>1.)discard;vec3 V=normalize(vP);float a=vA*(1.-l)*(1.-l)*clamp((d-z)/6.,0.,1.)*smoothstep(.5,8.,z)*(.6+.8*vn(vU*2.+vP.xy*.1));if(a<.0015)discard;float s=shd(vP,.2),c=degrees(acos(clamp(dot(V,-u_li),-1.,1.))),x=(c-40.4)/1.9;vec3 b=vec3(exp(-sq((x-.82)*3.6)),exp(-sq((x-.52)*3.8)),exp(-sq((x-.2)*3.6)));x=(c-53.5)/-3.2;b+=.35*vec3(exp(-sq((x-.82)*3.6)),exp(-sq((x-.52)*3.8)),exp(-sq((x-.2)*3.6)));o=vec4((vec3(.92,.95,.98)*(u_sc*s*(.10+hg2(dot(V,u_li))*.9)+amb(vec3(0,1,0))*.8)+u_sc*s*b*.30)*a,a);}`), FA = U.u_fa = new Float32Array(96);
+U.u_wfs = 30;
+var spray = () => {
+  let C = U.u_cam;
+  U.u_wfs = U.u_wfa[3];
+  let L4 = U.u_wfn[0] ? Row.slice(0, 12).map((f) => [0, f]) : Flow.falls.map((f) => [hypot(f.x - C[0], f.z - C[2]), f]).filter((a) => a[0] < 25 * a[1].h + 200).sort((a, b) => a[0] - b[0]).slice(0, Flow.falls.length > 20 ? 9 : 6), B6 = Flow.blow || [];
   !L4.length && !B6.length || U.u_flow < 0.03 || made2 !== Flow.n || (FA.fill(0), B6.map((b, i) => FA.set(b, (L4.length + i) * 8)), L4.map(([, f], i) => FA.set([f.tx, f.top, f.tz, 0, f.dx, f.dz, f.S, f.w], i * 8)), g.enable(3042), g.blendFuncSeparate(1, 771, 0, 1), U.u_l = T.t[3], use(pS6), g.bindVertexArray(null), g.drawArraysInstanced(5, 0, 4, (L4.length + B6.length) * 220), g.disable(3042));
 }, water = (still3, lo2) => {
-  made2 !== Flow.n && build();
+  made2 !== Flow.n && build(), row();
   let { x, w, h } = T.t[3];
   g.bindFramebuffer(36008, T.f[1].f), g.bindFramebuffer(36009, T.f[2].f), g.blitFramebuffer(0, 0, w, h, 0, 0, w, h, 16384, 9728), to(T.f[2]), g.enable(2929), g.depthMask(!1), g.disable(2884), U.u_l = T.t[3], still3 && nets(pN2, lo2, 9), ni && (use(pW3), g.bindVertexArray(va), g.drawElements(4, nr, 5125, 0), g.enable(3042), g.blendFuncSeparate(1, 771, 0, 1), g.drawElements(4, ni - nr, 5125, nr * 4), g.disable(3042)), g.bindVertexArray(null), g.depthMask(!0), g.disable(2929);
 };
@@ -5514,7 +5545,7 @@ var walker = ([H4, L4, D4, nk, nt, hr, bi, lt, tl, cb, cl_2, cf, cn, key3]) => {
   })), piv, par, fish: 1, H: L4, stride: 1 };
 }, BW = 64, BH = 512, B4 = new Float32Array(BW * BH * 4);
 U.u_bo = tex(BW, BH, 34836, 0, 1, 1, 1);
-var row = 0, VB = INS2 + ` layout(location=0)in vec3 a;layout(location=1)in vec4 n;layout(location=2)in vec2 u;layout(location=3)in vec4 w;uniform sampler2D u_bo;out vec3 vP,vN,vO;out vec2 vU;flat out vec4 vM;out float vA;out vec3 vC;mat4 bm(float b){int i=int(b)*3,j=int(e.w);return transpose(mat4(texelFetch(u_bo,ivec2(i,j),0),texelFetch(u_bo,ivec2(i+1,j),0),texelFetch(u_bo,ivec2(i+2,j),0),vec4(0,0,0,1)));}void main(){mat4 M=bm(u.x)*w.x;if(w.x<1.)M+=bm(u.y)*(1.-w.x);vec3 p=(M*vec4(a,1)).xyz;vN=mat3(M)*n.xyz;vP=p+q.xyz-u_cam;vO=a;vU=u;vM=vec4(n.w,.5,e.yz);vA=e.x;vC=w.yzw;gl_Position=u_vp*vec4(vP,1);}`, pV = prog(VB, PF2(1)), pVS = prog(VB, `void main(){}`), m34 = (a, b) => {
+var row2 = 0, VB = INS2 + ` layout(location=0)in vec3 a;layout(location=1)in vec4 n;layout(location=2)in vec2 u;layout(location=3)in vec4 w;uniform sampler2D u_bo;out vec3 vP,vN,vO;out vec2 vU;flat out vec4 vM;out float vA;out vec3 vC;mat4 bm(float b){int i=int(b)*3,j=int(e.w);return transpose(mat4(texelFetch(u_bo,ivec2(i,j),0),texelFetch(u_bo,ivec2(i+1,j),0),texelFetch(u_bo,ivec2(i+2,j),0),vec4(0,0,0,1)));}void main(){mat4 M=bm(u.x)*w.x;if(w.x<1.)M+=bm(u.y)*(1.-w.x);vec3 p=(M*vec4(a,1)).xyz;vN=mat3(M)*n.xyz;vP=p+q.xyz-u_cam;vO=a;vU=u;vM=vec4(n.w,.5,e.yz);vA=e.x;vC=w.yzw;gl_Position=u_vp*vec4(vP,1);}`, pV = prog(VB, PF2(1)), pVS = prog(VB, `void main(){}`), m34 = (a, b) => {
   let o = [];
   for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) o.push(a[i * 4] * b[j] + a[i * 4 + 1] * b[4 + j] + a[i * 4 + 2] * b[8 + j] + (j > 2 ? a[i * 4 + 3] : 0));
   return o;
@@ -5523,10 +5554,10 @@ var row = 0, VB = INS2 + ` layout(location=0)in vec3 a;layout(location=1)in vec4
   return [c2 * e + d * b * f, d * b * e - c2 * f, d * a, 0, a * f, a * e, -b, 0, c2 * b * f - d * e, d * f + c2 * b * e, c2 * a, 0];
 };
 var clearBeasts = () => {
-  row = 0;
+  row2 = 0;
   for (let k of kindsB) k.k = 0;
 }, kindsB = [], place = (k, x, y, z, s, dir, tilt2, A4, lift2 = 0) => {
-  if (row >= BH) return;
+  if (row2 >= BH) return;
   let M5 = [];
   k.piv.map((p, i) => {
     let [ax = 0, ay = 0, az = 0] = A4[i] || [], R6 = turn(ax, ay, az);
@@ -5536,14 +5567,14 @@ var clearBeasts = () => {
       let W5 = turn(tilt2, dir, 0).map((v) => v * s);
       W5[7] = lift2, R6 = m34(W5, R6);
     }
-    M5.push(R6), B4.set(R6, (row * BW + i * 3) * 4);
+    M5.push(R6), B4.set(R6, (row2 * BW + i * 3) * 4);
   });
   let o = more(k);
-  k.L.set([x, y, z, s, 1.4 / k.H, 0.5, 1, row++], o);
+  k.L.set([x, y, z, s, 1.4 / k.H, 0.5, 1, row2++], o);
 }, sendBones = () => {
-  row && (g.bindTexture(3553, U.u_bo.x), g.texSubImage2D(3553, 0, 0, 0, BW, row, 6408, 5126, B4));
+  row2 && (g.bindTexture(3553, U.u_bo.x), g.texSubImage2D(3553, 0, 0, 0, BW, row2, 6408, 5126, B4));
 }, beasts = (shadow) => {
-  if (row) {
+  if (row2) {
     g.disable(2884), use(shadow ? pVS : pV);
     for (let k of kindsB) draw(k, k.L, k.k);
   }
@@ -5736,7 +5767,7 @@ var perch = (X4, Z, r2) => {
     for (let i = 0; i < n3; i++) {
       let r2 = (q) => hash((V4 ? 0 : i) * 7 + fi2 * 131, q, 3), cell3 = way ? 70 : 420, cx3 = (floor(C[0] / cell3 + r2(1)) + 0.5 * r2(2)) * cell3, cz = (floor(C[2] / cell3 + r2(3)) + 0.5 * r2(4)) * cell3;
       if (!way) {
-        let L4 = sp.p[0], sr = sp.way === "s", hi = sr ? 70 + 60 * L4 : V4 ? 60 : 12 + 20 * L4, rad2 = sr ? 55 : V4 ? 260 : 30, w = 0.5 * (6 + 8 * L4) / rad2, a0 = t * w * (0.8 + 0.4 * r2(5)) + r2(6) * 40, row3 = i + 1 >> 1, sd = i & 1 ? 1 : -1, a = V4 ? a0 - row3 * L4 * 1.7 / rad2 : a0, q = V4 ? rad2 + sd * row3 * L4 * 1.5 : rad2 * (0.6 + 0.8 * hash(i, fi2, 7)), aa = V4 ? a : a + i * 0.23, x2 = cx3 + cos(aa) * q, z2 = cz + sin(aa) * q, g0 = max(W4.gh(cx3, cz), W4.water(cx3, cz)), y2 = max(g0, W4.gh(x2, z2)) + hi * (V4 ? 1 : 0.6 + 0.8 * hash(i, fi2, 8)) + sin(aa * 2.3 + i) * (V4 ? 0.3 : 2);
+        let L4 = sp.p[0], sr = sp.way === "s", hi = sr ? 70 + 60 * L4 : V4 ? 60 : 12 + 20 * L4, rad2 = sr ? 55 : V4 ? 260 : 30, w = 0.5 * (6 + 8 * L4) / rad2, a0 = t * w * (0.8 + 0.4 * r2(5)) + r2(6) * 40, row4 = i + 1 >> 1, sd = i & 1 ? 1 : -1, a = V4 ? a0 - row4 * L4 * 1.7 / rad2 : a0, q = V4 ? rad2 + sd * row4 * L4 * 1.5 : rad2 * (0.6 + 0.8 * hash(i, fi2, 7)), aa = V4 ? a : a + i * 0.23, x2 = cx3 + cos(aa) * q, z2 = cz + sin(aa) * q, g0 = max(W4.gh(cx3, cz), W4.water(cx3, cz)), y2 = max(g0, W4.gh(x2, z2)) + hi * (V4 ? 1 : 0.6 + 0.8 * hash(i, fi2, 8)) + sin(aa * 2.3 + i) * (V4 ? 0.3 : 2);
         place(k, x2, y2, z2, 1, atan2(-sin(aa), cos(aa)), -0.04, poseBird(t * fast * 0.75 + hash(i, 9) * 9, cl(sin(t * 0.4 + hash(i, 10) * 60) * 3 + sp.soar - (sr ? 0 : 1.2))).map((v, j) => j ? v : [0, 0, V4 ? -0.08 : -0.35]), 0), hypot(x2 - C[0], z2 - C[2]) < 260 && seen.push([x2, y2, z2, k.H * 2, k.name, sp]);
         continue;
       }
@@ -5980,38 +6011,38 @@ giant nautiloid|5 38 4 900|2 5 .45 .5|O 4.6 b08a60 7a4a34|The largest animal the
 };
 
 // s/ages4.js
-var row2 = (ma, pl2, name, dT, sl, ice, veg, note, F8) => ({ ma, pl: pl2, name, dT, sl, ice, veg, note, F: F8 }), AGES = [
-  row2(0, 0, "Today", 0, 0, 0, 1, "The only one with people in it"),
-  row2(0.021, -0.25, "21,000 years ago", -6, -130, 1, 1, "Ice two miles thick over Canada and the Baltic. The sea is so low that you can walk from France to Ireland, and from Asia to America"),
-  row2(0.125, 0.1, "125,000 years ago", 1.2, 7, 0, 1, "The last time that it was as warm as now. Hippos swim in the Thames"),
-  row2(3.2, 0.2, "3.2 million years ago", 3.2, 22, 0, 1, "As much carbon dioxide in the air as today. Lucy walks in Ethiopia, camels in the high Arctic"),
-  row2(50, 0.9, "50 million years ago", 12, 68, 0, 1, "No ice anywhere. Palms in Wyoming, alligators near the North Pole, and a horse the size of a fox", [
+var row3 = (ma, pl2, name, dT, sl, ice, veg, note, F8) => ({ ma, pl: pl2, name, dT, sl, ice, veg, note, F: F8 }), AGES = [
+  row3(0, 0, "Today", 0, 0, 0, 1, "The only one with people in it"),
+  row3(0.021, -0.25, "21,000 years ago", -6, -130, 1, 1, "Ice two miles thick over Canada and the Baltic. The sea is so low that you can walk from France to Ireland, and from Asia to America"),
+  row3(0.125, 0.1, "125,000 years ago", 1.2, 7, 0, 1, "The last time that it was as warm as now. Hippos swim in the Thames"),
+  row3(3.2, 0.2, "3.2 million years ago", 3.2, 22, 0, 1, "As much carbon dioxide in the air as today. Lucy walks in Ethiopia, camels in the high Arctic"),
+  row3(50, 0.9, "50 million years ago", 12, 68, 0, 1, "No ice anywhere. Palms in Wyoming, alligators near the North Pole, and a horse the size of a fox", [
     ["w", "laurel,magnolia,3,8,32;fig,fig,2,16,34;palm,palm,2.5,13,34;larch,dawn redwood,3,3,24,1;lime,ginkgo,1.5,3,24;cypress,bald cypress,2,8,26,1;rain,a giant of the laurel family,2,17,34", "palmetto,dwarf palm,.2,1;fern,ferns,.3,0;big,ginger,.15,1;laurel,laurel,.12,1", "eohip eohip uinta gastor|eohip tapir uinta lemur|eohip|parrot roller kite|alligator", "turtle/soft-shelled turtle/4a5038/b8b090/.14,snake/boa/6a4a30/b0a080,frog/frog/4a8a34/d8d8b0", 1],
     ["d", "umbrella,a tree of the bean family,2,12,34;palm,palm,2,13,34,1;juniper,juniper,1.5,3,20", "sage,a bush of the daisy family,.12,-1;palmetto,dwarf palm,.06,0", "eohip eohip uinta gastor|eohip|eohip|kite roller|alligator", "lizard/lizard/7a6a4a/c0b890", 1]
   ]),
-  row2(67, 1, "67 million years ago", 9, 70, 0, 1, "The last million years of the great dinosaurs. There are flowers now, and bees, and hardly any grass", [
+  row3(67, 1, "67 million years ago", 9, 70, 0, 1, "The last million years of the great dinosaurs. There are flowers now, and bees, and hardly any grass", [
     ["w", "araucaria,monkey puzzle,3,5,30;laurel,magnolia,3,9,33;redwood,redwood,2.4,4,22;lime,ginkgo,2,2,24;palm,palm,1.6,13,34;cypress,swamp cypress,2,6,27,1;treefern,tree fern,1.2,11,30", "fern,ferns,.5,-1;sword,ferns,.35,1;cycad,cycad,.05,0;laurel,a flowering shrub,.12,1;horset,horsetail,.08,-1", "trike trike edmonto rex anky|edmonto edmonto trike rex|anky|ptero quetz|croc", "lizard/lizard/5a6a3a/b0b080,turtle/turtle/4a4a34/b0a880/.12,frog/frog/4a7a34/d8d8b0,snake/snake/6a5a3a/b0a080", 1],
     ["d", "araucaria,monkey puzzle,2,5,34;cypress,a drought-proof conifer,3,6,34;lime,ginkgo,.6,2,24,1", "cycad,cycad,.07,0;fern,ferns,.2,-1;sage,a small conifer,.06,-1", "trike edmonto rex anky|edmonto trike|anky|ptero quetz|croc", "lizard/lizard/8a7a5a/c0b890", 1]
   ]),
-  row2(150, 0.7, "150 million years ago", 7, 55, 0, 1, "Not a flower or a blade of grass on Earth. The largest animals that ever walked eat ferns and conifers", [
+  row3(150, 0.7, "150 million years ago", 7, 55, 0, 1, "Not a flower or a blade of grass on Earth. The largest animals that ever walked eat ferns and conifers", [
     ["w", "araucaria,araucaria,4,5,32;lime,ginkgo,2.4,2,26;treefern,tree fern,3,10,32;cypress,a conifer with scale leaves,3,4,32;archaeo,seed fern,1.2,8,30,1", "fern,ferns,.7,-1;sword,ferns,.4,1;cycad,cycad,.10,0;horset,horsetail,.18,-1", "brachio diplo diplo stego allo|stego stego diplo allo|stego|ptero ptero|croc", "turtle/turtle/4a4a34/b0a880/.12,lizard/lizard/5a6a3a/b0b080"],
     ["d", "cypress,a conifer with scale leaves,3,4,34;araucaria,araucaria,2,5,34;archaeo,seed fern,1,8,32,1", "fern,ferns,.3,-1;cycad,cycad,.12,0", "diplo diplo brachio stego allo|stego allo|stego|ptero|croc", "lizard/lizard/8a7a5a/c0b890"]
   ]),
-  row2(280, 0.2, "280 million years ago", 2, 10, 0, 1, "The sail-back is nearer kin to you than to any dinosaur, which are fifty million years away", [
+  row3(280, 0.2, "280 million years ago", 2, 10, 0, 1, "The sail-back is nearer kin to you than to any dinosaur, which are fifty million years away", [
     ["w", "araucaria,an early conifer,2.4,1,32;treefern,tree fern,3,9,32;archaeo,seed fern,3,4,32;calam,giant horsetail,2,6,32,1", "fern,ferns,.6,0;horset,horsetail,.2,-1;sword,seed fern,.3,1", "dimetro dimetro eryops|dimetro eryops|dimetro||eryops", "newt/an early amphibian/4a4030/a89a70/.03"],
     ["d", "araucaria,an early conifer,3,1,34;archaeo,seed fern,1,4,32,1", "fern,ferns,.15,0", "dimetro dimetro|dimetro|dimetro||eryops", ""]
   ]),
-  row2(310, 0.7, "310 million years ago", 5, 0, 0, 1, "The forests that became coal. A third of the air is oxygen, dragonflies are as wide as gulls, and nothing yet can fly but insects", [
+  row3(310, 0.7, "310 million years ago", 5, 0, 0, 1, "The forests that became coal. A third of the air is oxygen, dragonflies are as wide as gulls, and nothing yet can fly but insects", [
     ["w", "scale,scale tree,5,6,34;calam,giant horsetail,3.4,4,34,1;treefern,tree fern,3,8,34;archaeo,Cordaites,1.8,2,34", "sword,seed fern,.4,1;fern,ferns,.5,0;horset,horsetail,.25,0", "arthro|arthro arthro|||eryops", "newt/an early amphibian/4a4030/a89a70/.04,newt/the first reptile/5a5a34/b0a870/.03"],
     ["d", "archaeo,Cordaites,3,2,34;calam,giant horsetail,1,4,34,1", "fern,ferns,.15,0", "arthro|arthro|||eryops", ""]
   ]),
-  row2(380, 0.5, "380 million years ago", 5, 80, 0, 0.75, "The first forests, with nothing in them larger than a millipede. The fishes are thinking about it", [
+  row3(380, 0.5, "380 million years ago", 5, 80, 0, 0.75, "The first forests, with nothing in them larger than a millipede. The fishes are thinking about it", [
     ["w", "archaeo,Archaeopteris,4,2,34;treefern,Wattieza,3,8,34,1", "horset,an early horsetail,.2,0;fern,the first ferns,.15,0", "||||", ""],
     ["d", "archaeo,Archaeopteris,.6,2,34,1", "horset,an early horsetail,.03,0", "||||", ""]
   ]),
-  row2(470, 0.4, "470 million years ago", 5, 170, 0, 0.22, "Bare rock, and by the water a green skin of the first land plants, thinner than moss. All the animals are in the sea"),
-  row2(650, 0, "650 million years ago", -46, -350, 0, 0, "Snowball Earth. The sea is frozen to the line, for millions of years"),
-  row2(2700, 0.4, "2.7 billion years ago", 12, -30, 0, 0, "No oxygen, a haze of methane, a green sea full of iron. The only life is slime, and it is doing well")
+  row3(470, 0.4, "470 million years ago", 5, 170, 0, 0.22, "Bare rock, and by the water a green skin of the first land plants, thinner than moss. All the animals are in the sea"),
+  row3(650, 0, "650 million years ago", -46, -350, 0, 0, "Snowball Earth. The sea is frozen to the line, for millions of years"),
+  row3(2700, 0.4, "2.7 billion years ago", 12, -30, 0, 0, "No oxygen, a haze of methane, a green sea full of iron. The only life is slime, and it is doing well")
 ], ICE = [[62, -82, 2150, 3200], [57, -105, 1650, 2700], [51.5, -76, 1230, 2400], [56, -127, 880, 2e3], [64, 20, 1350, 2700], [66, 40, 950, 1900], [56.5, -4.5, 540, 1200], [75, 38, 900, 1800], [-48.5, -73.2, 420, 1400], [66, -19, 330, 1300]], K = PI / 180, ec = (a, b) => [cos(a * K) * cos(b * K), cos(a * K) * sin(b * K), sin(a * K)];
 U.u_ie = new Float32Array(ICE.flatMap(([a, b, r2]) => [...ec(a, b), r2 / 6371]));
 U.u_ih = new Float32Array(ICE.map((q) => q[3]));
@@ -6646,12 +6677,12 @@ var GL = 0, crowd = (C, F8, t, h, W5) => {
     if (d > 0.06) {
       let f = d * (0.25 + Town.h / 9), [u0, v0] = uvOf(C[0], C[2]), r0 = floor(v0 / Town.b + 0.5), R6 = DS[3] * 0.8;
       for (let y = -2; y < 3; y++) {
-        let row3 = r0 + y, w = half(row3), lam = crowdOf(f, w > 5 ? 9 : 3, w > 5 ? 3 : 5, h, "") / PAIR;
-        lam < 2e-5 || fill(row3 + 999, u0 - R6, u0 + R6, lam, t, (u, sd, v, e) => {
+        let row4 = r0 + y, w = half(row4), lam = crowdOf(f, w > 5 ? 9 : 3, w > 5 ? 3 : 5, h, "") / PAIR;
+        lam < 2e-5 || fill(row4 + 999, u0 - R6, u0 + R6, lam, t, (u, sd, v, e) => {
           if (abs((u % Town.l + Town.l) % Town.l - 8.5) < 5) return;
-          let g_ = (q2) => hash(floor(e * 1e6), q2, 3), [x, z] = xzOf(u, row3 * Town.b + sd * (w + 0.6 + (w > 5 ? 2.2 : 1.1) * g_(1)));
+          let g_ = (q2) => hash(floor(e * 1e6), q2, 3), [x, z] = xzOf(u, row4 * Town.b + sd * (w + 0.6 + (w > 5 ? 2.2 : 1.1) * g_(1)));
           if (urban(x, z) < 0.06 || W5.water(x, z) > W5.gh(x, z)) return;
-          let [c2, s] = runs(u, row3 * Town.b), q = v > 0 ? 1 : -1;
+          let [c2, s] = runs(u, row4 * Town.b), q = v > 0 ? 1 : -1;
           one4(x, z, c2 * q, s * q, e, u, v, 0), side(g_, x, z, c2 * q, s * q, e, u, v);
         });
       }
@@ -8545,8 +8576,8 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
       motes();
     }
   if (!D3.up && space2 > 0 && (to(T.f[2]), globe(space2)), D3.mi && (D3.mi.say = 0), ma > 0) {
-    let m2 = D3.mi, row3 = [m2.X, m2.N, m2.Y], M5 = (v) => row3.map((r3) => dot(r3, v));
-    U.u_mb = [0, 1, 2].flatMap((i) => row3.map((r3) => r3[i])), U.u_mc = m2.c, U.u_ml = nrm([0.45, 0.75, 0.35]), U.u_l = T.t[3], g.disable(2929), to(T.f[2]), U.u_F = add(add(F8, U.u_R, ha(2) * 2 / w), U.u_P, ha(3) * 2 / h);
+    let m2 = D3.mi, row4 = [m2.X, m2.N, m2.Y], M5 = (v) => row4.map((r3) => dot(r3, v));
+    U.u_mb = [0, 1, 2].flatMap((i) => row4.map((r3) => r3[i])), U.u_mc = m2.c, U.u_ml = nrm([0.45, 0.75, 0.35]), U.u_l = T.t[3], g.disable(2929), to(T.f[2]), U.u_F = add(add(F8, U.u_R, ha(2) * 2 / w), U.u_P, ha(3) * 2 / h);
     let r2 = micro(m2.on, m2.Z, M5(F8), t, 2 / fy / h, ma, mz);
     if (U.u_F = F8, m2.say = [r2.name, r2.note], mz < 1) m2.u = 0;
     else {
@@ -8600,8 +8631,8 @@ var loop = (n3) => {
       if (!up && y < 900) {
         let w = riv(D3.x, D3.z);
         if (w[1] > -9e3) {
-          let gx = abs(riv(D3.x + 4, D3.z)[0]) - abs(w[0]), gz = abs(riv(D3.x, D3.z + 4)[0]) - abs(w[0]), d = hypot(max(0, abs(w[0]) - w[2] * 0.5), y);
-          L4.splice(0, 3, -gx, -gz, min(1, w[2] / 8 + 0.25) / (1 + d * d / 160));
+          let gx2 = abs(riv(D3.x + 4, D3.z)[0]) - abs(w[0]), gz2 = abs(riv(D3.x, D3.z + 4)[0]) - abs(w[0]), d = hypot(max(0, abs(w[0]) - w[2] * 0.5), y);
+          L4.splice(0, 3, -gx2, -gz2, min(1, w[2] / 8 + 0.25) / (1 + d * d / 160));
         }
         let b = 1e9;
         for (let k = 0; k < 16; k++) for (let r2 of [6, 25, 90, 300]) {

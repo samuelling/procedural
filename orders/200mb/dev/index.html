@@ -374,7 +374,7 @@ var unpacker = () => {
   }, lists = (c2, NA, jp) => {
     let H5 = [], R6 = [], NM = [], q = c2 / 8;
     if (X4.un(19, 0, 0)) {
-      let pa = 0, ph = 0, pu = 0, pt2 = 0, pk3 = 0, n0 = 0, prf = 0, pm4 = 0, pc4 = 0, pq2 = 0, bl2 = (v) => 32 - Math.clz32(v);
+      let pa = 0, ph2 = 0, pu = 0, pt2 = 0, pk3 = 0, n0 = 0, prf = 0, pm4 = 0, pc4 = 0, pq2 = 0, bl2 = (v) => 32 - Math.clz32(v);
       for (let tz = 0; tz < 56; tz++) for (let tx = 0; tx < 56; tx++) {
         let n3 = X4.un(20, min7(15, bl2(n0)), 0);
         n0 = n3;
@@ -396,9 +396,9 @@ var unpacker = () => {
             let u = X4.un(24, min7(15, bl2(pu)), 0), v = X4.un(25, min7(31, u >> 2), 0);
             pu = u, o.u = u / 2, o.v = v / 2;
           }
-          ph += X4.sn(33, min7(15, floor7(ph / 3)), 0);
+          ph2 += X4.sn(33, min7(15, floor7(ph2 / 3)), 0);
           let m = X4.un(34, pm4 > 0 ? 1 : 0, 0);
-          pm4 = m, o.m = m / 2, o.h = ph, prf = o.r = X4.un(36, prf, 0), prf > 1 && (o.rh = X4.un(37, prf, 0) / 2);
+          pm4 = m, o.m = m / 2, o.h = ph2, prf = o.r = X4.un(36, prf, 0), prf > 1 && (o.rh = X4.un(37, prf, 0) / 2);
           let C = [0, 0];
           for (let e = 0; e < 2; e++) {
             let f = X4.un(38, 0, 0);
@@ -1695,17 +1695,17 @@ var unpacker = () => {
   }, begin = (b, first, s) => {
     let p = feed(b);
     first ? X4.fresh() : X4.back(s), X4.calm(), X4.rd(p);
-  }, BH2 = null, BC = null, BW2 = null, HM2 = null, HF = null, OC = null, bnd = (w, h, P6, pw, ph, step2, mask, lev2, hide) => {
+  }, BH2 = null, BC = null, BW2 = null, HM2 = null, HF2 = null, OC = null, bnd = (w, h, P6, pw, ph2, step2, mask, lev2, hide) => {
     let r2 = [0, 1, 2].map(() => get3(w * h * 4)), k = SP3, q = [0, 1, 2].map(() => get3(w * h * 2)), z = get3(5 * (h + 1 >> 1) * (w + 1 >> 1) * 4 + 64);
-    return X4.bands(w, h, ...q, ...r2, 0, pw, ph, ...P6 || [0, 0, 0], 0, 0, hide || 0, step2, mask, P6 ? 0.7 : 0, lev2, 0, 0, z), SP3 = k, r2;
+    return X4.bands(w, h, ...q, ...r2, 0, pw, ph2, ...P6 || [0, 0, 0], 0, 0, hide || 0, step2, mask, P6 ? 0.7 : 0, lev2, 0, 0, z), SP3 = k, r2;
   }, whole = (q, g3, HD3) => {
     let S3 = [], w = EW2, h = EH2;
     for (let l = 0; l < 5; l++) S3.push([w, h]), w = w + 1 >> 1, h = h + 1 >> 1;
-    let L4 = get3(w * h * 4), P6 = 0, pw = 0, ph = 0, R6 = [];
+    let L4 = get3(w * h * 4), P6 = 0, pw = 0, ph2 = 0, R6 = [];
     X4.base(L4, w, h, q * g3 ** 5 * 0.6);
     for (let l = 4; l >= 0; l--) {
       let a = S3[l][0] + 1 >> 1, b = S3[l][1] + 1 >> 1;
-      R6[l] = P6 = bnd(a, b, P6, pw, ph, q * g3 ** l, 0, min7(l + 4, 3), HD3 && HD3[l]), pw = a, ph = b;
+      R6[l] = P6 = bnd(a, b, P6, pw, ph2, q * g3 ** l, 0, min7(l + 4, 3), HD3 && HD3[l]), pw = a, ph2 = b;
     }
     for (let l = 4; l >= 0; l--) {
       let [W6, H5] = S3[l], a = W6 + 1 >> 1, b = H5 + 1 >> 1, O = get3(a * b * 16);
@@ -1753,7 +1753,7 @@ var unpacker = () => {
   }, midH = (i, j, deep3, one6) => {
     let R32 = bnd(225, 225, 0, 0, 0, HQ[0], HQ[1], 3);
     return [R32, deep3 && bnd(450, 450, R32, 225, 225, HQ[0], HQ[1], 2, one6 ? 0 : big3(HM2, i * 225, j * 225, 225, 2))];
-  }, fineH = (i, j, P6, one6) => bnd(300, 300, P6, 150, 150, HQ[0], HQ[1], 1, one6 ? 0 : big3(HF, i * 75, j * 75, 75, 4)), part = (r2, n3, x, y, m) => r2.map((p) => {
+  }, fineH = (i, j, P6, one6) => bnd(300, 300, P6, 150, 150, HQ[0], HQ[1], 1, one6 ? 0 : big3(HF2, i * 75, j * 75, 75, 4)), part = (r2, n3, x, y, m) => r2.map((p) => {
     let a = F9(p, n3 * n3), b = new Float32Array(m * m);
     for (let v = 0; v < m; v++) b.set(a.subarray((y + v) * n3 + x, (y + v) * n3 + x + m), v * m);
     return b;
@@ -1791,11 +1791,11 @@ var unpacker = () => {
       for (let i = 0; i < U4.length; i++) U4[i] = max6(0, min7(255, A4[i] + 0.5));
       BC.push(U4), SP3 = s;
     }
-    HM2 = new Uint8Array(EW2 * EH2), HF = new Uint8Array(EW2 * EH2);
+    HM2 = new Uint8Array(EW2 * EH2), HF2 = new Uint8Array(EW2 * EH2);
     for (let y = 0; y < EH2; y++) for (let x = 0; x < EW2; x++) {
       let m = -1e9;
       for (let v = max6(0, y - 1); v <= min7(EH2 - 1, y + 1); v++) for (let u = max6(0, x - 1); u <= min7(EW2 - 1, x + 1); u++) BH2[v * EW2 + u] > m && (m = BH2[v * EW2 + u]);
-      HM2[y * EW2 + x] = m < -150 ? 1 : 0, HF[y * EW2 + x] = m < -60 ? 1 : 0;
+      HM2[y * EW2 + x] = m < -150 ? 1 : 0, HF2[y * EW2 + x] = m < -60 ? 1 : 0;
     }
     SP3 = H0, begin(P6.hm_p, 1);
     {
@@ -2002,7 +2002,7 @@ var unpacker = () => {
   }, W5, start2 = async (w) => {
     W5 = await WebAssembly.compile(w), X4 = (await WebAssembly.instantiate(W5, {})).exports, X4.init(), H0 = X4.heap() + 15 & -16;
   };
-  if (typeof onmessage > "u") return { start: start2, place: place3, world, chart: chart2, X: () => X4, F: F9, B8, probe: () => ({ BH: BH2, HM: HM2, HF, BW: BW2, H0, SP0: () => {
+  if (typeof onmessage > "u") return { start: start2, place: place3, world, chart: chart2, X: () => X4, F: F9, B8, probe: () => ({ BH: BH2, HM: HM2, HF: HF2, BW: BW2, H0, SP0: () => {
     SP3 = H0;
   }, begin, midH, fineH, midC, part, lay: lay4, yes, cut: cut3, get: get3 }) };
   let move2 = async () => {
@@ -2652,7 +2652,7 @@ var URB = ` uniform vec4 u_uc[16],u_ug,u_ub,u_rb,u_wdg,u_bl,u_ms,u_vq;uniform ve
 var WAY = `uniform vec4 u_wc[3],u_mrk;uniform float u_lw;uniform sampler2DArray u_wy,u_ga;float cap_=0.,clr_=0.;float way(vec2 p,int s,out vec3 w){w=vec3(0);cap_=0.;vec2 q=p/u_rb.zw+u_rb.xy;for(int i=0;i<3;i++){vec2 u=(q-u_wc[i].xy)/u_wc[i].z;if(max(abs(u.x),abs(u.y))>506.)continue;u=u/1024.+.5;vec4 t=textureLod(u_wy,vec3(u,i+s*3),0.),n=texelFetch(u_wy,ivec3(ivec2(u*1024.),i+s*3),0);float kk=floor(n.y*32.);cap_=mod(kk,2.);w=vec3(floor(kk*.5),n.z*16.,(abs(t.w-n.w)<.06?t.w:n.w)*24.);if(t.x>.995)return 1e3;float v=t.x*2.-1.,b=abs(v);return sign(v)*(b<.5?b*.25:.125+(b-.5)*1.75)*u_wc[i].w;}return 1e3;}vec3 slabs(vec2 p,float z,float fw){vec3 c=vec3(.265,.255,.24)*(.82+.36*vn(p*.8));if(fw<.25){vec2 q=p/vec2(.9,.6);q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q);c*=mix(1.,(.88+.24*rnd(ivec2(floor(q))).x)*(1.-.35*max(step(f.x,.03),step(f.y,.045))),smoothstep(.25,.06,fw));}return c;}vec3 flags(vec2 q,vec2 p,float fw){vec3 c=vec3(.305,.295,.272)*(.84+.24*vn(p*.9))*(.88+.24*vn(p*6.1));float i=floor(q.x/1.5),f=abs(fract(q.x/1.5)-.5)*1.5;vec4 h=rnd(ivec2(int(i)+int(floor(p.x/24.))*17,int(floor(p.y/24.))));c*=.86+.26*h.x;c=mix(c,c*vec3(.80,.78,.74),step(.8,h.y)*.8);if(fw<.12){c*=1.-.55*smoothstep(.012+fw*.6,.0,.75-f)*smoothstep(.12,.05,fw);float k=abs(vn(p*1.1+h.xy*40.+.30*vec2(vn(p*6.7),vn(p*6.7+9.))+.10*vec2(vn(p*23.),vn(p*23.+5.)))-.5);c*=1.-.5*smoothstep(.006+fw*.4,.0,k)*step(.78,h.z)*smoothstep(.06,.015,fw);}return c;}vec3 tar(vec3 a,vec2 p,float d,float hw,float fw){if(u_xq.y>0.&&fw<.3){vec3 t=texture(u_ga,vec3(p*.83,8)).rgb/max(textureLod(u_ga,vec3(0,0,8),20.).rgb,.05);a*=mix(vec3(1),clamp(t*t,.35,2.),smoothstep(.3,.03,fw)*.8);}a*=1.+.5*smoothstep(.007,.0018,fw)*(vn(p*210.)-.5);float w=vn(p*.075),q=abs(vn(p*.31+vec2(.35*vn(p*1.9),0))-.5),n=step(.60,vn(floor(p*vec2(.21,.17)+.5*w)*7.3));a*=1.+.10*smoothstep(.55,.25,abs(abs(d-hw*.5)-.75))-.10*smoothstep(.5,.0,abs(d-hw*.5));a*=mix(1.,.74,n*.7);return a*(1.-.50*smoothstep(.0055+fw*.33,.001,q)*smoothstep(.45,.6,w)*smoothstep(.34,.62,vn(p*.57+31.))*smoothstep(.12,.03,fw));}float pave(inout vec3 c,inout vec3 n,inout float rock,vec2 p,float z,float fw,float b,float g){vec3 w,w0;float e=way(p,1,w),e0=way(p,0,w0),pv=smoothstep(.42,.95,b);if(min(e,e0)>=7.&&pv<=.01)return 0.;float k=w.x,a=fw*.7+.03,dc=e+w.y,s=w.z,lamp=0.,tw=smoothstep(.10,.28,b),nz=vn(p*.21),on=0.;if(pv>.01){c=mix(c,slabs(p,z,fw)*.92,pv*.9);n*=1.-pv*.8;rock*=1.-pv;}vec3 as=mix(vec3(.066,.065,.066),vec3(.105,.102,.10),nz)*(.84+.32*vn(p*6.3));if(e<7.){if(k==15.){float r=smoothstep(a,-a,e);c=mix(c,as*(1.25+.5*vn(p*1.3)),r);on=r;}else if(k<8.5||k==10.){float r=smoothstep(a,-a,e);if(k==8.)r*=1.-.94*pv;vec3 q=mix(vec3(.30,.255,.185)*(.85+.3*vn(p*9.)),slabs(p,z,fw)*(k==7.?1.06:.55+.45*tw),max(tw,k==10.?1.:k==7.?.7:0.));if(k==10.&&fw<.2)q*=.7+.45*smoothstep(.1,.25,fract(s/.36));c=mix(c,q,r);on=r;if(k<7.5&&tw>.2){vec2 d=vec2(s-12.,e+1.5);lamp=exp(-dot(d,d)/26.)*u_lw*tw*.8;}}else if(k==9.){float r=smoothstep(.35+a,-.25,e+(vn(p*1.7)-.5)*.7);c=mix(c,mix(vec3(.25,.19,.125),vec3(.145,.10,.062),g)*(.75+.5*vn(p*3.1)),r*.92);on=r*.6;}else if(k==11.){float r=smoothstep(a+.2,-.1,e),u=smoothstep(.42,.22,abs(abs(dc)-.78)+(vn(p*2.3)-.5)*.15);c=mix(c,mix(vec3(.30,.24,.16),vec3(.19,.145,.095),g)*(.75+.5*vn(p*3.7)),r*mix(.25,.95,u));on=r*.5;}else{float r=smoothstep(a+.2,-.3,e);vec3 q=vec3(.215,.195,.175)*(.7+.6*vn(p*7.))*(fw<.05?.7+.6*vn(p*31.):1.);if(fw<.5){q=mix(q,vec3(.21,.185,.155),step(fract(s/.6),.42)*step(abs(dc),1.28)*smoothstep(.3,.1,fw));q=mix(q,vec3(.40,.37,.35),smoothstep(.05+fw,.03,abs(abs(dc)-.7175)));}c=mix(c,q,r);on=r;}}e=e0;w=w0;k=w.x;dc=e+w.y;s=w.z;if(e<7.){if(e<1.)as=tar(as,p,abs(dc),w.y,fw);float r=smoothstep(a,-a,e);vec3 q=as;if(k==12.)q*=vec3(1.35,1.05,.95);if(fw<.6){float l=0.,us=step(u_ub.x,.5);vec3 y=mix(vec3(.62),vec3(.62,.42,.07),us);float d=abs(dc);vec2 m1=(p/u_rb.zw+u_rb.xy-u_mrk.xy)/87.04,m2=(p/u_rb.zw+u_rb.xy-u_mrk.zw)/348.16;if(max(abs(m2.x),abs(m2.y))<.498){vec2 t=textureLod(u_wy,vec3(m2+.5,13),0.).rg;if(max(abs(m1.x),abs(m1.y))<.497)t=mix(textureLod(u_wy,vec3(m1+.5,12),0.).rg,t,smoothstep(.10,.26,fw));t*=.86*(.55+.45*smoothstep(.25,.6,vn(p*2.3)*.6+vn(p*9.)*.4));q=mix(mix(q,vec3(.62),t.x),vec3(.62,.42,.07),t.y);}else if(k<4.5&&w.y>2.9&&cap_<.5){float da=step(fract(s/(us>.5?12.:8.)),us>.5&&tw>.4?2.:.4);l=smoothstep(.09+fw,.05,us>.5&&tw>.4?abs(d-.13):d)*da;q=mix(q,y,l*.75*(.6+.4*vn(p*3.)));if(w.y>5.5)q=mix(q,vec3(.6),smoothstep(.08+fw,.05,abs(d-w.y*.5))*step(fract(s/12.),.3)*.7);if(k<2.5)q=mix(q,vec3(.6),smoothstep(.09+fw,.05,abs(e+.35))*.7);}if(k==14.)q=mix(q,vec3(.34,.33,.32),smoothstep(.06+fw,.03,abs(d-.72)));}if(tw>.02&&k>1.5&&k<5.5){float m=smoothstep(2.5+a,2.5-a,e)*(1.-r)*tw;vec3 t=u_ub.x<.5?flags(vec2(s,e),p,fw):slabs(vec2(s,e),z,fw);t=mix(t,vec3(.345,.335,.32)*(.86+.28*vn(p*19.)),smoothstep(.15+fw,.13,e)*smoothstep(.6,.1,fw));t*=1.-.45*smoothstep(.02+fw,.0,abs(e-.15))*smoothstep(.2,.05,fw);c=mix(c,t,m);on=max(on,m);}else{float m=smoothstep(1.1+a,.1,e+.5*(nz-.5))*(1.-r)*(1.-on)*.6;c=mix(c,vec3(.20,.18,.15)*(.8+.4*nz),m);}if(tw>.02&&k>1.5&&k<5.5)q*=1.-tw*smoothstep(.3,.05,fw)*(.55*smoothstep(-.05-fw,.0,e)+.22*smoothstep(-.45,.0,e)*(.5+vn(p*2.7)));c=mix(c,q,r);on=max(on,r);clr_=max(r,.6*on*tw);if(k>1.5&&k<5.5&&tw>.2){vec2 d=vec2(s-12.,e-1.2);lamp=max(lamp,exp(-dot(d,d)/30.)*u_lw*tw);}}n*=1.-on;rock*=1.-on;return lamp;}`;
 
 // s/plant.js
-var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u, v, w) => (M5.v.push(...p, ...n3, m, u, v, ...w), M5.n++), perp = (d) => nrm(abs(d[1]) > 0.9 ? cross(d, [1, 0, 0]) : cross(d, [0, 1, 0])), tube = (M5, P6, R6, k, mat, sw2, ph, flare = 0) => {
+var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u, v, w) => (M5.v.push(...p, ...n3, m, u, v, ...w), M5.n++), perp = (d) => nrm(abs(d[1]) > 0.9 ? cross(d, [1, 0, 0]) : cross(d, [0, 1, 0])), tube = (M5, P6, R6, k, mat, sw2, ph2, flare = 0) => {
   let a = perp(add(P6[1], P6[0], -1)), l = 0, b = M5.n;
   P6.map((p, i) => {
     let d = nrm(add(P6[min(i + 1, P6.length - 1)], P6[max(i - 1, 0)], -1));
@@ -2660,15 +2660,15 @@ var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u
     let c2 = cross(d, a);
     i && (l += len(add(p, P6[i - 1], -1)));
     for (let j = 0; j <= k; j++) {
-      let t = j / k * 2 * PI, n3 = a.map((x, q) => x * cos(t) + c2[q] * sin(t)), r2 = R6[i] * (1 + (flare && i < 2 ? flare * (1 - i * 0.75) * (0.5 + 0.5 * sin(t * 5 + ph * 9)) : 0));
-      vert(M5, add(p, n3, r2), n3, mat, j / k, l, [mix(0.55, 1, min(1, i / 3 + !flare)), sw2[i] ?? sw2, ph, mat < 0 && mat > -20 ? -6.283 * R6[0] : 0.5]);
+      let t = j / k * 2 * PI, n3 = a.map((x, q) => x * cos(t) + c2[q] * sin(t)), r2 = R6[i] * (1 + (flare && i < 2 ? flare * (1 - i * 0.75) * (0.5 + 0.5 * sin(t * 5 + ph2 * 9)) : 0));
+      vert(M5, add(p, n3, r2), n3, mat, j / k, l, [mix(0.55, 1, min(1, i / 3 + !flare)), sw2[i] ?? sw2, ph2, mat < 0 && mat > -20 ? -6.283 * R6[0] : 0.5]);
     }
     if (i) for (let j = 0; j < k; j++) {
       let q = b + (i - 1) * (k + 1) + j, s = q + k + 1;
       M5.i.push(q, s, q + 1, q + 1, s, s + 1);
     }
   });
-}, bole = (M5, P6, R6, k, mat, sw2, ph, seed, fin) => {
+}, bole = (M5, P6, R6, k, mat, sw2, ph2, seed, fin) => {
   let r2 = rng(seed * 13 + 5), R02 = R6[0], g_ = pow(R02 / 0.4, 0.6), hf = fin || 0.36 * g_, m = 4 + !!fin + floor(r2() * 2.99), A4 = Array.from({ length: m }, (_, i) => [(i + 0.6 * (r2() - 0.5)) / m * 2 * PI, 0.55 + 0.9 * r2(), r2() - 0.5]), e1 = r2() * 6.28, e2 = r2() * 6.28, L4 = [0];
   for (let i = 1; i < P6.length; i++) L4.push(L4[i - 1] + len(add(P6[i], P6[i - 1], -1)));
   let at4 = (l) => {
@@ -2687,7 +2687,7 @@ var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u
     let e = cross(d, a);
     for (let j = 0; j <= k; j++) {
       let t = j / k * 2 * PI, u = a.map((x, n3) => x * cos(t) + e[n3] * sin(t)), v = a.map((x, n3) => e[n3] * cos(t) - x * sin(t)), w = wide3(y, t, q), wt2 = (wide3(y, t + 0.03, q) - wide3(y, t - 0.03, q)) / 0.06, wy = (wide3(y + 0.04, t, q) - wide3(y - 0.04, t, q)) / 0.08;
-      vert(M5, add(c2, u, w), nrm(add(add(u, v, -wt2 / w), d, -wy)), mat, j / k, l, [0.5 + 0.5 * smooth(-0.15, 0.8 * g_, y), s, ph, -6.283 * R02]);
+      vert(M5, add(c2, u, w), nrm(add(add(u, v, -wt2 / w), d, -wy)), mat, j / k, l, [0.5 + 0.5 * smooth(-0.15, 0.8 * g_, y), s, ph2, -6.283 * R02]);
     }
     if (i) for (let j = 0; j < k; j++) {
       let q2 = b + (i - 1) * (k + 1) + j, s2 = q2 + k + 1;
@@ -2697,12 +2697,12 @@ var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u
 }, collar = (P6, Q3, S3, w) => {
   let e = add(P6[1], P6[0], -1), l = len(e), on2 = (s) => add(P6[0], e, s / l);
   return !w || w * 2.3 > l ? [P6, Q3, S3] : [[P6[0], on2(w * 0.8), on2(w * 1.25), on2(w * 2.1), ...P6.slice(1)], [Q3[0] * 1.6, Q3[0] * 1.5, Q3[0] * 1.15, Q3[0], ...Q3.slice(1)], [S3[0], S3[0], S3[0], S3[0], ...S3.slice(1)]];
-}, fold = (ph) => (ph * 3.7 % 1 > 0.35 ? 0.55 : -0.4) * (0.6 + 0.8 * (ph * 7.3 % 1)), card = (M5, p, d, s, L4, mat, sw2, ph, hue, bend = 0) => {
-  let W5 = L4 * CARDS[mat][11], n3 = nrm(cross(s, d)), b = M5.n, N7 = bend ? 5 : 1, C = M5.plain ? [-0.5, 0.5] : [-0.5, 0, 0.5], w = C.length, f = M5.plain ? 0 : fold(ph) * (n3[1] < 0 ? -1 : 1);
-  (M5.K ||= []).push([...p, ...d, ...s, L4, W5, sw2, ph, hue, b + w - 2, bend, mat]);
+}, fold = (ph2) => (ph2 * 3.7 % 1 > 0.35 ? 0.55 : -0.4) * (0.6 + 0.8 * (ph2 * 7.3 % 1)), card = (M5, p, d, s, L4, mat, sw2, ph2, hue, bend = 0) => {
+  let W5 = L4 * CARDS[mat][11], n3 = nrm(cross(s, d)), b = M5.n, N7 = bend ? 5 : 1, C = M5.plain ? [-0.5, 0.5] : [-0.5, 0, 0.5], w = C.length, f = M5.plain ? 0 : fold(ph2) * (n3[1] < 0 ? -1 : 1);
+  (M5.K ||= []).push([...p, ...d, ...s, L4, W5, sw2, ph2, hue, b + w - 2, bend, mat]);
   for (let i = 0; i <= N7; i++) {
     let t = i / N7;
-    for (let x of C) vert(M5, add(add(add(add(p, d, L4 * t), s, W5 * x), n3, -abs(x) * W5 * f), [0, -1, 0], bend * L4 * t * t), x ? nrm(add(n3, s, x < 0 ? -f : f)) : n3, mat, x + 0.5, t, [1, sw2 + t * 0.06 * L4, ph, hue]);
+    for (let x of C) vert(M5, add(add(add(add(p, d, L4 * t), s, W5 * x), n3, -abs(x) * W5 * f), [0, -1, 0], bend * L4 * t * t), x ? nrm(add(n3, s, x < 0 ? -f : f)) : n3, mat, x + 0.5, t, [1, sw2 + t * 0.06 * L4, ph2, hue]);
     if (i) for (let j = 1; j < w; j++) {
       let q = b + i * w + j;
       (w > 2 ? M5.c : M5.i).push(q - w - 1, q - 1, q - w, q - w, q - 1, q), j > 1 && M5.p.push(q - w - 2, q - 2, q - w, q - w, q - 2, q);
@@ -2711,11 +2711,11 @@ var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u
 }, tree = (S3, seed, lod, age2 = 1) => {
   let M5 = mesh(), r2 = rng(seed), [H5, R6, bark, leaf, size2, per, cone, ...lv] = S3, leaves4 = [];
   M5.plain = lod && H5 > 4;
-  let fin = bark === -13 && H5 > 30 ? 1.1 + 0.05 * H5 : 0, branch = (p, d, L4, rad2, k, ph, y0, w02 = 0) => {
+  let fin = bark === -13 && H5 > 30 ? 1.1 + 0.05 * H5 : 0, branch = (p, d, L4, rad2, k, ph2, y0, w02 = 0) => {
     let c2 = lv[k], cr = !k && (c2[0] > 26 || H5 > 18) ? c2[5] * (c2[0] > 26 ? 0.22 : 0.3) : c2[5], n3 = [14, cone ? 5 : 8, cone ? 4 : 5, 2][k], P6 = [p], Q3 = [rad2], D4 = [d], sw2 = [y0];
     for (let i = 1; i <= n3; i++)
       !k && H5 > 14 && (d = [d[0] * 0.8, d[1], d[2] * 0.8]), d = nrm([d[0] + (r2() - 0.5) * cr, d[1] + c2[4] / n3 + (r2() - 0.5) * cr * 0.6, d[2] + (r2() - 0.5) * cr]), p = add(p, d, L4 / n3), P6.push(p), D4.push(d), Q3.push(rad2 * (k ? 1 - 0.94 * pow(i / n3, 0.8) : pow(1 - i / n3 * 0.97, 0.75))), sw2.push(y0 + (k ? 0.02 * L4 * (i / n3) ** 2 * k : 0.012 * H5 * (i / n3) ** 2));
-    k < 3 - lod && (k ? tube(M5, ...collar(P6, Q3, sw2, lod ? 0 : w02).slice(0, 2), [0, cone ? 5 : 8, cone ? 4 : 5][k] - lod, bark, collar(P6, Q3, sw2, lod ? 0 : w02)[2], ph) : bole(M5, P6, Q3, lod ? 11 : fin ? 54 : 26, bark, sw2, ph, seed, fin));
+    k < 3 - lod && (k ? tube(M5, ...collar(P6, Q3, sw2, lod ? 0 : w02).slice(0, 2), [0, cone ? 5 : 8, cone ? 4 : 5][k] - lod, bark, collar(P6, Q3, sw2, lod ? 0 : w02)[2], ph2) : bole(M5, P6, Q3, lod ? 11 : fin ? 54 : 26, bark, sw2, ph2, seed, fin));
     let at4 = (f) => {
       let x = f * n3, i = min(floor(x), n3 - 1);
       return [add(P6[i], add(P6[i + 1], P6[i], -1), x - i), D4[i + 1], mix(Q3[i], Q3[i + 1], x - i), mix(sw2[i], sw2[i + 1], x - i)];
@@ -2730,7 +2730,7 @@ var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u
         branch(q, t, (k ? L4 : H5) * c2[3] * shape * (0.75 + 0.5 * h2), w * (cone && !k ? 0.26 : k ? 0.55 : mix(0.34, 0.54, h2)), k + 1, h3, s, w);
       }
     }
-    (last5 || cone && k === 1) && leaves4.push([P6[n3 - (last5 ? 1 : 0)], D4[n3], perp(D4[n3]), size2 * (cone ? 0.8 : 1), sw2[n3], ph]);
+    (last5 || cone && k === 1) && leaves4.push([P6[n3 - (last5 ? 1 : 0)], D4[n3], perp(D4[n3]), size2 * (cone ? 0.8 : 1), sw2[n3], ph2]);
   };
   branch([0, -0.25, 0], [0, 1, 0], H5, R6, 0, r2(), 0);
   let B6 = new Float32Array(24), lo2 = H5;
@@ -2738,22 +2738,22 @@ var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u
     let j = cl(floor(p[1] / H5 * 22), 0, 23);
     B6[j] = max(B6[j], sqrt(p[0] ** 2 + p[2] ** 2)), lo2 = min(lo2, p[1]);
   });
-  let put5 = (p, t, s, z, sw2, ph) => {
+  let put5 = (p, t, s, z, sw2, ph2) => {
     let j = cl(floor(p[1] / H5 * 22), 1, 22), rad2 = max(B6[j - 1], B6[j], B6[j + 1], 0.1), q = sqrt(p[0] ** 2 + p[2] ** 2) / rad2, up = (p[1] - lo2) / (H5 - lo2), b = M5.n;
-    card(M5, p, t, s, z, leaf, sw2, ph, r2());
+    card(M5, p, t, s, z, leaf, sw2, ph2, r2());
     let o = nrm([p[0], cone ? rad2 * 0.5 : (up - 0.35) * rad2 * 1.8, p[2]]), ao = cl(0.25 + 0.75 * smooth(0.15, 1, max(q, up * 1.1 - 0.2)));
     for (let k = b; k < M5.n; k++) {
       let e = k * 13, n3 = [M5.v[e + 3], M5.v[e + 4], M5.v[e + 5]];
       dot(n3, o) < 0 && (n3 = n3.map((x) => -x)), n3 = nrm(add(n3.map((x) => x * 0.55), o)), M5.v[e + 3] = n3[0], M5.v[e + 4] = n3[1], M5.v[e + 5] = n3[2], M5.v[e + 9] = ao;
     }
   };
-  return leaves4.map(([p, t, s, z, sw2, ph], i) => {
+  return leaves4.map(([p, t, s, z, sw2, ph2], i) => {
     if (cone)
-      return lod && i % 2 ? void 0 : put5(p, t, s, lod ? z * 1.4 : z, sw2, ph);
-    if (lod) return i % 3 ? put5(p, t, s, z * 1.16, sw2, ph) : 0;
-    put5(p, t, s, z * 0.84, sw2, ph);
+      return lod && i % 2 ? void 0 : put5(p, t, s, lod ? z * 1.4 : z, sw2, ph2);
+    if (lod) return i % 3 ? put5(p, t, s, z * 1.16, sw2, ph2) : 0;
+    put5(p, t, s, z * 0.84, sw2, ph2);
     let u = nrm(add(t, s, (r2() - 0.5) * 1.7)), v = nrm(cross(u, [r2() - 0.5, 1.2, r2() - 0.5]));
-    put5(add(p, t, z * (0.15 + 0.4 * r2())), u, v, z * 0.74, sw2, ph);
+    put5(add(p, t, z * (0.15 + 0.4 * r2())), u, v, z * 0.74, sw2, ph2);
   }), M5.h = H5, M5.r = max(...B6), M5;
 }, fern = (seed, n3, L4, mat, up = 0.9, bend = 0.55) => {
   let M5 = mesh(), r2 = rng(seed);
@@ -2765,10 +2765,10 @@ var mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] }), vert = (M5, p, n3, m, u
 }, grass = (seed, n3, H5, spread, w = 6e-3) => {
   let M5 = mesh(), r2 = rng(seed);
   for (let i = 0; i < n3; i++) {
-    let a = r2() * 6.28, q = sqrt(r2()) * spread, b = M5.n, h = H5 * (0.5 + 0.7 * r2()), l = 0.15 + 0.6 * r2(), y = r2() * 6.28, hue = r2(), ph = r2(), s = [cos(y), 0, sin(y)], o = [cos(a) * q, 0, sin(a) * q], f = [-sin(y) * l, 1, cos(y) * l];
+    let a = r2() * 6.28, q = sqrt(r2()) * spread, b = M5.n, h = H5 * (0.5 + 0.7 * r2()), l = 0.15 + 0.6 * r2(), y = r2() * 6.28, hue = r2(), ph2 = r2(), s = [cos(y), 0, sin(y)], o = [cos(a) * q, 0, sin(a) * q], f = [-sin(y) * l, 1, cos(y) * l];
     for (let j = 0; j < 4; j++) {
       let t = j / 3, p = [o[0] + f[0] * h * t * t, h * (t - 0.22 * l * t * t), o[2] + f[2] * h * t * t], nn = nrm([-f[0] * 0.9 * t, 1, -f[2] * 0.9 * t]);
-      for (let x of j < 3 ? [-1, 1] : [0]) vert(M5, add(p, s, x * w * (1 - t * 0.5) * (1 + H5)), nn, -19, x, t, [0.35 + 0.65 * t, 0.05 * t * t * h * 3, ph, hue]);
+      for (let x of j < 3 ? [-1, 1] : [0]) vert(M5, add(p, s, x * w * (1 - t * 0.5) * (1 + H5)), nn, -19, x, t, [0.35 + 0.65 * t, 0.05 * t * t * h * 3, ph2, hue]);
       if (j) {
         let c2 = b + j * 2;
         j < 3 ? M5.i.push(c2 - 2, c2, c2 - 1, c2 - 1, c2, c2 + 1) : M5.i.push(c2 - 2, c2, c2 - 1);
@@ -3756,13 +3756,13 @@ var head = (M5, r2, p, k, l, mat, a0, a1, bend, sw2) => {
     let a = i * 2.4 + r2() * 0.5, e = mix(a0, a1, (i + r2()) / k), d = [cos(a) * cos(e), sin(e), sin(a) * cos(e)];
     card(M5, add(p, d, 0.05), d, nrm([-d[2], (r2() - 0.5) * 0.3, d[0]]), l * (0.8 + 0.3 * r2()), mat, sw2, r2(), r2(), bend);
   }
-}, pleat = (M5, P6, R6, ribs, ph) => {
+}, pleat = (M5, P6, R6, ribs, ph2) => {
   let k = ribs * 4, b = M5.n;
   P6.map((p, i) => {
     let d = nrm(add(P6[min(i + 1, P6.length - 1)], P6[max(i - 1, 0)], -1)), a = nrm(cross(d, [0.3, 0.1, 1])), c2 = cross(d, a);
     for (let j = 0; j <= k; j++) {
       let t = j / k * 2 * PI, w = cos(t * ribs), n3 = a.map((x, q) => x * cos(t) + c2[q] * sin(t));
-      vert(M5, add(p, n3, R6[i] * (1 + 0.13 * w)), n3, -14, j / k, i * 0.3, [0.62 + 0.38 * (w * 0.5 + 0.5), 0, ph, 0.4 + 0.3 * w]);
+      vert(M5, add(p, n3, R6[i] * (1 + 0.13 * w)), n3, -14, j / k, i * 0.3, [0.62 + 0.38 * (w * 0.5 + 0.5), 0, ph2, 0.4 + 0.3 * w]);
     }
     if (i) for (let j = 0; j < k; j++) {
       let q = b + (i - 1) * (k + 1) + j, s = q + k + 1;
@@ -4467,12 +4467,12 @@ var DAY = [62e3, 26e3, 17e3, 9e3, 3600, 400], V0 = [27, 18, 12.5, 11, 10, 7.5], 
   for (let T4 of W5) {
     let r2 = T4.r;
     if (r2.k > 5) continue;
-    let f = r2.F || 0, [lam, v] = flow(r2.k, f, h), [one6, nl, free3] = lanes(r2, NY3), q = lam / (one6 ? 1 : 2) / nl, lights2 = f > 1.1 && r2.k > 1, D1 = one6 && NY3 ? +(/\d+/.exec(r2.n || "")?.[0] ?? hash(floor(r2.p[0]), 5) * 99 | 0) % 2 ? 1 : -1 : 1, ang = Math.atan2(r2.p[r2.p.length - 1] - r2.p[1], r2.p[r2.p.length - 2] - r2.p[0]), turn_ = NY3 && one6 && r2.k > 4 ? (cos(ang) * D1 > 0 ? 1 : -1) * 1 : D1, SL = lights2 ? cross_(r2, all2) : null, ph = (((ang - (an || 0)) / (PI / 2) % 2 + 2) % 2 + 0.5) % 2 < 1 ? 0 : 0.5;
+    let f = r2.F || 0, [lam, v] = flow(r2.k, f, h), [one6, nl, free3] = lanes(r2, NY3), q = lam / (one6 ? 1 : 2) / nl, lights2 = f > 1.1 && r2.k > 1, D1 = one6 && NY3 ? +(/\d+/.exec(r2.n || "")?.[0] ?? hash(floor(r2.p[0]), 5) * 99 | 0) % 2 ? 1 : -1 : 1, ang = Math.atan2(r2.p[r2.p.length - 1] - r2.p[1], r2.p[r2.p.length - 2] - r2.p[0]), turn_ = NY3 && one6 && r2.k > 4 ? (cos(ang) * D1 > 0 ? 1 : -1) * 1 : D1, SL = lights2 ? cross_(r2, all2) : null, ph2 = (((ang - (an || 0)) / (PI / 2) % 2 + 2) % 2 + 0.5) % 2 < 1 ? 0 : 0.5;
     for (let d of one6 ? [NY3 ? -turn_ : 1] : [1, -1]) for (let l = 0; l < nl; l++) {
       let o = one6 ? (l + 0.5 - nl / 2) * free3 / nl : d * left * free3 / 2 / nl * (l + 0.5), id = T4.id * 8 + l * 2 + (d > 0);
       for (let [s02, s1] of T4.cut)
         if (SL && SL.length > 6) {
-          let n3 = SL.length, oc = min(0.9, q * 7.4 * (r2.k > 4 ? 1 : 1.1)), N7 = max(3, floor(v * P3 * 0.46 / 7.4)), c2 = t / P3 + ph, adv = N7 * (floor(c2) + go(c2 - floor(c2))), at4 = (i) => d > 0 ? SL[i] : SL[n3 - 1 - i], a = 0, b = n3 - 1;
+          let n3 = SL.length, oc = min(0.9, q * 7.4 * (r2.k > 4 ? 1 : 1.1)), N7 = max(3, floor(v * P3 * 0.46 / 7.4)), c2 = t / P3 + ph2, adv = N7 * (floor(c2) + go(c2 - floor(c2))), at4 = (i) => d > 0 ? SL[i] : SL[n3 - 1 - i], a = 0, b = n3 - 1;
           for (; a < n3 - 1 && (d > 0 ? at4(a) < s02 - 20 : at4(a) > s1 + 20); ) a++;
           for (; b > a && (d > 0 ? at4(b) > s1 + 20 : at4(b) < s02 - 20); ) b--;
           for (let i = floor(a - adv); i <= b - adv; i++) {
@@ -6119,7 +6119,7 @@ var walker = ([H5, L4, D4, nk, nt, hr, bi, lt, tl, cb, cl_2, cf, cn, key3]) => {
     let u = smooth(0.3, 1.4, p[1] / r2), s = sin(p[2] * 58) * cos(p[0] * 60) > 0.25;
     return [0, 1, 2].map((i) => sqrt(mix(cy[i], cb[i], u) * (s && u > 0.4 ? 0.45 : 1)));
   })), piv, par, H: 0.1, stride: 0.5 };
-}, poseSnake = (ph, amp) => Array.from({ length: 12 }, (_, i) => [0, amp * 1.6 * sin(ph - i * 0.95) * (i ? 1 : 0.4)]), crawler = ([s, kind, ...col]) => {
+}, poseSnake = (ph2, amp) => Array.from({ length: 12 }, (_, i) => [0, amp * 1.6 * sin(ph2 - i * 0.95) * (i ? 1 : 0.4)]), crawler = ([s, kind, ...col]) => {
   let C = [], piv = [], par = [], cap = (b, ...a) => C.push([b, ...a.map((v, i) => i < 8 ? v * s : v)]), P6 = (p, q) => (piv.push(p.map((v) => v * s)), par.push(q), piv.length - 1), N7 = kind > 1 ? 4 : 3;
   if (P6([0, 1, 0], -1), kind > 1 ? (cap(0, 0, 1.1, 0.5, 0, 1.1, 0.2, 0.75, 0.6), cap(0, 0, 1.5, -1, 0, 1.4, -1.6, 1.15, 0.9)) : kind ? (cap(0, 0, 1, -1.3, 0, 1.05, 0.1, 0.95, 0.85, 1, 1.25), cap(0, 0, 1, 0.6, 0, 1, 0.7, 0.62, 0.6), cap(0, 0, 0.9, 1.4, 0, 0.9, 1.5, 0.42, 0.4)) : (cap(0, 0, 1.1, -0.5, 0, 1.05, 0.4, 0.26, 0.34), cap(0, 0, 1.15, -1, 0, 1.15, -1, 0.2, 0.2), cap(0, 0, 1.2, -1.6, 0, 1.15, -2.3, 0.55, 0.5), cap(0, 0, 1.15, 0.95, 0, 1.05, 1.35, 0.48, 0.36)), kind < 2) for (let d of [-1, 1]) {
     let e = [d * (kind ? 0.5 : 0.75), 1.5, kind ? 2.1 : 1.95];
@@ -6130,10 +6130,10 @@ var walker = ([H5, L4, D4, nk, nt, hr, bi, lt, tl, cb, cl_2, cf, cn, key3]) => {
     P6(k, b), cap(b, ...h, ...k, kind ? 0.16 : 0.11, 0.1), cap(b + 1, ...k, ...f, 0.1, 0.05);
   }
   return { ...upload(skin(C, s * 0.13, (p, n3) => col.map((v) => sqrt(v * (0.7 + 0.6 * max(0, n3[1])))))), piv, par, H: s * 2.4, stride: s * 3, six: N7 };
-}, poseSix = (k, ph) => {
+}, poseSix = (k, ph2) => {
   let A4 = [[]];
   for (let i = 0; i < k.six; i++) for (let d of [0, 1]) {
-    let p = (ph + (i + d) % 2 * 0.5) * 2 * PI;
+    let p = (ph2 + (i + d) % 2 * 0.5) * 2 * PI;
     A4.push([0, 0.32 * sin(p) * (d ? -1 : 1), max(0, cos(p)) * (d ? 0.3 : -0.3)], []);
   }
   return A4;
@@ -6182,18 +6182,18 @@ var clearBeasts = () => {
     g.disable(2884), use(shadow ? pVS : pV);
     for (let k of kindsB) draw(k, k.L, k.k);
   }
-}, poseQuad = (k, ph, v, f, look2, t) => {
+}, poseQuad = (k, ph2, v, f, look2, t) => {
   let A4 = [], run2 = smooth(1.3, 2.2, v), w = min(v, 1), a = (0.38 + 0.3 * run2) * w;
-  A4.push([0.05 * run2 * sin(ph * 2 * PI)], [-0.1 * run2 * sin(ph * 2 * PI)], [k.down * f + 0.05 * w * sin(ph * 4 * PI) + 0.25 * run2, look2 * 0.5], [-k.down * f * 0.42 + 0.12 * f * abs(sin(t * 5)) * (1 - w), look2 * 0.6], [0.15 * sin(t * 2.1), 0.35 * sin(t * 3.3)]);
+  A4.push([0.05 * run2 * sin(ph2 * 2 * PI)], [-0.1 * run2 * sin(ph2 * 2 * PI)], [k.down * f + 0.05 * w * sin(ph2 * 4 * PI) + 0.25 * run2, look2 * 0.5], [-k.down * f * 0.42 + 0.12 * f * abs(sin(t * 5)) * (1 - w), look2 * 0.6], [0.15 * sin(t * 2.1), 0.35 * sin(t * 3.3)]);
   for (let i = 0; i < 4; i++) {
-    let front = i % 2, side2 = i >> 1, p = (ph + mix([0, 0.25, 0.5, 0.75][i], [0, 0.55, 0.1, 0.65][i], run2)) * 2 * PI, s = sin(p), c2 = cos(p), fl = max(0, c2) * w, b = 5 + i * 3;
+    let front = i % 2, side2 = i >> 1, p = (ph2 + mix([0, 0.25, 0.5, 0.75][i], [0, 0.55, 0.1, 0.65][i], run2)) * 2 * PI, s = sin(p), c2 = cos(p), fl = max(0, c2) * w, b = 5 + i * 3;
     A4[b] = [-a * s], A4[b + 1] = [front ? fl * 0.55 : -fl * 0.25], A4[b + 2] = [fl * 0.8];
   }
   return A4;
-}, poseBird = (ph, glide, fold2 = 0) => {
-  let a = sin(ph) * (1 - glide) * 0.85 + 0.12, b = sin(ph - 1.1) * (1 - glide) * 0.7;
+}, poseBird = (ph2, glide, fold2 = 0) => {
+  let a = sin(ph2) * (1 - glide) * 0.85 + 0.12, b = sin(ph2 - 1.1) * (1 - glide) * 0.7;
   return [[], [], [0, 0, -a], [0, 0, -b], [0, 0, a], [0, 0, b]];
-}, poseFish = (ph, amp) => [0, 1, 2, 3].map((i) => [0, amp * (0.25 + i * 0.28) * sin(ph - i * 1.1)]);
+}, poseFish = (ph2, amp) => [0, 1, 2, 3].map((i) => [0, amp * (0.25 + i * 0.28) * sin(ph2 - i * 1.1)]);
 
 // s/small4.js
 var SMALL = `newt/rough-skinned newt/4a3428/d87820,frog/Pacific tree frog/5a8a34/d0d0a0/.03,snake/garter snake/3a3a30/c8b060|western tiger swallowtail/e8c840/1a1a1a
@@ -6597,17 +6597,17 @@ giant nautiloid|5 38 4 900|2 5 .45 .5|O 4.6 b08a60 7a4a34|The largest animal the
             } else y = lv - s.L * 0.5 - min(d * 0.3, 9) * sin((c2 - 0.34) / 0.66 * PI);
           } else y += o(3) * s.sp * 0.8 + 0.3 * sin(t * 0.5 + a);
           y = max(y, bed2 + s.L * 0.18), y = min(y, s.hi > 0.9 ? 1e9 : lv - s.L * 0.2 - 0.1);
-          let dir = atan2(-sin(u) * dirn, cos(u) * dirn) + 0.12 * sin(t * 1.3 + a), sz = 0.86 + 0.28 * (o(4) + 0.5), ph = t * (big3 ? 1.6 + s.v / s.L * 2 : 4 + s.v * 2) + a * 1.9, A4;
-          if (s.make === turtle) A4 = [[], [], [0, 0, 0.5 * sin(ph * 0.4)], [0, 0.2 * sin(ph * 0.4)], [0, 0, -0.5 * sin(ph * 0.4)], [0, -0.2 * sin(ph * 0.4)]];
-          else if (s.make === shell) A4 = [[0.1 * sin(ph * 0.3)], [0.12 * sin(ph * 0.8), 0.12 * cos(ph * 0.7)]];
+          let dir = atan2(-sin(u) * dirn, cos(u) * dirn) + 0.12 * sin(t * 1.3 + a), sz = 0.86 + 0.28 * (o(4) + 0.5), ph2 = t * (big3 ? 1.6 + s.v / s.L * 2 : 4 + s.v * 2) + a * 1.9, A4;
+          if (s.make === turtle) A4 = [[], [], [0, 0, 0.5 * sin(ph2 * 0.4)], [0, 0.2 * sin(ph2 * 0.4)], [0, 0, -0.5 * sin(ph2 * 0.4)], [0, -0.2 * sin(ph2 * 0.4)]];
+          else if (s.make === shell) A4 = [[0.1 * sin(ph2 * 0.3)], [0.12 * sin(ph2 * 0.8), 0.12 * cos(ph2 * 0.7)]];
           else if (s.make === ray) {
-            let v = sin(ph * 0.7), v2 = sin(ph * 0.7 - 0.9);
+            let v = sin(ph2 * 0.7), v2 = sin(ph2 * 0.7 - 0.9);
             A4 = [[], [], [0, 0, 0.45 * v], [0, 0, 0.45 * v2], [0, 0, -0.45 * v], [0, 0, -0.45 * v2]];
           } else
             A4 = [0, 1, 2, 3].map((j) => {
-              let v = (k.flat ? 0.16 : 0.3) * (0.2 + j * 0.3) * sin(ph - j * 0.9);
+              let v = (k.flat ? 0.16 : 0.3) * (0.2 + j * 0.3) * sin(ph2 - j * 0.9);
               return k.flat ? [v] : [0, v];
-            }), k.fins && A4.push([0, 0, 0.12 * sin(ph * 0.4)], [0, 0, -0.12 * sin(ph * 0.4)]);
+            }), k.fins && A4.push([0, 0, 0.12 * sin(ph2 * 0.4)], [0, 0, -0.12 * sin(ph2 * 0.4)]);
           place(k, x, y, z, sz, dir, tilt2, A4, 0), hypot(x - C[0], z - C[2]) < 40 + s.L * 40 && seen.push([x, y, z, s.L * 0.6, s.name]), br > 0 && Flow.blow.length < 3 && Flow.blow.push([x + sin(dir) * s.L * 0.42, y + s.p[1], z + cos(dir) * s.L * 0.42, br * (3 + s.L * 0.35), sin(dir), cos(dir), 1.2, 14 / (3 + s.L * 0.35) * 6]);
         }
       }
@@ -7164,7 +7164,103 @@ var NB = 22, ROW = 352, MAX = phone ? 8 : lite ? 12 : 16, MOST = phone ? 260 : l
 U.u_skn = new Float32Array(48).fill(0.5);
 U.u_phd = new Float32Array(64);
 U.u_hrv = 1;
-var MV2 = LAND + CLIP + ONTO + `uniform mat4 u_vp;uniform vec4 u_rq;uniform sampler2DArray u_pan;layout(location=0)in vec3 a;layout(location=1)in vec2 n;layout(location=2)in uvec4 b;layout(location=3)in vec3 w;layout(location=4)in vec2 u;layout(location=5)in vec4 i;layout(location=6)in vec4 j;uniform vec4 u_phd[16];out vec3 vP,vN;out vec3 vU;flat out ivec4 vL;flat out float vI;const float gi[22]=float[22](1.,1.,.95,.7,.2,0.,.3,.35,.2,0.,.6,.25,.05,0.,.3,.35,.2,0.,.6,.25,.05,0.);vec3 face(vec3 q,float n){vec4 a=fract(n*vec4(13.7,37.1,71.3,113.9))-.5,b=fract(n*vec4(157.3,211.7,263.1,331.9))-.5;vec3 o=vec3(q.x*a.x*.15,(q.y-.09)*a.y*.13,0),e;o.x+=q.x*a.z*.34*smoothstep(.08,.0,q.y)*smoothstep(-.07,-.02,q.y);e=(q-vec3(0,.066,.135))*vec3(42,36,28);float g=exp(-dot(e,e));o.z+=g*a.w*.024;o.x+=q.x*g*b.x*.8;e=(q-vec3(0,-.006,.118))*vec3(24,30,25);g=exp(-dot(e,e));o.z+=g*b.y*.020;o.y-=g*b.z*.016;e=(vec3(abs(q.x),q.yz)-vec3(.052,.045,.085))*vec3(28,26,24);g=exp(-dot(e,e));o.x+=sign(q.x)*g*b.w*.022;e=(q-vec3(0,.118,.115))*vec3(15,42,30);o.z+=exp(-dot(e,e))*(fract(n*419.3)-.5)*.010;return o;}void main(){int lw=int(j.y+.5),l=lw&15,f=int(j.x);float t=fract(j.x),hw=0.,gw=0.;vec4 R[3]=vec4[3](vec4(0),vec4(0),vec4(0));for(int k=0;k<3;k++){float q=w[k]/31.;if(q<=0.)continue;int c=int(b[k])*3;if(b[k]==5u)hw+=q;gw+=q*gi[int(b[k])];for(int r=0;r<3;r++)R[r]+=q*mix(texelFetch(u_pan,ivec3(c+r,f,l),0),texelFetch(u_pan,ivec3(c+r,f+1,l),0),t);}vec4 P=vec4(a*.00025,1);vec3 N=vec3(n,1.-abs(n.x)-abs(n.y));if(N.z<0.)N.xy=(1.-abs(N.yx))*vec2(N.x<0.?-1.:1.,N.y<0.?-1.:1.);if(u.y<4096.||u.x<2048.)P.xyz+=N*gw*(fract(i.w*523.7)-.40)*.05*u_phd[l].z;if(hw>0.){float s=u_phd[l].z;P.xyz+=face((P.xyz-vec3(0,u_phd[l].xy))/s,i.w)*s*hw;}vec3 p=vec3(dot(R[0],P),dot(R[1],P),dot(R[2],P))*j.z,m=vec3(dot(R[0].xyz,N),dot(R[1].xyz,N),dot(R[2].xyz,N));float c=cos(i.z),s=sin(i.z);p.xz=vec2(p.x*c+p.z*s,-p.x*s+p.z*c);m.xz=vec2(m.x*c+m.z*s,-m.x*s+m.z*c);vec2 h=(i.xy-u_rq.xy)*u_rq.zw;int d=int(j.w+.5);vN=m;vU=vec3(u/vec2(4096,6144),p.y);vL=ivec4(l,b.w,b.w==1u?d%32:b.w==2u?d/32:0,lw/16-1);vI=i.w;vP=onto(h+p.xz-u_cam.xz,raw(h)+p.y+.012)-vec3(0,u_cam.y,0);gl_Position=u_vp*vec4(vP,1);}`, MF = `in vec3 vP,vN;in vec3 vU;flat in ivec4 vL;flat in float vI;uniform vec3 u_skn[16];uniform float u_hrv;uniform sampler2DArray u_ppl;uniform vec3 u_dye[${DYES.length}];uniform vec2 u_plm[16];layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){float z=length(vP);if(z<.45)discard;vec4 t=texture(u_ppl,vec3(vU.xy,vL.x));bool hr=vU.y>.6667&&vU.x>.5;if(hr&&t.a<.42)discard;vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 c=pow(t.rgb,vec3(2.2))*.88;float l_=dot(c,vec3(.2126,.7152,.0722));if(vU.y>.6667){vec3 sk=u_skn[vL.x];float M=0.;if(!hr&&vL.w>=0){vec2 q=(vU.xy*vec2(512,768)-vec2(128,598))/vec2(40,43);M=smoothstep(1.,.66,length(q));if(M>0.)c=mix(c,pow(texture(u_ppl,vec3(vU.xy,vL.w)).rgb,vec3(2.2))*.88*sk/u_skn[vL.w],M);}float r=fract(vI*57.3),h=(hr?1.:smoothstep(.55,.30,l_/dot(sk,vec3(.2126,.7152,.0722)))*(1.-M))*smoothstep(.085,.045,l_);vec3 d=r<.34?vec3(1):r<.58?vec3(2.3,1.65,1.25):r<.74?vec3(3.9,2.3,1.4):r<.82?vec3(4.6,1.9,.95):r<.93?vec3(1.5,1.35,1.3):vec3(9.,9.3,9.9);c*=mix(vec3(1),d,h*u_hrv);}if(!hr&&vL.z==0)c*=mix(vec3(.80,.77,.74),vec3(1.10,1.13,1.16),fract(vI*23.9));if(!hr&&vL.z>0){float l0=vL.y==1?u_plm[vL.x].x:u_plm[vL.x].y;if(l0>0.)c=mix(c,u_dye[vL.z-1]*min(dot(c,vec3(.2126,.7152,.0722))/(l0*.88),2.6),clamp((1.-t.a)*2.,0.,1.));}if(z<9.){float h=dot(t.rgb,vec3(.333));vec3 dx=dFdx(vP),dy=dFdy(vP),r1=cross(dy,N),r2=cross(N,dx);float e=dot(dx,r1);N=normalize(abs(e)*N-sign(e)*(dFdx(h)*r1+dFdy(h)*r2)*.005*smoothstep(9.,4.,z));}o0=vec4(sqrt(min(c,.85)),.0235);o1=vec4(N*.5+.5,mix(.55,1.,smoothstep(0.,.45,vU.z)));}`, HC2 = [0.12, 0.07, 0.05, 0.04, 0.04, 0.08, 0.18, 0.38, 0.65, 0.58, 0.55, 0.66, 0.88, 0.92, 0.8, 0.8, 0.86, 1, 0.9, 0.66, 0.5, 0.42, 0.34, 0.22], HS = [0.01, 0, 0, 0, 0, 0.03, 0.12, 0.35, 0.55, 0.45, 0.4, 0.45, 0.5, 0.5, 0.5, 0.65, 0.8, 1, 0.85, 0.55, 0.3, 0.15, 0.06, 0.02], hour = (T4, h) => {
+var FACE2 = ` vec3 face(vec3 q,float n){vec4 a=fract(n*vec4(13.7,37.1,71.3,113.9))-.5,b=fract(n*vec4(157.3,211.7,263.1,331.9))-.5;vec3 o=vec3(q.x*a.x*.15,(q.y-.09)*a.y*.13,0),e;o.x+=q.x*a.z*.34*smoothstep(.08,.0,q.y)*smoothstep(-.07,-.02,q.y);e=(q-vec3(0,.066,.135))*vec3(42,36,28);float g=exp(-dot(e,e));o.z+=g*a.w*.024;o.x+=q.x*g*b.x*.8;e=(q-vec3(0,-.006,.118))*vec3(24,30,25);g=exp(-dot(e,e));o.z+=g*b.y*.020;o.y-=g*b.z*.016;e=(vec3(abs(q.x),q.yz)-vec3(.052,.045,.085))*vec3(28,26,24);g=exp(-dot(e,e));o.x+=sign(q.x)*g*b.w*.022;e=(q-vec3(0,.118,.115))*vec3(15,42,30);o.z+=exp(-dot(e,e))*(fract(n*419.3)-.5)*.010;return o;}`, MV2 = LAND + CLIP + ONTO + `uniform mat4 u_vp;uniform vec4 u_rq;uniform sampler2DArray u_pan;layout(location=0)in vec3 a;layout(location=1)in vec2 n;layout(location=2)in uvec4 b;layout(location=3)in vec3 w;layout(location=4)in vec2 u;layout(location=5)in vec4 i;layout(location=6)in vec4 j;uniform vec4 u_phd[16];out vec3 vP,vN;out vec3 vU;flat out ivec4 vL;flat out float vI;const float gi[22]=float[22](1.,1.,.95,.7,.2,0.,.3,.35,.2,0.,.6,.25,.05,0.,.3,.35,.2,0.,.6,.25,.05,0.);${FACE2}void main(){int lw=int(j.y+.5),l=lw&15,f=int(j.x);float t=fract(j.x),hw=0.,gw=0.;vec4 R[3]=vec4[3](vec4(0),vec4(0),vec4(0));for(int k=0;k<3;k++){float q=w[k]/31.;if(q<=0.)continue;int c=int(b[k])*3;if(b[k]==5u)hw+=q;gw+=q*gi[int(b[k])];for(int r=0;r<3;r++)R[r]+=q*mix(texelFetch(u_pan,ivec3(c+r,f,l),0),texelFetch(u_pan,ivec3(c+r,f+1,l),0),t);}vec4 P=vec4(a*.00025,1);vec3 N=vec3(n,1.-abs(n.x)-abs(n.y));if(N.z<0.)N.xy=(1.-abs(N.yx))*vec2(N.x<0.?-1.:1.,N.y<0.?-1.:1.);if(u.y<4096.||u.x<2048.)P.xyz+=N*gw*(fract(i.w*523.7)-.40)*.05*u_phd[l].z;if(hw>0.){float s=u_phd[l].z;vec3 q=(P.xyz-vec3(0,u_phd[l].xy))/s;q+=face(q,i.w)*hw;int ht=int(j.w+.5)>>10;if(ht>0&&q.y>.10+.17*q.z){vec3 c_=ht==3?vec3(0,.135,.002):vec3(0,.117,.003),e=(q-c_)/(ht==3?vec3(.100,.100,.115):vec3(.100,.124,.115));float r=length(e);if(r>.95)q=c_+(q-c_)*.95/r;}P.xyz=mix(P.xyz,q*s+vec3(0,u_phd[l].xy),step(.01,hw));}vec3 p=vec3(dot(R[0],P),dot(R[1],P),dot(R[2],P))*j.z,m=vec3(dot(R[0].xyz,N),dot(R[1].xyz,N),dot(R[2].xyz,N));float c=cos(i.z),s=sin(i.z);p.xz=vec2(p.x*c+p.z*s,-p.x*s+p.z*c);m.xz=vec2(m.x*c+m.z*s,-m.x*s+m.z*c);vec2 h=(i.xy-u_rq.xy)*u_rq.zw;int d=int(j.w+.5)&1023;vN=m;vU=vec3(u/vec2(4096,6144),p.y);vL=ivec4(l,b.w,b.w==1u?d%32:b.w==2u?d/32:0,lw/16-1);vI=i.w;vP=onto(h+p.xz-u_cam.xz,raw(h)+p.y+.012)-vec3(0,u_cam.y,0);gl_Position=u_vp*vec4(vP,1);}`, MF = `in vec3 vP,vN;in vec3 vU;flat in ivec4 vL;flat in float vI;uniform vec3 u_skn[16];uniform float u_hrv;uniform sampler2DArray u_ppl;uniform vec3 u_dye[${DYES.length}];uniform vec2 u_plm[16];layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){float z=length(vP);if(z<.45)discard;vec4 t=texture(u_ppl,vec3(vU.xy,vL.x));bool hr=vU.y>.6667&&vU.x>.5;if(hr&&t.a<.42)discard;vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 c=pow(t.rgb,vec3(2.2))*.88;float l_=dot(c,vec3(.2126,.7152,.0722));if(vU.y>.6667){vec3 sk=u_skn[vL.x];float M=0.;if(!hr&&vL.w>=0){vec2 q=(vU.xy*vec2(512,768)-vec2(128,598))/vec2(40,43);M=smoothstep(1.,.66,length(q));if(M>0.)c=mix(c,pow(texture(u_ppl,vec3(vU.xy,vL.w)).rgb,vec3(2.2))*.88*sk/u_skn[vL.w],M);}float r=fract(vI*57.3),h=(hr?1.:smoothstep(.55,.30,l_/dot(sk,vec3(.2126,.7152,.0722)))*(1.-M))*smoothstep(.085,.045,l_);vec3 d=r<.34?vec3(1):r<.58?vec3(2.3,1.65,1.25):r<.74?vec3(3.,2.1,1.35):r<.82?vec3(3.9,2.05,1.):r<.93?vec3(1.5,1.35,1.3):vec3(9.,9.3,9.9);c=mix(c,min(c*d,max(c,d*vec3(.024,.020,.017))),h*u_hrv);}if(!hr&&vL.z==0)c*=mix(vec3(.80,.77,.74),vec3(1.10,1.13,1.16),fract(vI*23.9));if(!hr&&vL.z>0){float l0=vL.y==1?u_plm[vL.x].x:u_plm[vL.x].y;if(l0>0.)c=mix(c,u_dye[vL.z-1]*min(dot(c,vec3(.2126,.7152,.0722))/(l0*.88),2.6),smoothstep(.04,.24,1.-t.a));}if(z<9.){float h=dot(t.rgb,vec3(.333));vec3 dx=dFdx(vP),dy=dFdy(vP),r1=cross(dy,N),r2=cross(N,dx);float e=dot(dx,r1);N=normalize(abs(e)*N-sign(e)*(dFdx(h)*r1+dFdy(h)*r2)*.005*smoothstep(9.,4.,z));}o0=vec4(sqrt(min(c,.85)),.0235);o1=vec4(N*.5+.5,mix(.55,1.,smoothstep(0.,.45,vU.z)));}`, HV2 = LAND + CLIP + ONTO + `uniform mat4 u_vp;uniform vec4 u_rq,u_phd[16];uniform float u_gk;uniform sampler2DArray u_pan;layout(location=0)in vec4 a;layout(location=1)in vec3 n;layout(location=5)in vec4 i;layout(location=6)in vec4 j;out vec3 vP,vN,vQ;flat out float vI;out float vK;${FACE2}void main(){int l=int(j.y+.5)&15,f=int(j.x),c=u_gk<3.5?15:9;float t=fract(j.x),s=u_phd[l].z,g_=(fract(i.w*523.7)-.40)*.05;vec4 R[3];for(int r=0;r<3;r++)R[r]=mix(texelFetch(u_pan,ivec3(c+r,f,l),0),texelFetch(u_pan,ivec3(c+r,f+1,l),0),t);vec3 q=a.xyz;if(u_gk<.5)q+=face(q,i.w);else if(u_gk<3.5)q.x*=1.+(fract(i.w*13.7)-.5)*.13;else q+=a.w>1.5?n*g_:vec3(0,0,-g_);vec4 P=vec4(q*s+(u_gk<3.5?vec3(0,u_phd[l].xy):s<.97?vec3(0,1.289,-.018):vec3(0,1.321,-.02)),1);vec3 p=vec3(dot(R[0],P),dot(R[1],P),dot(R[2],P))*j.z,m=vec3(dot(R[0].xyz,n),dot(R[1].xyz,n),dot(R[2].xyz,n));float co=cos(i.z),si=sin(i.z);p.xz=vec2(p.x*co+p.z*si,-p.x*si+p.z*co);m.xz=vec2(m.x*co+m.z*si,-m.x*si+m.z*co);vec2 h=(i.xy-u_rq.xy)*u_rq.zw;vN=m;vQ=a.xyz;vI=i.w;vK=a.w;vP=onto(h+p.xz-u_cam.xz,raw(h)+p.y+.012)-vec3(0,u_cam.y,0);gl_Position=u_vp*vec4(vP,1);}`, HF = `in vec3 vP,vN,vQ;flat in float vI;in float vK;uniform float u_gk,u_gsn;uniform vec3 u_dye[${DYES.length}];layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){if(length(vP)<.45)discard;vec3 N=normalize(vN),c;if(!gl_FrontFacing)N=-N;float co=.0235,r=fract(vI*71.7),ao=.9;if(u_gk<.5){if(vK>2.5){if(r>u_gsn)discard;c=vec3(.006,.006,.008);}else{float q=fract(vI*191.3);c=q<.5?vec3(.010):q<.72?vec3(.075,.036,.016):q<.9?vec3(.30,.29,.28):vec3(.12,.016,.018);}co=.0314;}else if(u_gk<3.5){c=u_gk>2.5?vec3(.50,.37,.19)*(.8+.3*vn(vec2(atan(vQ.x,vQ.z)*60.,vQ.y*700.+length(vQ.xz)*700.)))*(vK>.5?vec3(.25,.16,.12):vec3(1)):u_dye[int(fract(vI*91.3)*15.99)]*(vK>.5?.8:1.);if(u_gk>1.5&&u_gk<2.5){float q=sin(atan(vQ.x,vQ.z)*(vK>.5?58.:46.));N=normalize(N+cross(N,vec3(0,1,0))*q*.35);c*=.82+.18*q;}else if(u_gk<1.5)c*=1.-.35*smoothstep(.985,1.,abs(cos(atan(vQ.x,vQ.z)*3.)))*step(vK,.5);ao=.95;}else{float q=fract(vI*37.7);c=q<.34?vec3(.014,.014,.016):q<.52?vec3(.020,.028,.058):q<.66?vec3(.07,.072,.076):q<.76?vec3(.06,.064,.030):q<.84?vec3(.20,.022,.026):q<.92?vec3(.03,.10,.11):vec3(.24,.16,.085);c*=vK>1.5?.7:vK>.5?.85:1.;c*=.85+.3*vn(vQ.xy*300.);c*=1.-.5*smoothstep(.004,.001,abs(vQ.y+.02))*step(vK,1.5)*step(vQ.z,-.1);}o0=vec4(sqrt(c),co);o1=vec4(N*.5+.5,ao);}`, kit = () => {
+  let sg = (x, p) => Math.sign(x) * pow(abs(x), p), mk2 = (F9) => {
+    let v = [], ix = [];
+    F9((p, nu2, nv2, c2) => {
+      let b = v.length / 7, E = 1e-3;
+      for (let a = 0; a <= nu2; a++) for (let e = 0; e <= nv2; e++) {
+        let u = a / nu2, w = e / nv2, q = p(u, w, c2), A4 = p(min(1, u + E), w), B6 = p(max(0, u - E), w), C = p(u, min(1, w + E)), D4 = p(u, max(0, w - E)), x = [0, 1, 2].map((i) => A4[i] - B6[i]), y = [0, 1, 2].map((i) => C[i] - D4[i]), n3 = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], l = hypot(...n3) || 1;
+        if (v.push(...q, c2, n3[0] / l, n3[1] / l, n3[2] / l), a && e) {
+          let o = b + a * (nv2 + 1) + e;
+          ix.push(o - nv2 - 2, o - 1, o - nv2 - 1, o - nv2 - 1, o - 1, o);
+        }
+      }
+    });
+    let va3 = g.createVertexArray(), d = new Float32Array(v.length);
+    g.bindVertexArray(va3), d.set(v), g.bindBuffer(34962, g.createBuffer()), g.bufferData(34962, d, 35044);
+    for (let [i, n3, o] of [[0, 4, 0], [1, 3, 16]]) g.enableVertexAttribArray(i), g.vertexAttribPointer(i, n3, 5126, !1, 28, o);
+    g.bindBuffer(34963, g.createBuffer()), g.bufferData(34963, new Uint16Array(ix), 35044);
+    for (let a of [5, 6]) g.enableVertexAttribArray(a), g.vertexAttribDivisor(a, 1);
+    return g.bindVertexArray(null), { va: va3, n: ix.length, k: 0, o: 0 };
+  }, dome2 = (c2, R6, w, up) => (u, v) => {
+    let a = u * PI / 2 * w, t = -v * 2 * PI;
+    return [c2[0] + R6[0] * sin(a) * sin(t), c2[1] + R6[1] * cos(a) + up * cos(t) * u, c2[2] + R6[2] * sin(a) * cos(t)];
+  }, zf = (x) => 0.1235 - 0.26 * max(0, abs(x) - 0.03), path = (L4) => (u) => {
+    let x = u * (L4.length - 1), i = min(L4.length - 2, floor(x)), f = x - i, q = (k) => L4[cl(k, 0, L4.length - 1)];
+    return [0, 1, 2].map((d) => {
+      let [a, b, c2, e] = [q(i - 1)[d], q(i)[d], q(i + 1)[d], q(i + 2)[d]];
+      return b + 0.5 * f * (c2 - a + f * (2 * a - 5 * b + 4 * c2 - e + f * (3 * (b - c2) + e - a)));
+    });
+  };
+  return [
+    mk2((s) => {
+      for (let q of [-1, 1]) {
+        let rim2 = (t, k) => {
+          let x = q * (0.0365 + 0.0262 * k * sg(cos(t), 0.8)), y = 0.0975 + 0.02 * k * sg(sin(t), 0.8);
+          return [x, y, zf(x)];
+        };
+        s((u, v) => {
+          let t = u * 2 * PI, a = v * 2 * PI, p = rim2(t, 1 + 17e-4 / 0.022 * cos(a));
+          return p[2] += 17e-4 * sin(a), p;
+        }, 18, 4, 2), s((u, v) => {
+          let p = rim2(v * 2 * PI * q, max(0.01, u) * 0.98);
+          return p[2] += 3e-3 * (1 - u * u), p;
+        }, 2, 16, 3);
+        let P6 = path([[q * 0.0625, 0.105, zf(0.0625)], [q * 0.0745, 0.104, 0.085], [q * 0.083, 0.1, 0.02], [q * 0.084, 0.084, -0.012]]);
+        s((u, v) => {
+          let p = P6(u), a = v * 2 * PI;
+          return [p[0] + 11e-4 * cos(a) * q, p[1] + 26e-4 * sin(a), p[2]];
+        }, 7, 4, 2);
+      }
+      s((u, v) => {
+        let x = (u - 0.5) * 0.022, a = v * 2 * PI;
+        return [x, 0.1015 + 35e-4 * (1 - (x / 0.011) ** 2) + 15e-4 * sin(a), 0.1245 + 15e-4 * cos(a)];
+      }, 4, 4, 2);
+    }),
+    mk2((s) => {
+      let D4 = dome2([0, 0.118, 4e-3], [0.102, 0.124, 0.118], 1, 0.02);
+      s(D4, 8, 24, 0), s((v, u) => {
+        let t = (u - 0.5) * 2.15, b = [0.102 * sin(t), 0.117 + 0.02 * cos(t), 4e-3 + 0.118 * cos(t)], f = pow(max(0, cos(t * 1.42)), 0.6);
+        return [b[0] * (1 + 0.05 * v), b[1] - 0.016 * v * v - 0.018 * sin(t) ** 2 * v, b[2] + 0.072 * f * v];
+      }, 4, 16, 1);
+    }),
+    mk2((s) => {
+      s(dome2([0, 0.116, 0], [0.1, 0.134, 0.114], 1.1, 0.01), 9, 26, 0), s((u, v) => {
+        let t = -v * 2 * PI, a = (u - 0.5) * PI, r2 = 6e-3 + 0.01 * cos(a);
+        return [(0.1 + r2) * sin(t), 0.116 + 0.01 * cos(t) + 0.022 * -sin(a) * 1, (0.114 + r2) * cos(t)];
+      }, 6, 28, 1);
+    }),
+    mk2((s) => {
+      s((u, v) => {
+        let p = dome2([0, 0.135, 2e-3], [0.101, 0.104, 0.116], 1, 8e-3)(u, v);
+        return p[1] = min(p[1], 0.228 + 6e-3 * (1 - u)), p;
+      }, 9, 24, 0), s((u, v) => {
+        let t = -v * 2 * PI;
+        return [0.101 * (1 + 0.78 * u) * sin(t), 0.135 + 8e-3 * cos(t) - 0.012 * u - 0.01 * u * sin(t * 2 + 0.7), 2e-3 + 0.116 * (1 + 0.68 * u) * cos(t)];
+      }, 5, 30, 0), s((u, v) => {
+        let t = -v * 2 * PI;
+        return [0.1035 * sin(t), 0.139 + 8e-3 * cos(t) + 0.022 * (1 - u), 2e-3 + 0.1185 * cos(t)];
+      }, 1, 24, 1);
+    }),
+    mk2((s) => {
+      let box = (c2, h, e) => (u, v) => {
+        let a = (u - 0.5) * PI, t = v * 2 * PI, x = sg(cos(a), e) * sg(sin(t), e), y = sg(sin(a), e), z = sg(cos(a), e) * sg(cos(t), e);
+        return [c2[0] + h[0] * x * (1 - 0.1 * max(0, y)), c2[1] + h[1] * y, c2[2] + h[2] * z];
+      };
+      s(box([0, -0.075, -0.205], [0.15, 0.215, 0.088], 0.42), 12, 24, 0), s(box([0, -0.145, -0.292], [0.112, 0.105, 0.034], 0.42), 8, 18, 1);
+      for (let q of [-1, 1]) {
+        let P6 = path([[q * 0.075, 0.12, -0.125], [q * 0.082, 0.188, -0.085], [q * 0.088, 0.2, -0.01], [q * 0.094, 0.14, 0.108], [q * 0.102, 0.02, 0.152], [q * 0.126, -0.1, 0.134], [q * 0.168, -0.165, 0.04], [q * 0.15, -0.2, -0.12]]);
+        s((u, v) => {
+          let p = P6(u), d = (v - 0.5) * 0.044;
+          return [p[0] + d * (q > 0 ? 1 : -1), p[1] + (u > 0.7 ? d * 0.6 * (u - 0.7) * 3 : 0), p[2] - abs(d) * 0.12];
+        }, 20, 2, 2);
+      }
+    })
+  ];
+}, Ki = null, VG = null, ph, phs, AC = [[], [], [], [], []], wearing = (P6, d) => {
+  for (let k of P6.w || []) d < [15, 45, 45, 45, 70][k] && AC[k].push(...P6);
+}, HC2 = [0.12, 0.07, 0.05, 0.04, 0.04, 0.08, 0.18, 0.38, 0.65, 0.58, 0.55, 0.66, 0.88, 0.92, 0.8, 0.8, 0.86, 1, 0.9, 0.66, 0.5, 0.42, 0.34, 0.22], HS = [0.01, 0, 0, 0, 0, 0.03, 0.12, 0.35, 0.55, 0.45, 0.4, 0.45, 0.5, 0.5, 0.5, 0.65, 0.8, 1, 0.85, 0.55, 0.3, 0.15, 0.06, 0.02], hour = (T4, h) => {
   let i = floor(h), f = h - i;
   return mix(T4[i % 24], T4[(i + 1) % 24], f);
 }, DRAW = { tokyo: 2.6, hongkong: 1.7, kyoto: 1.5, taipei: 1.5, singapore: 1.2, istanbul: 2, london: 1.6, paris: 1.4, rome: 1.9, venice: 2.4, florence: 2.1, prague: 2, barcelona: 1.6, amsterdam: 1.9, edinburgh: 1.5, dubai: 0.8, sydney: 1.2, capetown: 0.8, rio: 0.9, chicago: 0.9, sanfran: 0.9, washington: 0.9, positano: 2, santorini: 2.2, jiufen: 2.6, manarola: 2.4 }, FAMED = [[/Champs-Élysées/, 4800], [/^Oxford Street|^Regent Street/, 4300], [/stiklal/, 5500], [/^Via del Corso|^Via dei Calzaiuoli/, 3300], [/^Kalverstraat|^Nieuwendijk|^Damrak/, 3400], [/^Zeil$/, 4300], [/^竹下通/, 4600], [/^四条通|^新京極|^寺町京極/, 2300], [/^Princes Street|^Royal Mile|^High Street/, 2200], [/^Na Příkopě|^Karlův most|^Karlova|^Staroměstské/, 2900], [/^Ponte di Rialto|^Merceria/, 2600], [/Michigan Avenue$/, 2100], [/^Newbury Street|^Washington Street/, 1300], [/^Passeig de Gràcia/, 2600]], crowdOf = (f, sh, k, h, key3, n3) => {
@@ -7204,7 +7300,13 @@ var MV2 = LAND + CLIP + ONTO + `uniform mat4 u_vp;uniform vec4 u_rq;uniform samp
   } else m = men.find((q) => !q.kid && u <= q.u);
   if (who && (m = men.find((q) => q.k === who)), !m || !m.va) return;
   let F_ = kid || NOF.includes(m.k) ? [] : men.filter((q) => !q.kid && WHO[q.k][0] === "f" == !!m.f && !NOF.includes(q.k)), fc = F_[floor(r2(6) * F_.length)], face2 = fc && fc.va ? 16 * (fc.l + 1) : 0, c2 = Mv[m.f][v ? abs(v) < 1.05 ? 0 : abs(v) < 1.42 ? 1 : 2 : act], sz = kid ? 0.72 + 0.3 * r2(1) : m.f ? 0.885 + 0.1 * r2(1) : 0.925 + 0.1 * r2(1), p = v ? s * (v > 0 ? 1 : -1) / (c2.go * sz) + r2(2) : s / c2.T * (0.9 + 0.2 * r2(3)) + r2(2), a = r2(4), e = r2(5), P6 = [x, z, atan2(dx, dz2), h, c2.o + (p - floor(p)) * c2.n * 0.9999, m.l + face2, sz, (a < 0.5 ? 0 : 1 + floor(pow((a - 0.5) * 2, 1.4) * 15.99)) + 32 * (e < 0.5 ? 0 : 17 + floor((e - 0.5) * 2 * 8.99))];
-  if (n_++, d < 15 ? near6.push({ P: P6, x: dx, z: dz2, d, m }) : Q2[men.indexOf(m) * 4 + tell(d)].push(...P6), d < 34) {
+  if (!kid) {
+    let T4 = U.u_gT, b = [], q = r2(7), w = r2(8);
+    r2(9) < (reg[0] === "e" ? 0.42 : 0.26) + U.u_gsn * 0.3 && b.push(0);
+    let ht = T4 < 7 && q < 0.1 + 0.03 * (7 - T4) ? 2 : T4 > 21 && q > 0.955 ? 3 : q > 0.45 && q < 0.45 + (m.f ? 0.03 : 0.085) ? 1 : 0;
+    ht && !/f06|f10|m21|m15/.test(m.k) && (b.push(ht), P6[7] += 1024 * ht), w < 0.15 && b.push(4), P6.w = b;
+  }
+  if (n_++, d < 15 ? near6.push({ P: P6, x: dx, z: dz2, d, m }) : (Q2[men.indexOf(m) * 4 + tell(d)].push(...P6), wearing(P6, d)), d < 34) {
     let [X4, Z2] = RL ? here(x, z) : [x, z];
     seen.push([X4, GW(X4, Z2) + 1, Z2, 0.9, "somebody"]);
   }
@@ -7218,9 +7320,9 @@ var MV2 = LAND + CLIP + ONTO + `uniform mat4 u_vp;uniform vec4 u_rq;uniform samp
   }
   for (let { P: P6, m } of near6) {
     let x = P6[0] - CX, z = P6[1] - CZ, d = hypot(x, z) || 1;
-    d < 1.1 && (P6[0] += x / d * (1.1 - d), P6[1] += z / d * (1.1 - d)), Q2[men.indexOf(m) * 4 + tell(max(d, 0.1))].push(...P6);
+    d < 1.1 && (P6[0] += x / d * (1.1 - d), P6[1] += z / d * (1.1 - d)), Q2[men.indexOf(m) * 4 + tell(max(d, 0.1))].push(...P6), wearing(P6, d);
   }
-  window.NEAR = near6.map(({ P: P6, m, d }) => [m.k, ...P6, d]), near6 = [];
+  window.NEAR_ = near6.map(({ P: P6, m, d }) => [m.k, ...P6, d]), near6 = [];
 }, SP2 = [0.92, 1.08, 1.22, 1.36, 1.55], fill = (id, s02, s1, lam, t, put5) => {
   for (let c2 = 0; c2 < 20; c2++) {
     let v = SP2[c2 % 5] * (c2 % 10 < 5 ? 1 : -1), D4 = 10 / lam, a = floor((s02 - v * t) / D4) - 1, b = floor((s1 - v * t) / D4);
@@ -7262,7 +7364,7 @@ U.u_cgl = 0;
 U.u_scz = [0, 0, 1, 0];
 var GL = 0, crowd = (C, F9, t, h, W5) => {
   if (GL += ((Real.on && Near.W ? Near.W.reduce((a, T4) => T4.d < 90 ? max(a, T4.r.F || 0) : a, 0) : Town.on && !Real.on ? urban(C[0], C[2]) * (0.25 + Town.h / 9) : 0) - GL) * 0.04, U.u_cgl = GL < 0.05 ? 0 : U.u_lw * min(0.26, 0.07 * sqrt(GL)), RA = n_ >= MOST - 2 ? max(40, RA * 0.97) : min(DS[3], RA * 1.01), n_ = 0, GW = W5.gh, !Town.on && !Real.on || C[1] - W5.gh(C[0], C[2]) > 120 || !can) return;
-  cast(An.la * 57.2958, An.lo * 57.2958, Town.T ?? 15), Q2.length < MAX * 4 && (Q2 = Array.from({ length: MAX * 4 }, () => [])), Q2.map((q) => q.length = 0);
+  cast(An.la * 57.2958, An.lo * 57.2958, Town.T ?? 15), Q2.length < MAX * 4 && (Q2 = Array.from({ length: MAX * 4 }, () => [])), Q2.map((q) => q.length = 0), AC.map((q) => q.length = 0), U.u_gT = Town.T ?? 15, U.u_gsn = smooth(0.05, 0.5, U.u_li[1]) * (1 - U.u_cl[0]) * smooth(8, 24, U.u_gT) * 0.34;
   let q0 = RL = Real.on && Near.W && Near.W.length ? 1 : 0;
   [CX, CZ] = q0 ? there(C[0], C[2]) : [C[0], C[2]];
   let l = hypot(F9[0], F9[2]) || 1;
@@ -7272,11 +7374,11 @@ var GL = 0, crowd = (C, F9, t, h, W5) => {
       if (lam < 2e-5) continue;
       let sides = r2.k > 6 ? 0.5 : 1;
       for (let [s02, s1] of T4.cut) {
-        fill(T4.id, s02, s1, lam * sides / PAIR, t, (s, sd, v, e) => place2(T4, s, sd, v, e, t));
+        fill(T4.id, s02, s1, lam * sides / PAIR, t, (s2, sd, v, e) => place2(T4, s2, sd, v, e, t));
         let D4 = 14 / lam;
         for (let i = floor(s02 / D4); i * D4 < s1; i++) {
-          let e = hash(i, T4.id, 77), s = (i + e) * D4;
-          s > s02 && s < s1 && stand(T4, s, e > 0.5 ? 1 : -1, hash(i, T4.id, 78), t);
+          let e = hash(i, T4.id, 77), s2 = (i + e) * D4;
+          s2 > s02 && s2 < s1 && stand(T4, s2, e > 0.5 ? 1 : -1, hash(i, T4.id, 78), t);
         }
       }
     }
@@ -7290,8 +7392,8 @@ var GL = 0, crowd = (C, F9, t, h, W5) => {
           if (abs((u % Town.l + Town.l) % Town.l - 8.5) < 5) return;
           let g_ = (q2) => hash(floor(e * 1e6), q2, 3), [x, z] = xzOf(u, row4 * Town.b + sd * (w + 0.6 + (w > 5 ? 2.2 : 1.1) * g_(1)));
           if (urban(x, z) < 0.06 || W5.water(x, z) > W5.gh(x, z)) return;
-          let [c2, s] = runs(u, row4 * Town.b), q = v > 0 ? 1 : -1;
-          one5(x, z, c2 * q, s * q, e, u, v, 0), side(g_, x, z, c2 * q, s * q, e, u, v);
+          let [c2, s2] = runs(u, row4 * Town.b), q = v > 0 ? 1 : -1;
+          one5(x, z, c2 * q, s2 * q, e, u, v, 0), side(g_, x, z, c2 * q, s2 * q, e, u, v);
         });
       }
     }
@@ -7307,7 +7409,9 @@ var GL = 0, crowd = (C, F9, t, h, W5) => {
     A2.set(k * 8 < q.length ? q.slice(0, k * 8) : q, o * 8);
     let r2 = [o, k];
     return o += k, r2;
-  }), at3 = o, o && (g.bindBuffer(34962, VB2), g.bufferSubData(34962, 0, A2.subarray(0, o * 8)));
+  }), at3 = o, o && (g.bindBuffer(34962, VB2), g.bufferSubData(34962, 0, A2.subarray(0, o * 8))), Ki ||= kit();
+  let G_ = AC.flatMap((q, k) => (Ki[k].k = q.length / 8, q)), s = 0;
+  Ki.map((q) => (q.o = s, s += q.k)), s && (VG ||= g.createBuffer(), g.bindBuffer(34962, VG), g.bufferData(34962, new Float32Array(G_), 35048));
 }, people = (shadow, rq) => {
   !at3 || !VB2 || !U.u_ppl || (pm2 ||= prog(MV2, MF), ps3 ||= prog(MV2, `void main(){}`), U.u_rq = rq, use(shadow ? ps3 : pm2), g.disable(2884), men.map((m, a) => {
     if (!m.va) return;
@@ -7319,7 +7423,9 @@ var GL = 0, crowd = (C, F9, t, h, W5) => {
       let [s, c2] = m.L[shadow ? l < 2 ? 2 : 3 : l];
       g.drawElementsInstanced(4, c2, 5123, s, k);
     }
-  }), g.bindVertexArray(null));
+  }), Ki && (ph ||= prog(HV2, HF), phs ||= prog(HV2, `void main(){}`), Ki.map((q, k) => {
+    !q.k || shadow && !k || (U.u_gk = k, use(shadow ? phs : ph), g.bindVertexArray(q.va), g.bindBuffer(34962, VG), g.vertexAttribPointer(5, 4, 5126, !1, 32, q.o * 32), g.vertexAttribPointer(6, 4, 5126, !1, 32, q.o * 32 + 16), g.drawElementsInstanced(4, q.n, 5123, 0, q.k));
+  })), g.bindVertexArray(null));
 };
 window.CROWD = () => ({ n: n_, men: men.map((m) => [m.k, m.l, !!m.va, m.u]), L: L2, busy: busy2, reg, Mv });
 
@@ -9062,7 +9168,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
     let q = 1 + C02.pc * cos((year - 0.1) * a2) + C02.ps * sin((year - 0.1) * a2), b = D3.age > 1 || World.i >= 0 ? 0 : smooth(0.95, 0.35, q) * smooth(9, 16, temp(C02, D3.g, lag));
     U.u_lag = [cos(lag * a2), sin(lag * a2), b * (1 - smooth(1e5, 1e6, D3.y)), hypot(D3.la + 77.6, (D3.lo - 162.9) * 0.21) < 0.4 ? 1 : 0], U.u_dry = max(smooth(700, 260, C02.P) * 0.8, b * 0.85);
   }
-  let Tn = temp(C02, D3.g, lag), Tm = temp(C02, D3.g, year), icy2 = smooth(2.2, 0.3, Tm), wi_ = World.i >= 0, we = dt ? min(1, dt * 0.35) : D3.sky === D3.sky0 ? 1 : 0, wet_ = smooth(200, 1300, C02.P), snow = max(smooth(1.2, -1.6, Tn) * smooth(7, 3, Tm) * smooth(90, 350, C02.P), D3.lay), ph = (year - C02.warm + 2) % 1, cold = C02.amp > 4 && C02.m - C02.amp < 7, mh = C02.m - 6e-3 * D3.g, Ta = min(17, mh + 0.68 * C02.amp), autumn = cold && ph < 0.5 ? smooth(min(Ta + 4, mh + 0.95 * C02.amp), Ta, Tn) : 0, leaves4 = cold ? ph < 0.5 ? smooth(Ta - 6, Ta - 2.5, Tn) : smooth(6, 11, Tm) : 1, spring = cold && ph > 0.5 ? smooth(6, 10, Tm) * smooth(17, 12, Tm) : 0;
+  let Tn = temp(C02, D3.g, lag), Tm = temp(C02, D3.g, year), icy2 = smooth(2.2, 0.3, Tm), wi_ = World.i >= 0, we = dt ? min(1, dt * 0.35) : D3.sky === D3.sky0 ? 1 : 0, wet_ = smooth(200, 1300, C02.P), snow = max(smooth(1.2, -1.6, Tn) * smooth(7, 3, Tm) * smooth(90, 350, C02.P), D3.lay), ph2 = (year - C02.warm + 2) % 1, cold = C02.amp > 4 && C02.m - C02.amp < 7, mh = C02.m - 6e-3 * D3.g, Ta = min(17, mh + 0.68 * C02.amp), autumn = cold && ph2 < 0.5 ? smooth(min(Ta + 4, mh + 0.95 * C02.amp), Ta, Tn) : 0, leaves4 = cold ? ph2 < 0.5 ? smooth(Ta - 6, Ta - 2.5, Tn) : smooth(6, 11, Tm) : 1, spring = cold && ph2 > 0.5 ? smooth(6, 10, Tm) * smooth(17, 12, Tm) : 0;
   U.u_sea = [autumn, leaves4 + 0.02 * smooth(Ta - 10, Ta - 7, Tn), spring, snow];
   {
     let k = wi_ ? 0 : (1 - 0.8 * snow) * (Real.town && Free.f(D3.x, D3.z) || Town.on && urban(D3.x, D3.z) > 0.15 ? 0.1 : max(0.06, (D3.roof || 0) * (0.3 + 0.7 * leaves4), smooth(1, 11, Tn) * smooth(220, 900, C02.P) * (1 - 0.8 * U.u_lag[2])));

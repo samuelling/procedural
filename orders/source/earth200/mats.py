@@ -4,6 +4,8 @@ L = {  # name: (scan, mean colour wanted in thousandths or None, how far towards
  'leaves': ('Ground023', (125, 90, 58), .6, 1024), 'moss': ('Moss001', (52, 78, 24), .6, 1024), 'stones': ('gray_rocks', (170, 158, 140), .7, 1024), 'grass': ('Grass004', (70, 84, 36), 1, 1024), 'needles': ('Ground042', (98, 74, 50), .9, 1024), 'soil': ('dry_ground_rocks', (330, 285, 220), .7, 1024),
  'gravel': ('ganges_river_pebbles', (300, 275, 230), .6, 1024), 'granite': ('Rock026', None, 0, 1024), 'limestone': ('Rock023', None, 0, 1024), 'sandstone': ('cliff_side', None, 0, 1024), 'basalt': ('Rock020', None, 0, 1024),
  'snow': ('snow_02', None, 0, 1024), 'b_furrow': ('bark_willow', None, 0, 1024), 'b_scale': ('pine_bark', None, 0, 1024), 'b_smooth': ('bark_platanus', None, 0, 1024), 'b_string': ('japanese_cedar_bark', None, 0, 1024),
+ 'b_deep': ('Bark001', None, 0, 1024), 'b_ridge': ('bark_willow_02', None, 0, 1024), 'b_fine': ('Bark002', None, 0, 1024), 'b_flake': ('Bark006', None, 0, 1024), 'b_plate': ('Bark004', None, 0, 1024),
+ 'b_moss': ('jolcham_oak_bark_01', None, 0, 1024), 'b_patch': ('chinese_hackberry_bark', None, 0, 1024), 'b_palm': ('palm_tree_bark', None, 0, 1024), 'b_peel': ('Bark009', None, 0, 1024),
  'plaster': ('white_stucco_02', None, 0, 1024), 'brick': ('red_brick_03', None, 0, 1024), 'stone': ('large_sandstone_blocks_01', None, 0, 1024), 'concrete': ('concrete_wall_008', None, 0, 1024), 'tiles': ('clay_roof_tiles_02', None, 0, 1024), 'slate': ('roof_slates_02', None, 0, 1024), 'asphalt': ('asphalt_02', None, 0, 1024), 'paving': ('concrete_pavement', None, 0, 1024) }
 def cur(u): return subprocess.run(['curl', '-sfL', '--retry', '4', u], capture_output=True).stdout
 def one(k):

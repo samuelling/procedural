@@ -1,6 +1,6 @@
 # what people and rivers have made of the places: buildings, streets, water, names (Overture Maps, December 2026). First an index of where each piece of each file lies, then only those pieces
 import duckdb, sys, time, os; from common import *
-R = 's3://overturemaps-us-west-2/release/2026-12-16.0/'; TH = {'building': 'buildings', 'building_part': 'buildings', 'segment': 'transportation', 'water': 'base', 'land_use': 'base', 'land': 'base', 'infrastructure': 'base'}
+R = 's3://overturemaps-us-west-2/release/2026-12-16.0/'; TH = {'building': 'buildings', 'building_part': 'buildings', 'segment': 'transportation', 'water': 'base', 'land_use': 'base', 'land': 'base', 'infrastructure': 'base', 'place': 'places'}
 os.makedirs('pq', exist_ok=True); os.makedirs('idx', exist_ok=True)
 c = duckdb.connect(); c.execute("LOAD httpfs; LOAD spatial; SET s3_region='us-west-2'; SET threads=12; SET http_retries=8; SET http_timeout=60000; SET enable_progress_bar=false; SET memory_limit='1100MB';")
 try: c.execute("SET parquet_metadata_cache=" + os.environ.get("PMC", "false"))
@@ -15,12 +15,13 @@ COL = {'building': "id, height, num_floors, min_height, class, subtype, roof_sha
  'building_part': "id, building_id, height, num_floors, min_height, roof_shape, roof_height, roof_direction, roof_orientation, facade_color, roof_color, geometry",
  'segment': "id, subtype, class, subclass, names.primary AS name, road_flags, rail_flags, level_rules, width_rules, geometry",
  'water': "id, subtype, class, is_intermittent, names.primary AS name, geometry", 'land_use': "id, subtype, class, surface, names.primary AS name, geometry",
- 'land': "id, subtype, class, elevation, names.primary AS name, geometry", 'infrastructure': "id, subtype, class, names.primary AS name, height, geometry"}
+ 'land': "id, subtype, class, elevation, names.primary AS name, geometry", 'infrastructure': "id, subtype, class, names.primary AS name, height, geometry",
+ 'place': "id, names.primary AS name, names.common AS common, basic_category AS cat, taxonomy.hierarchy AS tax, confidence AS conf, operating_status AS st, brand.names.primary AS brand, addresses[1].freeform AS addr, geometry"}
 def box(p, m):
     dy = m / KY; dx = m / (KX * math.cos(math.radians(p.ca))); return p.co - dx, p.ca - dy, p.co + dx, p.ca + dy
 def reach(p, k):
     c = p.c; city = p.grp == 'c' or p.k in ('niagara', 'rio')
-    return {'building': 512 * c * (.62 if city else .56), 'building_part': 512 * c * .62, 'segment': 512 * c * 4 / 2, 'water': 512 * c * 4, 'land_use': 512 * c * 1.05, 'land': 512 * c * 4, 'infrastructure': 512 * c * 1.05}[k] if k != 'segment' else 512 * c * 4
+    return {'building': 512 * c * (.62 if city else .56), 'building_part': 512 * c * .62, 'segment': 512 * c * 4 / 2, 'water': 512 * c * 4, 'land_use': 512 * c * 1.05, 'land': 512 * c * 4, 'infrastructure': 512 * c * 1.05, 'place': 512 * c * .62}[k] if k != 'segment' else 512 * c * 4
 def pull(p, k):
     f = f'pq/{p.k}_{k}.parquet'
     if os.path.exists(f): return

@@ -118,6 +118,32 @@ pictures, WebP files that are fetched when they are needed. The scripts are in `
   clay_roof_tiles_02, roof_slates_02, asphalt_02, concrete_pavement, and the twigs of fir_sapling_medium, pine_sapling_medium and fern_02.
   ambientCG: Ground023, Ground042, Grass004, Moss001, Rock020, Rock023, Rock026, and leaf sets 001, 002, 010, 011, 013, 014, 016, 018, 019, 022, 023, 024, 029 and 030.
 
+- **Shops** (`x/<place>_s.bin`, 139,755 of them in 75 towns): where each stands, its trade and its name, from the places of **Overture Maps Foundation**, release
+  2026-12-16.0 ([sources and licences](https://docs.overturemaps.org/attribution): CDLA Permissive 2.0, in part Apache 2.0). Left out: whatever is closed, has no front on
+  a street, or bears a person's name. Each was set to the nearest wall that faces the street of its address. Streets further out get shops by rule, with a word for the trade in the country's language.
+- **How many people and cars**: not stored, but reckoned from counts. People on foot after the walking model of New York by Sevtsuk and others (MIT, 2026), which gives for the
+  evening peak 1,697 people an hour on a piece of pavement in Midtown and 220 to 660 in most other quarters; here it follows from the floor space about a street, its shops, its kind and the hour,
+  and, away from New York, from a rough factor for each city that is a guess; some famous shopping streets have a number of their own, about as rough. Cars after the usual daily traffic of each kind of road (US Federal Highway Administration).
+- **People** (`x/p_*.bin`, `m/p_*.webp`) and how they move (`x/p_move.bin`): 40 figures and 18 movements of the [Microsoft Rocketbox avatar library](https://github.com/microsoft/Microsoft-Rocketbox)
+  (Gonzalez-Franco et al. 2020, *Frontiers in Virtual Reality* 1, 561558), brought to fewer triangles and smaller pictures; some of their clothes are dyed as they walk. MIT License:
+
+  > Copyright (c) 2020 Microsoft
+  >
+  > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without
+  > restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+  > Software is furnished to do so, subject to the following conditions:
+  >
+  > The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  > NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+- **Cars** (`x/cars.bin`, `m/cars.webp`): hatchback, prius_hybrid and pickup from the [Gazebo model library](https://github.com/osrf/gazebo_models) of the Open Source Robotics Foundation
+  (models by Nate Koenig, Ian Chen and others, (c) 2012 Nathan Koenig, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). Changed: painted in many colours, fewer triangles at a distance, smaller pictures, a badge painted over.
+  Vans, buses and motorbikes are made by rule.
+- **Rooms behind the windows** (`m/rooms.webp`): 16 panoramas from [Poly Haven](https://polyhaven.com), CC0: Comfy Café, Decor Shop, Gym 01, Brown Photostudio 02 and Photo Studio Loft Hall by Sergej Majboroda; Cowboy Town Saloon and Gear Store by Dimitrios Savva and Jarod Guest; Bush Restaurant, Poly Haven Studio, Hotel Room, Lythwood Room and Anniversary Lounge by Greg Zaal; Warm Restaurant by Greg Zaal and Jarod Guest; Phone Shop by Philip Modin; Witsand Woolshop by Jenelle van Heerden; St. Fagans Interior by Morgan Evans.
+
 Away from the 149 places the land is coloured by the rules of the 20 MB rung, on scanned ground.
 
 # The data in language/

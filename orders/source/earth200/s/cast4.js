@@ -1,0 +1,18 @@
+// Who walks in which streets: people of the Rocketbox library (Microsoft, MIT licence), by the part of the world, how many of a hundred. First letter: f woman, m man; c: child. w: what they wear is for warm days, k: for cool ones
+export const WHO = {
+  f01: 'f', f02: 'f', f03: 'fw', f05: 'fk', f06: 'f', f07: 'fk', f09: 'f', f10: 'f', f11: 'fk', f13: 'fw', f14: 'fk', f15: 'f', f17: 'fw', fp2: 'fw', bf1: 'f', bf2: 'f', bf3: 'f', fc1: 'fc', fc2: 'fc',
+  m01: 'mw', m02: 'm', m03: 'mk', m04: 'mk', m05: 'mk', m07: 'mk', m08: 'mw', m09: 'mw', m10: 'mk', m12: 'mk', m14: 'm', m15: 'm', m17: 'mk', m18: 'mk', m21: 'm', bm2: 'm', bm5: 'm', bm7: 'm', mc1: 'mc', mc2: 'mcw', cm8: 'm' };
+const P = (s) => s.split(' ').map((q) => [q.slice(0, 3), +q.slice(4)]);
+export const CAST = {
+  west: P('f01:8 f02:7 f05:6 f07:6 f09:6 f13:4 f14:7 f15:6 f17:5 bf2:5 bf1:5 f11:3 fp2:3 f03:2 bf3:3 f06:1 m01:5 m02:7 m03:5 m05:4 m07:5 m08:7 m14:5 bm7:3 m04:3 m12:4 m17:3 m18:2 bm5:3 bm2:3 m09:2 m10:2 cm8:1 fc1:1 mc1:1 mc2:1'),
+  east: P('f03:13 f05:13 bf3:14 f11:9 f02:3 m09:14 m10:13 bm2:20 m02:2 m03:1 bm7:2 mc1:1 f09:1 m08:1'),
+  south: P('m15:14 m17:12 bm5:15 m07:8 m21:1 fc2:1 f06:10 f11:8 bf1:9 f10:3 fp2:3 f05:4 m10:5 mc2:1 m08:3 m14:4'),
+  arab: P('m21:16 m15:8 m17:9 bm5:9 m07:10 m05:4 m08:5 f06:14 f10:11 f05:4 f15:3 f02:3 fc2:1 bf1:2 m14:5 bm7:2'),
+  turk: P('m17:10 m07:12 bm5:7 m02:9 m08:9 m05:7 m14:6 m03:4 m12:1 bm7:3 f06:9 f10:3 f05:10 f15:7 f02:8 f07:8 f11:7 f09:5 f13:3 f14:4 mc1:1 fc2:1 m21:1'),
+  africa: P('m04:13 m12:16 m18:9 bm5:12 mc2:1 bf1:18 fp2:13 f11:5 f06:5 m15:3 m17:4 m08:2 f02:2'),
+  latin: P('m17:12 bm5:10 m07:9 m10:6 m02:8 m08:6 m12:6 m04:5 m01:4 fp2:12 f11:10 bf1:8 f05:8 f03:4 f07:5 f02:4 mc1:1 mc2:1') };
+// which of these, by where that is (degrees)
+export const castOf = (la, lo) => lo > 25.5 && lo < 62 && la >= 35.8 && la < 42 || lo > 8 && lo < 12 && la > 32 && la < 37.5 || lo > 33 && lo < 36.5 && la > 31 && la < 35.8 ? 'turk' : lo > 99 && la > 20 || lo > 102 && la > 0 && la <= 20 || lo > 100 && lo < 110 && la > 0 ? 'east' : lo > 92 && la > -11 && la <= 20 ? 'south' : lo > 60 && lo <= 99 && la < 36 ? 'south' : lo > -18 && lo <= 62 && la > 14 && la < 37.2 && !(lo > 10 && lo < 30 && la > 34.5) ? 'arab' : lo > -20 && lo < 52 && la <= 14 ? 'africa' : lo < -34 && lo > -118 && la < 30 && !(lo > -98 && la > 25) ? 'latin' : 'west';
+// dyes for coats and trousers, as one sees them in streets (linear light)
+export const DYES = [[.022, .032, .075], [.040, .041, .046], [.012, .012, .014], [.66, .65, .62], [.33, .335, .34], [.34, .22, .115], [.115, .016, .026], [.085, .085, .042], [.022, .058, .036], [.22, .34, .52], [.065, .115, .21], [.27, .085, .032], [.46, .29, .055], [.46, .24, .24], [.47, .39, .29], [.32, .030, .030],
+  [.013, .013, .015], [.040, .041, .046], [.020, .028, .060], [.060, .105, .19], [.19, .27, .38], [.30, .235, .145], [.055, .035, .022], [.16, .165, .17], [.075, .075, .045]];

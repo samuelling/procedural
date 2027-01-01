@@ -1,10 +1,11 @@
 # Orders of Magnitude: World Edition
 
-One world, six sizes.
+One world, seven sizes.
 
-The same subject at six sizes. Each rung must fit its allowance whole: program, numbers and unpacker. The first five are
-one HTML page each; the largest is a page and the one file that it fetches, counted together. No stored images, 3D models
-or sound files: everything seen and heard is made on arrival.
+The same subject at seven sizes. Each rung must fit its allowance whole: program, numbers and unpacker. The first five are
+one HTML page each; the sixth is a page and the one file that it fetches, counted together. Up to there, no stored images, 3D models
+or sound files: everything seen and heard is made on arrival. The seventh stores what rules cannot know: pictures of the land and of surfaces, and the
+people and three of the cars in its streets, as models. Still no sound.
 
 | Rung | Allowance | What it is |
 |---|---|---|
@@ -14,7 +15,7 @@ or sound files: everything seen and heard is made on arrival.
 | [`200kb/`](200kb/) | 200,000 bytes | Yosemite Valley from measured heights (every 4 m) and real trees, its falls, animals, stars and ice ages |
 | [`2mb/`](2mb/) | 2,000,000 bytes | The Earth from its measured maps, walked, flown over or zoomed through, from quarks to the cosmic web |
 | [`20mb/`](20mb/) | 20,000,000 bytes | The same Earth, measured far more finely: all land every 1.85 km, and 135 places far more finely, the best of them every 8 m, with their own woods, rivers and streets and 631,000 real houses |
-| [`200mb/`](200mb/) | 200,000,000 bytes | The seventh day: the same Earth at 149 places in the colours it has from above, relief as fine as every 2 m, 699,000 real houses, scanned leaves, bark and stone. The only rung that stores pictures |
+| [`200mb/`](200mb/) | 200,000,000 bytes | The seventh day: the same Earth at 149 places in the colours it has from above, relief as fine as every 2 m, 699,000 real houses, 139,000 real shops, scanned leaves, bark and stone, and people and cars as many as have been counted. The only rung that stores pictures |
 
 `index.html` reports the real byte count of every rung against its allowance, and where the bytes go.
 

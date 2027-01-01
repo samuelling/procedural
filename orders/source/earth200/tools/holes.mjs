@@ -12,3 +12,5 @@ for (const f of process.argv.slice(2)) { const s = fs.readFileSync(f, 'utf8'); l
   const text = (p, tagged) => { for (; s[p] !== '`'; p++) { if (s[p] === '\\') { p++; continue; } if (s[p] === '$' && s[p + 1] === '{') p = walk(p + 2, 1, tagged); } return p; };
   walk(0, 0, false); for (const [a, t] of out) if (/[A-Za-z_]{1}/.test(t.replace(/^['"`]|['"`]$/g, '')) && /[;=(.*+]/.test(t)) console.log(f + ':' + line(a), t.length > 200 ? t.slice(0, 200) + '…' : t);
 }
+// numbers in sixteens (0x3ffu) would be taken for names by the shortener
+for (const f of process.argv.slice(2)) { const s = (await import('fs')).readFileSync(f, 'utf8'); for (const m of s.matchAll(/\b0x[0-9a-fA-F]+u\b/g)) console.log(f, m[0], 'in sixteens'); }

@@ -1,0 +1,2 @@
+// files of numbers: fetched, unpacked, and the differences in them added up again (low halves first, then the high ones)
+export const un = async (u) => new Response((await fetch(u + (DEV ? location.search : ''))).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), run = (D, o, n, a = new Int32Array(n)) => { let s = 0; for (let i = 0; i < n; i++) { const v = D[o + i] | D[o + n + i] << 8; a[i] = s += v & 1 ? -(v + 1 >> 1) : v >> 1; } return a; }, can = typeof DecompressionStream !== 'undefined';

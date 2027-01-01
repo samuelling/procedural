@@ -2742,11 +2742,16 @@ var mesh = () => ({ v: [], i: [], n: 0 }), vert = (M5, p, n3, m, u, v, w) => (M5
   let a = g.createVertexArray(), B6 = [0, 1, 2].map(() => g.createBuffer()), b = B6[2];
   g.bindVertexArray(a), g.bindBuffer(34962, B6[0]), g.bufferData(34962, new Float32Array(M5.v), 35044);
   let o = 0;
-  return [3, 4, 2, 4].map((n3, i) => {
+  [3, 4, 2, 4].map((n3, i) => {
     g.enableVertexAttribArray(i), g.vertexAttribPointer(i, n3, 5126, !1, 52, o), o += n3 * 4;
   }), g.bindBuffer(34963, B6[1]), g.bufferData(34963, new Uint32Array(M5.i), 35044), g.bindBuffer(34962, b), [4, 5].map((i) => {
     g.enableVertexAttribArray(i), g.vertexAttribPointer(i, 4, 5126, !1, 32, (i - 4) * 16), g.vertexAttribDivisor(i, 1);
-  }), { a, b, B: B6, n: M5.i.length, h: M5.h, r: M5.r, L: [], k: 0 };
+  });
+  let lo2 = 1e9, hi = -1e9, q = 0, v = M5.v;
+  for (let i = 1; i < v.length; i += 13) lo2 = min(lo2, v[i]), hi = max(hi, v[i]);
+  let mid3 = (lo2 + hi) / 2;
+  for (let i = 0; i < v.length; i += 13) q = max(q, v[i] * v[i] + (v[i + 1] - mid3) ** 2 + v[i + 2] * v[i + 2]);
+  return { a, b, B: B6, n: M5.i.length, h: M5.h, r: M5.r, L: [], k: 0, mid: mid3, ball: sqrt(q) * 1.03 + 0.03 * max(hi, 0) };
 }, more = (m) => {
   let o = m.k++ * 8;
   if (o >= m.L.length) {
@@ -3185,7 +3190,8 @@ var INS2 = `layout(location=4)in vec4 q;layout(location=5)in vec4 e;uniform mat4
   }
   return q;
 }, gather = (C, dir, quality = 1) => {
-  for (let k of kinds) k.m.map((m) => m.k = m.up = 0);
+  window.PK = 0;
+  for (let k of kinds) k.m.map((m) => m.k = 0);
   near3.length = 0;
   let t02 = performance.now(), a1 = LOD.d * quality, a2 = LOD.m * quality;
   for (let L4 of layers) {
@@ -3267,11 +3273,26 @@ var INS2 = `layout(location=4)in vec4 q;layout(location=5)in vec4 e;uniform mat4
       d < r2 && (p[0] += x / d * (r2 - d), p[2] += z / d * (r2 - d));
     }
   }
-}, plants = (shadow, cas) => {
+}, Pk = new Float32Array(8 * 512), plants = (shadow, cas) => {
   g.disable(2884), use(shadow ? pS4 : pP2);
-  for (let k of kinds) cas && k.low || k.m.map((m) => {
-    draw(m, m.up ? 0 : m.L, m.k), m.up = 1;
-  });
+  let V4 = U.u_vp, C = U.u_cam, E = [[1, 0], [-1, 0], [1, 1], [-1, 1]].map(([s, i]) => {
+    let e = [0, 1, 2, 3].map((j) => V4[j * 4 + 3] + s * V4[j * 4 + i]);
+    return [...e, hypot(e[0], e[1], e[2])];
+  }), [[a0, a1, a2, a3, a4], [b0, b1, b2, b3, b4], [c0, c1, c2, c3, c4], [d0, d1, d2, d3, d4]] = E;
+  for (let k of kinds) if (!(cas && k.low)) for (let m of k.m) {
+    let L4 = m.L, n3 = m.k * 8;
+    if (!n3) continue;
+    Pk.length < n3 && (Pk = new Float32Array(n3 * 1.5 | 0));
+    let o = 0;
+    for (let i = 0; i < n3; i += 8) {
+      let s = L4[i + 3], x = L4[i] - C[0], y = L4[i + 1] + m.mid * s - C[1], z = L4[i + 2] - C[2], r2 = m.ball * s + 0.3;
+      if (!(a0 * x + a1 * y + a2 * z + a3 < -r2 * a4 || b0 * x + b1 * y + b2 * z + b3 < -r2 * b4 || c0 * x + c1 * y + c2 * z + c3 < -r2 * c4 || d0 * x + d1 * y + d2 * z + d3 < -r2 * d4)) {
+        for (let j = 0; j < 8; j++) Pk[o + j] = L4[i + j];
+        o += 8;
+      }
+    }
+    window.PK = (window.PK || 0) + o / 8 * m.n / 3, draw(m, Pk, o / 8);
+  }
 }, forest = (shadow) => {
   if (!layers.length || !kinds.some((k) => k.tree)) return;
   U.u_dir = shadow ? U.u_li : [0, 0, 0], use(shadow ? pIS2 : pI2), wood.n = 0;

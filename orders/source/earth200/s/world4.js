@@ -119,7 +119,7 @@ export const near = [];                                         // trees close b
 export const LOD = { d: 30, m: 85, far: 1500 };
 const tile = (L, X, Z) => { const key = X * 65536 + Z; let q = L.c.get(key); if (!q) { const a = [], n = Math.round(L.t / L.s); for (let v = 0; v < n; v++) for (let u = 0; u < n; u++) { const gx = X * n + u, gz = Z * n + v, r = (k) => hash(gx, gz, k + L.id * 50); L.f((gx + .15 + .7 * r(1)) * L.s, (gz + .15 + .7 * r(2)) * L.s, r, (kind, x, y, z, s, rot, hue) => a.push(kind, x, y, z, s, rot, hue)); } if (L.g) L.g(X * L.t, Z * L.t, L.t, (...v) => a.push(...v)); L.c.set(key, q = new Float32Array(a)); q.f = L.lv?.() || 0; } return q; };
 export const gather = (C, dir, quality = 1) => {
-  for (const k of kinds) k.m.map((m) => m.k = m.up = 0); near.length = 0; const t0 = performance.now(), a1 = LOD.d * quality, a2 = LOD.m * quality;
+  if (DEV) window.PK = 0; for (const k of kinds) k.m.map((m) => m.k = 0); near.length = 0; const t0 = performance.now(), a1 = LOD.d * quality, a2 = LOD.m * quality;
   for (const L of layers) {
     if (U.$peel < 3 || U.$peel < 4 && !L.tree) continue;
     const R = L.tree ? a2 + 14 : L.r * quality, t = L.t, n = ceil(R / t), ci = floor(C[0] / t), cj = floor(C[2] / t), all = !L.c.has(ci * 65536 + cj);          // just arrived: everything now; else a little at a time
@@ -153,13 +153,20 @@ export const grow = (C, ms = 3) => { if (!layers.length) return;
 };
 // push a place out of any trunk it stands in
 export const trunk = (p, w) => { if (!layers.length) return; const L = layers[0], t = L.t; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = L.c.get(floor(p[0] / t + i * .1) * 65536 + floor(p[2] / t + j * .1)); if (q) for (let a = 0; a < q.length; a += 7) { const x = p[0] - q[a + 1], z = p[2] - q[a + 3], d = hypot(x, z), r = kinds[q[a]].rad * q[a + 4] * 1.3 + w; if (d < r) p[0] += x / d * (r - d), p[2] += z / d * (r - d); } } };
+// (of all that stand round about only those are sent to the card whose ball reaches into the picture: what stands beside or behind the eye costs nothing, and the nearest shadows are cast by the few that can.
+// Trees go in order, what hides the others first: leaves behind leaves are then not painted)
+let Pk = new Float32Array(8 * 512), Ky = new Float64Array(512);
 export const plants = (shadow, cas) => {
-  g.disable(2884); use(shadow ? pS : pP);
-  for (const k of kinds) if (!(cas && k.low)) k.m.map((m) => { draw(m, m.up ? 0 : m.L, m.k); m.up = 1; });
+  g.disable(2884); use(shadow ? pS : pP); const V = U.$vp, C = U.$cam, Q = U.$li, E = [[1, 0], [-1, 0], [1, 1], [-1, 1]].map(([s, i]) => { const e = [0, 1, 2, 3].map((j) => V[j * 4 + 3] + s * V[j * 4 + i]); return [...e, hypot(e[0], e[1], e[2])]; });
+  const [[a0, a1, a2, a3, a4], [b0, b1, b2, b3, b4], [c0, c1, c2, c3, c4], [d0, d1, d2, d3, d4]] = E;
+  for (const k of kinds) if (!(cas && k.low)) for (const m of k.m) { const L = m.L, n = m.k; if (!n) continue; if (Ky.length < n) Ky = new Float64Array(n * 1.5 | 0), Pk = new Float32Array(Ky.length * 8); let o = 0;
+    for (let i = 0; i < n; i++) { const e = i * 8, s = L[e + 3], x = L[e] - C[0], y = L[e + 1] + m.mid * s - C[1], z = L[e + 2] - C[2], r = m.ball * s + .3; if (!(DEV && window.NOCULL) && (a0 * x + a1 * y + a2 * z + a3 < -r * a4 || b0 * x + b1 * y + b2 * z + b3 < -r * b4 || c0 * x + c1 * y + c2 * z + c3 < -r * c4 || d0 * x + d1 * y + d2 * z + d3 < -r * d4)) continue; Ky[o++] = k.tree ? (floor((shadow ? 600 - x * Q[0] - y * Q[1] - z * Q[2] : hypot(x, z)) * 16) + 1) * 8192 + i : i; }
+    if (k.tree && !(DEV && window.NOSORT)) Ky.subarray(0, o).sort(); for (let i = 0; i < o; i++) { const e = Ky[i] % 8192 * 8, f = i * 8; for (let j = 0; j < 8; j++) Pk[f + j] = L[e + j]; } if (DEV) window.PK = (window.PK || 0) + o * m.n / 3; draw(m, Pk, o); }
 };
 export const forest = (shadow) => { if (!layers.length || !kinds.some((k) => k.tree)) return;
   U.$dir = shadow ? U.$li : [0, 0, 0]; use(shadow ? pIS : pI); wood.n = 0; const C = U.$cam, V = U.$vp, r = layers[0].t * FT * .75, R = shadow ? 260 : U.$fr[2];
-  for (const f of F.values()) { if (!f.n) continue; const d = hypot(f.x - C[0], f.z - C[2]); if (d > R + r || d + r < U.$fr[0]) continue;
+  const near_ = []; for (const f of F.values()) { if (!f.n) continue; const d = f.d = hypot(f.x - C[0], f.z - C[2]); if (d > R + r || d + r < U.$fr[0]) continue;
     if (!shadow && d > r * 2) { const p = [f.x - C[0], (f.lo + f.hi) / 2 - C[1], f.z - C[2]], w = V[3] * p[0] + V[7] * p[1] + V[11] * p[2]; if (w < -r) continue; const x = V[0] * p[0] + V[4] * p[1] + V[8] * p[2]; if (abs(x) > w + r * 3) continue; }
-    g.bindVertexArray(f.a); g.drawArraysInstanced(5, 0, 4, f.n); wood.n += f.n; }
+    near_.push(f); }
+  if (!(DEV && window.NOSORT)) near_.sort((a, b) => a.d - b.d); for (const f of near_) g.bindVertexArray(f.a), g.drawArraysInstanced(5, 0, 4, f.n), wood.n += f.n;
 };

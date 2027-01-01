@@ -1,7 +1,7 @@
 // The Earth's ground as it is drawn: nested nets round the eye, their heights kept in eight maps on the graphics card, each
 // four times wider than the last; what lies on it follows from climate, land cover, slope, water and season.
 import { cv, g, G, U, prog, use, tex, fbo, to, quad, mips, phone } from './gl.js'; import { floor, min, max, sin, cos, sqrt, PI, cl, smooth, mix, hypot, abs } from './math.js';
-import { LAND, URB, riv, RE, Sea, sandy } from './land4.js'; import { WAY } from './ways4.js'; import { $vn } from './common.js'; import { TINT } from './world3.js';
+import { LAND, URB, riv, RE, Sea, sandy } from './land4.js'; import { WAY } from './ways4.js'; import { $vn } from './common.js'; import { TINT } from './world3.js'; import { GS } from './tex.js';
 export const FINE = G`
 // how thickly grass and herbs stand at a place, if they stand k on the whole
 float $tu(float x,float z,float k){return clamp(($vn(x*.033+20.,z*.033)*.5+$vn(x*.13,z*.13+7.)*.3+$vn(x*.61+9.,z*.61)*.2-.78+k*.56)*6.+.5,0.,1.);}
@@ -126,6 +126,7 @@ in vec3 vP,vN,vQ;in vec2 vK;uniform float $ps,$rx;layout(location=0)out vec4 o0;
 float tfb(vec3 q,vec3 w){float s=0.,k=0.;if(w.x>.1)s+=fb(q.zy)*w.x,k+=w.x;if(w.y>.1)s+=fb(q.xz)*w.y,k+=w.y;if(w.z>.1)s+=fb(q.xy)*w.z,k+=w.z;return s/k;}
 vec3 tri(vec3 p,vec3 n,float s){return pow(abs(n),vec3(4))/dot(pow(abs(n),vec3(4)),vec3(1));}
 float jt(vec2 l,float w,float h,int s){float x=l.x/w+.6*vn(vec2(l.y/h*1.7,float(s)*3.3)),i=floor(x),y=l.y/h+rnd(ivec2(int(i),s)).x*9.,k=floor(y);vec4 r=rnd(ivec2(int(i)*5+s,int(k)+s*31));y-=k;return step(.3,r.y)*smoothstep((.25+.9*r.z)*smoothstep(0.,.3,y)*smoothstep(1.,.55,y)*w*.045+1e-4,0.,abs(x-i-.3-.4*r.x)*w);}
+vec4 gt_(vec3 q,vec2 x,vec2 y,bool s){return s?textureGrad($ga,q,x,y):texture($ga,q);}
 void main(){
   vec3 p=vQ,N=normalize(vN);float z=length(vP);vec3 r=riv(p.xz);float across=abs(r.x)-r.z*.5;vec4 cq=dat(p.xz);vec2 L=dll(p.xz);Cl C=clim(L,p.y);
   vec4 lc=Lc(L,length(vP)*$ps),kd=vec4(0);float pw=npe(L)*(1.-$ag);if(pw>0.){vec2 Q=nq(L)+(vec2(vq(p.xz*.061),vq(p.xz*.061+31.))-.5)*14./$k2.w*8.;kd=nc(Q,0);vec4 l4=nc(Q,4);if(l4.a>.01&&l4.a<.99||z>800.){float t_,e_,e=exp2(float(nl(Q,t_,e_)))*1.5;l4.a=(l4.a*2.+nc(Q+vec2(e,0),4).a+nc(Q-vec2(e,0),4).a+nc(Q+vec2(0,e),4).a+nc(Q-vec2(0,e),4).a)/6.+.55*(fq(p.xz/(e*22.))-.5);}lc=mix(lc,l4,pw);}if($sl<-1e3&&p.y<-20.)lc=vec4(0),cq.y=0.;lc.rb*=1.-$ag;lc.g*=mix(1.,smoothstep(700.,250.,C.P),$ag);
@@ -143,12 +144,14 @@ void main(){
   if($ag>.5&&$gd<=0.){float q=C.g*(1.-desert);wt[1]+=1.1*q*smoothstep(.38,.60,a2+.2*(a-.5));wt[5]*=1.-.75*q;wt[4]+=.5*q;}
   float dt_=1.,cw_=0.,lamp=0.,lo=smoothstep(8.,60.,z),ao=1.;vec3 c=vec3(0),n=vec3(0,1,0);if(fr<1.){                                    // from far off none of what follows can be told apart
   vec4 T=vec4(0),B=vec4(0);float top=0.;mat2 ro=mat2(.8,.6,-.6,.8);bool stp=N0.y<.84;vec2 m_=p.xz;vec3 pX=dFdx(p),pY=dFdy(p);vec2 mX=pX.xz,mY=pY.xz;if(stp){vec3 w=tri(p,N0,1.);float ch=ign(11.);if(ch<w.x)m_=p.zy,mX=pX.zy,mY=pY.zy;else if(ch<w.x+w.z)m_=p.xy,mX=pX.xy,mY=pY.xy;}
-  if(rock<.99)for(int i=0;i<6;i++)if(wt[i]>.03){
-    float sc=i==2?.7:i==5?.5:.62;vec2 q=m_*sc;
-    if(z<11.&&!stp&&wt[i]>.25){vec2 dv=vP.xz/max(-vP.y,z*.2)*sc*(i==0||i>3?.02:.05);float hh=1.,M=z<1.6?22.:8.,e0=0.,e1=0.;dv/=M;for(float j=0.;j<M;j++){e1=texture($ga,vec3(q,i)).a-hh;if(e1>0.)break;e0=-e1;hh-=1./M;q+=dv;}if(e1>0.&&hh<1.)q-=dv*e1/(e0+e1+1e-4);}
-    vec4 t,n;if(fw>3.)t=textureLod($ga,vec3(q,i),20.),n=textureLod($ga,vec3(q,i+10),20.);else if(stp)t=textureGrad($ga,vec3(q,i),mX*sc,mY*sc),n=textureGrad($ga,vec3(q,i+10),mX*sc,mY*sc);else t=mix(texture($ga,vec3(q,i)),texture($ga,vec3(ro*q*.27,i)),lo*.6),n=mix(texture($ga,vec3(q,i+10)),texture($ga,vec3(ro*q*.27,i+10)),lo*.6);
+  // (what is too weak to show beside the strongest is not looked up; nor a second, larger print where one stands near, nor the finest grain where a pixel is broader than it)
+  if(rock<.99){float wm_=max(max(wt[0],wt[1]),max(max(wt[2],wt[3]),max(wt[4],wt[5]))),lg_=.25*log2(max(dot(mX,mX)*dot(mY,mY),1e-24))+${Math.log2(GS).toFixed(2)};for(int i=0;i<6;i++){if(wt[i]<max(.03,wm_*.1)||wt[i]*1.35<=top*.75)continue;
+    float sc=i==2?.7:i==5?.5:.62,L_=max(lg_+log2(sc),0.);vec2 q=m_*sc;
+    if(z<11.&&!stp&&wt[i]>.25){vec2 dv=vP.xz/max(-vP.y,z*.2)*sc*(i==0||i>3?.02:.05)*smoothstep(11.,8.,z);float hh=1.,M=z<1.6?22.:floor(mix(8.,5.,smoothstep(3.,8.,z))+ign(8.)),e0=0.,e1=0.;dv/=M;for(float j=0.;j<M;j++){e1=textureLod($ga,vec3(q,i),L_).a-hh;if(e1>0.)break;e0=-e1;hh-=1./M;q+=dv;}if(e1>0.&&hh<1.)q-=dv*e1/(e0+e1+1e-4);}
+    bool av_=fw>.25;vec2 x_=mX*sc,y_=mY*sc;vec4 t=av_?textureLod($ga,vec3(q,i),L_):gt_(vec3(q,i),x_,y_,stp);if(lo>.02&&!stp)t=mix(t,av_?textureLod($ga,vec3(ro*q*.27,i),max(L_-1.9,0.)):texture($ga,vec3(ro*q*.27,i)),lo*.6);
     if(i==1)t.rgb*=vec3(.80,.78,.86);if(i==5||i==2)t.rgb*=mix(vec3(1),sqrt(so)*1.45,i==5?1.-shore*.5:.6);
-    float w=max(0.,wt[i]*(.35+t.a)-top*.75);top=max(top,wt[i]*(.35+t.a));float f=w/(w+.05);T=mix(T,t,f);B=mix(B,n,f);}
+    float w=max(0.,wt[i]*(.35+t.a)-top*.75);top=max(top,wt[i]*(.35+t.a));if(w<=0.)continue;
+    vec4 n=av_?textureLod($ga,vec3(q,i+10),L_):gt_(vec3(q,i+10),x_,y_,stp);if(lo>.02&&!stp)n=mix(n,av_?textureLod($ga,vec3(ro*q*.27,i+10),max(L_-1.9,0.)):texture($ga,vec3(ro*q*.27,i+10)),lo*.6);float f=w/(w+.05);T=mix(T,t,f);B=mix(B,n,f);}}
   c=T.rgb*T.rgb;n=B.xyz*2.-1.;ao=.35+.65*B.a;float mw=(fw<1.2?mix(vq(p.xz*.9),.5,smoothstep(.3,1.2,fw)):.5)*.6+(fw<6.?mix(vq(p.xz*.17+3.),.5,smoothstep(2.,6.,fw)):.5)*.4;
   // grass: green when it is warm and wet enough, straw when it is not
   float gr=C.g*mix(1.,smoothstep(.30,.62,a3+.3),smoothstep(1100.,500.,C.P));c=mix(c,mix(dot(c,vec3(.3,.6,.1))*vec3(2.5,1.95,1.0),c*mix(vec3(.82,.92,.85),vec3(1.14,1.05,.74),smoothstep(.40,.68,fq(p.xz*.021+50.))),gr)*(.62+.7*mw)*mix(.62,.85,tnn)*mix(vec3(1),vec3(1.15,1.45,.85),gr*smoothstep(2.5,6.,C.Tw)*smoothstep(15.,11.,C.Tw)*smoothstep(700.,1200.,C.P)),mead*(1.-desert));

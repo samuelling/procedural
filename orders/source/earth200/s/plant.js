@@ -79,7 +79,8 @@ export const upload = (M) => {
   const a = g.createVertexArray(), B = [0, 1, 2].map(() => g.createBuffer()), b = B[2]; g.bindVertexArray(a);
   g.bindBuffer(34962, B[0]); g.bufferData(34962, new Float32Array(M.v), 35044); let o = 0; [3, 4, 2, 4].map((n, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, n, 5126, false, 52, o); o += n * 4; });
   g.bindBuffer(34963, B[1]); g.bufferData(34963, new Uint32Array(M.i), 35044); g.bindBuffer(34962, b); [4, 5].map((i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, 5126, false, 32, (i - 4) * 16); g.vertexAttribDivisor(i, 1); });
-  return { a, b, B, n: M.i.length, h: M.h, r: M.r, L: [], k: 0 };
+  let lo = 1e9, hi = -1e9, q = 0; const v = M.v; for (let i = 1; i < v.length; i += 13) lo = min(lo, v[i]), hi = max(hi, v[i]); const mid = (lo + hi) / 2; for (let i = 0; i < v.length; i += 13) q = max(q, v[i] * v[i] + (v[i + 1] - mid) ** 2 + v[i + 2] * v[i + 2]);
+  return { a, b, B, n: M.i.length, h: M.h, r: M.r, L: [], k: 0, mid, ball: sqrt(q) * 1.03 + .03 * max(hi, 0) };
 };
 // a place for one more in the list of those that are drawn, which grows as it is needed; and what is no longer drawn is given back
 export const more = (m) => { const o = m.k++ * 8; if (o >= m.L.length) { const q = new Float32Array(o * 2 || 512); q.set(m.L); m.L = q; } return o; }, drop = (m) => { m.B.map((b) => g.deleteBuffer(b)); g.deleteVertexArray(m.a); };

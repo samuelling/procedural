@@ -26,6 +26,7 @@ export const prog = (v, f) => {
   g.linkProgram(p); if (DEV) (self.PG ||= []).push(p); return p;
 };
 export const use = (p) => {
+  if (DEV && self.ALT && p.alt) p = p.alt;
   if (DEV && !p.u) { for (const h of p.s) if (!g.getShaderParameter(h, 35713)) { const L = g.getShaderInfoLog(h), n = +(L.match(/0:(\d+)/) || [])[1]; throw new Error(L + '\n' + g.getShaderSource(h).split('\n').slice(Math.max(0, n - 3), n + 2).join('\n')); } if (!g.getProgramParameter(p, 35714)) throw new Error(g.getProgramInfoLog(p)); }
   if (!p.u) { p.u = []; for (let i = 0, a; i < g.getProgramParameter(p, 35718); i++) a = g.getActiveUniform(p, i), p.u.push([g.getUniformLocation(p, a.name), a.type, a.name.replace('[0]', '')]); }
   g.useProgram(p); let n = 0;

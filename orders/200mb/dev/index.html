@@ -3279,25 +3279,27 @@ var INS2 = `layout(location=4)in vec4 q;layout(location=5)in vec4 e;uniform mat4
       d < r2 && (p[0] += x / d * (r2 - d), p[2] += z / d * (r2 - d));
     }
   }
-}, Pk = new Float32Array(8 * 512), plants = (shadow, cas) => {
+}, Pk = new Float32Array(8 * 512), Ky = new Float64Array(512), plants = (shadow, cas) => {
   g.disable(2884), use(shadow ? pS4 : pP2);
-  let V4 = U.u_vp, C = U.u_cam, E = [[1, 0], [-1, 0], [1, 1], [-1, 1]].map(([s, i]) => {
+  let V4 = U.u_vp, C = U.u_cam, Q3 = U.u_li, E = [[1, 0], [-1, 0], [1, 1], [-1, 1]].map(([s, i]) => {
     let e = [0, 1, 2, 3].map((j) => V4[j * 4 + 3] + s * V4[j * 4 + i]);
     return [...e, hypot(e[0], e[1], e[2])];
   }), [[a0, a1, a2, a3, a4], [b0, b1, b2, b3, b4], [c0, c1, c2, c3, c4], [d0, d1, d2, d3, d4]] = E;
   for (let k of kinds) if (!(cas && k.low)) for (let m of k.m) {
-    let L4 = m.L, n3 = m.k * 8;
+    let L4 = m.L, n3 = m.k;
     if (!n3) continue;
-    Pk.length < n3 && (Pk = new Float32Array(n3 * 1.5 | 0));
+    Ky.length < n3 && (Ky = new Float64Array(n3 * 1.5 | 0), Pk = new Float32Array(Ky.length * 8));
     let o = 0;
-    for (let i = 0; i < n3; i += 8) {
-      let s = L4[i + 3], x = L4[i] - C[0], y = L4[i + 1] + m.mid * s - C[1], z = L4[i + 2] - C[2], r2 = m.ball * s + 0.3;
-      if (!(!window.NOCULL && (a0 * x + a1 * y + a2 * z + a3 < -r2 * a4 || b0 * x + b1 * y + b2 * z + b3 < -r2 * b4 || c0 * x + c1 * y + c2 * z + c3 < -r2 * c4 || d0 * x + d1 * y + d2 * z + d3 < -r2 * d4))) {
-        for (let j = 0; j < 8; j++) Pk[o + j] = L4[i + j];
-        o += 8;
-      }
+    for (let i = 0; i < n3; i++) {
+      let e = i * 8, s = L4[e + 3], x = L4[e] - C[0], y = L4[e + 1] + m.mid * s - C[1], z = L4[e + 2] - C[2], r2 = m.ball * s + 0.3;
+      !window.NOCULL && (a0 * x + a1 * y + a2 * z + a3 < -r2 * a4 || b0 * x + b1 * y + b2 * z + b3 < -r2 * b4 || c0 * x + c1 * y + c2 * z + c3 < -r2 * c4 || d0 * x + d1 * y + d2 * z + d3 < -r2 * d4) || (Ky[o++] = k.tree ? (floor((shadow ? 600 - x * Q3[0] - y * Q3[1] - z * Q3[2] : hypot(x, z)) * 16) + 1) * 8192 + i : i);
     }
-    window.PK = (window.PK || 0) + o / 8 * m.n / 3, draw(m, Pk, o / 8);
+    k.tree && !window.NOSORT && Ky.subarray(0, o).sort();
+    for (let i = 0; i < o; i++) {
+      let e = Ky[i] % 8192 * 8, f = i * 8;
+      for (let j = 0; j < 8; j++) Pk[f + j] = L4[e + j];
+    }
+    window.PK = (window.PK || 0) + o * m.n / 3, draw(m, Pk, o);
   }
 }, forest = (shadow) => {
   if (!layers.length || !kinds.some((k) => k.tree)) return;

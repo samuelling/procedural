@@ -4033,7 +4033,7 @@ var streets = (C) => {
         if (Real.grid && a_ >= 0 && b_ >= 0 && a_ < 2304 && b_ < 2304 && Real.grid[b_ * 2304 + a_] === 3) break;
       }
       if (q >= 7 && (T4.r.sh || 0) > 5 && (T4.r.k < 5 || T4.r.k === 7))
-        for (let p = 8; p < 30; p += 1.5) {
+        for (let p = 8; p < 40; p += 1.5) {
           let v = along(T4, min(T4.l - 0.1, i * 8 + 4), (w + p) * (e ? -1 : 1)), u = Real.c / 4, a_ = floor(v[0] / u + 1152), b_ = floor(v[1] / u + 1152);
           if (a_ < 0 || b_ < 0 || a_ > 2303 || b_ > 2303 || !Real.grid) break;
           let k_ = Real.grid[b_ * 2304 + a_];

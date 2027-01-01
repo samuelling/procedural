@@ -113,10 +113,13 @@ pictures, WebP files that are fetched when they are needed. The scripts are in `
   (the Netherlands, CC BY 4.0); Geospatial Information Authority of Japan (GSI), seamless photo; basemap.at (Austria, CC BY 4.0).
 - **Finer relief** (`x/<place>_r.webp`, 63 places, every 2 to 12 m; `x/<place>_w.webp`, all places, every 16 m at most of them): what
   **(c) [Mapterhorn](https://mapterhorn.com/attribution)**'s heights add to the coarser ones in `world.bin`.
+- **Roofs.** Their shape is noted for few houses. For the others it follows from the outline: every edge of the roof moves inwards at the same pace, and where they meet are hips, ridges
+  and valleys (the outline's straight skeleton); a wall shared with a neighbour carries a gable. Deep old blocks get an inner court by a rule, because the outlines kept here have lost theirs: in the
+  source about a third of the houses over 1,000 m2 have one in Paris, Rome, Florence, Venice and Prague, and a tenth in Amsterdam and Edinburgh. Which house has one here is made up, and so are the chimneys.
 - **Scanned surfaces** (`m/`): [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com), both CC0. Poly Haven: gray_rocks, dry_ground_rocks,
-  cliff_side, snow_02, bark_willow, pine_bark, bark_platanus, japanese_cedar_bark, white_stucco_02, red_brick_03, large_sandstone_blocks_01, concrete_wall_008,
+  cliff_side, snow_02, pine_bark, japanese_cedar_bark, bark_willow_02, jolcham_oak_bark_01, chinese_hackberry_bark, palm_tree_bark, white_stucco_02, red_brick_03, large_sandstone_blocks_01, concrete_wall_008,
   clay_roof_tiles_02, roof_slates_02, asphalt_02, concrete_pavement, and the twigs of fir_sapling_medium, pine_sapling_medium and fern_02.
-  ambientCG: Ground023, Ground042, Grass004, Moss001, Rock020, Rock023, Rock026, and leaf sets 001, 002, 010, 011, 013, 014, 016, 018, 019, 022, 023, 024, 029 and 030.
+  ambientCG: Ground023, Ground042, Grass004, Moss001, Rock020, Rock023, Rock026, Bark001, Bark002, Bark004, Bark006, Bark009, and leaf sets 001, 002, 010, 011, 013, 014, 016, 018, 019, 022, 023, 024, 029 and 030.
 
 - **Shops** (`x/<place>_s.bin`, 139,755 of them in 75 towns): where each stands, its trade and its name, from the places of **Overture Maps Foundation**, release
   2026-12-16.0 ([sources and licences](https://docs.overturemaps.org/attribution): CDLA Permissive 2.0, in part Apache 2.0). Left out: whatever is closed, has no front on

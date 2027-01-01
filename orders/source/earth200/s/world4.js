@@ -1,14 +1,14 @@
 // Plants, stones and logs of the place you are in: its kinds are made when you arrive, each bark and autumn colour from a table; near as meshes, far as turned
 // pictures of themselves kept on the graphics card tile by tile, so a forest a mile deep costs the script nothing.
 import { cv, g, G, U, phone, prog, use, tex, fbo, to, mips } from './gl.js'; import { LS } from './tex.js'; import { hash, floor, ceil, min, max, sin, cos, sqrt, PI, cl, smooth, mix, hypot, mul, abs } from './math.js';
-import { upload, draw, more } from './plant.js'; import { BARK, FALL } from './kinds.js';
+import { upload, draw, more } from './plant.js'; import { BARK, BARKSCAN, FALL } from './kinds.js';
 export const TINT = G`
 uniform vec4 $sea,$au[${FALL.length / 4}];                        // autumn, leaves still up, spring, snow | a card's autumn colours, and whether it drops its leaves (1) or only browns (.5)
 bool sheds(int m){return $au[m*2].w>.7;}
 uniform vec4 $rk0,$rk1;uniform float $dry,$mos;                         // the rock here, dark and light; how much of the grass is straw
 vec3 turn(vec3 c,int m,float h){vec4 a=$au[m*2],b=$au[m*2+1];float w=step(.3,a.w),k=smoothstep(h*.55,h*.55+.4,$sea.x)*w;c=mix(c,mix(a.rgb,b.rgb,h)*(.35+c.g*4.5),k);return mix(c,c*vec3(1.25,1.18,.8),$sea.z*w);}
 `;
-U.$au = FALL; U.$bk = BARK;
+U.$au = FALL; U.$bk = BARK; U.$bs = BARKSCAN;
 // ---- plants, stones and logs
 export const INS = G`layout(location=4)in vec4 q;layout(location=5)in vec4 e;uniform mat4 $vp;uniform vec4 $wind;
 float gust(vec2 p){return vn(p*.035-$wind.xy*$T.x*.32)*.8+.35*vn(p*.13-$wind.xy*$T.x*.9);}
@@ -28,11 +28,14 @@ void main(){
 export const LOD_ = G`float lod(vec2 u){return clamp(log2(length(dFdx(u)+dFdy(u))*${LS}.)*.45,0.,1.);}`;
 export const PF = (B) => LOD_ + TINT + G`
 ${B ? G`in vec3 vC;` : ''}in vec3 vP,vN,vO;in vec2 vU;flat in vec4 vM;in float vA;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;
-uniform sampler2DArray $la,$ln,$ba,$ga;uniform vec4 $xq;uniform vec4 $bk[${BARK.length / 4}];
+uniform sampler2DArray $la,$ln,$ba,$ga;uniform vec4 $xq;uniform vec4 $bk[${BARK.length / 4}],$bs[${BARKSCAN.length / 4}];
+// two copies of a scan, shifted against one another, lest one sees it come again and again
+vec4 bt_(vec2 q,float L,float w,vec2 x,vec2 y){vec4 a=w<1.?textureGrad($ba,vec3(q,L),x,y):vec4(0);return w>0.?mix(a,textureGrad($ba,vec3(q+vec2(.43,.61),L),x,y),w):a;}
 float wo(vec2 p){vec2 i=floor(p),f=p-i;float a=9.,b=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),d=g+rnd(ivec2(i+g)).xy-f;float l=dot(d,d);if(l<a){b=a;a=l;}else b=min(b,l);}return sqrt(b)-sqrt(a);}   // cells: how far from the nearest border
 float nt(vec2 p){vec2 i=floor(p),f=p-i;return textureLod($nt,(i+f*f*(3.-2.*f)+.5)/256.,0.).x;}
+vec3 q3_;vec4 n4_(vec2 p){vec2 i=floor(p),f=p-i;return textureLod($nt,(i+f*f*(3.-2.*f)+.5)/256.,0.);}vec4 n3_(vec3 P){vec4 r=vec4(0);if(q3_.x>.05)r+=q3_.x*n4_(P.zy+9.);if(q3_.y>.05)r+=q3_.y*n4_(P.xz);if(q3_.z>.05)r+=q3_.z*n4_(P.xy+37.);return r/dot(q3_,step(.05,q3_));}    // four noises at once, laid on from the three sides
 void main(){
-  float r=ign(0.),m=vM.x,tr=0.,ao=vA,z=length(vP);if(vM.w>0.?r>vM.w:r<-vM.w)discard;{float e=m>=0.?1.9:.8;if(z<e&&$T.w<.5&&m>-20.&&r>smoothstep(e*.3,e,z))discard;}
+  vec2 ux_=dFdx(vU),uy_=dFdy(vU);vec3 px_=dFdx(vP),py_=dFdy(vP);float r=ign(0.),m=vM.x,tr=0.,ao=vA,z=length(vP);bool sc_=false;if(vM.w>0.?r>vM.w:r<-vM.w)discard;{float e=m>=0.?1.9:.8;if(z<e&&$T.w<.5&&m>-20.&&r>smoothstep(e*.3,e,z))discard;}
   vec3 N=normalize(vN),c;
   ${B ? G`if(m<-19.){vec2 p=(vO.zy+vO.x)*vA;float h=nt(p*vec2(130,50));ao=1.;c=vC*vC*(m==-20.?.75+.5*h:0.)+(m==-22.?mix(vec3(.10,.07,.045),vec3(.42,.34,.24),nt(p*60.)):vec3(.004));if(m==-20.)N=bump(vP,N,h*.0022/vA);tr=m==-20.?.06:0.;}else ` : ''}if(m>=0.){
     vec3 v=vec3(vU,m);vec4 t=texture($la,v);vec2 q_=vU*vec2(6.,8.)+vM.y*vec2(37.,91.);float k_=lod(vU),n1=nt(q_),n2=nt(q_.yx+11.),n3=nt(q_*2.7+3.);if(t.a*(1.15+.5*k_)*mix(1.,smoothstep(.10,.38,n1*.55+n3*.45)*1.42,.35+.65*k_)<mix(.5,ign(9.),k_))discard;vec3 b=texture($ln,v).xyz*2.-1.;
@@ -52,19 +55,30 @@ void main(){
         :s<2.5?1.-smoothstep(.70,.80,nt(p*vec2(5,46))+.12*nt(p*vec2(40,9)))                  // paper with dark bars
         :s<3.5?nt(vec2(u.x+nt(p*vec2(3,1.3))*3.,u.y))*.7+nt(vec2(u.x*3.3,u.y*2.))*.3         // long fibres
         :nt(u)*.5+nt(u*3.3)*.3+nt(u*11.)*.2;                                              // smooth, blotched
-      l=E.w>0.?smoothstep(E.w*.4,E.w,vO.y+w*2.):1.;h=mix(nt(u*.8+w)*.8,h,l);c=mix(D.rgb,E.rgb,h)*mix(.7,1.,l);if(q==45){float d=abs(fract(vO.y/.33+vM.z)-.5)*.33;c=mix(c,vec3(.36,.35,.20),smoothstep(.02,.011,d));h=mix(h,1.6,smoothstep(.03,.0,d));}if(s>1.&&s<3.)c*=.8+.3*nt(p*vec2(8,22));if($xq.y>0.&&(s<1.5||s>2.5)&&q!=45&&q!=39){float K=s<.5?0.:s<1.5?1.:s<3.5?3.:2.,lo_=max(0.,log2(length(fwidth(vO))*620.));vec4 t=textureLod($ba,vec3(p*(K==1.?1.1:.8),K),lo_),t0=textureLod($ba,vec3(0,0,K),20.);vec3 S=t.rgb/max(t0.rgb,.05);h=mix(h,t.a,.45);c*=mix(vec3(1),clamp(S*S,.15,3.),.85*l+.1);bk=max(bk,.022);}if(q==15){float x_=p.x*mix(5.5,3.1,smoothstep(6.5,15.,-vM.y))+2.6*nt(vec2(p.x*1.3,p.y*.42))+.5*nt(vec2(p.x*6.,p.y*2.1)),a_=abs(nt(vec2(x_,p.y*.45))-.5)*2.,b_=abs(nt(vec2(x_*2.3+7.,p.y*1.3))-.5)*2.,f_=smoothstep(0.,.30,a_)*(.45+.55*smoothstep(0.,.35,b_))*(.72+.28*nt(vec2(p.x*9.,p.y*3.3)));h=mix(h,f_,.7);c*=mix(.26,1.18,f_)*mix(vec3(1.),vec3(.80,.86,.92),nt(vec2(p.x*.9,p.y*.12)));bk=.075;}
-    }else{if(k3.y>max(k3.x,k3.z)*.6)p=vO.xz;h=nt(p*4.)*.5+nt(p*15.)*.3+nt(p*60.)*.2;c=mix($rk0.rgb,$rk1.rgb,h)*(.72+.56*nt(p*190.));if($xq.y>0.){vec4 t=mix(texture($ga,vec3(p*.7,6)),texture($ga,vec3(p*.21+.4,6)),.5);vec3 S=t.rgb/max(textureLod($ga,vec3(0,0,6),20.).rgb,.05);c*=clamp(S*S,.2,2.6);h=mix(h,t.a,.7);bk=.05;}c=mix(c,vec3(.13,.14,.10),smoothstep(.62,.75,nt(p*3.+7.)*.6+nt(p*21.)*.4)*.6*$mos);mo=.5*$mos;}     // granite
-    if(z<3.){float f=smoothstep(3.,1.,z),q=nt(p*vec2(150.,41.))*.5+nt(p*vec2(390.,120.))*.32+nt(p*970.)*.18-.5;h+=q*.16*f;c*=1.+(q*1.4-.5*smoothstep(.36,.24,nt(p*vec2(47.,6.))))*f;}      // seen from near: its splinters and cracks
-    if(z<25.)N=bump(vP,N,h*bk);
+      l=E.w>0.?smoothstep(E.w*.4,E.w,vO.y+w*2.):1.;h=mix(nt(u*.8+w)*.8,h,l);c=mix(D.rgb,E.rgb,h)*mix(.7,1.,l);if(q==45){float d=abs(fract(vO.y/.33+vM.z)-.5)*.33;c=mix(c,vec3(.36,.35,.20),smoothstep(.02,.011,d));h=mix(h,1.6,smoothstep(.03,.0,d));}if(s>1.&&s<3.)c*=.8+.3*nt(p*vec2(8,22));vec4 BS=$bs[q/3];if(BS.x>-.5&&$xq.y>0.&&vM.y<0.){sc_=true;vec4 t;vec3 mn=textureLod($ba,vec3(0,0,BS.x),20.).rgb;
+        if(BS.x>6.5&&BS.x<7.5){                                          // the fins of the rain forest: from the side they look at, not round the tree
+          vec3 v_=vO/BS.y+vM.z*vec3(7.3,3.1,9.7),gx=dFdx(vO)/BS.y,gy=dFdy(vO)/BS.y,W_=normalize(cross(dFdx(vO),dFdy(vO)));W_*=W_;float w_=smoothstep(.36,.64,W_.x/max(W_.x+W_.z,1e-4));vec4 a_=w_<1.?textureGrad($ba,vec3(v_.xy,7),gx.xy,gy.xy):vec4(0),b_=w_>0.?textureGrad($ba,vec3(v_.zy,7),gx.zy,gy.zy):vec4(0);t=mix(a_,b_,w_);h=t.a;if(z<25.)N=bump(vP,N,h*.016);
+        }else{
+        float n_=max(1.,floor(-vM.y/BS.y+.5)),tw=-vM.y/n_,w_=smoothstep(.40,.60,nt(vec2(p.x*1.3+vM.z*40.,vU.y*.6))),det=ux_.x*uy_.y-ux_.y*uy_.x;det=abs(det)<1e-12?1e-12:det;vec2 k_=vec2(n_,BS.y/(BS.z*tw)),U_=vU*k_+floor(fract(vM.z*vec2(17.3,31.7))*64.)/64.,gx=ux_*k_,gy=uy_*k_;vec3 Tu=(px_*uy_.y-py_*ux_.y)/det,Tv=(py_*ux_.x-px_*uy_.x)/det,Vn=vP/z;
+        if(z<7.){float cn=max(dot(-Vn,N),.24),M=z<2.?20.:10.,hh=1.,e0=0.,e1=0.;vec3 v_=(Vn+N*dot(-Vn,N))/cn*BS.w*smoothstep(7.,5.,z);vec2 du=vec2(dot(v_,Tu)/dot(Tu,Tu),dot(v_,Tv)/dot(Tv,Tv))*k_/M;for(float j=0.;j<M;j++){e1=bt_(U_,BS.x,w_,gx,gy).a-hh;if(e1>0.)break;e0=-e1;hh-=1./M;U_+=du;}if(e1>0.&&hh<1.)U_-=du*e1/(e0+e1+1e-4);}      // one looks into the furrows
+        t=bt_(U_,BS.x,w_,gx,gy);h=t.a;if(z<30.){float e_=max(1./1024.,length(vec2(length(gx),length(gy)))*.5),hx=bt_(U_+vec2(e_,0),BS.x,w_,gx,gy).a-h,hy=bt_(U_+vec2(0,e_),BS.x,w_,gx,gy).a-h;N=normalize(N-normalize(Tu)*clamp(hx*BS.w*n_/(length(Tu)*e_)*1.2,-3.,3.)-normalize(Tv)*clamp(hy*BS.w*k_.y/e_*1.2,-3.,3.));}}
+        vec3 S=pow(t.rgb*t.rgb/max(mn*mn,.01),vec3(BS.x<.5?.66:.86));S=max(S,vec3(BS.x<.5?.34:.12));c=mix(mix(D.rgb,E.rgb,.62)*mix(S,vec3(dot(S,vec3(.3,.6,.1))),.15),t.rgb*t.rgb*vec3(.55),.3)*(.56+.16*smoothstep(0.,.6,h));{float a_=nt(vec2(p.x*1.1+vM.z*9.,vU.y*.31)),b_=nt(p*vec2(3.1,1.7)+vM.z*31.);c*=mix(.58,1.34,smoothstep(.26,.74,a_*.6+b_*.4));c*=mix(1.,.66,smoothstep(.52,.70,nt(vec2(p.x*2.7+vM.z*17.,vU.y*.13)))*(1.-.6*b_));c=mix(c,dot(c,vec3(.3,.6,.1))*vec3(1.12,1.22,1.02)+.012,.55*smoothstep(.60,.74,b_*.6+a_*.4)*(1.-smoothstep(.5,0.,mo)));}ao*=mix(.66,1.,smoothstep(.05,.5,h));}
+      if(q==15){float x_=p.x*mix(5.5,3.1,smoothstep(6.5,15.,-vM.y))+2.6*nt(vec2(p.x*1.3,p.y*.42))+.5*nt(vec2(p.x*6.,p.y*2.1)),a_=abs(nt(vec2(x_,p.y*.45))-.5)*2.,b_=abs(nt(vec2(x_*2.3+7.,p.y*1.3))-.5)*2.,f_=smoothstep(0.,.30,a_)*(.45+.55*smoothstep(0.,.35,b_))*(.72+.28*nt(vec2(p.x*9.,p.y*3.3)));h=mix(h,f_,.7);c*=mix(.26,1.18,f_)*mix(vec3(1.),vec3(.80,.86,.92),nt(vec2(p.x*.9,p.y*.12)));bk=.075;if(sc_&&z<25.)N=bump(vP,N,f_*.06);}
+    }else{q3_=pow(k3/max(length(vO),1e-4),vec3(5.));q3_/=q3_.x+q3_.y+q3_.z;p=vec2(vO.x+.73*vO.y,vO.z-.61*vO.y);vec3 P_=vO+vM.z*vec3(17.,5.,31.);vec4 A_=n3_(P_*1.3),B_=n3_(P_*4.1),C_=n3_(P_*13.),D_=n3_(P_*47.),E_=z<14.?n3_(P_*170.):vec4(.5);h=B_.w*.5+C_.w*.3+D_.w*.2;c=mix($rk0.rgb,$rk1.rgb,h)*(.76+.48*E_.x);
+      if($xq.y>0.){vec3 ax=dFdx(vO),ay=dFdy(vO);vec4 t=vec4(0);float s3=0.;for(int i=0;i<3;i++){if(q3_[i]<.05)continue;vec2 u=i==0?vO.zy:i==1?vO.xz:vO.xy,g1=i==0?ax.zy:i==1?ax.xz:ax.xy,g2=i==0?ay.zy:i==1?ay.xz:ay.xy;t+=q3_[i]*mix(textureGrad($ga,vec3(u*.9,6),g1*.9,g2*.9),textureGrad($ga,vec3(u*.27+.4,6),g1*.27,g2*.27),.35);s3+=q3_[i];}t/=s3;vec3 S=t.rgb/max(textureLod($ga,vec3(0,0,6),20.).rgb,.05);c*=clamp(S*S*S,.12,2.6);float q_=dot(c,vec3(.3,.6,.1));c*=mix(1.,.125/max(q_,.01),.9*smoothstep(.06,.15,q_));
+      h=h*.5+t.a*.8+(A_.x-.5)*1.5;bk=.055;float l4=(E_.y-.5)*.16+(t.a-.5)*.22;c=mix(c,c*vec3(.34,.35,.36),smoothstep(.60,.66,B_.x*.5+C_.x*.3+D_.x*.2+l4)*.75*smoothstep(-.2,.5,N.y));c=mix(c,vec3(.205,.205,.180)*(.6+.8*D_.y),.55*smoothstep(.61,.66,B_.y*.5+C_.y*.3+D_.y*.2+l4));c=mix(c,vec3(.25,.19,.065)*(.5+D_.z),.75*smoothstep(.655,.69,B_.z*.52+C_.z*.28+D_.z*.2+l4*.8));c*=mix(.55,1.,smoothstep(-.05,.45,vO.y+.25*(C_.x-.5)))*(.78+.44*A_.y);}
+      c=mix(c,vec3(.13,.14,.10),smoothstep(.60,.72,B_.w*.55+C_.w*.45)*.6*$mos);mo=.5*$mos;}     // granite
+    if(z<3.&&sc_)c*=1.+.35*(nt(vec2(vU.x*-vM.y,vU.y)*640.)-.5)*smoothstep(1.4,.5,z);else if(z<3.){float f=smoothstep(3.,1.,z),q=nt(p*vec2(150.,41.))*.5+nt(p*vec2(390.,120.))*.32+nt(p*970.)*.18-.5;h+=q*.16*f;c*=1.+(q*1.4-.5*smoothstep(.36,.24,nt(p*vec2(47.,6.))))*f;}      // seen from near: its splinters and cracks
+    if(z<25.&&!sc_)N=bump(vP,N,h*bk);
     float g=nt(p*7.)*.55+nt(p*38.)*.45,k=m<-20.?smoothstep(.75,1.05,N.y*.75+g*.75):smoothstep(.62,.9,g+.85*exp(-max(vO.y,0.)*.8)-.35+N.y*.2);
     c=mix(c,mix(vec3(.025,.045,.008),vec3(.09,.14,.025),nt(p*120.)),k*mo);ao*=mix(1.,.6+.4*h,.7);c*=.8+.4*vM.z;
   }
   c*=1.-.35*$T.z*(m<0.?1.4:.6);
   float sn=$sea.w*smoothstep(.25,.65,N.y+.3*(nt(vO.xz*9.+vO.y*5.)-.5))*(m>=0.?.9*smoothstep(.34,.62,nt(vO.xz*1.3+vO.y*2.1)*.7+nt(vO.xz*4.1+vO.y*6.)*.3):1.);if(m==-19.){sn*=.4;c=mix(c,vec3(.40,.31,.17)*(.7+.6*vM.y),$sea.w*.85);}c=mix(c,vec3(.78,.82,.88),sn);tr*=1.-sn;
-  o0=vec4(sqrt(c),tr);o1=vec4(N*.5+.5,ao);
+  o0=vec4(sqrt(c),tr<.04?0.:tr);o1=vec4(N*.5+.5,ao);
 }`;
 const pP = prog(PV, PF());
-const pS = prog(PV, LOD_ + TINT + G`in vec3 vP;in vec2 vU;flat in vec4 vM;uniform sampler2DArray $la;void main(){if(vM.x>=0.&&texture($la,vec3(vU,vM.x)).a*(1.15+.5*lod(vU))<mix(.5,rnd(ivec2(gl_FragCoord.xy)).y,lod(vU)))discard;}`);
+const pS = prog(PV, LOD_ + TINT + G`in vec3 vP;in vec2 vU;flat in vec4 vM;uniform sampler2DArray $la;void main(){if(vM.x>=0.&&fract(vM.y*57.)<.42)discard;if(vM.x>=0.&&texture($la,vec3(vU,vM.x)).a*(1.15+.5*lod(vU))<mix(.5,rnd(ivec2(gl_FragCoord.xy)).y,lod(vU)))discard;}`);
 // ---- the far trees: each kind seen from eight sides and two heights, kept as a sheet of small pictures
 const AZ = 8, EL = 2, TW = [128, 96, 64][phone], TH = TW * 2;
 const IV = INS + G`uniform vec3 $dir;uniform vec4 $ik[24];uniform vec3 $fr;out vec3 vP;out vec2 vU;flat out vec4 vM,vI;       // $fr: from where, over how much, to where the pictures stand in for trees
@@ -85,7 +99,7 @@ void main(){
   vec3 n=normalize(b.xyz*2.-1.);n.xz=mat2(vI.z,-vI.w,vI.w,vI.z)*n.xz;
   vec3 c=t.rgb*t.rgb*(.72+.56*vI.x);float tr=smoothstep(.3,.6,b.a)*mix(.5,.12,smoothstep(250.,1100.,length(vP)));
   float sn=$sea.w*smoothstep(.2,.6,n.y)*(.18+.5*vI.x)*mix(1.,.55,smoothstep(200.,1100.,length(vP)));c=mix(c,vec3(.78,.82,.88),sn);
-  o0=vec4(sqrt(c),tr);o1=vec4(n*.5+.5,.45+.55*t.a*smoothstep(-.1,.75,vU.y));
+  o0=vec4(sqrt(c),tr<.04?0.:tr);o1=vec4(n*.5+.5,.45+.55*t.a*smoothstep(-.1,.75,vU.y));
 }`;
 const pI = prog(IV, IF), pIS = prog(IV, ITEX + G`uniform vec4 $sea;void main(){if(cell($ia,.5).a<.35)discard;}`);
 const pB = prog(PV, PF().slice(0, -1) + G`o0.a=1.;o1.a=tr>0.?1.:0.;}`);

@@ -44,7 +44,7 @@ def eox(p, k, lin=1):
 def even(a, c):              # what lay in the shade of the great walls: brought up, and its blue taken out
     l = a @ np.array([.3, .5, .2], 'f4'); m = (l < .35).astype('f4'); g = lambda x: cv2.GaussianBlur(x, (0, 0), min(350 / c, 80)); B = (g(l * m) + 1e-3) / (g(m) + 1e-3); q = np.clip((.115 / (B + .012)) ** .55, .85, 2.0) * m + 1 - m; a = a * cv2.GaussianBlur(q, (0, 0), 1.5)[..., None]
     w = np.clip((a[..., 2] / (a[..., 0] + .003) - .85) / .5, 0, 1) * m; l = (a @ np.array([.3, .5, .2], 'f4'))[..., None]; return a * (1 - w[..., None]) + l * np.array([1.05, 1.0, .92], 'f4') * w[..., None]
-SUMMER = 'lakelouise siusi trolltunga nordwand eiger lauterbrunnen matterhorn aletsch oeschinen aoraki braies brooks eibsee everest fitzroy funes geiranger hallstatt k2 landmannalaugar lencois milford montblanc moraine moreno paine svalbard stmary trecime reine nahuel skogafoss denali jokulsarlon koli rainier'.split()      # where the year's middle picture shows winter shadows, and the summer one does not
+SUMMER = 'lakelouise siusi trolltunga nordwand eiger lauterbrunnen matterhorn aletsch oeschinen aoraki braies brooks eibsee everest fitzroy funes geiranger hallstatt k2 landmannalaugar lencois milford montblanc moraine moreno paine svalbard stmary trecime reine nahuel skogafoss denali jokulsarlon koli rainier teton'.split()      # where the year's middle picture shows winter shadows, and the summer one does not
 def unshade(A, p, k):          # the light of the day it was taken: brighter on slopes that looked at the Sun then. Which way that was follows from the picture and the measured slopes
     try: H = np.load(f'/home/claude/w200/pl/h/{p.k}.npy')[k].astype('f4')
     except Exception: return A

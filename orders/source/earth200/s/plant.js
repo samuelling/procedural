@@ -15,6 +15,16 @@ export const tube = (M, P, R, k, mat, sw, ph, flare = 0) => {
     if (i) for (let j = 0; j < k; j++) { const q = b + (i - 1) * (k + 1) + j, s = q + k + 1; M.i.push(q, s, q + 1, q + 1, s, s + 1); }
   });
 };
+// the bole of a tree: not quite round, spread at its foot into roots (fin: into thin walls so many metres high, as the giants of the rain forest have), with its rings close together there
+const bole = (M, P, R, k, mat, sw, ph, seed, fin) => { const r = rng(seed * 13 + 5), R0 = R[0], g_ = pow(R0 / .4, .6), hf = fin || .36 * g_, m = 4 + !!fin + floor(r() * 2.99), A = Array.from({ length: m }, (_, i) => [(i + .6 * (r() - .5)) / m * 2 * PI, .55 + .9 * r(), r() - .5]), e1 = r() * 6.28, e2 = r() * 6.28, L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + len(add(P[i], P[i - 1], -1)));
+  const at = (l) => { let i = 0; while (i < L.length - 2 && L[i + 1] < l) i++; const f = cl((l - L[i]) / (L[i + 1] - L[i]), 0, 1); return [add(P[i], add(P[i + 1], P[i], -1), f), mix(R[i], R[i + 1], f), mix(sw[i], sw[i + 1], f), nrm(add(P[i + 1], P[i], -1))]; };
+  const wide = (y, t, q) => { const b = fin ? pow(max(0, 1 - y / hf), 1.8) : Math.exp(-max(y, 0) / hf); let s = 0; if (b > .004) for (const [a, w, u] of A) s = max(s, w * pow(.5 + .5 * cos(t - a - u * .5 * y / hf), fin ? 24 : 2.4)); return q * (1 + .03 * sin(2 * t + e1) + .025 * sin(3 * t + e2 + y * .3)) + R0 * b * (fin ? 3 * s : .10 + .66 * s); };
+  const ls = [0, .25, .33, .45, .62, .85, 1.15, 1.6, 2.2, 3, 4].map((v) => v > .25 ? .25 + (v - .25) * max(.6, fin ? fin / 1.9 : g_) : v).concat(L).filter((v) => v <= L[L.length - 1]).sort((a, b) => a - b).filter((v, i, q) => !i || v - q[i - 1] > .05); let a = perp(at(0)[3]); const b = M.n;
+  ls.map((l, i) => { const [c, q, s, d] = at(l), y = c[1]; a = nrm(add(a, d, -dot(a, d))); const e = cross(d, a);
+    for (let j = 0; j <= k; j++) { const t = j / k * 2 * PI, u = a.map((x, n) => x * cos(t) + e[n] * sin(t)), v = a.map((x, n) => e[n] * cos(t) - x * sin(t)), w = wide(y, t, q), wt = (wide(y, t + .03, q) - wide(y, t - .03, q)) / .06, wy = (wide(y + .04, t, q) - wide(y - .04, t, q)) / .08; vert(M, add(c, u, w), nrm(add(add(u, v, -wt / w), d, -wy)), mat, j / k, l, [.5 + .5 * smooth(-.15, .8 * g_, y), s, ph, -6.283 * R0]); }
+    if (i) for (let j = 0; j < k; j++) { const q = b + (i - 1) * (k + 1) + j, s = q + k + 1; M.i.push(q, s, q + 1, q + 1, s, s + 1); } }); };
+// where a branch leaves the trunk (w thick there) it is thicker for a hand's breadth
+const collar = (P, Q, S, w) => { const e = add(P[1], P[0], -1), l = len(e), on = (s) => add(P[0], e, s / l); return !w || w * 2.3 > l ? [P, Q, S] : [[P[0], on(w * .8), on(w * 1.25), on(w * 2.1), ...P.slice(1)], [Q[0] * 1.6, Q[0] * 1.5, Q[0] * 1.15, Q[0], ...Q.slice(1)], [S[0], S[0], S[0], S[0], ...S.slice(1)]]; };
 // a leafy card from p along d, its width along s
 export const card = (M, p, d, s, L, mat, sw, ph, hue, bend = 0) => {
   const W = L * CARDS[mat][11], n = nrm(cross(s, d)), b = M.n, N = bend ? 5 : 1;
@@ -24,10 +34,10 @@ export const card = (M, p, d, s, L, mat, sw, ph, hue, bend = 0) => {
 // of branching [children, where they start, angle, length, upward pull, crookedness]
 export const tree = (S, seed, lod, age = 1) => {
   const M = mesh(), r = rng(seed), [H, R, bark, leaf, size, per, cone, ...lv] = S, leaves = [];
-  const branch = (p, d, L, rad, k, ph, y0) => {
-    const c = lv[k], cr = TIER > 2 && !k && (c[0] > 26 || TIER > 3 && H > 18) ? c[5] * (c[0] > 26 ? .22 : .3) : c[5], n = [12, cone ? 4 : 6, 4, 2][k], P = [p], Q = [rad], D = [d], sw = [y0];
-    for (let i = 1; i <= n; i++) { d = nrm([d[0] + (r() - .5) * cr, d[1] + c[4] / n + (r() - .5) * cr * .6, d[2] + (r() - .5) * cr]); p = add(p, d, L / n); P.push(p); D.push(d); Q.push(rad * (k ? 1 - .8 * i / n : pow(1 - i / n * .97, .75))); sw.push(y0 + (k ? .02 * L * (i / n) ** 2 * k : .012 * H * (i / n) ** 2)); }
-    if (k < 3 - lod) tube(M, P, Q, [11, cone ? 4 : 6, 4][k] - lod * (k ? 1 : 4), bark, sw, ph, k ? 0 : .5);
+  const fin = bark === -13 && H > 30 ? 1.1 + .05 * H : 0, branch = (p, d, L, rad, k, ph, y0, w0 = 0) => {
+    const c = lv[k], cr = TIER > 2 && !k && (c[0] > 26 || TIER > 3 && H > 18) ? c[5] * (c[0] > 26 ? .22 : .3) : c[5], n = [14, cone ? 5 : 8, cone ? 4 : 5, 2][k], P = [p], Q = [rad], D = [d], sw = [y0];
+    for (let i = 1; i <= n; i++) { if (!k && H > 14) d = [d[0] * .8, d[1], d[2] * .8]; d = nrm([d[0] + (r() - .5) * cr, d[1] + c[4] / n + (r() - .5) * cr * .6, d[2] + (r() - .5) * cr]); p = add(p, d, L / n); P.push(p); D.push(d); Q.push(rad * (k ? 1 - .94 * pow(i / n, .8) : pow(1 - i / n * .97, .75))); sw.push(y0 + (k ? .02 * L * (i / n) ** 2 * k : .012 * H * (i / n) ** 2)); }
+    if (k < 3 - lod) k ? tube(M, ...collar(P, Q, sw, lod ? 0 : w0).slice(0, 2), [0, cone ? 5 : 8, cone ? 4 : 5][k] - lod, bark, collar(P, Q, sw, lod ? 0 : w0)[2], ph) : bole(M, P, Q, lod ? 11 : fin ? 54 : 26, bark, sw, ph, seed, fin);
     const at = (f) => { const x = f * n, i = min(floor(x), n - 1); return [add(P[i], add(P[i + 1], P[i], -1), x - i), D[i + 1], mix(Q[i], Q[i + 1], x - i), mix(sw[i], sw[i + 1], x - i)]; };
     const last = k === lv.length - 1;
     for (let i = 0, N = c[0] * (k ? cl(L / (H * lv[0][3]), .3, 1.3) : 1); i < N; i++) {
@@ -35,7 +45,7 @@ export const tree = (S, seed, lod, age = 1) => {
       const a0 = perp(e), an = c[2] * (.8 + .4 * h) * (cone && !k ? mix(1.15, .55, f) : 1), t = nrm(add(e.map((x) => x * cos(an)), rot(a0, e, az), sin(an)));
       if (last) {                                       // a card lies flat to the light, more or less
         const side = nrm(cross(t, [h - .5, 1.2, h3 - .5])), z = size * (.7 + .5 * h2) * (cone ? cl(L * .55, .35, 1.2) : 1); leaves.push([q, t, side, z, s, h3]);
-      } else { const shape = cone ? pow(1 - (f - c[1]) / (1 - c[1]), .8) + .06 : k ? 1 - .5 * f : .55 + .6 * sin((f - c[1]) / (1 - c[1]) * 2.4 + .5); branch(q, t, (k ? L : H) * c[3] * shape * (.75 + .5 * h2), w * (cone && !k ? .32 : .62), k + 1, h3, s); }
+      } else { const shape = cone ? pow(1 - (f - c[1]) / (1 - c[1]), .8) + .06 : k ? 1 - .5 * f : .55 + .6 * sin((f - c[1]) / (1 - c[1]) * 2.4 + .5); branch(q, t, (k ? L : H) * c[3] * shape * (.75 + .5 * h2), w * (cone && !k ? .26 : k ? .55 : mix(.34, .54, h2)), k + 1, h3, s, w); }
     }
     if (last || cone && k === 1) leaves.push([P[n - (last ? 1 : 0)], D[n], perp(D[n]), size * (cone ? .8 : 1), sw[n], ph]);
   };

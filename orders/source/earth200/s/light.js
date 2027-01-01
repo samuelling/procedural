@@ -74,8 +74,8 @@ void main(){
     vec3 H=normalize($li-V);float ph=pow(max(0.,dot(V,$li)),6.),op=opn(P);
     vec3 D=A*max(nl,0.)*(1.-tr*.3)+A*A*vec3(4.6,4.1,1.3)*tr*(max(-nl,0.)*.75+.16+ph*1.2);          // through a leaf the light turns yellower
     float sp=tr>0.?.014*pow(max(0.,dot(N,H)),14.)*max(nl,0.):.012*(1.+$T.z*5.)*pow(max(0.,dot(N,H)),16.)*max(nl,0.);
-    ${TIER > 3 ? G`float o2=clamp((op-$sha)/(1.-$sha),0.,1.);if(mo)tr=0.,o2=1.;` : ''}vec3 B=(amb(N)*(.55+.45*N.y)+amb(vec3(0,1,0))*.16)*${TIER > 3 ? G`mix(mix(vec3(1),vec3(1.12,1.01,.44),$grn),vec3(1),o2)` : G`mix(vec3(.8,1.,.65),vec3(1),op)`}*op+$sc*max($li.y,0.)*${TIER > 3 ? G`mix(mix(vec3(.028),vec3(.042,.031,.020),$dsr),vec3(.024,.040,.011),$grn)` : G`vec3(.030,.040,.016)`}*(1.-.5*N.y)*op;
-    c=$sc*s*(D*.318+sp)+A*B*ao*1.1+amb(reflect(V,N))${TIER > 3 ? G`*mix(mix(vec3(1),vec3(.90,1.02,.42),$grn),vec3(1),o2)` : ''}*ao*op*.02*(1.+$T.z*2.);
+    ${TIER > 3 ? G`float o2=clamp((op-$sha)/(1.-$sha),0.,1.);if(mo)tr=0.,o2=1.;` : ''}vec3 B=(amb(N)*(.55+.45*N.y)+amb(vec3(0,1,0))*.16)*${TIER > 3 ? G`mix(mix(vec3(1),vec3(1.,1.03,.83),$grn),vec3(1),o2)` : G`mix(vec3(.8,1.,.65),vec3(1),op)`}*op+$sc*max($li.y,0.)*${TIER > 3 ? G`mix(mix(vec3(.028),vec3(.042,.031,.020),$dsr),vec3(.024,.040,.011),$grn)` : G`vec3(.030,.040,.016)`}*(1.-.5*N.y)*op;
+    c=$sc*(s*(D*.318+sp)+${TIER > 3 ? G`A*A*vec3(4.6,4.1,1.3)*tr*max($li.y,0.)*op*ao*.013` : '0.'})+A*B*ao*1.1+amb(reflect(V,N))${TIER > 3 ? G`*mix(mix(vec3(1),vec3(.96,1.02,.82),$grn),vec3(1),o2)` : ''}*ao*op*.02*(1.+$T.z*2.);
     ${TIER > 3 ? G`if(mo&&$lw>.01)lam=$lw*(.34+.24*N.y);c+=A*(ao*vec3(.55,.75,1.)*$nf+vec3(.34,.20,.085)*lam);
     if($cgl>0.){float h_=max(P.y+$cam.y-$rg,0.);c+=A*ao*vec3(.34,.245,.15)*$cgl*(.75+.25*N.y)*exp(-h_/80.-dot(P.xz,P.xz)/9e6);                  // what a town's lamps, windows and shops give back from everywhere
       if($scz.w>0.){vec2 q=(P.xz+$cam.xz)/19.;c+=A*ao*$lw*$scz.w*(1.-smoothstep($scz.z*.5,$scz.z*1.15,length(P.xz-$scz.xy)))*exp(-h_/45.)*(.03+.20*vec3(vn(q+$T.x*.09),vn(q.yx+31.-$T.x*.07),vn(q+77.+$T.x*.05)))*(.75+.25*N.y);}}
@@ -92,7 +92,7 @@ export const light = () => { to(T.f[1]); quad(pLight); };
 // in the big rung a pixel's depth comes with its light, and from high up from the round Earth itself; what it was before may also have turned ($mm)
 const pTaa = prog(0, G`uniform sampler2D $l,$h,$d,$b${TIER > 3 ? G`,$a` : ''};uniform vec2 $px;uniform mat4 $pv;uniform vec3 $R,$P,$F,$mv;uniform float $near,$new,$dim;${TIER > 3 ? G`uniform mat3 $mm;uniform vec4 $gf;uniform vec2 $el;uniform float $mn,$lfm;` : ''}out vec4 o;
 void main(){
-  ivec2 i=ivec2(gl_FragCoord.xy);vec2 u=gl_FragCoord.xy*$px;vec3 c=texelFetch($l,i,0).rgb,a=vec3(0),b=a;float d=1.,lum=dot(textureLod($b,vec2(.5),8.).rgb,vec3(.3,.6,.1)),e=texelFetch($h,ivec2(0),0).a,E=$new>0.?lum>0.?clamp($dim/max(lum,1e-4),$el.x,$el.y):1.:clamp(mix(e,$dim/max(lum,1e-4),.035),$el.x,$el.y),K=clamp(E,.04,1.),K0=clamp(e,.04,1.);if(bad(c))c=a;c*=K;
+  ivec2 i=ivec2(gl_FragCoord.xy);vec2 u=gl_FragCoord.xy*$px;vec3 c=texelFetch($l,i,0).rgb,a=vec3(0),b=a;float d=1.,lum=dot(textureLod($b,vec2(.5),8.).rgb,vec3(.3,.6,.1)),e=texelFetch($h,ivec2(0),0).a,lm_=${TIER > 3 ? G`pow(max(lum,1e-4),mix(1.,.87,smoothstep(0.,.15,$sun.y)))` : G`max(lum,1e-4)`},E=$new>0.?lum>0.?clamp($dim/lm_,$el.x,$el.y):1.:clamp(mix(e,$dim/lm_,.035),$el.x,$el.y),K=clamp(E,.04,1.),K0=clamp(e,.04,1.);if(bad(c))c=a;c*=K;
   for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec3 q=texelFetch($l,i+ivec2(x,y),0).rgb;${TIER > 3 ? G`if(bad(q))q=c/K;` : ''}q*=K;q/=1.+max(q.r,max(q.g,q.b));a+=q;b+=q*q;d=min(d,texelFetch($d,i+ivec2(x,y),0).x);}${TIER > 3 ? G`
   vec3 v=$F+$R*(u.x*2.-1.)+$P*(u.y*2.-1.);float z=min($near/max(1.-d,1e-7),4e7);if($gf.x>1.5)z=texelFetch($l,i,0).a;else if($gf.x>.5){float l=length(v),r=$gf.y+$gf.z,f=r*v.y/l,q=f*f-$gf.z*(r+$gf.y);z=q>0.&&f<0.?$gf.z*(r+$gf.y)/(sqrt(q)-f)/l:$gf.w;}` : ''}
   a/=9.;b=sqrt(max(b/9.-a*a,0.))*1.5+.002;c/=1.+max(c.r,max(c.g,c.b));
@@ -113,7 +113,7 @@ void main(){
   vec3 b=vec3(0);for(float k=1.;k<7.;k++)b+=textureLod($b,u+(vec2(ign(k),ign(k+9.))-.5)*exp2(k)/vec2(512,256),k).rgb/6.;
   c=mix(c,b,.10)*e${TIER > 3 ? G`*$tn.w` : ''};${TIER > 2 ? G`float lu=dot(textureLod($b,u,5.).rgb+textureLod($b,u,6.5).rgb,vec3(.3,.6,.1))*.5*e;c*=clamp(pow(.13/max(lu,.004),${TIER > 3 ? G`$tn.x*(1.-$gm)` : '.3'}),${TIER > 3 ? '.68' : '.6'},2.4);` : ''}${TIER > 3 ? G`
   // by night the eye sees no colours but those of bright things, and a blue-grey world
-  float nl=dot(c,vec3(.2,.7,.25)),nv=smoothstep(1.2,7.,e)*smoothstep(.34,.05,nl);c=mix(c,nl*vec3(.52,.74,1.12),nv*.82)*(1.-.2*nv);` : ''}
+  float nl=dot(c,vec3(.2,.7,.25)),nv=smoothstep(.08,-.06,$sun.y)*smoothstep(1.2,7.,e)*smoothstep(.34,.05,nl);c=mix(c,nl*vec3(.52,.74,1.12),nv*.82)*(1.-.2*nv);` : ''}
   c=c*mat3(.84,.12,.04,.05,.88,.07,.04,.10,.86);                                             // a film's colours: bright ones wash together
   {float gx=max(0.,c.g-max(c.r,c.b));c+=gx*vec3(.16,-.06,0.);}c=c*(2.7*c+.03)/(c*(2.55*c+.77)+.2);c=mix(c,c*c*(3.-2.*c),.22);
   c=mix(vec3(dot(c,vec3(.25,.65,.1))),c,${TIER > 3 ? G`$tn.y` : '1.16'});u-=.5;c*=1.-dot(u,u)*${TIER > 3 ? G`$tn.z` : '.45'};

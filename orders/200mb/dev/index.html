@@ -177,17 +177,17 @@ var coder = (src, pos = 0) => {
         A4[i] = 0;
         continue;
       }
-      let n1 = x > x0 ? ab(Q3[i - 1]) : 0, n5 = x > x0 + 1 ? ab(Q3[i - 2]) : 0, n22 = y > y0 ? ab(Q3[i - S3]) : 0, n3 = y > y0 && x > x0 ? ab(Q3[i - S3 - 1]) : 0, n4 = y > y0 && x + 1 < x1 ? ab(Q3[i - S3 + 1]) : 0, n6 = y > y0 + 1 ? ab(Q3[i - S3 * 2]) : 0, u = 2 << l, X0 = (x - x0) * u, Y0 = (y - y0) * u, qq = far2 && (X0 < far2[0] - u * 2 || Y0 < far2[1] - u * 2 || X0 > far2[0] + far2[2] + u * 2 || Y0 > far2[1] + far2[3] + u * 2) ? q0 * far2[4] : q0, px2 = 0, pn = 0, co = 0;
+      let n1 = x > x0 ? ab(Q3[i - 1]) : 0, n5 = x > x0 + 1 ? ab(Q3[i - 2]) : 0, n22 = y > y0 ? ab(Q3[i - S3]) : 0, n3 = y > y0 && x > x0 ? ab(Q3[i - S3 - 1]) : 0, n4 = y > y0 && x + 1 < x1 ? ab(Q3[i - S3 + 1]) : 0, n6 = y > y0 + 1 ? ab(Q3[i - S3 * 2]) : 0, u = 2 << l, X0 = (x - x0) * u, Y0 = (y - y0) * u, qq = far2 && (X0 < far2[0] - u * 2 || Y0 < far2[1] - u * 2 || X0 > far2[0] + far2[2] + u * 2 || Y0 > far2[1] + far2[3] + u * 2) ? q0 * far2[4] : q0, px2 = 0, pn2 = 0, co = 0;
       if (P6) {
         let X4 = x - x0 + P6.x >> 1, Y = y - y0 + P6.y >> 1, k = P6.o[bd] + Y * P6.S + X4;
-        px2 = ab(P6.Q[k] | 0), pn = px2 * 2 + ab(P6.Q[k + 1] | 0) + ab(P6.Q[k + P6.S] | 0) + ab(P6.Q[k - 1] | 0) + ab(P6.Q[k - P6.S] | 0);
+        px2 = ab(P6.Q[k] | 0), pn2 = px2 * 2 + ab(P6.Q[k + 1] | 0) + ab(P6.Q[k + P6.S] | 0) + ab(P6.Q[k - 1] | 0) + ab(P6.Q[k - P6.S] | 0);
       }
       bd === 1 ? x + lw < w02 && (co = ab(Q3[i - lh * S3 + lw])) : bd && (co = ab(Q3[i - lh * S3]) + ab(Q3[i - lw]));
-      let sm = 2 * (n1 + n22) + n3 + n4 + n5 + n6, sq2 = sm < 6 ? sm : sm < 12 ? 3 + (sm >> 1) : sm < 40 ? 7 + (sm >> 3) : 12 + min(6, sm / 80 | 0), pq2 = pn < 4 ? pn : pn < 16 ? 3 + (pn >> 2) : 6 + min(5, pn >> 4), m = 0, v = 0, s = 0;
+      let sm = 2 * (n1 + n22) + n3 + n4 + n5 + n6, sq2 = sm < 6 ? sm : sm < 12 ? 3 + (sm >> 1) : sm < 40 ? 7 + (sm >> 3) : 12 + min(6, sm / 80 | 0), pq2 = pn2 < 4 ? pn2 : pn2 < 16 ? 3 + (pn2 >> 2) : 6 + min(5, pn2 >> 4), m = 0, v = 0, s = 0;
       wr && (v = A4[i], s = v < 0 ? 1 : 0, v = floor(ab(v) / qq + 0.38));
       for (let k = 0; k < 18; k++) {
         let K5 = k * 16777216;
-        if (N[0] = K5 + L32 * 1048576 + bd * 262144 + sq2 * 256 + min(co, 3), N[1] = K5 + 4194304 + pq2 * 4096 + bd * 1024 + sq2, N[2] = K5 + 8388608 + min(n1, 7) * 4096 + min(n22, 7) * 256 + min(px2, 7) * 16 + bd, N[3] = K5 + 12582912 + min(n1 + n5, 15) * 4096 + min(n22 + n6, 15) * 64 + min(n3 + n4, 15), N[4] = K5 + 5242880 + min(co, 15) * 256 + min(px2, 15) * 16 + L32, N[5] = K5 + 7340032 + min(sm + pn + 2 * co, 63) * 16 + bd, !bit(N, 6, k ? 16 + min(k, 6) : bd * 4 + L32, v > k ? 1 : 0)) break;
+        if (N[0] = K5 + L32 * 1048576 + bd * 262144 + sq2 * 256 + min(co, 3), N[1] = K5 + 4194304 + pq2 * 4096 + bd * 1024 + sq2, N[2] = K5 + 8388608 + min(n1, 7) * 4096 + min(n22, 7) * 256 + min(px2, 7) * 16 + bd, N[3] = K5 + 12582912 + min(n1 + n5, 15) * 4096 + min(n22 + n6, 15) * 64 + min(n3 + n4, 15), N[4] = K5 + 5242880 + min(co, 15) * 256 + min(px2, 15) * 16 + L32, N[5] = K5 + 7340032 + min(sm + pn2 + 2 * co, 63) * 16 + bd, !bit(N, 6, k ? 16 + min(k, 6) : bd * 4 + L32, v > k ? 1 : 0)) break;
         m++;
       }
       if (m === 18) {
@@ -295,7 +295,7 @@ var unpacker = () => {
   }, lists = (c2, NA, jp) => {
     let H4 = [], R6 = [], NM = [], q = c2 / 8;
     if (X4.un(19, 0, 0)) {
-      let pa = 0, ph = 0, pu = 0, pt2 = 0, pk3 = 0, n0 = 0, prf = 0, pm3 = 0, pc4 = 0, pq2 = 0, bl2 = (v) => 32 - Math.clz32(v);
+      let pa = 0, ph = 0, pu = 0, pt2 = 0, pk3 = 0, n0 = 0, prf = 0, pm4 = 0, pc4 = 0, pq2 = 0, bl2 = (v) => 32 - Math.clz32(v);
       for (let tz = 0; tz < 56; tz++) for (let tx = 0; tx < 56; tx++) {
         let n3 = X4.un(20, min7(15, bl2(n0)), 0);
         n0 = n3;
@@ -318,8 +318,8 @@ var unpacker = () => {
             pu = u, o.u = u / 2, o.v = v / 2;
           }
           ph += X4.sn(33, min7(15, floor7(ph / 3)), 0);
-          let m = X4.un(34, pm3 > 0 ? 1 : 0, 0);
-          pm3 = m, o.m = m / 2, o.h = ph, prf = o.r = X4.un(36, prf, 0), prf > 1 && (o.rh = X4.un(37, prf, 0) / 2);
+          let m = X4.un(34, pm4 > 0 ? 1 : 0, 0);
+          pm4 = m, o.m = m / 2, o.h = ph, prf = o.r = X4.un(36, prf, 0), prf > 1 && (o.rh = X4.un(37, prf, 0) / 2);
           let C = [0, 0];
           for (let e = 0; e < 2; e++) {
             let f = X4.un(38, 0, 0);
@@ -333,12 +333,12 @@ var unpacker = () => {
     for (let n3 = X4.un(40, 0, 0); n3--; ) W6.push(word(2));
     let x = 0, z = 0, bl = (v) => min7(7, 32 - Math.clz32(abs5(v)));
     for (let n3 = X4.un(41, 0, 0); n3--; ) {
-      let k = X4.un(42, 0, 0), b2 = X4.un(43, 0, 0), b = b2 & 1, m = X4.un(44, 0, 0), w = (b2 > 1 ? [11.5, 8.2, 7.4, 6.8, 6.4, 5.4, 4] : [15, 12.5, 11, 10, 9, 7.2, 5, 5.5, 2.4, 1.3, 3, 3, 3, 4.6, 6])[k] * (k < 7 && k > 1 && NA ? 0.82 : 1), pn = 0;
+      let k = X4.un(42, 0, 0), b2 = X4.un(43, 0, 0), b = b2 & 1, m = X4.un(44, 0, 0), w = (b2 > 1 ? [11.5, 8.2, 7.4, 6.8, 6.4, 5.4, 4] : [15, 12.5, 11, 10, 9, 7.2, 5, 5.5, 2.4, 1.3, 3, 3, 3, 4.6, 6])[k] * (k < 7 && k > 1 && NA ? 0.82 : 1), pn2 = 0;
       for (let i = 0; i < m; i++) {
         let e = X4.un(45, min7(12, k), 0) + 2, nm = 0;
         if (k < 6) {
           let v = X4.un(46, 0, 0);
-          pn = nm = v ? v - 1 : pn;
+          pn2 = nm = v ? v - 1 : pn2;
         }
         X4.un(47, min7(12, k), 0) && (x += X4.sn(48, 0, 0), z += X4.sn(48, 1, 0));
         let P6 = [x * q, z * q], a = 0, c3 = 0;
@@ -3339,6 +3339,16 @@ var head = (M5, r2, p, k, l, mat, a0, a1, bend, sw2) => {
   }
 };
 
+// s/open4.js
+var un = async (u) => new Response((await fetch(u + location.search)).body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(), run = (D4, o, n3, a = new Int32Array(n3)) => {
+  let s = 0;
+  for (let i = 0; i < n3; i++) {
+    let v = D4[o + i] | D4[o + n3 + i] << 8;
+    a[i] = s += v & 1 ? -(v + 1 >> 1) : v >> 1;
+  }
+  return a;
+}, can = typeof DecompressionStream < "u";
+
 // s/cars4.js
 var LINE = [
   [-2.25, 0.21, -2.29, 0.76, -2.2, 0.99, -1.74, 1.05, -1.02, 1.37, -0.35, 1.45, 0.28, 1.41, 1.06, 1, 1.38, 0.94, 2.02, 0.82, 2.25, 0.66, 2.29, 0.21],
@@ -3366,12 +3376,75 @@ var LINE = [
 }, carVAO = (inst) => {
   let m = carMesh(), a = g.createVertexArray();
   return g.bindVertexArray(a), g.bindBuffer(34962, m.b), g.enableVertexAttribArray(1), g.vertexAttribPointer(1, 4, 5126, !1, 16, 0), inst && (g.bindBuffer(34962, inst), g.enableVertexAttribArray(0), g.vertexAttribPointer(0, 4, 5126, !1, 16, 0), g.vertexAttribDivisor(0, 1)), g.bindVertexArray(null), a;
-}, CV = LAND + CLIP + ONTO + `uniform mat4 u_vp;uniform vec4 u_rq,u_ub,u_us;layout(location=1)in vec4 m;layout(location=0)in vec4 a_;out vec3 vP,vN;out vec4 vU,vT;flat out vec4 vS;const vec2 LN[]=${vf(LINE, 2)}const vec4 DM[]=${vf(DIM, 4)} vec3 bod(float i,float j,int T,out float Y){int o=T*12,k=int(clamp(floor(i),0.,10.));vec2 q=mix(LN[o+k],LN[o+k+1],clamp(i-float(k),0.,1.));vec4 d=DM[T];Y=q.y;float s=sign(j);j=abs(j);float e=q.x/(q.x>0.?LN[o+11].x:-LN[o].x),w=d.x*(1.-(T==5?.02:.15)*smoothstep(.74,1.03,e)-(T==5?.01:.09)*smoothstep(.8,1.03,-e)),u=smoothstep(.04,.40,Y-d.y),B=min(d.y,Y-.05),wb=w*.975,wt=mix(wb*.95,min(d.z,wb),u);vec2 P[9];P[0]=vec2(0,Y);P[1]=vec2(wt*.5,Y-.008);P[2]=vec2(wt*.86,Y-.028);P[3]=vec2(wt,Y-mix(.045,.085,u));P[4]=vec2(mix(wt,wb,.5),mix(P[3].y,B,.5));P[5]=vec2(wb,min(B,P[3].y-.005));P[6]=vec2(w,min(d.y-.16,P[5].y-.03));P[7]=vec2(w,min(.44,P[6].y-.03));P[8]=vec2(w*.94,min(.20,P[7].y-.03));for(int k=1;k<9;k++)P[k].y=max(P[k].y,min(Y,.20));int h=int(clamp(floor(j),0.,7.));vec2 p=mix(P[h],P[h+1],clamp(j-float(h),0.,1.));return vec3(p.x*s,p.y,q.x);}void main(){vec2 p=(a_.xy-u_rq.xy)*u_rq.zw,fw=vec2(cos(a_.z),sin(a_.z));bool mv=a_.w<0.;vec4 r=fract(abs(a_.w)*vec4(17.3,31.7,53.1,97.9));float y=r.y;int T=mv&&r.z>.94?5:u_ub.x<.5?(y<.46?1:y<.72?0:y<.80?2:y<.87?3:4):(y<.24?1:y<.40?0:y<.88?2:3);float w3=fract(abs(a_.w)*71.7);if(w3<u_us.z&&T<5)T=u_us.z>.3&&w3>u_us.z*(mv?.6:.75)?7:mv?8:6;vec4 d=DM[T];bool mb=T==6||T==8;float bw=d.w,g0=raw(p-fw*bw),g1=raw(p+fw*bw),pt=(g1-g0)/(2.*bw),Y=0.;vec3 a,n;if(m.w<.5){float y0;a=bod(m.x,m.y,T,Y);vec3 A=bod(m.x+.4,m.y,T,y0)-bod(m.x-.4,m.y,T,y0),B=bod(m.x,m.y+.4,T,y0)-bod(m.x,m.y-.4,T,y0);n=normalize(cross(A,B)+vec3(0,1e-5,0));if(dot(n,a-vec3(0,.55,a.z*.86))<0.)n=-n;vT=vec4(Y,m.x,abs(m.y),float(T));vU=vec4(a,0);}else if(m.w<4.5){int k=int(m.w)-1;float x=k<2?1.:-1.,R=T==5?.48:T==1||T==4?.365:mb?.31:T==7?.22:.325,t=m.x*6.28318,q=m.y>1.5?0.:R;vec2 o=vec2(cos(t),sin(t))*q;a=vec3(mb?x*(m.y<.5?0.:.045):x*(d.x-(m.y<.5?.22:.01)),R+o.y,(k%2==0?bw:-bw)+o.x);n=m.y<.5?vec3(0,o.y,o.x)/R:vec3(x,0,0);vT=vec4(0);vU=vec4(o/R,m.y,1);}else{a=vec3(m.x,m.y+(d.y-.93),m.z);if(T>2)a.x*=1.08;if(T>4)a=vec3(0,1,0);n=vec3(0,.2,m.w<5.5?-1:1);vT=vec4(0);vU=vec4(a,2);}vS=r;vS.z=mv?1.:0.;if(T==5)vS.w=-1.;vec3 b=vec3(a.x*-fw.y+a.z*fw.x,a.y+a.z*pt,a.x*fw.x+a.z*fw.y);vN=vec3(n.x*-fw.y+n.z*fw.x,n.y,n.x*fw.x+n.z*fw.y);vP=onto(p+b.xz-u_cam.xz,(g0+g1)*.5+b.y+.03)-vec3(0,u_cam.y,0);gl_Position=u_vp*vec4(vP,1);}`, CF = `in vec3 vP,vN;in vec4 vU,vT;flat in vec4 vS;uniform vec4 u_ub;uniform float u_lw;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;const vec4 DM[]=${vf(DIM, 4)} void main(){float q=vS.w,em=0.,z=length(vP),ao=1.,gy=0.;vec3 p=vU.xyz,N=normalize(vN),V=vP/z,c=q<0.?vec3(.50,.10,.07):q<.26?vec3(.60,.60,.585):q<.44?vec3(.022,.022,.024):q<.64?vec3(.23,.24,.25):q<.76?vec3(.10,.105,.11):q<.84?vec3(.035,.075,.20):q<.92?vec3(.28,.022,.022):q<.96?vec3(.05,.10,.07):vec3(.30,.24,.15);if(u_ub.z>.5&&vS.y>.62&&q>=0.)c=vec3(.75,.46,.03);if(vU.w>1.5)c=N.z*dot(V,N)<0.?c:vec3(.02);else if(vU.w>.5){float r=length(p.xy)*(p.z>1.?1.:1.);r=p.z>.99?length(p.xy):1.;c=r>.68?vec3(.014)+.012*step(r,.72):vec3(.30,.305,.31)*(.35+.65*step(.38,fract(atan(p.y,p.x)*.7958+vS.x)))*(r<.16?.6:1.);ao=.75;}else{int T=int(vT.w+.5);if(T==6&&p.y>.72&&p.z<.12)c=vec3(.016);if(T==7)c=p.y>1.22?vS.x<.5?vec3(.62,.46,.05):vec3(.02):vS.x<.5?vec3(.03,.16,.07):vS.y<.5?vec3(.05,.12,.34):vec3(.30,.03,.03);vec4 d=DM[T];float Y=vT.x,i=vT.y,j=vT.z,up=Y-d.y,f=smoothstep(26.,9.,z),bs=T==5?1.:0.,w=abs(p.x)/d.x;vec3 pc=c;float gl=0.,bar=0.;if(j>3.12&&j<4.9&&up>(bs>.5?.3:.20)){gl=1.;float b=bs>.5?abs(fract(p.z*.62+.1)-.5)*1.6-.70:-abs(p.z+(T==4?.42:.30))+.045;bar=step(0.,b);if(T==3&&p.z<.1)gl=0.;if(T!=5&&p.z<-1.38&&T!=1&&T!=3)gl=0.;}if(i>6.05&&i<6.96&&j<2.95)gl=1.;if(i>3.08&&i<3.9&&j<2.7&&T!=3)gl=1.;bool mb=T==6||T==8;if(mb)gl=0.;gy=1.;c=gl>.5&&bar<.5?vec3(.012,.015,.018)*(.6+.8*step(.5,fract(p.z*1.1+.2))*step(p.y,d.y+.22)):gl>.5?vec3(.012):pc;if(gl>.5&&bs>.5&&bar<.5&&u_lw>.1)c=vec3(.75,.68,.50)*u_lw*.2,em=1.;if(gl<.5){float dl=min(abs(p.z+(T==4?.42:.30)),min(abs(p.z-.86),abs(p.z+(T==2?1.02:1.16))));if(j>4.9&&j<7.4&&bs<.5&&p.y>.30)c*=1.-.72*f*smoothstep(.014,.005,dl);if(bs<.5&&j>5.&&abs(p.y-(d.y-.12))<.014&&min(abs(p.z-.02),abs(p.z+.98))<.075)c=mix(c,vec3(.25),f);if(i>9.05&&w>.50&&w<.97&&p.y>d.y*.62&&p.y<d.y*.62+(T==5?.16:.17)&&p.z>0.){c=vec3(.62,.64,.66)*(.7+.3*step(.5,fract(p.x*9.)));if(u_lw*vS.z>.1)c=vec3(1.,.95,.8)*u_lw,em=1.;}else if(i>9.75&&w<.44&&p.y>.40&&bs<.5)c=vec3(.016)+.05*step(.55,fract(p.y*22.));if(i<1.92&&i>.55&&w>.60&&p.y>(T==1||T==3?.82:.66)*(T==4?1.05:1.)){c=vec3(.30,.012,.012);if(u_lw*vS.z>.1)c=vec3(.8,.03,.02)*u_lw,em=1.;}if((i<1.7||i>10.1)&&abs(p.x)<.25&&abs(p.y-(i<2.?.70:.50))<.062)c=mix(vec3(.62),vec3(.55,.50,.30),step(.5,u_ub.x)*step(i,2.));if(p.y<.36+.04*step(abs(p.z),1.9))c=vec3(.020,.020,.021)+c*.10*step(.27,p.y),gy=0.;}if(bs>.5&&p.y<1.18&&p.y>.98)c=mix(c,vec3(.7),.8);if(mb){if(p.y>.74&&p.z<.12)c=vec3(.018);if(T==8&&p.y>.86&&p.z<.24)c=p.y>1.47?mix(vec3(.02),vec3(.50,.46,.42),step(.6,vS.x)):vS.x<.33?vec3(.42,.40,.36):vS.x<.66?vec3(.10,.14,.24):vec3(.36,.10,.07);}float R0=T==5?.56:T==1||T==4?.425:mb?.34:T==7?.27:.385,wh=length(vec2(abs(p.z)-d.w,p.y-R0+.05));if(wh<R0&&w>.72)c=vec3(.005),em=0.,ao=.3,gy=0.;ao*=mix(.45,1.,smoothstep(.15,.75,p.y));}if(vU.w>1.5)gy=1.;o0=vec4(sqrt(c),em>0.?.9608:gy>.5?.0314:.0235);o1=vec4(N*.5+.5,ao);}`;
+}, CV = LAND + CLIP + ONTO + `uniform mat4 u_vp;uniform vec4 u_rq,u_ub,u_us;uniform float u_cmx;layout(location=1)in vec4 m;layout(location=0)in vec4 a_;out vec3 vP,vN;out vec4 vU,vT;flat out vec4 vS;const vec2 LN[]=${vf(LINE, 2)}const vec4 DM[]=${vf(DIM, 4)} vec3 bod(float i,float j,int T,out float Y){int o=T*12,k=int(clamp(floor(i),0.,10.));vec2 q=mix(LN[o+k],LN[o+k+1],clamp(i-float(k),0.,1.));vec4 d=DM[T];Y=q.y;float s=sign(j);j=abs(j);float e=q.x/(q.x>0.?LN[o+11].x:-LN[o].x),w=d.x*(1.-(T==5?.02:.15)*smoothstep(.74,1.03,e)-(T==5?.01:.09)*smoothstep(.8,1.03,-e)),u=smoothstep(.04,.40,Y-d.y),B=min(d.y,Y-.05),wb=w*.975,wt=mix(wb*.95,min(d.z,wb),u);vec2 P[9];P[0]=vec2(0,Y);P[1]=vec2(wt*.5,Y-.008);P[2]=vec2(wt*.86,Y-.028);P[3]=vec2(wt,Y-mix(.045,.085,u));P[4]=vec2(mix(wt,wb,.5),mix(P[3].y,B,.5));P[5]=vec2(wb,min(B,P[3].y-.005));P[6]=vec2(w,min(d.y-.16,P[5].y-.03));P[7]=vec2(w,min(.44,P[6].y-.03));P[8]=vec2(w*.94,min(.20,P[7].y-.03));for(int k=1;k<9;k++)P[k].y=max(P[k].y,min(Y,.20));int h=int(clamp(floor(j),0.,7.));vec2 p=mix(P[h],P[h+1],clamp(j-float(h),0.,1.));return vec3(p.x*s,p.y,q.x);}void main(){vec2 p=(a_.xy-u_rq.xy)*u_rq.zw,fw=vec2(cos(a_.z),sin(a_.z));bool mv=a_.w<0.;vec4 r=fract(abs(a_.w)*vec4(17.3,31.7,53.1,97.9));float y=r.y;int T=mv&&r.z>.94?5:u_ub.x<.5?(y<.46?1:y<.72?0:y<.80?2:y<.87?3:4):(y<.24?1:y<.40?0:y<.88?2:3);float w3=fract(abs(a_.w)*71.7);if(w3<u_us.z&&T<5)T=u_us.z>.3&&w3>u_us.z*(mv?.6:.75)?7:mv?8:6;if(u_cmx>.5&&(T<3||T==4)){gl_Position=vec4(2,2,2,1);return;}vec4 d=DM[T];bool mb=T==6||T==8;float bw=d.w,g0=raw(p-fw*bw),g1=raw(p+fw*bw),pt=(g1-g0)/(2.*bw),Y=0.;vec3 a,n;if(m.w<.5){float y0;a=bod(m.x,m.y,T,Y);vec3 A=bod(m.x+.4,m.y,T,y0)-bod(m.x-.4,m.y,T,y0),B=bod(m.x,m.y+.4,T,y0)-bod(m.x,m.y-.4,T,y0);n=normalize(cross(A,B)+vec3(0,1e-5,0));if(dot(n,a-vec3(0,.55,a.z*.86))<0.)n=-n;vT=vec4(Y,m.x,abs(m.y),float(T));vU=vec4(a,0);}else if(m.w<4.5){int k=int(m.w)-1;float x=k<2?1.:-1.,R=T==5?.48:T==1||T==4?.365:mb?.31:T==7?.22:.325,t=m.x*6.28318,q=m.y>1.5?0.:R;vec2 o=vec2(cos(t),sin(t))*q;a=vec3(mb?x*(m.y<.5?0.:.045):x*(d.x-(m.y<.5?.22:.01)),R+o.y,(k%2==0?bw:-bw)+o.x);n=m.y<.5?vec3(0,o.y,o.x)/R:vec3(x,0,0);vT=vec4(0);vU=vec4(o/R,m.y,1);}else{a=vec3(m.x,m.y+(d.y-.93),m.z);if(T>2)a.x*=1.08;if(T>4)a=vec3(0,1,0);n=vec3(0,.2,m.w<5.5?-1:1);vT=vec4(0);vU=vec4(a,2);}vS=r;vS.z=mv?1.:0.;if(T==5)vS.w=-1.;vec3 b=vec3(a.x*-fw.y+a.z*fw.x,a.y+a.z*pt,a.x*fw.x+a.z*fw.y);vN=vec3(n.x*-fw.y+n.z*fw.x,n.y,n.x*fw.x+n.z*fw.y);vP=onto(p+b.xz-u_cam.xz,(g0+g1)*.5+b.y+.03)-vec3(0,u_cam.y,0);gl_Position=u_vp*vec4(vP,1);}`, CF = `in vec3 vP,vN;in vec4 vU,vT;flat in vec4 vS;uniform vec4 u_ub;uniform float u_lw;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;const vec4 DM[]=${vf(DIM, 4)} void main(){float q=vS.w,em=0.,z=length(vP),ao=1.,gy=0.;vec3 p=vU.xyz,N=normalize(vN),V=vP/z,c=q<0.?vec3(.50,.10,.07):q<.26?vec3(.60,.60,.585):q<.44?vec3(.022,.022,.024):q<.64?vec3(.23,.24,.25):q<.76?vec3(.10,.105,.11):q<.84?vec3(.035,.075,.20):q<.92?vec3(.28,.022,.022):q<.96?vec3(.05,.10,.07):vec3(.30,.24,.15);if(u_ub.z>.5&&vS.y>.62&&q>=0.)c=vec3(.75,.46,.03);if(vU.w>1.5)c=N.z*dot(V,N)<0.?c:vec3(.02);else if(vU.w>.5){float r=length(p.xy)*(p.z>1.?1.:1.);r=p.z>.99?length(p.xy):1.;c=r>.68?vec3(.014)+.012*step(r,.72):vec3(.30,.305,.31)*(.35+.65*step(.38,fract(atan(p.y,p.x)*.7958+vS.x)))*(r<.16?.6:1.);ao=.75;}else{int T=int(vT.w+.5);if(T==6&&p.y>.72&&p.z<.12)c=vec3(.016);if(T==7)c=p.y>1.22?vS.x<.5?vec3(.62,.46,.05):vec3(.02):vS.x<.5?vec3(.03,.16,.07):vS.y<.5?vec3(.05,.12,.34):vec3(.30,.03,.03);vec4 d=DM[T];float Y=vT.x,i=vT.y,j=vT.z,up=Y-d.y,f=smoothstep(26.,9.,z),bs=T==5?1.:0.,w=abs(p.x)/d.x;vec3 pc=c;float gl=0.,bar=0.;if(j>3.12&&j<4.9&&up>(bs>.5?.3:.20)){gl=1.;float b=bs>.5?abs(fract(p.z*.62+.1)-.5)*1.6-.70:-abs(p.z+(T==4?.42:.30))+.045;bar=step(0.,b);if(T==3&&p.z<.1)gl=0.;if(T!=5&&p.z<-1.38&&T!=1&&T!=3)gl=0.;}if(i>6.05&&i<6.96&&j<2.95)gl=1.;if(i>3.08&&i<3.9&&j<2.7&&T!=3)gl=1.;bool mb=T==6||T==8;if(mb)gl=0.;gy=1.;c=gl>.5&&bar<.5?vec3(.012,.015,.018)*(.6+.8*step(.5,fract(p.z*1.1+.2))*step(p.y,d.y+.22)):gl>.5?vec3(.012):pc;if(gl>.5&&bs>.5&&bar<.5&&u_lw>.1)c=vec3(.75,.68,.50)*u_lw*.2,em=1.;if(gl<.5){float dl=min(abs(p.z+(T==4?.42:.30)),min(abs(p.z-.86),abs(p.z+(T==2?1.02:1.16))));if(j>4.9&&j<7.4&&bs<.5&&p.y>.30)c*=1.-.72*f*smoothstep(.014,.005,dl);if(bs<.5&&j>5.&&abs(p.y-(d.y-.12))<.014&&min(abs(p.z-.02),abs(p.z+.98))<.075)c=mix(c,vec3(.25),f);if(i>9.05&&w>.50&&w<.97&&p.y>d.y*.62&&p.y<d.y*.62+(T==5?.16:.17)&&p.z>0.){c=vec3(.62,.64,.66)*(.7+.3*step(.5,fract(p.x*9.)));if(u_lw*vS.z>.1)c=vec3(1.,.95,.8)*u_lw,em=1.;}else if(i>9.75&&w<.44&&p.y>.40&&bs<.5)c=vec3(.016)+.05*step(.55,fract(p.y*22.));if(i<1.92&&i>.55&&w>.60&&p.y>(T==1||T==3?.82:.66)*(T==4?1.05:1.)){c=vec3(.30,.012,.012);if(u_lw*vS.z>.1)c=vec3(.8,.03,.02)*u_lw,em=1.;}if((i<1.7||i>10.1)&&abs(p.x)<.25&&abs(p.y-(i<2.?.70:.50))<.062)c=mix(vec3(.62),vec3(.55,.50,.30),step(.5,u_ub.x)*step(i,2.));if(p.y<.36+.04*step(abs(p.z),1.9))c=vec3(.020,.020,.021)+c*.10*step(.27,p.y),gy=0.;}if(bs>.5&&p.y<1.18&&p.y>.98)c=mix(c,vec3(.7),.8);if(mb){if(p.y>.74&&p.z<.12)c=vec3(.018);if(T==8&&p.y>.86&&p.z<.24)c=p.y>1.47?mix(vec3(.02),vec3(.50,.46,.42),step(.6,vS.x)):vS.x<.33?vec3(.42,.40,.36):vS.x<.66?vec3(.10,.14,.24):vec3(.36,.10,.07);}float R0=T==5?.56:T==1||T==4?.425:mb?.34:T==7?.27:.385,wh=length(vec2(abs(p.z)-d.w,p.y-R0+.05));if(wh<R0&&w>.72)c=vec3(.005),em=0.,ao=.3,gy=0.;ao*=mix(.45,1.,smoothstep(.15,.75,p.y));}if(vU.w>1.5)gy=1.;o0=vec4(sqrt(c),em>0.?.9608:gy>.5?.0314:.0235);o1=vec4(N*.5+.5,ao);}`;
 U.u_rq = [0, 0, 1, 1];
-var pc, ps, drive = (shadow, a, inst, n3, fine2, where2) => {
-  pc ||= prog(CV, CF), ps ||= prog(CV, `void main(){}`), g.disable(2884), U.u_rq = where2, use(shadow ? ps : pc), g.bindVertexArray(a), g.bindBuffer(34962, inst);
+U.u_cmx = 0;
+var VM = LAND + CLIP + ONTO + `uniform mat4 u_vp;uniform vec4 u_rq,u_cwh[3];layout(location=0)in vec4 a_;layout(location=1)in vec3 a;layout(location=2)in vec2 n;layout(location=3)in vec2 u;layout(location=4)in float k;layout(location=5)in vec4 q_;out vec3 vP,vN;out vec4 vU;out vec3 vT;flat out vec4 vS;void main(){vec2 p=(a_.xy-u_rq.xy)*u_rq.zw,fw=vec2(cos(a_.z),sin(a_.z));bool mv=a_.w<0.;vec3 A=a*.001,N=vec3(n,1.-abs(n.x)-abs(n.y));if(N.z<0.)N.xy=(1.-abs(N.yx))*vec2(N.x<0.?-1.:1.,N.y<0.?-1.:1.);int c=int(q_.w);vec4 w=u_cwh[c];if(k<3.5){vec2 o=vec2(w.x,k<1.5?w.y:w.z);float t=mv?-dot(p,fw)/(w.x*q_.y):a_.w*90.,cs=cos(t),sn=sin(t);A.yz-=o;A.yz=vec2(A.y*cs-A.z*sn,A.y*sn+A.z*cs)+o;N.yz=vec2(N.y*cs-N.z*sn,N.y*sn+N.z*cs);}A*=q_.xyz;N/=q_.xyz;float bw=w.w*q_.z,g0=raw(p-fw*bw),g1=raw(p+fw*bw),pt=(g1-g0)/(2.*bw);vec3 b=vec3(-A.x*fw.y+A.z*fw.x,A.y+A.z*pt,A.x*fw.x+A.z*fw.y);vN=vec3(-N.x*fw.y+N.z*fw.x,N.y,N.x*fw.x+N.z*fw.y);vU=vec4(u/4096.,k<3.5?3.:q_.w,k);vT=A;vS=fract(abs(a_.w)*vec4(17.3,31.7,53.1,97.9));vS.z=mv?1.:0.;vP=onto(p+b.xz-u_cam.xz,(g0+g1)*.5+b.y+.01)-vec3(0,u_cam.y,0);gl_Position=u_vp*vec4(vP,1);}`, FM = `in vec3 vP,vN;in vec4 vU;in vec3 vT;flat in vec4 vS;uniform vec4 u_ub;uniform float u_lw;uniform sampler2DArray u_car;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){float q=vS.w,em=0.,gy=1.,z=length(vP),ao=mix(.42,1.,smoothstep(.10,.62,vT.y));vec3 N=normalize(vN);if(dot(N,vP)>0.)N=-N;vec4 t=texture(u_car,vU.xyz);float k=t.a;vec3 c=pow(t.rgb,vec3(2.2)),pc=q<.26?vec3(.62,.62,.605):q<.44?vec3(.018,.018,.020):q<.62?vec3(.25,.26,.27):q<.74?vec3(.085,.09,.095):q<.82?vec3(.022,.05,.15):q<.89?vec3(.30,.016,.016):q<.93?vec3(.035,.075,.05):q<.97?vec3(.16,.22,.30):vec3(.33,.27,.17);if(u_ub.z>.5&&vS.y>.62)pc=vec3(.78,.45,.022);if(vU.w<3.5)gy=0.,ao=.8;else if(k>.83){c*=pc;}else if(k>.5)c=c*.5+vec3(.006,.008,.010);else if(k>.2){c=c*.9;if(u_lw*vS.z>.1){em=1.;c=vT.z>0.?vec3(1.,.95,.8)*u_lw:mix(c,vec3(.8,.03,.02)*u_lw,.8);}}else gy=0.;float L=abs(vT.z);if(L>1.7&&abs(N.y)<.75&&abs(vT.x)<.26&&abs(vT.y-(vT.z>0.?.50:.80))<.058&&k<1.1&&(k>.83||k<.2)&&vU.w>3.5){c=mix(vec3(.60),vec3(.56,.50,.26),step(.5,u_ub.x)*step(vT.z,0.));vec2 q_=vec2(vT.x*19.,(vT.y-(vT.z>0.?.50:.80))*19.);if(z<14.&&abs(q_.y)<.62&&abs(q_.x)<3.6)c*=1.-.85*step(.45,fract(sin(dot(floor(vec2(q_.x*3.,q_.y*3.)+vS.xy*90.),vec2(12.9,78.2)))*43758.5))*step(.16,fract(q_.x))*step(fract(q_.x),.86);gy=0.;}o0=vec4(sqrt(c),em>0.?.9608:gy>.5?.0314:.0235);o1=vec4(N*.5+.5,ao);}`, MD = 0, MB = null, MA, mL = [], pm, pn, fr = (x) => x - floor(x), SC2 = [[1, 1, 1, 0], [1, 1, 1, 1], [1, 1, 1, 2], [1.06, 1.15, 1.12, 0]], load = async () => {
+  MD = 1;
+  let [b, m] = await Promise.all([un("x/cars.bin"), fetch("m/cars.webp" + location.search).then((r2) => r2.blob()).then((q) => Promise.all([0, 1, 2, 3].map((i) => createImageBitmap(q, i % 2 * 512, (i >> 1) * 512, 512, 512, { premultiplyAlpha: "none", colorSpaceConversion: "none" }))))]), D4 = new Uint8Array(b), wh = [];
+  U.u_car = tex(512, 512, 32856, 4, 10), m.map((q, i) => {
+    g.texSubImage3D(35866, 0, 0, 0, i, 512, 512, 1, 6408, 5121, q), q.close();
+  }), g.generateMipmap(35866), MB = g.createBuffer(), g.bindBuffer(34962, MB), g.bufferData(34962, 2048 * 16, 35048), MA = new Float32Array(2048 * 4);
+  let o = 0, M5 = [];
+  for (let c2 = 0; c2 < 3; c2++) {
+    let H4 = new Uint16Array(b, o, 4), F8 = new Float32Array(b, o + 8, 8), n3 = H4[0];
+    wh.push(F8[0], F8[1], F8[5], (F8[1] - F8[5]) / 2), o += 40;
+    let B6 = new ArrayBuffer(n3 * 16), S3 = new Int16Array(B6), W5 = new Uint8Array(B6);
+    for (let a = 0; a < 5; a++, o += n3 * 2) {
+      let q = run(D4, o, n3);
+      for (let i = 0; i < n3; i++) S3[i * 8 + (a < 3 ? a : a + 1)] = q[i];
+    }
+    for (let a = 0; a < 2; a++, o += n3) {
+      let s = 0;
+      for (let i = 0; i < n3; i++) W5[i * 16 + 12 + a] = s = s + D4[o + i] & 255;
+    }
+    for (let i = 0; i < n3; i++) W5[i * 16 + 14] = D4[o + i];
+    o += n3;
+    let T4 = [], L4 = [];
+    for (let q = 1; q < 4; q++) {
+      let k = H4[q] * 3;
+      L4.push([T4.length * 2, k]);
+      for (let v of run(D4, o, k)) T4.push(v);
+      o += k * 2;
+    }
+    o += (4 - o % 4) % 4;
+    let va3 = g.createVertexArray();
+    g.bindVertexArray(va3), g.bindBuffer(34962, g.createBuffer()), g.bufferData(34962, B6, 35044), [[1, 3, 5122, 0, 0], [2, 2, 5120, 1, 12], [3, 2, 5123, 0, 8], [4, 1, 5121, 0, 14]].map(([a, k, t, z, p]) => {
+      g.enableVertexAttribArray(a), g.vertexAttribPointer(a, k, t, !!z, 16, p);
+    }), g.bindBuffer(34963, g.createBuffer()), g.bufferData(34963, new Uint16Array(T4), 35044), g.bindBuffer(34962, MB), g.enableVertexAttribArray(0), g.vertexAttribDivisor(0, 1), g.bindVertexArray(null), M5.push({ va: va3, L: L4 });
+  }
+  U.u_cwh = wh, MD = M5, U.u_cmx = 1;
+}, sort = (A4, n3, W5) => {
+  let cx3 = U.u_cam[0] / W5[2] + W5[0], cz = U.u_cam[2] / W5[3] + W5[1], Q3 = Array.from({ length: 12 }, () => []), us = U.u_ub[0] < 0.5, bk = U.u_us[2];
+  for (let i = 0; i < n3; i++) {
+    let w = A4[i * 4 + 3], a = abs(w), mv2 = w < 0, y = fr(a * 31.7), w3 = fr(a * 71.7), T4 = mv2 && fr(a * 53.1) > 0.94 ? 5 : us ? y < 0.46 ? 1 : y < 0.72 ? 0 : y < 0.8 ? 2 : y < 0.87 ? 3 : 4 : y < 0.24 ? 1 : y < 0.4 ? 0 : y < 0.88 ? 2 : 3;
+    if (w3 < bk && T4 < 5 && (T4 = 6), T4 === 3 || T4 > 4) continue;
+    let d = hypot(A4[i * 4] - cx3, A4[i * 4 + 1] - cz);
+    Q3[[1, 3, 0, 0, 2][T4] * 3 + (d < 24 ? 0 : d < 130 ? 1 : 2)].push(i);
+  }
+  let o = 0;
+  mL = Q3.map((q) => {
+    let r2 = [o, q.length];
+    for (let i of q) {
+      if (o >= 2048) {
+        r2[1]--;
+        continue;
+      }
+      for (let k = 0; k < 4; k++) MA[o * 4 + k] = A4[i * 4 + k];
+      o++;
+    }
+    return r2;
+  }), o && (g.bindBuffer(34962, MB), g.bufferSubData(34962, 0, MA.subarray(0, o * 4)));
+}, pc, ps, drive = (shadow, a, inst, n3, fine2, where2, list) => {
+  !MD && can && load().catch((e) => {
+    console.error(e);
+  }), pc ||= prog(CV, CF), ps ||= prog(CV, `void main(){}`), g.disable(2884), U.u_rq = where2, use(shadow ? ps : pc), g.bindVertexArray(a), g.bindBuffer(34962, inst);
   let { near: near8, far: far2 } = CM, f = min(n3, shadow ? 40 : fine2), at3 = (o) => g.vertexAttribPointer(0, 4, 5126, !1, 16, o * 16);
-  at3(0), f && g.drawArraysInstanced(4, near8[0], near8[1], f), n3 > f && (at3(f), g.drawArraysInstanced(4, far2[0], far2[1], n3 - f)), g.bindVertexArray(null);
+  at3(0), f && g.drawArraysInstanced(4, near8[0], near8[1], f), n3 > f && (at3(f), g.drawArraysInstanced(4, far2[0], far2[1], n3 - f)), U.u_cmx && (shadow || sort(list, n3, where2), pm ||= prog(VM, FM), pn ||= prog(VM, `void main(){}`), use(shadow ? pn : pm), mL.map(([o, k], i) => {
+    if (!k || shadow && i % 3 > 1) return;
+    let m = MD[SC2[i / 3 | 0][3]], [s, c2] = m.L[shadow ? min(2, i % 3 + 1) : i % 3];
+    g.bindVertexArray(m.va), g.bindBuffer(34962, MB), g.vertexAttribPointer(0, 4, 5126, !1, 16, o * 16), g.vertexAttrib4fv(5, SC2[i / 3 | 0]), g.drawElementsInstanced(4, c2, 5123, s, k);
+  })), g.bindVertexArray(null);
 };
 
 // s/towns4.js
@@ -3596,7 +3669,7 @@ var yard = (x, z) => {
     }
     LN = n3, g.bindBuffer(34962, LB), g.bufferSubData(34962, 0, lot.subarray(0, n3 * 4));
   }
-  LN && drive(shadow, LA, LB, LN, 110, [0, 0, 1, 1]);
+  LN && drive(shadow, LA, LB, LN, 110, [0, 0, 1, 1], lot);
 }, LN = 0, pl, pt, ps_, F0, F1, A02, A1, mk = (w, h) => {
   let t = [0, 1].map(() => tex(w, h, 34836, 0, 1, 1, 1));
   return [t, fbo(t)];
@@ -3759,7 +3832,7 @@ var DAY = [62e3, 26e3, 17e3, 9e3, 3600, 400], V0 = [27, 18, 12.5, 11, 10, 7.5], 
 };
 
 // s/real4.js
-var Real = { on: 0, x: 0, z: 0, sx: 1, sz: 1, h: 0, grid: null, c: 8, names: [], ways: [], k: "" }, KX2 = 111320, KY = 111132, dg2 = 180 / PI, NR = { x: 1e9, z: 0, S: null, n: 0, T: [], W: [] }, M3 = null, seg = 0, SW2 = null, SF = null, SA = null, SB = null, pW2, pH2, pS5, HD, HC, SN = 1024, SC2 = [0.5, 2, 8];
+var Real = { on: 0, x: 0, z: 0, sx: 1, sz: 1, h: 0, grid: null, c: 8, names: [], ways: [], k: "" }, KX2 = 111320, KY = 111132, dg2 = 180 / PI, NR = { x: 1e9, z: 0, S: null, n: 0, T: [], W: [] }, M3 = null, seg = 0, SW2 = null, SF = null, SA = null, SB = null, pW2, pH2, pS5, HD, HC, SN = 1024, SC3 = [0.5, 2, 8];
 U.u_rb = [0, 0, 1, 1];
 U.u_rh = 0;
 U.u_wc = new Float32Array(12);
@@ -3825,12 +3898,12 @@ var streets = (C) => {
     `in vec2 p;flat in vec4 s,t;uniform vec4 u_wq;out vec4 o;void main(){vec2 e=s.zw-s.xy;float l=dot(e,e),k0=dot(p-s.xy,e)/max(l,1e-6),k=clamp(k0,0.,1.),cap=k0<0.&&mod(t.w,2.)>.5||k0>1.&&t.w>1.5?1.:0.,d=length(p-s.xy-e*k)-t.x;if(d>u_wq.w)discard;gl_FragDepth=d<0.?(t.y>14.5?.45:t.y>12.5?.0:t.y<7.5?.02+t.y*.02:.2+t.y*.01):.5+.5*d/u_wq.w;float a_=clamp(d/u_wq.w,-1.,1.),b_=abs(a_);o=vec4(.5+.5*sign(a_)*(b_<.125?b_*4.:.5+(b_-.125)/1.75),(t.y*2.+cap+.5)/32.,t.x/16.,fract((t.z+k*sqrt(l))/24.));}`
   );
   for (let i = 2; i >= 0; i--) {
-    let q = SC2[i] * 128, x = floor(p[0] / q + 0.5) * q, z = floor(p[1] / q + 0.5) * q;
+    let q = SC3[i] * 128, x = floor(p[0] / q + 0.5) * q, z = floor(p[1] / q + 0.5) * q;
     if (!(SW2[i * 2] === x && SW2[i * 2 + 1] === z)) {
-      SW2[i * 2] = x, SW2[i * 2 + 1] = z, g.enable(2929), g.depthFunc(515), g.depthMask(!0), g.clearColor(1, 0, 0, 0), U.u_wq = [x, z, SC2[i] * SN / 2, SC2[i] * 16];
+      SW2[i * 2] = x, SW2[i * 2 + 1] = z, g.enable(2929), g.depthFunc(515), g.depthMask(!0), g.clearColor(1, 0, 0, 0), U.u_wq = [x, z, SC3[i] * SN / 2, SC3[i] * 16];
       for (let k of [0, 1])
         to(SF[i + k * 3]), g.clear(16640), U.u_ws = k, use(pW2), g.bindVertexArray(SA), g.drawArraysInstanced(5, 0, 4, seg);
-      g.clearColor(0, 0, 0, 0), g.bindVertexArray(null), g.disable(2929), U.u_wc.set([x, z, SC2[i], SC2[i] * 16], i * 4);
+      g.clearColor(0, 0, 0, 0), g.bindVertexArray(null), g.disable(2929), U.u_wc.set([x, z, SC3[i], SC3[i] * 16], i * 4);
       break;
     }
   }
@@ -3870,10 +3943,10 @@ var streets = (C) => {
   for (; i < c2.length - 2 && c2[i + 1] < s; ) i++;
   let l = c2[i + 1] - c2[i] || 1, ux = (p[i * 2 + 2] - p[i * 2]) / l, uz = (p[i * 2 + 3] - p[i * 2 + 1]) / l, t = s - c2[i];
   return [p[i * 2] + ux * t - uz * o, p[i * 2 + 1] + uz * t + ux * o, ux, uz];
-}, MS = [0.085, 0.34], MF_ = null, MB, MA, MN = 0, pK, marks_ = (C) => {
+}, MS = [0.085, 0.34], MF_ = null, MB2, MA2, MN = 0, pK, marks_ = (C) => {
   if (!NR.P) return;
   let [x, z] = there(C[0], C[2]);
-  MF_ || (MF_ = [12, 13].map((i) => fbo([U.u_wy], 0, i)), MB = g.createBuffer(), MA = g.createVertexArray(), g.bindVertexArray(MA), g.bindBuffer(34962, MB), [[0, 4, 0], [1, 4, 16], [2, 1, 32]].map(([l, n3, o]) => {
+  MF_ || (MF_ = [12, 13].map((i) => fbo([U.u_wy], 0, i)), MB2 = g.createBuffer(), MA2 = g.createVertexArray(), g.bindVertexArray(MA2), g.bindBuffer(34962, MB2), [[0, 4, 0], [1, 4, 16], [2, 1, 32]].map(([l, n3, o]) => {
     g.enableVertexAttribArray(l), g.vertexAttribPointer(l, n3, 5126, !1, 36, o), g.vertexAttribDivisor(l, 1);
   }), g.bindVertexArray(null)), pK ||= prog(
     `layout(location=0)in vec4 a;layout(location=1)in vec4 b;layout(location=2)in float c;uniform vec4 u_wq;out vec2 p;flat out vec4 s;flat out vec2 l;void main(){vec2 u=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.,e=a.zw-a.xy;float L=length(e),r=u_wq.w*1.5;e/=max(L,1e-4);p=vec2(u.x*(L*.5+r)+L*.5,u.y*(b.x+r));s=b;l=vec2(L,c);gl_Position=vec4((a.xy+e*p.x+vec2(-e.y,e.x)*p.y-u_wq.xy)/u_wq.z,0,1);}`,
@@ -3881,7 +3954,7 @@ var streets = (C) => {
   );
   for (let i of [0, 1]) {
     let q = i ? 32 : 8, X4 = floor(x / q + 0.5) * q, Z = floor(z / q + 0.5) * q;
-    !NR.P.new[i] && U.u_mrk[i * 2] === X4 && U.u_mrk[i * 2 + 1] === Z || (NR.P.new[0] + NR.P.new[1] === 2 && (MN = NR.P.length / 9, g.bindBuffer(34962, MB), g.bufferData(34962, NR.P, 35048)), NR.P.new[i] = 0, U.u_mrk[i * 2] = X4, U.u_mrk[i * 2 + 1] = Z, U.u_wq = [X4, Z, MS[i] * 512, MS[i]], to(MF_[i]), g.disable(2929), g.clearColor(0, 0, 0, 0), g.clear(16384), MN && (g.enable(3042), g.blendEquation(32776), g.blendFunc(1, 1), use(pK), g.bindVertexArray(MA), g.drawArraysInstanced(5, 0, 4, MN), g.bindVertexArray(null), g.blendEquation(32774), g.disable(3042)));
+    !NR.P.new[i] && U.u_mrk[i * 2] === X4 && U.u_mrk[i * 2 + 1] === Z || (NR.P.new[0] + NR.P.new[1] === 2 && (MN = NR.P.length / 9, g.bindBuffer(34962, MB2), g.bufferData(34962, NR.P, 35048)), NR.P.new[i] = 0, U.u_mrk[i * 2] = X4, U.u_mrk[i * 2 + 1] = Z, U.u_wq = [X4, Z, MS[i] * 512, MS[i]], to(MF_[i]), g.disable(2929), g.clearColor(0, 0, 0, 0), g.clear(16384), MN && (g.enable(3042), g.blendEquation(32776), g.blendFunc(1, 1), use(pK), g.bindVertexArray(MA2), g.drawArraysInstanced(5, 0, 4, MN), g.bindVertexArray(null), g.blendEquation(32774), g.disable(3042)));
   }
 }, nearby_ = (C) => {
   let [x, z] = there(C[0], C[2]);
@@ -3962,7 +4035,7 @@ var streets = (C) => {
       for (; m < NR.n && hypot(pk2[m * 4] - cx3, pk2[m * 4 + 1] - cz) < 48; ) m++;
       put5(A4), put5(pk2.subarray(0, m * 4)), CF2 = n3, put5(B6), put5(pk2.subarray(m * 4, NR.n * 4)), CN2 = n3, g.bindBuffer(34962, CB_), g.bufferSubData(34962, 0, FB.subarray(0, n3 * 4));
     }
-    CN2 && drive(shadow, CA, CB_, CN2, max(CF2, 30), U.u_rb);
+    CN2 && drive(shadow, CA, CB_, CN2, max(CF2, 30), U.u_rb, FB);
   }
 }, streetAt = (C) => {
   if (!Real.on) return "";
@@ -4586,7 +4659,7 @@ U.u_cd0 = [0, 0, 1, 0];
 U.u_cd1 = [0, 0, 1, 0];
 U.u_cdw = [0, 0, 0, 0];
 var NOISE = `uniform float u_zz;out vec4 o;vec4 r3(ivec3 c,int n){c=(c%n+n)%n;return rnd(ivec2(c.x+c.z*29,c.y+c.z*53)+n*7);}float cel(vec3 p,int n){p*=float(n);ivec3 i=ivec3(floor(p));vec3 f=fract(p);float m=9.;for(int z=-1;z<2;z++)for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec3 k=ivec3(x,y,z);vec3 d=vec3(k)+r3(i+k,n).xyz-f;m=min(m,dot(d,d));}return 1.-min(1.,sqrt(m));}float val(vec3 p,int n){p*=float(n);ivec3 i=ivec3(floor(p));vec3 f=fract(p);f=f*f*(3.-2.*f);float s=0.;for(int k=0;k<8;k++){ivec3 e=ivec3(k&1,k>>1&1,k>>2);vec3 w=mix(1.-f,f,vec3(e));s+=w.x*w.y*w.z*r3(i+e,n).w;}return s;}void main(){vec3 p=vec3(gl_FragCoord.xy,u_zz+.5)/64.;float a=cel(p,4),b=cel(p,8),c=cel(p,16);o=vec4(a*.58+b*.28+c*.14,val(p,4)*.5+val(p,8)*.3+val(p,16)*.2,b*.62+c*.38,1);}`, MAP = `uniform vec4 u_hv;out vec4 o;vec4 rp(ivec2 c,int n,int s){c=(c%n+n)%n;return rnd(c+ivec2(s*37,s*11));}float pv(vec2 p,int n,int s){ivec2 i=ivec2(floor(p));vec2 f=p-vec2(i);f=f*f*(3.-2.*f);return mix(mix(rp(i,n,s).x,rp(i+ivec2(1,0),n,s).x,f.x),mix(rp(i+ivec2(0,1),n,s).x,rp(i+1,n,s).x,f.x),f.y);}void main(){vec2 x=gl_FragCoord.xy/1024.;float fl=pv(x*12.,12,3)*.5+pv(x*26.,26,5)*.32+pv(x*60.,60,7)*.18,t=0.;for(int s=0;s<2;s++){int n=s==0?64:150;vec2 p=x*float(n);p+=(vec2(pv(p*2.,n*2,11),pv(p*2.,n*2,13))-.5)*.5+(vec2(pv(p*5.,n*5,15),pv(p*5.,n*5,19))-.5)*.16;ivec2 i=ivec2(floor(p));vec2 f=p-vec2(i);for(int y=-1;y<2;y++)for(int k=-1;k<2;k++){ivec2 e=ivec2(k,y);vec4 r=rp(i+e,n,17+s*4);float c=u_hv.x*(.25+1.7*smoothstep(.36,.64,fl)),q=smoothstep(0.,.30,c-r.w);if(q<=0.)continue;vec2 d=vec2(e)+.2+.6*r.xy-f;float a=r.y*6.28,R=(s==0?mix(.20,.62,r.z*r.z*.7+.3*r.x):mix(.16,.40,r.z))*mix(.55,1.,q);d=mat2(cos(a),sin(a),-sin(a),cos(a))*d*vec2(1.,1.2+.6*r.z);float h=1.-dot(d,d)/(R*R);if(h>0.)t=max(t,pow(h,.45)*(s==0?mix(.26,1.,r.z*r.z*.6+.4*r.x):mix(.09,.24,r.y))*mix(.6,1.,q)*u_hv.y);}}o=vec4(t);}`, WALK = `uniform vec3 u_lj;uniform highp sampler3D u_w3;uniform sampler2D u_hp;uniform vec4 u_cj,u_ck;const float TOP=1700.;float hg3(float c,float k){return(1.-k*k)/pow(1.+k*k-2.*k*c,1.5);}float den(vec3 q,float m,float fi){float h=q.y/TOP;if(h<0.)return 0.;float n=textureLod(u_w3,vec3(q.x,q.y*.9,q.z)/2300.,0.).x,s=m-h+(n-.60)*.62*smoothstep(.0,.22,m);if(s<-.05)return 0.;if(fi>0.){vec4 e=textureLod(u_w3,vec3(q.x,q.y,q.z)/610.+.37,0.);s-=(.62-e.x)*.20*fi;e=textureLod(u_w3,vec3(q.z,q.x,q.y)/170.,0.);s-=(.58-e.z)*.065*fi;}return smoothstep(0.,.11,s)*smoothstep(-.004,.035,h+(n-.6)*.03)*mix(.55,1.,smoothstep(0.,.35,h));}float hm(vec2 x,float l){return textureLod(u_hp,x/163840.,l).x;}out vec4 o;void main(){vec2 u=gl_FragCoord.xy/u_ck.xy;float a=(u.x-.5)*6.28318,e=pow(u.y,1.42857)*1.5808-.01;vec3 d=vec3(sin(a)*cos(e),sin(e),-cos(a)*cos(e)),A=vec3(0);float T=1.,c=dot(d,u_lj),k=(1.-d.y*d.y)/(2.*(u_re+u_cj.w)),D0=u_cj.z,t=2.*D0/(d.y+sqrt(d.y*d.y+4.*k*D0)),t1=min(2.*(D0+TOP)/(d.y+sqrt(d.y*d.y+4.*k*(D0+TOP))),1.9e5),p0=mix(hg3(c,.78),hg3(c,-.18),.5),p1=mix(hg3(c,.42),hg3(c,-.10),.5);float far=t,j0=ign(1.);t+=j0*max(70.,t*.011)*.7;if(far<1.8e5)for(int i=0;i<150;i++){if(t>t1||T<.015)break;float b=max(70.,t*.011),h=t*d.y+t*t*k-D0,l=max(0.,log2(b/110.));vec2 x=u_cj.xy+d.xz*t;float m=hm(x,l);if(m<.004||m*1.2*TOP+80.<h){t+=b*(m<.004?1.5:1.);continue;}float s=b*.30,q=den(vec3(x.x,h,x.y),m,smoothstep(3e4,8e3,t));if(q>.003){float ta=0.,w=24.,z=0.,jt_=.12+.76*fract(j0+float(i)*.618);vec3 Q=vec3(x.x,h,x.y);for(int j=0;j<9;j++){vec3 p=Q+u_lj*(z+w*jt_);ta+=den(p,hm(p.xz,l),j<3?.6:0.)*w;z+=w;w*=1.5;}ta*=u_ck.z;float op=den(Q+vec3(0,55,0),hm(Q.xz,l),.6)+1.6*den(Q+vec3(30,150,20),hm(Q.xz,l),0.);float f=exp(-q*u_ck.z*s),H=clamp(h/(m*TOP+60.),0.,1.);vec3 L=vec3(.62*p0*exp(-ta)+.42*p1*exp(-ta*.30)+.34*exp(-ta*.075),mix(.34,1.,exp(-op*.9))*mix(.55,1.,H),mix(1.,.18,smoothstep(0.,.5,H)));A+=T*(1.-f)*L;T*=f;}t+=s;}if(d.y>.02){float z=(9e3-u_cj.w+u_cj.z*.0)/max(d.y+.02,.03);vec2 x=(u_cj.xy+d.xz*z)/2.1e4,w=x+.5*vec2(vn(x*1.3+5.),vn(x*1.3+19.))+.17*vec2(vn(x*4.1+3.),vn(x*4.1+11.));float q=fb(vec2(w.x*1.1+w.y*.7,w.y*3.1-w.x*1.3)*1.6)*.6+.4*fb(vec2(w.x*5.+w.y*2.,w.y*17.-w.x*6.)),v=u_ck.w*smoothstep(.46,.86,q)*smoothstep(.02,.16,d.y)*smoothstep(.40,.62,vn(x*.8+3.)+.15);A+=T*v*vec3(.75+.30*p1,.75,.1);T*=1.-v;}o=sqrt(clamp(vec4(A*vec3(.25,1,1),1.-T),0.,1.))+(rnd(ivec2(gl_FragCoord.xy)).x-.5)/255.;}`, pN, pM, pW_;
-var FM, FD, W32, tk = 0, make2 = () => {
+var FM2, FD, W32, tk = 0, make2 = () => {
   pN = prog(0, NOISE), pM = prog(0, MAP), pW_ = prog(0, WALK);
   let x = g.createTexture();
   g.bindTexture(32879, x), g.texStorage3D(32879, 1, 32856, N32, N32, N32), g.texParameteri(32879, 10241, 9729), g.texParameteri(32879, 10240, 9729), W32 = { x, t: 32879, w: N32, h: N32 };
@@ -4594,7 +4667,7 @@ var FM, FD, W32, tk = 0, make2 = () => {
     let f = fbo([W32], 0, i);
     U.u_zz = i, to(f), quad(pN), g.deleteFramebuffer(f.f);
   }
-  U.u_w3 = W32, U.u_hp = tex(1024, 1024, 33321, 0, 9), FM = fbo([U.u_hp]), U.u_cdm = tex(W3, H2, 32856, 2, 1, 1), g.texParameteri(35866, 10242, 10497), FD = [0, 1].map((i) => fbo([U.u_cdm], 0, i));
+  U.u_w3 = W32, U.u_hp = tex(1024, 1024, 33321, 0, 9), FM2 = fbo([U.u_hp]), U.u_cdm = tex(W3, H2, 32856, 2, 1, 1), g.texParameteri(35866, 10242, 10497), FD = [0, 1].map((i) => fbo([U.u_cdm], 0, i));
 }, ox = 0, oz = 0, la = 0, lo = 0, P4 = null, t0 = 0, cur2 = -1, job3 = null, age = 0, key = "", fade = 1, wt = 0;
 var mod = (v) => (v % HP + HP) % HP, near5 = (v) => v - HP * Math.round(v / HP), forgetHeaps = () => {
   cur2 = -1, job3 = null, wt = 0;
@@ -4611,7 +4684,7 @@ var mod = (v) => (v % HP + HP) % HP, near5 = (v) => v - HP * Math.round(v / HP),
     show(0), cur2 = -1, job3 = null;
     return;
   }
-  k !== key && (key = k, U.u_hv = [cover2, tall2, 0, 0], to(FM), quad(pM), mips(U.u_hp), job3 = null, age = 99);
+  k !== key && (key = k, U.u_hv = [cover2, tall2, 0, 0], to(FM2), quad(pM), mips(U.u_hp), job3 = null, age = 99);
   let off2 = (q) => hypot(near5(X4[0] - q.A[0]), near5(X4[1] - q.A[1])) / D02 + abs(Math.log(D02 / q.D)) * 1.5, turned = (q) => Math.acos(cl(q.L[0] * L4[0] + q.L[1] * L4[1] + q.L[2] * L4[2], -1, 1));
   cur2 >= 0 && off2(shown[cur2]) > 4 && (cur2 = -1, show(0), job3 = null), age += dt;
   let late = cur2 < 0 ? 9 : max(off2(shown[cur2]) * 3, turned(shown[cur2]) * 50, age > 90 ? 3 : 0);
@@ -5125,8 +5198,8 @@ tit|.065|.1|.003|.006|.045|5a7a4a|e0d050|2a3a5a|22|p|9|blue tit|Times its brood 
 toucan|.25|.3|.01|.17|.15|141416|f0e8d0|141416|10|p|4|toucan|The great bill is a radiator.
 vulture|.5|1.25|.03|.05|.18|4a3a2c|5a4a3a|2a201a|3|s|7|vulture|Without them, disease would follow every carcass.
 weaver|.075|.11|.004|.012|.045|b0a030|e8d040|5a5030|19|p|16|weaver|Ties real knots, with beak and foot.`.split(`
-`).map((s) => s.split("|")), FM2 = new Map(F5.map((q) => [q[0], q])), flyerOf = (k) => {
-  let q = FM2.get(k);
+`).map((s) => s.split("|")), FM3 = new Map(F5.map((q) => [q[0], q])), flyerOf = (k) => {
+  let q = FM3.get(k);
   if (!q) return null;
   let L4 = +q[1], W5 = +q[2];
   return CALLED[q[12]] = q[13], { name: q[12], key: k, beat: +q[9], soar: q[10] === "s" ? 0.8 : 0, way: q[10], n: +q[11], fly: 4 + 9 * sqrt(L4), p: [L4, L4 * 0.185, W5, W5 * (q[10] === "s" ? 0.36 : q[10] === "f" ? 0.26 : 0.42), ...q.slice(3, 6).map(Number), ...q.slice(6, 9).map(X)] };
@@ -6146,9 +6219,9 @@ var hear = (dt, s) => {
   let v = abs(s.Z - Z0) / max(dt, 1e-3);
   Z0 = s.Z, mv += (min(1, v * 0.8) - mv) * min(1, dt * (v > 0.05 ? 5 : 0.7));
   let p = (-s.Z % 1 + 1) % 1;
-  if (oct.map(([fr2, G4], i) => {
+  if (oct.map(([fr3, G4], i) => {
     let q = i + p;
-    fr2.setTargetAtTime(41.2 * 2 ** q, t, 0.03), G4.setTargetAtTime(exp(-(((q - 3.2) / 1.5) ** 2)) * 0.3, t, 0.05);
+    fr3.setTargetAtTime(41.2 * 2 ** q, t, 0.03), G4.setTargetAtTime(exp(-(((q - 3.2) / 1.5) ** 2)) * 0.3, t, 0.05);
   }), param(tone.gain, 0.02 * s.hush + 0.13 * mv, 0.25), hear_[1] -= dt, air < 0.2) return;
   let T4 = s.day > 0.5 ? "d" : "n", far_2 = (k, d) => [cos(k) * d, 3 + 9 * random(), sin(k) * d];
   if ((wait -= dt) < 0) {
@@ -6276,14 +6349,7 @@ var WHO = {
 ];
 
 // s/crowd4.js
-var NB = 22, ROW = 352, MAX = phone ? 8 : lite ? 12 : 16, MOST = phone ? 260 : lite ? 620 : 1500, DS = phone ? [5, 14, 40, 80] : lite ? [7, 20, 52, 120] : [9, 27, 70, 170], Mv = null, VB2 = null, A2 = null, pm, ps3, men = [], reg = "", busy2 = 0, un = async (u) => new Response((await fetch(u + location.search)).body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(), run = (D4, o, n3, a = new Int32Array(n3), p = n3) => {
-  let s = 0;
-  for (let i = 0; i < n3; i++) {
-    let v = D4[o + i] | D4[o + p + i] << 8;
-    a[i] = s += v & 1 ? -(v + 1 >> 1) : v >> 1;
-  }
-  return a;
-}, moves = async () => {
+var NB = 22, ROW = 352, MAX = phone ? 8 : lite ? 12 : 16, MOST = phone ? 260 : lite ? 620 : 1500, DS = phone ? [5, 14, 40, 80] : lite ? [7, 20, 52, 120] : [9, 27, 70, 170], Mv = null, VB2 = null, A2 = null, pm2, ps3, men = [], reg = "", busy2 = 0, moves = async () => {
   let b = await un("x/p_move.bin"), V4 = new DataView(b), D4 = new Uint8Array(b, 180), N7 = D4.length / 2, o = 0;
   Mv = [0, 1].map((s) => {
     let r2 = 0;
@@ -6449,7 +6515,7 @@ var NB = 22, ROW = 352, MAX = phone ? 8 : lite ? 12 : 16, MOST = phone ? 260 : l
     one4(q[0], q[1], fx / l, fz / l, hash(floor(h * 1e6), i, 8), t, 0, n3 > 1 ? i ? 5 : 4 : e(6) < 0.42 ? 6 : e(6) < 0.6 ? 7 : 3);
   }
 }, crowd = (C, F8, t, h, W5) => {
-  if (RA = n_ >= MOST - 2 ? max(40, RA * 0.97) : min(DS[3], RA * 1.01), n_ = 0, GW = W5.gh, !Town.on && !Real.on || C[1] - W5.gh(C[0], C[2]) > 120 || typeof DecompressionStream > "u") return;
+  if (RA = n_ >= MOST - 2 ? max(40, RA * 0.97) : min(DS[3], RA * 1.01), n_ = 0, GW = W5.gh, !Town.on && !Real.on || C[1] - W5.gh(C[0], C[2]) > 120 || !can) return;
   cast(An.la * 57.2958, An.lo * 57.2958, Town.T ?? 15), Q2.length < MAX * 4 && (Q2 = Array.from({ length: MAX * 4 }, () => [])), Q2.map((q) => q.length = 0);
   let q0 = RL = Real.on && Near.W && Near.W.length ? 1 : 0;
   [CX, CZ] = q0 ? there(C[0], C[2]) : [C[0], C[2]];
@@ -6493,7 +6559,7 @@ var NB = 22, ROW = 352, MAX = phone ? 8 : lite ? 12 : 16, MOST = phone ? 260 : l
     return o += k, r2;
   }), at2 = o, o && (g.bindBuffer(34962, VB2), g.bufferSubData(34962, 0, A2.subarray(0, o * 8)));
 }, people = (shadow, rq) => {
-  !at2 || !VB2 || !U.u_ppl || (pm ||= prog(MV2, MF), ps3 ||= prog(MV2, `void main(){}`), U.u_rq = rq, use(shadow ? ps3 : pm), g.disable(2884), men.map((m, a) => {
+  !at2 || !VB2 || !U.u_ppl || (pm2 ||= prog(MV2, MF), ps3 ||= prog(MV2, `void main(){}`), U.u_rq = rq, use(shadow ? ps3 : pm2), g.disable(2884), men.map((m, a) => {
     if (!m.va) return;
     let b = 0;
     for (let l = 0; l < 4; l++) {
@@ -6753,7 +6819,7 @@ var K3 = {}, H3 = { x: 0, z: 0, run: 0, jump: 0, duck: 0, s: null, glass: matchM
 };
 
 // s/micro4.js
-var LIBR = N3 + `uniform vec3 u_R,u_P,u_F,u_me,u_mc,u_ml;uniform vec2 u_px;uniform mat3 u_mb;uniform vec4 u_mk;uniform sampler2D u_l,u_h;uniform vec3 u_mq;out vec4 o;const float TAU=6.28318;float Zo;vec4 gq;float smn(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}mat2 ro(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}float cap(vec3 p,vec3 a,vec3 b,float r){vec3 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r;}float ell(vec3 p,vec3 r){float k=length(p/r);return k*(k-1.)/length(p/(r*r));}float hx(vec2 p){p=abs(p);return max(p.x*.866+p.y*.5,p.y);}vec3 dim_(vec3 c){return c*min(1.,.5/max(c.r,max(c.g,c.b)));}vec2 un(vec2 a,vec2 b){return b.x<a.x?b:a;}vec4 vor(vec2 p){ivec2 k=ivec2(floor(p));vec2 f=p-floor(p),b=vec2(0);float m=9.,id=0.,e=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 h=rnd(k+ivec2(x,y));vec2 r=vec2(x,y)+.14+.72*h.xy-f;float d=dot(r,r);if(d<m){m=d;b=r;id=h.z;}}for(int y=-2;y<3;y++)for(int x=-2;x<3;x++){vec2 r=vec2(x,y)+.14+.72*rnd(k+ivec2(x,y)).xy-f,q=r-b;if(dot(q,q)>1e-4)e=min(e,dot(.5*(b+r),normalize(q)));}return vec4(e,id,b);}vec4 hs3(ivec3 c){return rnd(c.xy+c.z*ivec2(37,17));}float wor(vec3 p){vec3 k=floor(p-.5);float m=9.;for(int i=0;i<8;i++){vec3 c=k+vec3(i&1,i>>1&1,i>>2),q=p-c-.5-(hs3(ivec3(c)).xyz-.5)*.6;m=min(m,dot(q,q));}return sqrt(m);}vec3 spin(vec3 p,vec4 h){p.xz*=ro(h.x*TAU);p.xy*=ro(h.y*TAU);p.yz*=ro(h.z*TAU);return p;}`, MAIN = (S3) => LIBR + (S3.lib || "") + `vec2 map(vec3 p){` + S3.map + `}vec2 mp(vec3 p){vec2 h=map(p);return vec2(max(h.x,Zo-length(p-u_me)),h.y);}vec3 col(vec3 p,vec3 n,float m,inout float t,inout float s,inout float e){` + S3.col + `}float veil(vec3 p){` + (S3.veil || `return 1e3;`) + `}void main(){` + (S3.pre || "") + `float B=mix(u_mq.x,u_mq.y,smoothstep(1.2,2.,texelFetch(u_l,ivec2(gl_FragCoord.xy),0).a/u_mq.z));if(B<=0.)discard;vec2 u=gl_FragCoord.xy*u_px*2.-1.;vec3 v=u_F+u_R*u.x+u_P*u.y;float l=length(v);vec3 d=u_mb*(v/l),L=u_ml,bg=` + (S3.bg || "vec3(.30,.42,.30)") + `;float z=length(u_me),t=z*.42,far=` + (S3.far || `z*4.+14.`) + `,gh=0.,tp=` + (S3.top || "1e9") + `;Zo=t;vec2 h=vec2(1);bool hit=false;if(u_me.y>tp)t=d.y<-1e-3?max(t,(tp-u_me.y)/d.y):far+1.;for(int i=0;i<` + (S3.n || 110) + `;i++){if(t>far)break;vec3 p=u_me+d*t;h=mp(p);if(h.x<t*u_mk.z*.8){hit=true;break;}float q=veil(p),w=min(h.x,max(abs(q)*.8,.05))*` + (S3.k || ".85") + `;gh+=exp(-abs(q)*` + (S3.vk || "9.") + `)*w*1.6;t+=w;}vec3 c=bg*(.75+.45*d.y);if(hit){vec3 p=u_me+d*t;vec2 k=vec2(1,-1)*max(t*u_mk.z,1e-4)*1.2;vec3 n=normalize(k.xyy*mp(p+k.xyy).x+k.yyx*mp(p+k.yyx).x+k.yxy*mp(p+k.yxy).x+k.xxx*mp(p+k.xxx).x);float tr=0.,s=.3,e=0.;vec3 a=col(p,n,h.y,tr,s,e);` + (S3.sh || "") + ` float ao=1.,r=z*.05;for(float i=1.;i<5.;i++)ao-=max(0.,i*r-mp(p+n*i*r).x)/(i*r)*.20;ao=max(ao,.12);float sh=1.,w=r*.6;for(int i=0;i<14;i++){vec3 y=p+n*r*.15+L*w;if(y.y>tp)break;float q=mp(y).x;sh=min(sh,.5+q/w*5.);w+=max(q,r*.35);if(sh<.02)break;}sh=clamp(sh,0.,1.);float nl=max(dot(n,L),0.);vec3 H=normalize(L-d);c=a*(vec3(1.9,1.78,1.55)*nl*sh+vec3(.34,.42,.52)*(.62+.38*n.y)*ao+vec3(.10,.09,.07)*ao)+a*a*vec3(2.2,2.,1.1)*tr*(.35+.65*sh)*(.6+.4*max(-dot(n,L),0.)+pow(max(dot(d,L),0.),4.)*1.5)+s*(pow(max(dot(n,H),0.),40.)*sh*1.6+pow(1.-max(-dot(n,d),0.),4.)*.35*ao)+a*e;c=mix(bg*(.75+.45*d.y),c,exp(-pow(max(0.,t-z*.6)/(z*2.+4.)*` + (S3.fog || "1.1") + `,1.5)));}c+=` + (S3.vc || "vec3(.5,.8,.4)") + `*min(gh,1.6)*.5;o=vec4(c*.33*mix(2.3/max(texelFetch(u_h,ivec2(0),0).a,.01),1.,u_mq.y),u_mq.y<1.?B:min(hit?t/l:far,6e4));}`, DROPS = `float hyph(vec3 p,float s,float r){float d=9.;for(int i=0;i<4;i++){float a=float(i)*2.1+s;vec3 q=p;q.xz*=ro(a);q.x+=.5*sin(q.z*1.3+a*3.)+.2*sin(q.z*3.7+a);q.y-=.12+.10*sin(q.z*1.9+a*5.);q.x-=float(i)*.9-1.4;d=min(d,length(q.xy)-r);}return d;}`, GRAIN = DROPS + `vec3 rf(vec3 p,vec4 h){vec3 a=normalize(h.xyz-.5),b=normalize(h.wzy-vec3(.5,.4,.6));p-=2.*dot(p,a)*a;return p-2.*dot(p,b)*b;}vec2 gr(vec3 p){vec2 b=vec2(p.y+1.1,0);for(int l=0;l<3;l++){float s=l==0?1.05:l==1?.72:.4,o_=float(l);if(p.y+.45+.22*o_-.74*s>b.x)break;vec2 e=p.xz/s+o_*3.7,k=floor(e);for(int i=0;i<4;i++){vec2 c=k+vec2(i&1,i>>1)*sign(fract(e)-.5);vec4 h=rnd(ivec2(c)+l*13+3);vec2 f=(e-c-.5-(h.xy-.5)*.5)*s;vec3 q=vec3(f.x,p.y+.45+.22*o_+.3*(h.z-.5)*s,f.y);float r=s*(.40+.16*h.w);if(length(q)-r*1.04>b.x)continue;q=rf(q,h);float d=max(length(q*vec3(1.,1.12,1.25))-r,dot(abs(q),vec3(.577))-r*(.976+.186*h.x));if(d<.3*r){d+=.05*r*(n3(q*5./r)-.5);if(d<.08*r)d+=.012*r*(n3(q*24./r)-.5);}else d-=.03*r;if(d<b.x)b=vec2(d,1.+h.z+o_*2.);}}return b;}`, BALL = `vec2 lat(vec3 p,float s,float r0,float r1){vec2 b=vec2(9,0);vec3 S[4]=vec3[4](vec3(0),vec3(0,.5,.5),vec3(.5,0,.5),vec3(.5,.5,0)),K[4]=vec3[4](vec3(1,1,1),vec3(1,-1,-1),vec3(-1,1,-1),vec3(-1,-1,1));for(int i=0;i<4;i++){vec3 q=p-S[i];q-=round(q);float d=length(q)-r0;if(d<b.x)b=vec2(d,1);for(int j=0;j<4;j++){vec3 k=K[j]*.25,w=p-S[i]-k*.5;w-=round(w);w+=k*.5;if(j==0){float e=length(w-k)-r0;if(e<b.x)b=vec2(e,1);}float e=length(w-k*s)-r1;if(e<b.x)b=vec2(e,2);e=length(w-k*clamp(dot(w,k)/dot(k,k),0.,1.))-.022;if(e<b.x)b=vec2(e,3);}}return b;}`, LEAF = `float lf(vec3 p,float a,float b,float c,float u){float x=p.x/a,w=b*(1.-x*x)*(1.-.35*x)*(1.+u*sin(x*10.));p.y-=c*(p.x*p.x+p.z*p.z*1.6)/a;return length(vec2(max(max(abs(p.z)-w,abs(p.x)-a),0.),max(abs(p.y)-.02,0.)))-.015;}float rib(vec2 q){float v=abs(q.y);return max(smoothstep(.07,.02,v),.6*smoothstep(.10,.0,abs(fract((q.x-v*.9)*1.9)-.5)));}`, LICH = `vec3 ros(vec2 p,float s){vec2 k=floor(p/s+.5);vec4 h=rnd(ivec2(k)+int(s*7.));vec2 q=p-k*s-(h.xy-.5)*s*.45;float R=s*(.12+.22*h.z),r=length(q)*(1.16-.16*abs(sin(atan(q.y,q.x)*4.5+h.w*9.))+.3*(fb(p*1.7)-.5));return vec3(h.w>.35?smoothstep(R,R*.92,r):0.,r/R,h.w);}`, PITS = `float cra(vec2 p,float s){vec2 k=floor(p/s+.5);vec4 h=rnd(ivec2(k)+int(s*31.));float R=s*(.07+.26*h.z*h.z),r=length(p-k*s-(h.xy-.5)*s*.4)/R;return h.w>.3?R*(r<1.?-.42*(1.-r*r)+.14*r*r*r*r:.14*exp(-(r-1.)*3.5)):0.;}`, SC3 = {
+var LIBR = N3 + `uniform vec3 u_R,u_P,u_F,u_me,u_mc,u_ml;uniform vec2 u_px;uniform mat3 u_mb;uniform vec4 u_mk;uniform sampler2D u_l,u_h;uniform vec3 u_mq;out vec4 o;const float TAU=6.28318;float Zo;vec4 gq;float smn(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}mat2 ro(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}float cap(vec3 p,vec3 a,vec3 b,float r){vec3 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r;}float ell(vec3 p,vec3 r){float k=length(p/r);return k*(k-1.)/length(p/(r*r));}float hx(vec2 p){p=abs(p);return max(p.x*.866+p.y*.5,p.y);}vec3 dim_(vec3 c){return c*min(1.,.5/max(c.r,max(c.g,c.b)));}vec2 un(vec2 a,vec2 b){return b.x<a.x?b:a;}vec4 vor(vec2 p){ivec2 k=ivec2(floor(p));vec2 f=p-floor(p),b=vec2(0);float m=9.,id=0.,e=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 h=rnd(k+ivec2(x,y));vec2 r=vec2(x,y)+.14+.72*h.xy-f;float d=dot(r,r);if(d<m){m=d;b=r;id=h.z;}}for(int y=-2;y<3;y++)for(int x=-2;x<3;x++){vec2 r=vec2(x,y)+.14+.72*rnd(k+ivec2(x,y)).xy-f,q=r-b;if(dot(q,q)>1e-4)e=min(e,dot(.5*(b+r),normalize(q)));}return vec4(e,id,b);}vec4 hs3(ivec3 c){return rnd(c.xy+c.z*ivec2(37,17));}float wor(vec3 p){vec3 k=floor(p-.5);float m=9.;for(int i=0;i<8;i++){vec3 c=k+vec3(i&1,i>>1&1,i>>2),q=p-c-.5-(hs3(ivec3(c)).xyz-.5)*.6;m=min(m,dot(q,q));}return sqrt(m);}vec3 spin(vec3 p,vec4 h){p.xz*=ro(h.x*TAU);p.xy*=ro(h.y*TAU);p.yz*=ro(h.z*TAU);return p;}`, MAIN = (S3) => LIBR + (S3.lib || "") + `vec2 map(vec3 p){` + S3.map + `}vec2 mp(vec3 p){vec2 h=map(p);return vec2(max(h.x,Zo-length(p-u_me)),h.y);}vec3 col(vec3 p,vec3 n,float m,inout float t,inout float s,inout float e){` + S3.col + `}float veil(vec3 p){` + (S3.veil || `return 1e3;`) + `}void main(){` + (S3.pre || "") + `float B=mix(u_mq.x,u_mq.y,smoothstep(1.2,2.,texelFetch(u_l,ivec2(gl_FragCoord.xy),0).a/u_mq.z));if(B<=0.)discard;vec2 u=gl_FragCoord.xy*u_px*2.-1.;vec3 v=u_F+u_R*u.x+u_P*u.y;float l=length(v);vec3 d=u_mb*(v/l),L=u_ml,bg=` + (S3.bg || "vec3(.30,.42,.30)") + `;float z=length(u_me),t=z*.42,far=` + (S3.far || `z*4.+14.`) + `,gh=0.,tp=` + (S3.top || "1e9") + `;Zo=t;vec2 h=vec2(1);bool hit=false;if(u_me.y>tp)t=d.y<-1e-3?max(t,(tp-u_me.y)/d.y):far+1.;for(int i=0;i<` + (S3.n || 110) + `;i++){if(t>far)break;vec3 p=u_me+d*t;h=mp(p);if(h.x<t*u_mk.z*.8){hit=true;break;}float q=veil(p),w=min(h.x,max(abs(q)*.8,.05))*` + (S3.k || ".85") + `;gh+=exp(-abs(q)*` + (S3.vk || "9.") + `)*w*1.6;t+=w;}vec3 c=bg*(.75+.45*d.y);if(hit){vec3 p=u_me+d*t;vec2 k=vec2(1,-1)*max(t*u_mk.z,1e-4)*1.2;vec3 n=normalize(k.xyy*mp(p+k.xyy).x+k.yyx*mp(p+k.yyx).x+k.yxy*mp(p+k.yxy).x+k.xxx*mp(p+k.xxx).x);float tr=0.,s=.3,e=0.;vec3 a=col(p,n,h.y,tr,s,e);` + (S3.sh || "") + ` float ao=1.,r=z*.05;for(float i=1.;i<5.;i++)ao-=max(0.,i*r-mp(p+n*i*r).x)/(i*r)*.20;ao=max(ao,.12);float sh=1.,w=r*.6;for(int i=0;i<14;i++){vec3 y=p+n*r*.15+L*w;if(y.y>tp)break;float q=mp(y).x;sh=min(sh,.5+q/w*5.);w+=max(q,r*.35);if(sh<.02)break;}sh=clamp(sh,0.,1.);float nl=max(dot(n,L),0.);vec3 H=normalize(L-d);c=a*(vec3(1.9,1.78,1.55)*nl*sh+vec3(.34,.42,.52)*(.62+.38*n.y)*ao+vec3(.10,.09,.07)*ao)+a*a*vec3(2.2,2.,1.1)*tr*(.35+.65*sh)*(.6+.4*max(-dot(n,L),0.)+pow(max(dot(d,L),0.),4.)*1.5)+s*(pow(max(dot(n,H),0.),40.)*sh*1.6+pow(1.-max(-dot(n,d),0.),4.)*.35*ao)+a*e;c=mix(bg*(.75+.45*d.y),c,exp(-pow(max(0.,t-z*.6)/(z*2.+4.)*` + (S3.fog || "1.1") + `,1.5)));}c+=` + (S3.vc || "vec3(.5,.8,.4)") + `*min(gh,1.6)*.5;o=vec4(c*.33*mix(2.3/max(texelFetch(u_h,ivec2(0),0).a,.01),1.,u_mq.y),u_mq.y<1.?B:min(hit?t/l:far,6e4));}`, DROPS = `float hyph(vec3 p,float s,float r){float d=9.;for(int i=0;i<4;i++){float a=float(i)*2.1+s;vec3 q=p;q.xz*=ro(a);q.x+=.5*sin(q.z*1.3+a*3.)+.2*sin(q.z*3.7+a);q.y-=.12+.10*sin(q.z*1.9+a*5.);q.x-=float(i)*.9-1.4;d=min(d,length(q.xy)-r);}return d;}`, GRAIN = DROPS + `vec3 rf(vec3 p,vec4 h){vec3 a=normalize(h.xyz-.5),b=normalize(h.wzy-vec3(.5,.4,.6));p-=2.*dot(p,a)*a;return p-2.*dot(p,b)*b;}vec2 gr(vec3 p){vec2 b=vec2(p.y+1.1,0);for(int l=0;l<3;l++){float s=l==0?1.05:l==1?.72:.4,o_=float(l);if(p.y+.45+.22*o_-.74*s>b.x)break;vec2 e=p.xz/s+o_*3.7,k=floor(e);for(int i=0;i<4;i++){vec2 c=k+vec2(i&1,i>>1)*sign(fract(e)-.5);vec4 h=rnd(ivec2(c)+l*13+3);vec2 f=(e-c-.5-(h.xy-.5)*.5)*s;vec3 q=vec3(f.x,p.y+.45+.22*o_+.3*(h.z-.5)*s,f.y);float r=s*(.40+.16*h.w);if(length(q)-r*1.04>b.x)continue;q=rf(q,h);float d=max(length(q*vec3(1.,1.12,1.25))-r,dot(abs(q),vec3(.577))-r*(.976+.186*h.x));if(d<.3*r){d+=.05*r*(n3(q*5./r)-.5);if(d<.08*r)d+=.012*r*(n3(q*24./r)-.5);}else d-=.03*r;if(d<b.x)b=vec2(d,1.+h.z+o_*2.);}}return b;}`, BALL = `vec2 lat(vec3 p,float s,float r0,float r1){vec2 b=vec2(9,0);vec3 S[4]=vec3[4](vec3(0),vec3(0,.5,.5),vec3(.5,0,.5),vec3(.5,.5,0)),K[4]=vec3[4](vec3(1,1,1),vec3(1,-1,-1),vec3(-1,1,-1),vec3(-1,-1,1));for(int i=0;i<4;i++){vec3 q=p-S[i];q-=round(q);float d=length(q)-r0;if(d<b.x)b=vec2(d,1);for(int j=0;j<4;j++){vec3 k=K[j]*.25,w=p-S[i]-k*.5;w-=round(w);w+=k*.5;if(j==0){float e=length(w-k)-r0;if(e<b.x)b=vec2(e,1);}float e=length(w-k*s)-r1;if(e<b.x)b=vec2(e,2);e=length(w-k*clamp(dot(w,k)/dot(k,k),0.,1.))-.022;if(e<b.x)b=vec2(e,3);}}return b;}`, LEAF = `float lf(vec3 p,float a,float b,float c,float u){float x=p.x/a,w=b*(1.-x*x)*(1.-.35*x)*(1.+u*sin(x*10.));p.y-=c*(p.x*p.x+p.z*p.z*1.6)/a;return length(vec2(max(max(abs(p.z)-w,abs(p.x)-a),0.),max(abs(p.y)-.02,0.)))-.015;}float rib(vec2 q){float v=abs(q.y);return max(smoothstep(.07,.02,v),.6*smoothstep(.10,.0,abs(fract((q.x-v*.9)*1.9)-.5)));}`, LICH = `vec3 ros(vec2 p,float s){vec2 k=floor(p/s+.5);vec4 h=rnd(ivec2(k)+int(s*7.));vec2 q=p-k*s-(h.xy-.5)*s*.45;float R=s*(.12+.22*h.z),r=length(q)*(1.16-.16*abs(sin(atan(q.y,q.x)*4.5+h.w*9.))+.3*(fb(p*1.7)-.5));return vec3(h.w>.35?smoothstep(R,R*.92,r):0.,r/R,h.w);}`, PITS = `float cra(vec2 p,float s){vec2 k=floor(p/s+.5);vec4 h=rnd(ivec2(k)+int(s*31.));float R=s*(.07+.26*h.z*h.z),r=length(p-k*s-(h.xy-.5)*s*.4)/R;return h.w>.3?R*(r<1.?-.42*(1.-r*r)+.14*r*r*r*r:.14*exp(-(r-1.)*3.5)):0.;}`, SC4 = {
   // ---- as wide as a hand
   duff: {
     c: ["The forest floor|Last year\u2019s leaves. Worms, mites and fungi will have them eaten in a year or two"],
@@ -7216,8 +7282,8 @@ var LIBR = N3 + `uniform vec3 u_R,u_P,u_F,u_me,u_mc,u_ml;uniform vec2 u_px;unifo
     map: `vec2 k=floor(p.yz/2.4+.5);vec3 q=p-vec3(0,k*2.4);if(k!=vec2(0)){vec4 h=rnd(ivec2(k)+3);q.x+=h.x*9.;q.yz-=(h.yz-.5)*.8;}q.z+=.12*sin(p.x*.4);return dn(q);`,
     col: `s=.7;t=.2;return m<1.5?vec3(.85,.45,.12):m<2.5?vec3(.60,.60,.62):m<3.5?vec3(.75,.16,.14):m<4.5?vec3(.18,.52,.22):m<5.5?vec3(.20,.32,.80):vec3(.82,.70,.18);`
   }
-}, again = (k, m, c2, x) => ({ ...SC3[k], m, c: [c2], ...x });
-Object.assign(SC3, { hide: again("sheet", 1, "The skin of a bacterium|Fats side by side again, and among them gates in threes that let sugar in"), ice: again("latt", 1, "Ice|Six neighbours to a ring, and much empty room between: that is why it floats"), scute: again("leaf", 3, "Skin|Dead on the outside, alive below, and made anew for as long as the animal lives"), vane: again("coat", 1, "Feathers|Laid like tiles on a roof. A hummingbird has nine hundred, a swan twenty-five thousand"), barb: again("fur", 1, "Threads of a feather|Each is hooked on to the next. When they come apart, a bird zips them up again with its bill"), gravel: again("crumb", 1, "Dry ground|Too dry for earthworms. The wind has carried off the dust and left the grit"), humus: again("sand", 1, "Soil|Crumbs held together by the threads of fungi"), grit: again("sand", 2, "Dust of another world|Never washed, never rounded; beads of glass from old eruptions"), grains: again("sand", 4, "Sand of another world|Dark rock, under a coat of dust finer than smoke"), blades: again("leaves", 1, "Grass|It grows from the foot and not from the tip, so it can be eaten again and again"), blade: again("leaf", 2, "A blade of grass|Its veins run side by side. Between them are grains of glass, and those are what cuts"), rink: again("ground", 1, "Ice|As hard as granite in this cold. Falling stones have ground it up"), birch: again("rind", 1, "Birch bark|It peels off in sheets as thin as paper. Through the dark dashes the trunk breathes"), aspen: again("rind", 1, "Aspen bark|There is green under the pale skin, and it catches light even when the leaves are gone"), dead: again("leaf", 1, "A dead leaf|The soft parts go first. The veins hold out longest"), frost: again("sand", 3, "Grains of ice|Too cold here ever to have melted together"), bare: again("crag", 1, "Rock of another world|No lichen on it, and no rain has ever run down it"), wall: again("crag", 1, "A wall|Brick, mortar and glass are made of sand and clay, which is to say of old mountains"), road: again("crag", 1, "The street|Small stones, held together with tar"), sands: again("dune", 1, "Sand of another world|It drifts here too"), scar: again("chip", 1, "The skin of a grain|Scarred by knocking against the others") });
+}, again = (k, m, c2, x) => ({ ...SC4[k], m, c: [c2], ...x });
+Object.assign(SC4, { hide: again("sheet", 1, "The skin of a bacterium|Fats side by side again, and among them gates in threes that let sugar in"), ice: again("latt", 1, "Ice|Six neighbours to a ring, and much empty room between: that is why it floats"), scute: again("leaf", 3, "Skin|Dead on the outside, alive below, and made anew for as long as the animal lives"), vane: again("coat", 1, "Feathers|Laid like tiles on a roof. A hummingbird has nine hundred, a swan twenty-five thousand"), barb: again("fur", 1, "Threads of a feather|Each is hooked on to the next. When they come apart, a bird zips them up again with its bill"), gravel: again("crumb", 1, "Dry ground|Too dry for earthworms. The wind has carried off the dust and left the grit"), humus: again("sand", 1, "Soil|Crumbs held together by the threads of fungi"), grit: again("sand", 2, "Dust of another world|Never washed, never rounded; beads of glass from old eruptions"), grains: again("sand", 4, "Sand of another world|Dark rock, under a coat of dust finer than smoke"), blades: again("leaves", 1, "Grass|It grows from the foot and not from the tip, so it can be eaten again and again"), blade: again("leaf", 2, "A blade of grass|Its veins run side by side. Between them are grains of glass, and those are what cuts"), rink: again("ground", 1, "Ice|As hard as granite in this cold. Falling stones have ground it up"), birch: again("rind", 1, "Birch bark|It peels off in sheets as thin as paper. Through the dark dashes the trunk breathes"), aspen: again("rind", 1, "Aspen bark|There is green under the pale skin, and it catches light even when the leaves are gone"), dead: again("leaf", 1, "A dead leaf|The soft parts go first. The veins hold out longest"), frost: again("sand", 3, "Grains of ice|Too cold here ever to have melted together"), bare: again("crag", 1, "Rock of another world|No lichen on it, and no rain has ever run down it"), wall: again("crag", 1, "A wall|Brick, mortar and glass are made of sand and clay, which is to say of old mountains"), road: again("crag", 1, "The street|Small stones, held together with tar"), sands: again("dune", 1, "Sand of another world|It drifts here too"), scar: again("chip", 1, "The skin of a grain|Scarred by knocking against the others") });
 var deep = (z, e) => [["shells", z, e], ["nuc", -13.35, e], ["qrk", -14.6, e]], rock = [["edge", -6.85], ["latt", -8.1], ...deep(-9.75, 14)], PATH = {
   leaf: [["leaves", -0.45], ["leaf", -1.5], ["skin", -3.15], ["green", -4.35], ["chloro", -5.45], ["sheet", -6.95], ["coil", -7.75], ["chl", -8.5], ...deep(-9.6, 12)],
   water: [["deep", -0.45], ["flea", -1.3], ["pond", -2.9], ["germ", -4.9], ["phage", -6.3], ["hide", -7.4], ["h2o", -8.3], ...deep(-9.75, 8)],
@@ -7243,12 +7309,12 @@ PATH.birch = [["birch", -0.45], ["cork", -2.7], ...PATH.bark.slice(3)];
 PATH.aspen = [["aspen", -0.45], ...PATH.birch.slice(1)];
 PATH.grass = [["blades", -0.45], ["blade", -1.5], ...PATH.leaf.slice(2)];
 var DOTS = LIBR + `uniform vec4 u_qa;vec2 den(vec3 p);vec3 tint(vec3 p);vec3 two(float j,float h);vec3 dots(vec3 d,float s){vec3 e=u_me/s+vec3(.5,.37,.71),k=floor(e),S=step(0.,d)*2.-1.,r=1./max(abs(d),1e-4),t=((k-e)*S+max(S,0.))*r,c=vec3(0);for(int i=0;i<38;i++){vec4 a=rnd(ivec2(k.xy)+int(k.z)*ivec2(19,47)+5);float f=u_mk.x*(.35+.3*a.y)+a.x*9.,u=fract(f);vec4 h=rnd(ivec2(k.yz)+int(k.x)*ivec2(31,13)+int(f)*7);vec3 q=k+.08+.84*h.xyz-e,P=(q+e-vec3(.5,.37,.71))*s;vec2 g=den(P);float z=dot(q,d),l=smoothstep(0.,.25,u)*smoothstep(1.,.7,u)*exp(-z*.045),K=1./(.0011+sq(z*u_mk.z*1.5));if(z>2.){if(h.w<g.x)c+=tint(P)*exp((z*z-dot(q,q))*K)*l*1.5;else if(h.w>1.-g.y){vec3 v=(rnd(ivec2(k.xz)+int(f)).xyz-.5)*.8*sin(PI*u);for(float j=0.;j<2.;j++){vec3 y=q+v*(1.-2.*j);float w=dot(y,d);c+=two(j,h.x)*exp((w*w-dot(y,y))*K)*l*2.2;}}c+=tint(P)*g.x*.010;}vec3 m=step(t,t.yzx)*step(t,t.zxy);t+=m*r;k+=m*S;}return c;}vec3 sky2(vec3 d){float L=log2(length(u_me)),f=floor(L),w=L-f;return dots(d,.11*exp2(f))*(1.-w)+dots(d,.11*exp2(f+1.))*w;}vec3 eye(){vec2 u=gl_FragCoord.xy*u_px*2.-1.;vec3 v=u_F+u_R*u.x+u_P*u.y;gq=vec4(length(v));return u_mb*normalize(v);}`, ATOM = DOTS + `vec2 den(vec3 p){float r=length(p),w=r/u_qa.z,k=0.,z=length(u_me)*u_qa.y,a=exp(-2.6*u_qa.y*r)*min(1.,z*sqrt(z));vec3 n=p/max(r,1e-6);for(int i=0;i<4;i++)k=max(k,dot(n,vec3(i<2?.577:-.577,i%2<1?.577:-.577,i==0||i==3?.577:-.577)));return vec2(.9*a+.30*w*w*exp(2.-2.*w)*(.2+.8*smoothstep(.35,.95,k)),u_qa.w);}vec3 tint(vec3 p){return mix(vec3(1.,.70,.30),vec3(.26,.50,1.),smoothstep(.8,2.2,length(p)*u_qa.y*1.89));}vec3 two(float j,float h){return j<.5?vec3(.30,.60,1.):vec3(1.,.34,.16);}void main(){vec3 d=eye(),c=vec3(.006,.010,.026)+sky2(d);float z=length(u_me),B=-dot(u_me,d),b2=max(z*z-B*B,0.),a=sqrt(b2)/max(B,1e-9),R=u_qa.x*1.4e-5/z,s=max(R,u_mk.z*1.8);if(B>0.)c+=vec3(1.,.80,.55)*(exp(-a*a/(s*s))*mix(1.6,3.,clamp(R/s,0.,1.))+.05*exp(-a/(s*4.)));o=vec4(c*.33,min(max(B,0.)/gq.x,6e4));}`, NUC = LIBR + `uniform vec4 u_qa,u_qn[28];vec2 map(vec3 p){vec2 b=vec2(9,0);for(int i=0;i<int(u_qa.w);i++){vec4 q=u_qn[i];float v=smoothstep(.45,.66,length(q.xyz-u_me)/length(u_me));if(v<.01)continue;float d=length(p-q.xyz-.10*sin(u_mk.x*vec3(3.1,2.7,3.7)+float(i)*vec3(2.3,4.1,1.7))*step(.5,float(i)))-.80*v;if(d<b.x)b=vec2(smn(b.x,d,.12),q.w);else b.x=smn(b.x,d,.12);}return b;}void main(){vec2 u=gl_FragCoord.xy*u_px*2.-1.;vec3 v=u_F+u_R*u.x+u_P*u.y;float l=length(v);vec3 d=u_mb*(v/l),c=vec3(.006,.008,.018);float z=length(u_me),t=max(z*.04,z-4.5);vec2 h=vec2(1);bool hit=false;float gw=0.;for(int i=0;i<70;i++){h=map(u_me+d*t);if(h.x<.002*t){hit=true;break;}gw+=exp(-h.x*2.2)*h.x;t+=h.x;if(t>z+6.)break;}if(hit){vec3 p=u_me+d*t;vec2 k=vec2(1,-1)*.004;vec3 n=normalize(k.xyy*map(p+k.xyy).x+k.yyx*map(p+k.yyx).x+k.yxy*map(p+k.yxy).x+k.xxx*map(p+k.xxx).x),a=h.y>.5?vec3(.95,.22,.10):vec3(.26,.36,.62);float f=n3(p*5.+u_mk.x*1.3)*.6+n3(p*13.-u_mk.x*2.)*.4;c=a*(.35+.9*max(dot(n,u_ml),0.))*(.55+.9*f)+a*pow(1.-max(-dot(n,d),0.),2.5)*1.4+pow(max(dot(n,normalize(u_ml-d)),0.),30.)*.4;}c+=vec3(.55,.28,.12)*gw*.10;o=vec4(c*.33,min(t/l,6e4));}`, QRK = DOTS + `uniform vec3 u_qq[3];uniform vec4 u_qn[28];const vec3 C3[3]=vec3[3](vec3(1.,.14,.08),vec3(.12,.95,.18),vec3(.16,.30,1.));vec2 den(vec3 p){return vec2(0,.09*smoothstep(.90,.55,length(p)));}vec3 tint(vec3 p){return vec3(0);}vec3 two(float j,float h){vec3 c=C3[int(h*2.99)];return j<.5?c:vec3(1.)-c*.9;}void main(){vec3 d=eye(),c=vec3(.004,.005,.014),M=(u_qq[0]+u_qq[1]+u_qq[2])/3.;float z=length(u_me),B=-dot(u_me,d),b2=dot(u_me,u_me)-B*B,D=.86*.86-b2;c+=sky2(d);for(int i=1;i<int(u_qa.w);i++){vec3 q=u_qn[i].xyz-u_me;float t=dot(q,d),r=sqrt(max(dot(q,q)-t*t,0.))/.8;if(t>z*.7)c+=(u_qn[i].w>.5?vec3(.30,.09,.05):vec3(.09,.12,.22))*smoothstep(1.,.75,r)*(.35+.65*r*r)*.6;}if(D>0.&&B>0.){D=sqrt(D);float a=max(0.,B-D),b=B+D,lz=log2(6./z),fz=floor(lz),j=ign(1.);for(float i=0.;i<18.;i++){vec3 p=u_me+d*(a+(b-a)*(i+j)/18.);float f=mix(n3(p*exp2(fz)+u_mk.x*vec3(.9,1.3,-.7)),n3(p*exp2(fz+1.)-u_mk.x*vec3(.7,-.9,1.1)),lz-fz);c+=vec3(.20,.14,.34)*pow(f,3.)*smoothstep(.86,.5,length(p))*(b-a)*.13;}c+=vec3(.30,.26,.5)*pow(clamp(1.-D/.86,0.,1.),5.)*.35*smoothstep(.2,.9,z);}for(int k=0;k<3;k++){vec3 A=u_qq[k],u=M-A,w=u_me-A;float E=dot(d,u),s=clamp((dot(u,w)-E*dot(d,w))/max(dot(u,u)-E*E,1e-5),0.,1.);vec3 q=A+u*s-u_me;float t=max(dot(q,d),0.),r=length(q-d*t),W=.030*clamp(z/.9,.07,1.)*(.35+.65*smoothstep(0.,.3,s));c+=mix(C3[k],vec3(.9),.35+.3*s)*exp(-r*r/(W*W))*(.75+.5*sin(s*length(u)*6.28/W*.35-u_mk.x*9.));q=A-u_me;t=dot(q,d);if(t>0.){r=sqrt(max(dot(q,q)-t*t,0.))/t;c+=C3[k]*(exp(-r*r*2600.)*4.+exp(-r*26.)*.35)+vec3(1.)*exp(-r*r*9000.)*2.;}}o=vec4(c*.33,min(max(B,0.)/gq.x,6e4));}`;
-Object.assign(SC3, {
+Object.assign(SC4, {
   shells: { u: 1e-10, f: ATOM, c: ["An atom of |Its electrons are not anywhere in particular. Each spark is a place where one might be found", -10.35, "The two inner electrons|Held many times closer than the rest", -11.25, "Inside the atom|Nearly all of it is empty: from here to the nucleus there is nothing at all", -12, "Not quite nothing|Electrons and their opposites spring up in pairs and are gone. They shift the colours of atoms by a hair"] },
   nuc: { u: 1e-15, f: NUC, c: ["The nucleus of |A hundred thousand times smaller than its atom, and nearly all of the weight"] },
   qrk: { u: 1e-15, f: QRK, c: ["A proton|Three quarks and the field that holds them; most of the weight is the field", -15.45, "A quark|As small as anyone has seen. Nothing has been found inside, down to a ten-thousandth of this"] }
 });
-var EL3 = { 6: ["carbon", 6, 5.7, 0.65], 12: ["magnesium", 12, 11.7, 0.27], 8: ["oxygen", 8, 7.7, 0.47], 14: ["silicon", 14, 13.7, 0.9] }, made5 = {}, warm = (on2) => get2(PATH[on2][0][0]), get2 = (k) => made5[k] ||= prog(0, SC3[k].f || MAIN(SC3[k])), nucleons = (A4, Z) => {
+var EL3 = { 6: ["carbon", 6, 5.7, 0.65], 12: ["magnesium", 12, 11.7, 0.27], 8: ["oxygen", 8, 7.7, 0.47], 14: ["silicon", 14, 13.7, 0.9] }, made5 = {}, warm = (on2) => get2(PATH[on2][0][0]), get2 = (k) => made5[k] ||= prog(0, SC4[k].f || MAIN(SC4[k])), nucleons = (A4, Z) => {
   let P6 = [[0, 0, 0]];
   for (let i = 0; P6.length < A4; i++) {
     let n3 = P6.length < 13 ? 12 : A4 - 13, k = P6.length < 13 ? P6.length - 1 : P6.length - 13, y = 1 - 2 * (k + 0.5) / n3, r2 = Math.sqrt(1 - y * y), a = k * 2.39996, R6 = P6.length < 13 ? A4 < 14 ? 1.35 : 1.5 : 2.55;
@@ -7257,14 +7323,14 @@ var EL3 = { 6: ["carbon", 6, 5.7, 0.65], 12: ["magnesium", 12, 11.7, 0.27], 8: [
   return P6.map((p, i) => [...p, i % 2 === 0 && i / 2 < Z ? 1 : 0]);
 }, haste = (Z) => 1 + 2 * smooth(-11.5, -11.8, Z) * smooth(-13.4, -13.1, Z), last2 = 0, nu = 0, micro = (on2, Z, f, t, pix, a, b) => {
   let L4 = PATH[on2], i = L4.reduce((b2, s2, j) => Z < s2[1] ? j : b2, 0), s = L4[i], n3 = L4[i + 1], w = n3 ? smooth(n3[1] + 0.32, n3[1], Z) : 0, unit = 1, one5 = ([k, , e], share) => {
-    let S3 = SC3[k], u = S3.u, d = 10 ** Z / u;
+    let S3 = SC4[k], u = S3.u, d = 10 ** Z / u;
     e && (e = EL3[e], U.u_qa = [Math.cbrt(e[1] * 2) * 0.85, e[2], e[3], u > 1e-14 ? 0.013 * smooth(-11.3, -12, Z) : e[1] * 2], nu !== e && (nu = e, U.u_qn = new Float32Array(112), nucleons(e[1] * 2, e[1]).map((q, i2) => U.u_qn.set(q, i2 * 4))), U.u_qq = new Float32Array([0, 1, 2].flatMap((i2) => {
       let a2 = i2 * 2.094 + t * 0.7 + Math.sin(t * 0.9 + i2) * 0.4, r2 = 0.42 + 0.1 * Math.sin(t * 1.7 + i2 * 2.2);
       return [Math.cos(a2) * r2, 0.22 * Math.sin(t * 1.3 + i2 * 2.1), Math.sin(a2) * r2];
     }))), U.u_me = f.map((v, i2) => -v * d + (k === "qrk" ? U.u_qq[i2] * smooth(-14.95, -15.35, Z) : 0)), U.u_mk = [t % 1e4, 0, pix, S3.m || 0], share < 1 && (g.enable(3042), g.blendColor(0, 0, 0, share), g.blendFunc(32771, 32772)), b < 1 && (g.enable(3042), g.blendFuncSeparate(770, 771, 0, 1)), quad(get2(k)), g.disable(3042), unit = share > 0.5 ? u : unit;
   };
   U.u_mq = [a, b, 10 ** Z], one5(s, 1), w > 0 && one5(n3, w), n3 && Z < n3[1] + 0.9 && last2 !== n3[0] && (last2 = n3[0], get2(n3[0]));
-  let m = w > 0.5 ? n3 : s, c2 = SC3[m[0]].c, [name, note] = c2.reduce((b2, v, i2) => i2 % 2 && Z < v ? c2[i2 + 1] : b2, c2[0]).split("|");
+  let m = w > 0.5 ? n3 : s, c2 = SC4[m[0]].c, [name, note] = c2.reduce((b2, v, i2) => i2 % 2 && Z < v ? c2[i2 + 1] : b2, c2[0]).split("|");
   return { unit, name: name + (/ of $/.test(name) ? EL3[m[2]][0] : ""), note };
 };
 
@@ -7368,13 +7434,13 @@ var cities = CITY, gap = (u, v) => {
 }, here_ = (n3) => {
   let t = !D2.up && D2.y < 60 && !D2.age && World.i < 0 ? streetAt([D2.x, 0, D2.z]) : "";
   return t ? [t, n3[0]] : n3;
-}, CW = 1200, CH = 600, pM3, fM, sheet, mapc = null, span = 0, mid2 = [0, 0], MB2, SPAN = [0, 5e6, 8e5, 6e4], chart = (la2, lo2, wide_) => {
-  pM3 ||= prog(0, LAND + SKIN + `uniform vec4 u_mpw;out vec4 o;void main(){vec2 v=gl_FragCoord.xy/vec2(600,300)-1.;vec2 L=u_mpw.xy+v.yx*vec2(-1,1)*u_mpw.zw,e=u_mpw.zw/vec2(300,600);float lm=e.x*u_re;vec4 a=grl(L,lm*2.5);float h=a.x,s=still(L,a.z,h);vec2 q=vec2(L.y*u_cb.x,-L.x)*u_re;vec2 s2=vec2(grl(L+vec2(0,e.y),lm*2.5).x-h,h-grl(L+vec2(e.x,0),lm*2.5).x)/lm;if(s>h&&a.z<9.){o=vec4(sqrt(mix(vec3(.055,.17,.20),vec3(.012,.045,.085),smoothstep(0.,3500.,s-h))),1);return;}float sn,k=length(s2);afm=lm;vec3 c=afar(L,q,h,k,a.w,Lc(L,lm),clim(L,h),clmt(L),sn);s2*=clamp(lm/60.,1.6,12.);c*=clamp(.62+dot(normalize(vec3(-s2.x,1,-s2.y)),normalize(vec3(-.7,.9,-.6)))*.62,.25,1.5);o=vec4(sqrt(c*1.9),1);}`), fM ||= fbo([tex(CW, CH, 32856, 0, 1, 1)]), MB2 = wide_ ? [la2, lo2, wide_ / 4 / RE / R_, wide_ / 2 / RE / R_ / max(0.05, cos(la2 * R_))] : [0, 0, 90, 180], U.u_mpw = [(MB2[0] - An.la / R_) * R_, (MB2[1] - An.lo / R_) * R_, MB2[2] * R_, MB2[3] * R_], g.disable(2929), to(fM), quad(pM3);
+}, CW = 1200, CH = 600, pM3, fM, sheet, mapc = null, span = 0, mid2 = [0, 0], MB3, SPAN = [0, 5e6, 8e5, 6e4], chart = (la2, lo2, wide_) => {
+  pM3 ||= prog(0, LAND + SKIN + `uniform vec4 u_mpw;out vec4 o;void main(){vec2 v=gl_FragCoord.xy/vec2(600,300)-1.;vec2 L=u_mpw.xy+v.yx*vec2(-1,1)*u_mpw.zw,e=u_mpw.zw/vec2(300,600);float lm=e.x*u_re;vec4 a=grl(L,lm*2.5);float h=a.x,s=still(L,a.z,h);vec2 q=vec2(L.y*u_cb.x,-L.x)*u_re;vec2 s2=vec2(grl(L+vec2(0,e.y),lm*2.5).x-h,h-grl(L+vec2(e.x,0),lm*2.5).x)/lm;if(s>h&&a.z<9.){o=vec4(sqrt(mix(vec3(.055,.17,.20),vec3(.012,.045,.085),smoothstep(0.,3500.,s-h))),1);return;}float sn,k=length(s2);afm=lm;vec3 c=afar(L,q,h,k,a.w,Lc(L,lm),clim(L,h),clmt(L),sn);s2*=clamp(lm/60.,1.6,12.);c*=clamp(.62+dot(normalize(vec3(-s2.x,1,-s2.y)),normalize(vec3(-.7,.9,-.6)))*.62,.25,1.5);o=vec4(sqrt(c*1.9),1);}`), fM ||= fbo([tex(CW, CH, 32856, 0, 1, 1)]), MB3 = wide_ ? [la2, lo2, wide_ / 4 / RE / R_, wide_ / 2 / RE / R_ / max(0.05, cos(la2 * R_))] : [0, 0, 90, 180], U.u_mpw = [(MB3[0] - An.la / R_) * R_, (MB3[1] - An.lo / R_) * R_, MB3[2] * R_, MB3[3] * R_], g.disable(2929), to(fM), quad(pM3);
   let a = new Uint8Array(CW * CH * 4);
   g.bindFramebuffer(36008, fM.f), g.readPixels(0, 0, CW, CH, 6408, 5121, a), sheet ||= el("canvas", { width: CW, height: CH }), sheet.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(a.buffer), CW, CH), 0, 0);
 }, drawMap = () => {
   if (!mapc || !mapc.isConnected) return;
-  let c2 = mapc.getContext("2d"), w = mapc.width, h = mapc.height, f = w / (mapc.clientWidth || w), X4 = (lo2) => ((lo2 - MB2[1] + 540) % 360 - 180) / MB2[3] * w / 2 + w / 2, Y = (la2) => h / 2 - (la2 - MB2[0]) / MB2[2] * h / 2, inn = (x2, y2) => x2 > 4 && y2 > 4 && x2 < w - 4 && y2 < h - 4;
+  let c2 = mapc.getContext("2d"), w = mapc.width, h = mapc.height, f = w / (mapc.clientWidth || w), X4 = (lo2) => ((lo2 - MB3[1] + 540) % 360 - 180) / MB3[3] * w / 2 + w / 2, Y = (la2) => h / 2 - (la2 - MB3[0]) / MB3[2] * h / 2, inn = (x2, y2) => x2 > 4 && y2 > 4 && x2 < w - 4 && y2 < h - 4;
   c2.shadowBlur = 0, c2.drawImage(sheet, 0, 0, w, h), c2.strokeStyle = "#58a5cfcc", c2.lineJoin = "round";
   for (let r2 of RIVERS) {
     if (!span && r2.r > 3) continue;
@@ -7520,8 +7586,8 @@ var kept = (own3) => safe(() => localStorage.detail21 = pk + own3 / 2), where = 
       span = i, mid2 = [D2.la, D2.lo], chart(D2.la, D2.lo, SPAN[i]), drawMap();
     };
     mapc.onclick = (e) => {
-      let b = mapc.getBoundingClientRect(), lo2 = MB2[1] + ((e.clientX - b.left) / b.width * 2 - 1) * MB2[3], la2 = MB2[0] - ((e.clientY - b.top) / b.height * 2 - 1) * MB2[2];
-      for (let [, L4] of PLACES) for (let p of L4) if (hypot((p[2] - lo2) / MB2[3], (p[1] - la2) / MB2[2] / 2) < 0.012) {
+      let b = mapc.getBoundingClientRect(), lo2 = MB3[1] + ((e.clientX - b.left) / b.width * 2 - 1) * MB3[3], la2 = MB3[0] - ((e.clientY - b.top) / b.height * 2 - 1) * MB3[2];
+      for (let [, L4] of PLACES) for (let p of L4) if (hypot((p[2] - lo2) / MB3[3], (p[1] - la2) / MB3[2] / 2) < 0.012) {
         travel(p), shut();
         return;
       }
@@ -7920,7 +7986,7 @@ U.u_near = 0.12;
 U.u_cs = CAS.map((r2) => 0.5 / r2);
 U.u_sm = new Float32Array(48);
 U.u_iv = 1;
-var pv, pc3, pb2, pq, py, fr = 0, arr = 0, baked = 9, sown = 9, full = 0;
+var pv, pc3, pb2, pq, py, fr2 = 0, arr = 0, baked = 9, sown = 9, full = 0;
 U.u_dry = 0;
 U.u_fr = [99, 12, 1500];
 U.u_rx = 1;
@@ -8228,7 +8294,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
   let t = performance.now(), q = PF3[n3] ||= [0, 0];
   q[0] += (t - p0 - q[0]) * 0.05, q[1] = max(q[1] * 0.995, t - p0), p0 = t;
 }, LAST = 18.7, glow = 0, dusk = 0, render = (dt) => {
-  p0 = performance.now(), U.u_fn = ++fr % 64, U.u_dsr = World.i < 0 ? 0.62 * smooth(800, 260, C02.P) : 0, D3.t += dt, pad(dt), voyage(dt) || (guide(dt), move(dt)), pass(), glow && (D3.run || abs(D3.hour - glow) > 0.02 ? glow = 0 : (D3.hour = min(LAST, D3.hour + dt * 0.05 * smooth(2, 8, D3.t - dusk)), glow = D3.hour < LAST && D3.hour)), D3.run && (D3.run > 1 ? D3.year = (D3.year + dt / 120) % 1 : D3.hour += dt / 6);
+  p0 = performance.now(), U.u_fn = ++fr2 % 64, U.u_dsr = World.i < 0 ? 0.62 * smooth(800, 260, C02.P) : 0, D3.t += dt, pad(dt), voyage(dt) || (guide(dt), move(dt)), pass(), glow && (D3.run || abs(D3.hour - glow) > 0.02 ? glow = 0 : (D3.hour = min(LAST, D3.hour + dt * 0.05 * smooth(2, 8, D3.t - dusk)), glow = D3.hour < LAST && D3.hour)), D3.run && (D3.run > 1 ? D3.year = (D3.year + dt / 120) % 1 : D3.hour += dt / 6);
   let orb = orrery(day_()), X4 = null;
   if (D3.far) {
     X4 = course(orb);
@@ -8296,7 +8362,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
   let z1 = D3.mi ? PATH[D3.mi.on][0][1] : 0, ma = D3.mi ? smooth(z1 + 0.35, z1 + 0.05, D3.mi.Z) : 0, mz = D3.mi && !D3.mi.wet && !/ea|gr/.test(D3.mi.on) ? smooth(z1 - 0.35, z1 - 0.55, D3.mi.Z) : ma;
   U.u_near = D3.up ? 0.12 : D3.mi ? min(0.12, 10 ** max(D3.mi.Z, -2.2) * 0.3) : max(0.12, D3.y * 0.02), U.u_cam = C, U.u_F = F8, U.u_R = R6.map((x) => x / fx), U.u_P = P6.map((x) => x / fy), U.u_ps = 2 / fy / h, U.u_eb = BB.flat(), U.u_ic = Mq.flat(), U.u_sz = max(1, h / 860);
   let ha = (b) => {
-    let r2 = 0, q = 1, n3 = fr % 16 + 1;
+    let r2 = 0, q = 1, n3 = fr2 % 16 + 1;
     for (; n3; ) q /= b, r2 += q * (n3 % b), n3 = floor(n3 / b);
     return r2 - 0.5;
   }, Pr = (x, y) => [0, 1, 2].flatMap((i) => [R6[i] * fx + F8[i] * x * 2 / w, P6[i] * fy + F8[i] * y * 2 / h, F8[i], F8[i]]).concat([0, 0, -2 * U.u_near, 0]), vp = Pr(ha(2), ha(3)), v0 = Pr(0, 0);
@@ -8323,7 +8389,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
       }
       g.disable(2929), maps(C, iv === U.u_iv ? 0 : (U.u_iv = iv, forget(), 1), D3.y), full && wi < 0 && D3.y < 8e4 && C02.m > -14 && !(D3.no & 32) && flow2(C, C02, 0, D3.y);
       let ok = nearby && sure(C);
-      ok && (gather(C, F8, D3.q), settleBergs(C, D3, C02)), D3.y < 2e4 && D3.pl > 3 && lots(C), D3.y < 3e4 && D3.pl > 3 && (wi < 0 && !(fr & 63) && words2(D3.la, D3.lo), streets(C));
+      ok && (gather(C, F8, D3.q), settleBergs(C, D3, C02)), D3.y < 2e4 && D3.pl > 3 && lots(C), D3.y < 3e4 && D3.pl > 3 && (wi < 0 && !(fr2 & 63) && words2(D3.la, D3.lo), streets(C));
       let cold2 = D3.mi && /fur|sca|plu/.test(D3.mi.on);
       cold2 && (held += dt);
       let th2 = t - held;
@@ -8334,7 +8400,7 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
       g.disable(2929), D3.no & 16 || hills(L4, C, D3.y), heaps(dt, t, C, D3.cloud, wi < 0 && D3.cloud > 0.01 && D3.cloud < 0.8 && D3.rain < 0.05 && D3.pl > 3, D3.tall ?? cl(0.45 + 0.035 * D3.T * (0.4 + 0.6 * cl(D3.cloud * 4)), 0.42, 1.15) * mix(0.75, 1, smooth(9, 14, hour2)), D3.veil ?? 0.3, s[1] > -0.045 ? s : U.u_li, D3.hold), g.enable(2929), g.depthFunc(515), skymap(), gt("shad");
       let wider = D3.y > 22 ? min(9, 2 ** (floor(2 * Math.log2(D3.y / 22)) / 2)) : 1;
       CAS.map((r2, c2) => {
-        if (r2 *= wider, !MM[c2] || !D3.hold && (D3.allsh ? !(fr % [1, 2, 8][c2]) : [!(fr & 1), (fr & 3) === 1, (fr & 7) === 3][c2])) {
+        if (r2 *= wider, !MM[c2] || !D3.hold && (D3.allsh ? !(fr2 % [1, 2, 8][c2]) : [!(fr2 & 1), (fr2 & 3) === 1, (fr2 & 7) === 3][c2])) {
           let o = [F8[0], 0, F8[2]].map((x) => x * r2 * 0.72), q = 2 * r2 / SM, sn2 = (A4) => {
             let e = dot(A4, C) + dot(A4, o);
             return floor(e / q) * q - dot(A4, C);
@@ -8389,8 +8455,8 @@ var wet = (x, z) => wl(x, z) > gh(x, z) + 0.2, ashore = () => {
 Free.f = (x, z) => Real.h && max(abs(x / Real.sx + Real.x), abs(z / Real.sz + Real.z)) < Real.h;
 var P0 = PLACES[0][1][0];
 innerHeight > innerWidth && (P0[4] = cl(0.786 - 0.27 * innerHeight / innerWidth, 0.2, 0.33));
-var START = [...P0.slice(1, 6), P0[10]], MQ, MS2, ML2, crisp, pm2, slow2 = 0, tj = 0, last4 = 0, ms = 17, was4 = 0, veil = -1, fit = (m) => sqrt(m * 1e6 / innerWidth / innerHeight), mode = (p) => {
-  pm2 = p, D3.q = MQ = p === 1 ? 0.5 : 1, crisp = p > 1 || lite && !p, MS2 = min(devicePixelRatio, crisp ? 2 : p ? 1 : 1.6), ML2 = min(MS2, lite ? p ? cl(fit(1.2), 1, 1.6) : cl(fit(0.6), 0.7, 1.25) : 1), D3.scale = cl(D3.scale * min(1, sqrt(24 / ms)), crisp ? ML2 : 0.55, MS2), lid = 9, tries = slow2 = was4 = 0, ms = 17, calm = max(calm, 30);
+var START = [...P0.slice(1, 6), P0[10]], MQ, MS2, ML2, crisp, pm3, slow2 = 0, tj = 0, last4 = 0, ms = 17, was4 = 0, veil = -1, fit = (m) => sqrt(m * 1e6 / innerWidth / innerHeight), mode = (p) => {
+  pm3 = p, D3.q = MQ = p === 1 ? 0.5 : 1, crisp = p > 1 || lite && !p, MS2 = min(devicePixelRatio, crisp ? 2 : p ? 1 : 1.6), ML2 = min(MS2, lite ? p ? cl(fit(1.2), 1, 1.6) : cl(fit(0.6), 0.7, 1.25) : 1), D3.scale = cl(D3.scale * min(1, sqrt(24 / ms)), crisp ? ML2 : 0.55, MS2), lid = 9, tries = slow2 = was4 = 0, ms = 17, calm = max(calm, 30);
 };
 D3.scale = pick > 1 ? fit(2.6) : lite && !pick ? cl(fit(1), 1, 1.6) : 1;
 mode(pick);
@@ -8399,9 +8465,9 @@ document.addEventListener("visibilitychange", () => calm = max(calm, 40));
 var loop = (n3) => {
   let d = min(n3 - last4, 1500), w = min(0.4, d / 420);
   if (last4 = n3, D3.still) return requestAnimationFrame(loop);
-  if (D3.ms += (d - D3.ms) * w, tj += d, ms += (calm -= d / 17) > 0 ? 17 - ms : (min(d, crisp ? 90 : 40) - ms) * w, fr === veil && document.querySelector("main")?.remove(), tj > 840 && !D3.fix) {
+  if (D3.ms += (d - D3.ms) * w, tj += d, ms += (calm -= d / 17) > 0 ? 17 - ms : (min(d, crisp ? 90 : 40) - ms) * w, fr2 === veil && document.querySelector("main")?.remove(), tj > 840 && !D3.fix) {
     if (tj = 0, crisp)
-      ms <= 36 ? (slow2 = min(slow2, 0), ms < 22 && calm < 0 && (D3.q < 1 ? D3.q = min(1, D3.q * 1.2) : D3.scale = min(MS2, D3.scale * 1.1))) : D3.scale > ML2 ? D3.scale = max(ML2, D3.scale * cl(sqrt(28 / ms), 0.6, 0.9)) : pm2 < 2 && D3.q > 0.5 ? D3.q = max(0.5, D3.q * 0.85) : D3.surf && ++slow2 > 5 && offer(mode) && (slow2 = -1e9);
+      ms <= 36 ? (slow2 = min(slow2, 0), ms < 22 && calm < 0 && (D3.q < 1 ? D3.q = min(1, D3.q * 1.2) : D3.scale = min(MS2, D3.scale * 1.1))) : D3.scale > ML2 ? D3.scale = max(ML2, D3.scale * cl(sqrt(28 / ms), 0.6, 0.9)) : pm3 < 2 && D3.q > 0.5 ? D3.q = max(0.5, D3.q * 0.85) : D3.surf && ++slow2 > 5 && offer(mode) && (slow2 = -1e9);
     else if (ms > cl(31.5 - 7.5 * D3.scale, 19.5, 27))
       was4 && ms > was4 * 0.95 ? (D3.scale = min(MS2, D3.scale / 0.9), lid = 9, calm = 300, was4 = 0) : (was4 = ms, tries++, lid = D3.scale * 0.9, D3.scale > 0.55 ? D3.scale = lid : D3.q = max(0.35, D3.q * 0.8)), ms = 17;
     else if (was4 = 0, ms < 17.5 && calm < 0) {
@@ -8461,7 +8527,7 @@ D3.scans = scans().catch(() => 0).then(() => setTimeout(() => {
 }, 4e3));
 go2(...START);
 var begun = () => {
-  go2(...START), calm = 240, veil = fr + 4, glow = !1, dusk = D3.t, Late.f = (sp) => {
+  go2(...START), calm = 240, veil = fr2 + 4, glow = !1, dusk = D3.t, Late.f = (sp) => {
     if (D3.far || D3.up || World.i >= 0 || sp && spotAt(D3.la, D3.lo) !== sp) return;
     if (!sp && P22) return redo();
     let h = D3.g + D3.y;

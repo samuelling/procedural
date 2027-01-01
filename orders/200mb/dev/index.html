@@ -442,11 +442,11 @@ var unpacker = () => {
     for (let [a0, o0, a1, o1, s02, t02, t1, s1, Ht, Hd, wd, col, kd] of SPAN2) {
       let A4 = at3(a0, o0), B6 = at3(a1, o1), len2 = Math.hypot(B6[0] - A4[0], B6[1] - A4[1]), ux = (B6[0] - A4[0]) / len2, uz = (B6[1] - A4[1]) / len2, sm = (t02 + t1) / 2, cx3 = A4[0] + ux * sm, cz = A4[1] + uz * sm;
       if (Math.max(abs5(cx3), abs5(cz)) > 9e3) continue;
-      let e0 = ground2(A4[0], A4[1]), e1 = ground2(B6[0], B6[1]), end = (e) => e[1] ? Hd * 0.5 : max6(e[0], 3), g0 = end(e0), g1 = end(e1), P6 = (s, y, o) => [ux * (s - sm) - uz * o, y, uz * (s - sm) + ux * o], hw = wd / 2, long2 = kd === 0 && len2 > 3e3, y_ = (s) => long2 && (s > t02 && s < 1480 || s > 1440 && s < t1) && !(s > t02 && s < t1) ? Hd : s < t02 ? g0 + (Hd - g0) * Math.min(1, s / t02) : s > t1 ? g1 + (Hd - g1) * Math.min(1, (len2 - s) / (len2 - t1)) : Hd + 3 * (1 - ((s - sm) / (t1 - t02) * 2) ** 2), first = s02 < 1400, from = first ? 0 : 1472, to3 = long2 && first ? 1472 : len2;
+      let e0 = ground2(A4[0], A4[1]), e1 = ground2(B6[0], B6[1]), end = (e) => e[1] ? Hd * 0.5 : max6(e[0], 3), g0 = end(e0), g1 = end(e1), P6 = (s, y, o) => [ux * (s - sm) - uz * o, y, uz * (s - sm) + ux * o], hw = wd / 2, long2 = kd === 0 && len2 > 3e3, y_ = (s) => long2 && (s > t02 && s < 1480 || s > 1440 && s < t1) && !(s > t02 && s < t1) ? Hd : s < t02 ? g0 + (Hd - g0) * Math.min(1, s / t02) : s > t1 ? g1 + (Hd - g1) * Math.min(1, (len2 - s) / (len2 - t1)) : Hd + 3 * (1 - ((s - sm) / (t1 - t02) * 2) ** 2), first = s02 < 1400, from2 = first ? 0 : 1472, to3 = long2 && first ? 1472 : len2;
       gone.push([A4, ux, uz, len2, hw + 12]), begin2(cx3, cz, 0, col);
-      let n3 = Math.ceil((to3 - from) / 30), th2 = kd === 1 || kd === 3 ? 3 : 6;
+      let n3 = Math.ceil((to3 - from2) / 30), th2 = kd === 1 || kd === 3 ? 3 : 6;
       for (let i = 0; i < n3; i++) {
-        let a = from + (to3 - from) * i / n3, b = from + (to3 - from) * (i + 1) / n3, p = y_(a), q = y_(b);
+        let a = from2 + (to3 - from2) * i / n3, b = from2 + (to3 - from2) * (i + 1) / n3, p = y_(a), q = y_(b);
         pl2([P6(a, p, -hw), P6(a, p, hw), P6(b, q, hw), P6(b, q, -hw)], [0, 1, 0], 8), pl2([P6(a, p - th2, -hw), P6(a, p - th2, hw), P6(b, q - th2, hw), P6(b, q - th2, -hw)], [0, -1, 0]);
         for (let s of [-1, 1]) {
           let m = [-uz * s, 0, ux * s];
@@ -632,13 +632,13 @@ var unpacker = () => {
     return P6;
   }, city = (H4, R6, S3, ground2, GG, c0, la0, lo0, SH, FAR2) => {
     la0 !== void 0 && abs5(la0 - 29.98) < 0.03 && abs5(lo0 - 31.13) < 0.05 && (H4 = H4.filter((h) => h.r !== 4 || h.h < 15));
-    let nv = 0, ni2 = 0, V4, I2, VS = [], IS = [], n3 = H4.length, D4 = [], C = [], tiles = [], TT = 256, fl = 0, what = (x, z) => {
+    let nv2 = 0, ni2 = 0, V4, I2, VS = [], IS = [], n3 = H4.length, D4 = [], C = [], tiles = [], TT = 256, fl = 0, what = (x, z) => {
       let s = 2 * c0 / 8, i = floor7(x / s + GR / 2), j = floor7(z / s + GR / 2);
       return !GG || i < 0 || j < 0 || i >= GR || j >= GR ? 0 : GG[j * GR + i];
     }, vert2 = (x, y, z, u, w, kind, nx, ny, nz, id) => {
-      nv & 65535 || (VS.push(new ArrayBuffer(1310720)), V4 = new DataView(VS[VS.length - 1]));
-      let o = (nv & 65535) * 20, c2 = (v, a, b) => v < a ? a : v > b ? b : v;
-      return V4.setInt16(o, c2(x * 16, -32767, 32767), !0), V4.setInt16(o + 2, c2(z * 16, -32767, 32767), !0), V4.setInt16(o + 4, c2(y * 8, -32767, 32767), !0), V4.setUint16(o + 6, c2(u * 16, 0, 65535), !0), V4.setUint16(o + 8, c2(w * 16, 0, 65535), !0), V4.setUint8(o + 10, kind), V4.setUint8(o + 11, fl), V4.setInt8(o + 12, nx * 127), V4.setInt8(o + 13, ny * 127), V4.setInt8(o + 14, nz * 127), V4.setInt8(o + 15, 0), V4.setUint32(o + 16, id, !0), nv++;
+      nv2 & 65535 || (VS.push(new ArrayBuffer(1310720)), V4 = new DataView(VS[VS.length - 1]));
+      let o = (nv2 & 65535) * 20, c2 = (v, a, b) => v < a ? a : v > b ? b : v;
+      return V4.setInt16(o, c2(x * 16, -32767, 32767), !0), V4.setInt16(o + 2, c2(z * 16, -32767, 32767), !0), V4.setInt16(o + 4, c2(y * 8, -32767, 32767), !0), V4.setUint16(o + 6, c2(u * 16, 0, 65535), !0), V4.setUint16(o + 8, c2(w * 16, 0, 65535), !0), V4.setUint8(o + 10, kind), V4.setUint8(o + 11, fl), V4.setInt8(o + 12, nx * 127), V4.setInt8(o + 13, ny * 127), V4.setInt8(o + 14, nz * 127), V4.setInt8(o + 15, 0), V4.setUint32(o + 16, id, !0), nv2++;
     }, tri = (a, b, c2) => {
       let o = ni2 % 196608;
       o || IS.push((I2 = new Uint32Array(196608)).buffer), I2[o] = a, I2[o + 1] = b, I2[o + 2] = c2, ni2 += 3;
@@ -1146,7 +1146,7 @@ var unpacker = () => {
       let [a, b, c2, d] = h.dr, l = Math.hypot(c2 - a, d - b) || 1;
       cars2.push(a + (c2 - a) / l * 2.6, b + (d - b) / l * 2.6, Math.atan2(d - b, c2 - a), hsh(h.z * 7, h.x * 5));
     }
-    return { sg, un: Float32Array.from(UN), up: Float32Array.from(UP), wt: Float32Array.from(WT), sign: SH ? SH.t : [], cars: Float32Array.from(cars2), wires: Float32Array.from(WR), v: VS, i: IS, nv, ni: ni2, d: Float32Array.from(D4), col: Uint8Array.from(C), tiles, nb: [nb0, ni2 - nb0], n: n3 };
+    return { sg, un: Float32Array.from(UN), up: Float32Array.from(UP), wt: Float32Array.from(WT), sign: SH ? SH.t : [], cars: Float32Array.from(cars2), wires: Float32Array.from(WR), v: VS, i: IS, nv: nv2, ni: ni2, d: Float32Array.from(D4), col: Uint8Array.from(C), tiles, nb: [nb0, ni2 - nb0], n: n3 };
   }, GR = 2304, grid = (H4, R6, c2, G0) => {
     let G4 = G0 || new Uint8Array(GR * GR), g3 = GR / 2, s = 2 * c2 / 8;
     for (let r2 of R6) {
@@ -1441,9 +1441,9 @@ var unpacker = () => {
     let M5 = n3 * m, p = get3(M5 * M5), O = B8(p, M5 * M5);
     for (let y = 0; y < M5; y++) for (let x = 0; x < M5; x++) O[y * M5 + x] = A4[(j0 + (y / m | 0)) * EW2 + i0 + (x / m | 0)];
     return p;
-  }, midH = (i, j, deep2, one5) => {
+  }, midH = (i, j, deep3, one5) => {
     let R32 = bnd(225, 225, 0, 0, 0, HQ[0], HQ[1], 3);
-    return [R32, deep2 && bnd(450, 450, R32, 225, 225, HQ[0], HQ[1], 2, one5 ? 0 : big3(HM2, i * 225, j * 225, 225, 2))];
+    return [R32, deep3 && bnd(450, 450, R32, 225, 225, HQ[0], HQ[1], 2, one5 ? 0 : big3(HM2, i * 225, j * 225, 225, 2))];
   }, fineH = (i, j, P6, one5) => bnd(300, 300, P6, 150, 150, HQ[0], HQ[1], 1, one5 ? 0 : big3(HF, i * 75, j * 75, 75, 4)), part = (r2, n3, x, y, m) => r2.map((p) => {
     let a = F8(p, n3 * n3), b = new Float32Array(m * m);
     for (let v = 0; v < m; v++) b.set(a.subarray((y + v) * n3 + x, (y + v) * n3 + x + m), v * m);
@@ -1451,10 +1451,10 @@ var unpacker = () => {
   }), lay4 = (r2) => r2.map((a) => {
     let p = get3(a.length * 4);
     return F8(p, a.length).set(a), p;
-  }), midC = (i, j, deep2) => {
+  }), midC = (i, j, deep3) => {
     let w4 = yes(450, 450, cut3(BW2, EW2, i * 225, j * 225, 225), 225, 225, 3), A4 = [];
     for (let k = 0; k < NF; k++) A4.push(some(225, 0, 3, k));
-    if (!deep2) return [w4, A4];
+    if (!deep3) return [w4, A4];
     let w2 = yes(900, 900, w4, 450, 450, 2);
     return [w4, A4, w2, A4.map((P6, k) => some(450, P6, 2, k))];
   }, reach = (H4) => {
@@ -1522,13 +1522,13 @@ var unpacker = () => {
       return r2;
     }, ends = (b, i, j) => blit(M5[1], D4, X0[1] * 2, Y0[1] * 2, b, 600, i * 600, j * 600, 21600);
     for (let j = 0; j < 6; j++) for (let i = 0; i < 12; i++) {
-      let k = j * 12 + i, one5 = k === 18, deep2 = over3(i, j, 450, 2);
+      let k = j * 12 + i, one5 = k === 18, deep3 = over3(i, j, 450, 2);
       if (!over3(i, j, 225, 3)) continue;
-      let K6 = deep2 ? kids(i, j) : [], b = one5 ? P6.hm_p : P6["m" + k];
+      let K6 = deep3 ? kids(i, j) : [], b = one5 ? P6.hm_p : P6["m" + k];
       if (b && b.length) {
         SP3 = H0, begin(b, one5, 0);
-        let R6 = midH(i, j, deep2, one5);
-        if (put32(HB[3], 3, R6[0], 225, i, j), deep2) {
+        let R6 = midH(i, j, deep3, one5);
+        if (put32(HB[3], 3, R6[0], 225, i, j), deep3) {
           put32(HB[2], 2, R6[1], 450, i, j);
           for (let [a, c2] of K6) {
             let q = part(R6[1], 450, a % 3 * 150, c2 % 3 * 150, 150);
@@ -1541,8 +1541,8 @@ var unpacker = () => {
       }
       if (b = one5 ? P6.cm_p : P6["cm" + k], b && b.length) {
         SP3 = H0, begin(b, one5, 1);
-        let R6 = midC(i, j, deep2);
-        if (blit(M5[3], D4, X0[3] * 2, Y0[3] * 2, B8(R6[0], 202500), 450, i * 450, j * 450, 5400), R6[1].map((r2, f) => put32(CB2[f][3], 3, r2, 225, i, j)), deep2) {
+        let R6 = midC(i, j, deep3);
+        if (blit(M5[3], D4, X0[3] * 2, Y0[3] * 2, B8(R6[0], 202500), 450, i * 450, j * 450, 5400), R6[1].map((r2, f) => put32(CB2[f][3], 3, r2, 225, i, j)), deep3) {
           let w = B8(R6[2], 81e4).slice();
           later.push([w, i, j]), R6[3].map((r2, f) => put32(CB2[f][2], 2, r2, 450, i, j));
           for (let [a, c2] of K6)
@@ -1573,12 +1573,12 @@ var unpacker = () => {
         B8(p, 9e4).set(q), ends(B8(yes(600, 600, p, 300, 300, 1), 36e4), i, j);
       }
     }
-    let raise = (A4, T4, q, deep2) => {
+    let raise = (A4, T4, q, deep3) => {
       let o = [];
       SP3 = H0;
       let L4 = get3(S3 * S3 * 4), f = F8(L4, S3 * S3);
       for (let y = 0; y < S3; y++) for (let x = 0; x < S3; x++) f[y * S3 + x] = A4[max6(0, min7(EH2 - 1, Y0[3] + y)) * EW2 + ((X0[3] + x) % EW2 + EW2) % EW2];
-      for (let l = 3; l >= deep2; l--) {
+      for (let l = 3; l >= deep3; l--) {
         let s = SP3, O = get3(D4 * D4 * 4);
         X4.join(O, D4, D4, L4, S3, ...lay4(T4[l] || nb()), S3, q(l));
         let a = F8(O, D4 * D4), w = new Float32Array(V4 * V4);
@@ -3877,10 +3877,10 @@ var here = (x, z) => [(x - Real.x) * Real.sx, (z - Real.z) * Real.sz], there = (
   }
   if (Real.h = 2304 * P6.c / 8, U.u_rh = Real.h, SW2 && SW2.fill(1e9), Real.k === k) return;
   if (Real.k = k, M3 && M3.k !== k && (g.deleteBuffer(M3.v), g.deleteBuffer(M3.i), g.deleteVertexArray(M3.a), g.deleteTexture(HD.x), g.deleteTexture(HC.x), M3 = null), !M3 && P6.mesh && P6.mesh.ni) {
-    let { v, i, nv, ni: ni2, d, col, tiles, nb } = P6.mesh, n3 = d.length / 8, h = Math.ceil(n3 / 256), fill2 = (t, b, A5, n4) => {
+    let { v, i, nv: nv2, ni: ni2, d, col, tiles, nb } = P6.mesh, n3 = d.length / 8, h = Math.ceil(n3 / 256), fill2 = (t, b, A5, n4) => {
       g.bindBuffer(t, b), g.bufferData(t, n4, 35044), A5.map((q, k2) => g.bufferSubData(t, k2 * q.byteLength, new Uint8Array(q, 0, min(q.byteLength, n4 - k2 * q.byteLength))));
     };
-    M3 = { a: g.createVertexArray(), v: g.createBuffer(), i: g.createBuffer(), tiles, nb, k, sg: P6.mesh.sg || [] }, g.bindVertexArray(M3.a), fill2(34962, M3.v, v, nv * 20), [[0, 2, 5122, 0], [1, 1, 5122, 4], [2, 2, 5123, 6], [3, 2, 5121, 10], [4, 4, 5120, 12]].map(([l, n4, t, o]) => {
+    M3 = { a: g.createVertexArray(), v: g.createBuffer(), i: g.createBuffer(), tiles, nb, k, sg: P6.mesh.sg || [] }, g.bindVertexArray(M3.a), fill2(34962, M3.v, v, nv2 * 20), [[0, 2, 5122, 0], [1, 1, 5122, 4], [2, 2, 5123, 6], [3, 2, 5121, 10], [4, 4, 5120, 12]].map(([l, n4, t, o]) => {
       g.enableVertexAttribArray(l), g.vertexAttribPointer(l, n4, t, l === 4, 20, o);
     }), g.enableVertexAttribArray(5), g.vertexAttribIPointer(5, 1, 5125, 20, 16), fill2(34963, M3.i, i, ni2 * 4), g.bindVertexArray(null);
     let A4 = new Float32Array(512 * h * 4), B6 = new Uint8Array(512 * h * 4);
@@ -7727,19 +7727,27 @@ var kept = (own3) => safe(() => localStorage.detail21 = pk + own3 / 2), where = 
     }
     !trip && !D2.far && (D2.yaw += dt * 0.022);
   }
-}, pQ, fQ, bQ, sy = null, asked2 = [], depths = /* @__PURE__ */ new Map(), probe = (L4, W5, Hh) => {
+}, pV2, nv = 0, tv = 0, asked2 = [], QV = [], depths = /* @__PURE__ */ new Map(), probe = (L4, W5, Hh) => {
+  if (nv) {
+    if (!g.getQueryParameter(QV[nv - 1], 34919)) return;
+    depths.clear(), asked2.map((k, i) => depths.set(k, g.getQueryParameter(QV[i], 34918))), nv = 0;
+  }
+  let now = performance.now();
+  if (!(!L4.length || now - tv < 130)) {
+    tv = now, pV2 ||= prog(`uniform vec4 u_qs;uniform float u_qd;void main(){gl_Position=vec4(u_qs.xy+(vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.)*u_qs.zw,u_qd,1);}`, `void main(){}`), asked2 = L4.slice(0, 47).map((l) => l[2]), to(T.f[2]), g.bindVertexArray(null), g.enable(2929), g.disable(2884), g.depthMask(!1), g.colorMask(!1, !1, !1, !1);
+    for (let [i, l] of L4.slice(0, 47).entries())
+      QV[i] ||= g.createQuery(), U.u_qs = [l[0] / W5 * 2 - 1, 1 - l[1] / Hh * 2, 5 / W5, 5 / Hh], U.u_qd = 1 - 2 * U.u_near / max(l[3], 0.5), use(pV2), g.beginQuery(35887, QV[i]), g.drawArrays(5, 0, 4), g.endQuery(35887);
+    nv = asked2.length, g.colorMask(!0, !0, !0, !0), g.depthMask(!0), g.disable(2929);
+  }
+}, pQ, fQ, bQ, sy = null, from = "", deep2 = 1e12, under_ = (W5, Hh, key3) => {
   if (sy) {
     let s = g.clientWaitSync(sy, 0, 0);
-    if (s !== 37146 && s !== 37148) return;
+    if (s !== 37146 && s !== 37148) return 0;
     g.deleteSync(sy), sy = null;
-    let a = new Float32Array(192);
-    g.bindBuffer(35051, bQ), g.getBufferSubData(35051, 0, a), g.bindBuffer(35051, null), depths.clear(), asked2.map((k, i) => depths.set(k, a[i * 4]));
+    let a = new Float32Array(4);
+    g.bindBuffer(35051, bQ), g.getBufferSubData(35051, 0, a), g.bindBuffer(35051, null), deep2 = a[0];
   }
-  pQ ||= prog(0, `uniform highp sampler2D u_d;uniform vec4 u_qs[48];uniform float u_near;out vec4 o;void main(){vec2 u=u_qs[int(gl_FragCoord.x)].xy;ivec2 s=textureSize(u_d,0),c=ivec2(u*vec2(s));float m=0.;for(int y=-2;y<3;y+=2)for(int x=-2;x<3;x+=2)m=max(m,texelFetch(u_d,clamp(c+ivec2(x,y),ivec2(0),s-1),0).x);if(gl_FragCoord.x>47.)m=texelFetch(u_d,c,0).x;o=vec4(m<1.?u_near/(1.-m):1e12);}`), fQ || (fQ = fbo([tex(48, 1, 34836, 0, 1, 1, 1)]), bQ = g.createBuffer(), g.bindBuffer(35051, bQ), g.bufferData(35051, 768, 35041), g.bindBuffer(35051, null));
-  let q = new Float32Array(192);
-  asked2 = [], L4.slice(0, 47).map((l, i) => {
-    q[i * 4] = l[0] / W5, q[i * 4 + 1] = 1 - l[1] / Hh, asked2[i] = l[2];
-  }), ptr && (q[188] = ptr[0] / W5, q[189] = 1 - ptr[1] / Hh), asked2[47] = "ptr", U.u_qs = q, g.disable(2929), to(fQ), quad(pQ), g.bindFramebuffer(36008, fQ.f), g.bindBuffer(35051, bQ), g.readPixels(0, 0, 48, 1, 6408, 5126, 0), g.bindBuffer(35051, null), sy = g.fenceSync(37143, 0), g.flush();
+  return from === key3 ? 1 : (from = key3, pQ ||= prog(0, `uniform highp sampler2D u_d;uniform vec4 u_qs;uniform float u_near;out vec4 o;void main(){float m=texelFetch(u_d,ivec2(u_qs.xy*vec2(textureSize(u_d,0))),0).x;o=vec4(m<1.?u_near/(1.-m):1e12);}`), fQ || (fQ = fbo([tex(1, 1, 34836, 0, 1, 1, 1)]), bQ = g.createBuffer(), g.bindBuffer(35051, bQ), g.bufferData(35051, 16, 35041), g.bindBuffer(35051, null)), U.u_qs = [ptr[0] / W5, 1 - ptr[1] / Hh, 0, 0], g.disable(2929), to(fQ), quad(pQ), g.bindFramebuffer(36008, fQ.f), g.bindBuffer(35051, bQ), g.readPixels(0, 0, 1, 1, 6408, 5126, 0), g.bindBuffer(35051, null), sy = g.fenceSync(37143, 0), g.flush(), 0);
 }, alive_ = null, anew = () => {
   words_ = ["", ""], sees.clear(), alive_ && alive_.b.isConnected && setTimeout(alive_, 60);
 }, tk2 = 0, words_ = ["", ""], cand = [], sees = /* @__PURE__ */ new Map(), SK = null, step = (dt, C, F8, R6, P6, fx, fy, B6, M5, X4, orb) => {
@@ -7792,13 +7800,7 @@ var kept = (own3) => safe(() => localStorage.detail21 = pk + own3 / 2), where = 
     if (room(s) && !(D2.up && hid(p))) {
       let w = c2.t.length * 7.5 + 22;
       if (clash(s, w)) continue;
-      if (D2.up) v = 1;
-      else {
-        ask_.push([s[0], s[1] - 3, c2.k]);
-        let z = depths.get(c2.k);
-        v = z !== void 0 && z > hypot(...p) * 0.82 - 60 ? 1 : 0;
-      }
-      (sees.get(c2.k) > 0.05 || v) && used.push([...s, w]);
+      D2.up ? v = 1 : (ask_.push([s[0], s[1] - 3, c2.k, hypot(...p) * 0.82 - 60]), v = depths.get(c2.k) ? 1 : 0), (sees.get(c2.k) > 0.05 || v) && used.push([...s, w]);
     }
     let o = sees.get(c2.k) || 0, e = o + (v - o) * min(1, dt * 4);
     sees.set(c2.k, e), s && e > 0.03 && labels.push([s[0], s[1], c2.t, c2.d ? c2.city ? long(c2.d) : `${c2.n}, ${long(c2.d)}` : c2.n, e * 0.95]);
@@ -7853,7 +7855,7 @@ var kept = (own3) => safe(() => localStorage.detail21 = pk + own3 / 2), where = 
   let mv2 = pose();
   mv2 !== was3 && still2 < 2400 && (was3 = mv2, tipFor = null, still2 = min(still2, 0)), still2 += dt;
   let tip = null;
-  if (ptr && still2 > 0.35 && on2) {
+  if (ptr && still2 > 0.3 && on2 && (still2 > 1e3 || D2.up || still2 > 1.2 || under_(W5, Hh, ptr + mv2))) {
     if (still2 < 1e3) {
       still2 = 2e3, was3 = mv2;
       let x = ptr[0] / W5 * 2 - 1, q = 1 - ptr[1] / Hh * 2, v = F8.map((f, i) => f + R6[i] * x / fx + P6[i] * q / fy);
@@ -7883,7 +7885,7 @@ var kept = (own3) => safe(() => localStorage.detail21 = pk + own3 / 2), where = 
   }
   drawHands(ox2, W5, Hh), scale(Z, W5, Hh, fy), ball2(F8, R6, P6, M5, X4, orb, W5), A3.veil && (ox2.globalAlpha = A3.veil, ox2.fillStyle = "#000", ox2.fillRect(0, 0, W5, Hh), ox2.globalAlpha = 1);
 }, meets = (C, v, k, at3, z0) => {
-  let z = z0 || (depths.get("ptr") ?? 1e12) * k, best = z < 1e11 ? z + 1.5 : 1e9, r2 = null;
+  let z = z0 || deep2 * k, best = z < 1e11 ? z + 1.5 : 1e9, r2 = null;
   for (let a of seen) {
     if (a[1] < C[1] && a[1] < wl(a[0], a[2]) - 3 && C[1] > wl(C[0], C[2])) continue;
     let d = [a[0] - C[0], a[1] - C[1], a[2] - C[2]], t = dot(d, v);

@@ -6327,8 +6327,8 @@ var NB = 22, ROW = 352, MAX = phone ? 8 : lite ? 12 : 16, MOST = phone ? 260 : l
   let T4 = [], L4 = [];
   for (let q = 1; q < 5; q++) {
     let c2 = H4[q] * 3, hi = 0;
-    L4.push([T4.length * 2, c2]);
-    for (let i = 0; i < c2; i++) {
+    if (L4.push([T4.length * 2, c2]), q > 1) for (let v of run(D4, o, c2)) T4.push(v);
+    else for (let i = 0; i < c2; i++) {
       let v = hi - (D4[o + i] | D4[o + c2 + i] << 8);
       v === hi && hi++, T4.push(v);
     }

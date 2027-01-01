@@ -647,11 +647,11 @@ var unpacker = () => {
     for (let [a0, o0, a1, o1, s02, t02, t1, s1, Ht, Hd, wd, col, kd] of SPAN2) {
       let A4 = at4(a0, o0), B6 = at4(a1, o1), len2 = Math.hypot(B6[0] - A4[0], B6[1] - A4[1]), ux = (B6[0] - A4[0]) / len2, uz = (B6[1] - A4[1]) / len2, sm = (t02 + t1) / 2, cx3 = A4[0] + ux * sm, cz = A4[1] + uz * sm;
       if (Math.max(abs6(cx3), abs6(cz)) > 9e3) continue;
-      let e0 = ground2(A4[0], A4[1]), e1 = ground2(B6[0], B6[1]), end = (e) => e[1] ? Hd * 0.5 : max6(e[0], 3), g0 = end(e0), g1 = end(e1), P6 = (s, y, o) => [ux * (s - sm) - uz * o, y, uz * (s - sm) + ux * o], hw = wd / 2, long2 = kd === 0 && len2 > 3e3, y_ = (s) => long2 && (s > t02 && s < 1480 || s > 1440 && s < t1) && !(s > t02 && s < t1) ? Hd : s < t02 ? g0 + (Hd - g0) * Math.min(1, s / t02) : s > t1 ? g1 + (Hd - g1) * Math.min(1, (len2 - s) / (len2 - t1)) : Hd + 3 * (1 - ((s - sm) / (t1 - t02) * 2) ** 2), first = s02 < 1400, from2 = first ? 0 : 1472, to3 = long2 && first ? 1472 : len2;
+      let e0 = ground2(A4[0], A4[1]), e1 = ground2(B6[0], B6[1]), end = (e) => e[1] ? Hd * 0.5 : max6(e[0], 3), g0 = end(e0), g1 = end(e1), P6 = (s, y, o) => [ux * (s - sm) - uz * o, y, uz * (s - sm) + ux * o], hw = wd / 2, long2 = kd === 0 && len2 > 3e3, y_ = (s) => long2 && (s > t02 && s < 1480 || s > 1440 && s < t1) && !(s > t02 && s < t1) ? Hd : s < t02 ? g0 + (Hd - g0) * Math.min(1, s / t02) : s > t1 ? g1 + (Hd - g1) * Math.min(1, (len2 - s) / (len2 - t1)) : Hd + 3 * (1 - ((s - sm) / (t1 - t02) * 2) ** 2), first = s02 < 1400, from3 = first ? 0 : 1472, to3 = long2 && first ? 1472 : len2;
       gone2.push([A4, ux, uz, len2, hw + 12]), begin2(cx3, cz, 0, col);
-      let n3 = Math.ceil((to3 - from2) / 30), th2 = kd === 1 || kd === 3 ? 3 : 6;
+      let n3 = Math.ceil((to3 - from3) / 30), th2 = kd === 1 || kd === 3 ? 3 : 6;
       for (let i = 0; i < n3; i++) {
-        let a = from2 + (to3 - from2) * i / n3, b = from2 + (to3 - from2) * (i + 1) / n3, p = y_(a), q = y_(b);
+        let a = from3 + (to3 - from3) * i / n3, b = from3 + (to3 - from3) * (i + 1) / n3, p = y_(a), q = y_(b);
         pl2([P6(a, p, -hw), P6(a, p, hw), P6(b, q, hw), P6(b, q, -hw)], [0, 1, 0], 8), pl2([P6(a, p - th2, -hw), P6(a, p - th2, hw), P6(b, q - th2, hw), P6(b, q - th2, -hw)], [0, -1, 0]);
         for (let s of [-1, 1]) {
           let m = [-uz * s, 0, ux * s];
@@ -3214,7 +3214,7 @@ var size_ = [1440, 1440, 360, 360], loaded = -9, enterWorld = (i, la2, lo2, radi
 enterWorld(-1, 0, 0, 6371008);
 
 // s/world4.js
-var BARE = ["fan", "kelp"].map(leafNo), WIDE = { palm: 3, frond: 1.5, big: 2, spike: 1.6, fern: 1.3 }, reach = (k) => WIDE[LK[k]] || 1;
+var BARE = ["fan", "kelp"].map(leafNo), WIDE = { palm: 4, frond: 1.5, big: 2, spike: 1.6, fern: 1.3 }, reach = (k) => WIDE[LK[k]] || 1;
 U.u_nr = [0, 0, 0, 0];
 var FAR_ = (m) => "/(" + Object.keys(WIDE).map((k) => m + "==" + leafNo(k) + ".?" + WIDE[k].toFixed(1) + ":").join("") + "1.)", TINT2 = ` uniform vec4 u_sea,u_au[${FALL.length / 4}];bool sheds(int m){return u_au[m*2].w>.7;}uniform vec4 u_rk0,u_rk1;uniform float u_dry,u_mos;vec3 turn(vec3 c,int m,float h){vec4 a=u_au[m*2],b=u_au[m*2+1];float w=step(.3,a.w),k=smoothstep(h*.55,h*.55+.4,u_sea.x)*w;c=mix(c,mix(a.rgb,b.rgb,h)*(.35+c.g*4.5),k);return mix(c,c*vec3(1.25,1.18,.8),u_sea.z*w);}`;
 U.u_au = FALL;
@@ -3381,7 +3381,7 @@ var INS2 = `layout(location=4)in vec4 q;layout(location=5)in vec4 e;uniform mat4
 };
 
 // s/leaf4.js
-var NEAR2 = { far: [7.5, 5, 3.6][phone], fine: [2.6, 1.8, 1.2][phone], most: [3600, 1500, 700][phone], now: 0, n: 0 }, HW = [0.42, 0.35, 0.5, 0.41, 0.29, 0.34, 0.46, 0.125, 0.235, 0.35, 0.31, 0.5], one3 = (row4, h) => {
+var NEAR2 = { far: [7.5, 5, 3.6][phone], fine: [2.6, 1.8, 1.2][phone], most: [4800, 1700, 800][phone], now: 0, n: 0 }, HW = [0.42, 0.35, 0.5, 0.41, 0.29, 0.34, 0.46, 0.125, 0.235, 0.35, 0.31, 0.5], one3 = (row4, h) => {
   let c2 = floor(h * 3.999), s = h * 57 % 1 < 0.5 ? 1 : -1;
   return (u, v) => [(c2 + 0.5 + s * u * min(0.492, HW[row4] + 0.01)) / 4, (row4 + 1 - cl(v, 5e-3, 0.995)) / 12];
 }, pix = (x0, y0, x1, y1, w, s = 1) => (u, v) => [2 + (mix(x0, x1, v) + u * w * s) / 2048, mix(y0, y1, v) / 1024], SPR = [[786, 262, 813, 1, 33], [257, 178, 283, 1, 30]], MINI = [[257, 1016, 249, 514, 50], [1796, 470, 1805, 2, 44]], PINE = [1279, 500, 1268, 3, 122], CED = [700, 1021, 728, 514, 95], CYP = [1275, 1021, 1262, 514, 97], strap = () => [-2, 0], Z = [0, 0, 1], comb = (a, x, b, y, c2, z) => a.map((v, i) => v * x + b[i] * y + c2[i] * z), sprig = (k, big3) => {
@@ -3533,7 +3533,15 @@ var NEAR2 = { far: [7.5, 5, 3.6][phone], fine: [2.6, 1.8, 1.2][phone], most: [36
   }), g.bindBuffer(34963, B6[1]), g.bufferData(34963, new Uint16Array(M5.i), 35044), g.bindBuffer(34962, B6[2]), [4, 5, 6, 7, 8, 9].map((i) => {
     g.enableVertexAttribArray(i), g.vertexAttribPointer(i, 4, 5126, !1, F4 * 4, (i - 4) * 16), g.vertexAttribDivisor(i, 1);
   }), S_.set(key3, s = { k, far: reach(k), a, B: B6, M: [M5.a, M5.b], nv: M5.v.length / 16, L: new Float32Array(F4 * 64), n: 0, ka: H5.slice(0, 4), kb: H5.slice(4), kc: [k, k === LEAF ? 2 : k === FLW ? 3 : 0, 0, +/frond|fern|palm|big/.test(K5)], q: CARDS[k].slice(12, 16) }), M5.v = M5.i = 0, s;
-}, buf2 = new Float32Array(F4 * 512), closeBy = (C, kinds2, Q3, on2, fresh2) => {
+}, buf2 = new Float32Array(F4 * 512), from = 0, todo2 = [], sorts = (k) => LK[k] === "frond" ? [0, 1] : k === FLW ? [0, 1, 2, 3] : [0], closeBy = (C, kinds2, Q3, on2, fresh2) => {
+  let m0 = kinds2[0] && kinds2[0].m[0];
+  if (m0 !== from) {
+    from = m0;
+    let s = /* @__PURE__ */ new Set();
+    for (let { m: [{ K: K5 }] } of kinds2) if (K5) for (let j = 16; j < K5.length; j += 20) s.add(K5[j]);
+    todo2 = [...s].filter((k) => !BARE.includes(k)).flatMap((k) => sorts(k).map((b) => [k, b]));
+  }
+  on2 && todo2.length && slot(...todo2.pop());
   let R6 = NEAR2.now = on2 && U.u_lfa.w > 1 ? NEAR2.far * Q3 * rim : 0;
   if (!R6) {
     NEAR2.n = 0, U.u_nr = [0, 0, 0, 0];
@@ -8431,7 +8439,7 @@ var kept = (own3) => safe(() => localStorage.detail21 = pk + own3 / 2), where = 
       QV[i] ||= g.createQuery(), U.u_qs = [l[0] / W5 * 2 - 1, 1 - l[1] / Hh * 2, 5 / W5, 5 / Hh], U.u_qd = 1 - 2 * U.u_near / max(l[3], 0.5), use(pV2), g.beginQuery(35887, QV[i]), g.drawArrays(5, 0, 4), g.endQuery(35887);
     nv = asked2.length, g.colorMask(!0, !0, !0, !0), g.depthMask(!0), g.disable(2929);
   }
-}, pQ, fQ, bQ, sy = null, from = "", deep2 = 1e12, under_ = (W5, Hh, key3) => {
+}, pQ, fQ, bQ, sy = null, from2 = "", deep2 = 1e12, under_ = (W5, Hh, key3) => {
   if (sy) {
     let s = g.clientWaitSync(sy, 0, 0);
     if (s !== 37146 && s !== 37148) return 0;
@@ -8439,7 +8447,7 @@ var kept = (own3) => safe(() => localStorage.detail21 = pk + own3 / 2), where = 
     let a = new Float32Array(4);
     g.bindBuffer(35051, bQ), g.getBufferSubData(35051, 0, a), g.bindBuffer(35051, null), deep2 = a[0];
   }
-  return from === key3 ? 1 : (from = key3, pQ ||= prog(0, `uniform highp sampler2D u_d;uniform vec4 u_qs;uniform float u_near;out vec4 o;void main(){float m=texelFetch(u_d,ivec2(u_qs.xy*vec2(textureSize(u_d,0))),0).x;o=vec4(m<1.?u_near/(1.-m):1e12);}`), fQ || (fQ = fbo([tex(1, 1, 34836, 0, 1, 1, 1)]), bQ = g.createBuffer(), g.bindBuffer(35051, bQ), g.bufferData(35051, 16, 35041), g.bindBuffer(35051, null)), U.u_qs = [ptr[0] / W5, 1 - ptr[1] / Hh, 0, 0], g.disable(2929), to(fQ), quad(pQ), g.bindFramebuffer(36008, fQ.f), g.bindBuffer(35051, bQ), g.readPixels(0, 0, 1, 1, 6408, 5126, 0), g.bindBuffer(35051, null), sy = g.fenceSync(37143, 0), g.flush(), 0);
+  return from2 === key3 ? 1 : (from2 = key3, pQ ||= prog(0, `uniform highp sampler2D u_d;uniform vec4 u_qs;uniform float u_near;out vec4 o;void main(){float m=texelFetch(u_d,ivec2(u_qs.xy*vec2(textureSize(u_d,0))),0).x;o=vec4(m<1.?u_near/(1.-m):1e12);}`), fQ || (fQ = fbo([tex(1, 1, 34836, 0, 1, 1, 1)]), bQ = g.createBuffer(), g.bindBuffer(35051, bQ), g.bufferData(35051, 16, 35041), g.bindBuffer(35051, null)), U.u_qs = [ptr[0] / W5, 1 - ptr[1] / Hh, 0, 0], g.disable(2929), to(fQ), quad(pQ), g.bindFramebuffer(36008, fQ.f), g.bindBuffer(35051, bQ), g.readPixels(0, 0, 1, 1, 6408, 5126, 0), g.bindBuffer(35051, null), sy = g.fenceSync(37143, 0), g.flush(), 0);
 }, alive_ = null, anew = () => {
   words_ = ["", ""], sees.clear(), alive_ && alive_.b.isConnected && setTimeout(alive_, 60);
 }, tk2 = 0, words_ = ["", ""], cand = [], sees = /* @__PURE__ */ new Map(), SK = null, step = (dt, C, F9, R6, P6, fx, fy, B6, M5, X4, orb) => {

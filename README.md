@@ -72,4 +72,15 @@ GPUs are less likely to time out while loading.
 
 ## Licence
 
-MIT, see [`LICENSE`](LICENSE). Abyssal Garden is Copyright (c) 2026 Maksymilian Dendura.
+Free to use, change and share, but not for money: PolyForm Noncommercial 1.0.0, in [`LICENSE`](LICENSE). Nobody may
+sell these worlds, or anything made from them, without Sam's permission; ask at
+[megazine.org/contact](https://megazine.org/contact/).
+
+Two parts are not under those terms:
+
+- **Neuropil** (`index.html`, `source/`, `screenshots/viewpoints-low-detail.png`) is built on Abyssal Garden and stays
+  under the MIT License, in [`source/LICENSE`](source/LICENSE). Abyssal Garden is Copyright (c) 2026 Maksymilian Dendura.
+- **Maps, pictures, scans, figures and fonts made by other people** keep their own licences. They are named in
+  [`orders/DATA.md`](orders/DATA.md), [`orders/opus-5.5/DATA.md`](orders/opus-5.5/DATA.md) and
+  [`orders/fonts`](orders/fonts). Where those ask for it, the tables made from them here are shared under the same terms:
+  the houses, streets and shops (OpenStreetMap, Open Database License) and the stars (CC BY-SA 4.0), among others.

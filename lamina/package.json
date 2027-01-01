@@ -1,5 +1,6 @@
 {
   "name": "lamina",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "description": "A tissue genome: a few kilobytes of rules that grow a block of brain tissue, in one HTML file",
   "type": "module",

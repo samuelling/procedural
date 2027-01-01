@@ -1,5 +1,6 @@
 {
   "name": "sylva",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "description": "A forest genome: a few kilobytes of rules that grow a plot of forest, in one HTML file",
   "type": "module",

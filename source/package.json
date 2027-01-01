@@ -1,5 +1,6 @@
 {
   "name": "neuropil",
+  "license": "MIT",
   "private": true,
   "description": "A procedural neural-tissue world rendered with WebGPU, bundled into one HTML file",
   "type": "module",

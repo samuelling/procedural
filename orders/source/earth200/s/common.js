@@ -15,7 +15,9 @@ float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=mat2(1.6,1.2,
 vec2 luv(vec3 d){return vec2(atan(d.x,-d.z)/6.28318+.5,acos(clamp(d.y,-1.,1.))/PI);}   // a direction on the sky map
 `;
 lib[0] = COM;
-lib[1] = COM + G`
+lib[1] = COM + (TIER > 3 ? G`float vq(vec2 p){vec2 i=floor(p),f=p-i;f*=f*f*(f*(f*6.-15.)+10.);return textureLod($nt,(i+f+.5)/256.,0.).x;}
+float fq(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vq(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.;a*=.5;}return s*1.066;}
+` : '') + G`
 ${TIER > 3 ? G`uniform float $fn;` : ''}float ign(float k){return fract(52.983*fract(dot(gl_FragCoord.xy+${TIER > 3 ? G`5.5934*mod($fn+k,64.)` : G`5.588*mod($T.x*60.+k,64.)`},vec2(.0671106,.00583715))));}   // a dot pattern that moves every frame
 // bend a normal by the slope of a height h, both known per pixel (after Mikkelsen)
 vec3 bump(vec3 P,vec3 N,float h){vec3 x=dFdx(P),y=dFdy(P),a=cross(y,N),b=cross(N,x);float d=dot(x,a);vec3 g=dFdx(h)*a+dFdy(h)*b,n=cross(x,y);return normalize(abs(d)*N-sign(d)*g*min(1.,1.1*abs(d)/max(length(g),1e-12))*smoothstep(.35,.85,abs(dot(n,N))/max(length(n),1e-12)));}

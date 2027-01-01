@@ -26,7 +26,8 @@ ${TIER > 2 ? G`uniform highp sampler2D $sh0;uniform vec4 $sw;                 //
 float hill(vec3 p){float y_=p.y+$cam.y;${TIER > 3 ? G`float L=dot(p.xz,p.xz),r=sqrt(L+($re+y_)*($re+y_));y_=(L+y_*(2.*$re+y_))/(r+$re);p.xz*=$re/r*(1.+L/(r*r)/6.);` : ''}                // (the map is flat and the world round)
   vec2 q=(p.xz+$cam.xz-$sw.xy)/$sw.z-.5,m=vec2(textureSize($sh0,0)-1);if(any(lessThan(q,vec2(0)))||any(greaterThanEqual(q,m)))return 1.;vec2 i=floor(q),f=q-i;ivec2 k=ivec2(i);
   float s=mix(mix(texelFetch($sh0,k,0).x,texelFetch($sh0,k+ivec2(1,0),0).x,f.x),mix(texelFetch($sh0,k+ivec2(0,1),0).x,texelFetch($sh0,k+1,0).x,f.x),f.y);return smoothstep(-7.${TIER > 3 ? G`-.009*length(p.xz)` : ''},1.,y_-s);}` : ''}
-float shd(vec3 p,float r){${TIER > 2 ? G`float w=hill(p);if(w<=0.)return 0.;` : ''}for(int i=0;i<3;i++){vec3 q=($sm[i]*vec4(p,1)).xyz;${TIER > 3 ? G`float m=max(abs(q.x),abs(q.y));if(m<.96&&q.z<1.){float s=pcf(q,i,r*$cs[i],.00012*float(1+i*3));return w*(i<2?s:mix(s,1.,smoothstep(.62,.95,m)));}}` : G`if(max(abs(q.x),abs(q.y))<.96)return pcf(q,i,r*$cs[i],.00012*float(1+i*3))${TIER > 2 ? G`*w` : ''};}`}return ${TIER > 2 ? G`w` : '1.'};}
+${TIER > 3 ? G`float sh1(vec3 p){float w=hill(p);if(w<=0.)return 0.;for(int i=0;i<3;i++){vec3 q=($sm[i]*vec4(p,1)).xyz;float m=max(abs(q.x),abs(q.y));if(m<.96&&q.z<1.){q=q*.5+.5;float s=texture($sh,vec4(q.xy,i,q.z-.00012*float(1+i*3)));return w*(i<2?s:mix(s,1.,smoothstep(.62,.95,m)));}}return w;}
+` : ''}float shd(vec3 p,float r){${TIER > 2 ? G`float w=hill(p);if(w<=0.)return 0.;` : ''}for(int i=0;i<3;i++){vec3 q=($sm[i]*vec4(p,1)).xyz;${TIER > 3 ? G`float m=max(abs(q.x),abs(q.y));if(m<.96&&q.z<1.){float s=pcf(q,i,r*$cs[i],.00012*float(1+i*3));return w*(i<2?s:mix(s,1.,smoothstep(.62,.95,m)));}}` : G`if(max(abs(q.x),abs(q.y))<.96)return pcf(q,i,r*$cs[i],.00012*float(1+i*3))${TIER > 2 ? G`*w` : ''};}`}return ${TIER > 2 ? G`w` : '1.'};}
 // how open to the sky a place is: how much of the sun comes through round about it
 float opn(vec3 p){${TIER > 3 ? G`vec3 q=($sm[2]*vec4(p+vec3(0,1.5,0),1)).xyz;return mix(mix($sha,1.,pcf(q,2,.025,.004)),1.,max(smoothstep(.80,.97,max(abs(q.x),abs(q.y))),step(1.,q.z)));` : G`return mix($sha,1.,pcf(($sm[2]*vec4(p+vec3(0,1.5,0),1)).xyz,2,.025,.004));`}}
 // where a place falls on the picture, and how far off it is
@@ -44,8 +45,8 @@ vec3 sunk(vec3 c,vec3 V,float l){vec3 T=exp(-wk()*l),W=mix(vec3(.035,.30,.42),ve
 ${TIER > 3 ? G`uniform float $pe;` : ''}vec4 air(vec3 v,float z){${TIER > 3 ? G`if($pe>0.)return vec4(0,0,0,1);` : ''}
   float L=length(v),D=z*L,c=dot(v,$li)/L,t=0.,T=1.,E=min(D,150.);vec3 s=vec3(0),A=amb(vec3(0,1,0))*.8+amb(v/L)*.35,S=$sc*(hg2(c)*2.2+.045)${TIER > 3 ? G`,A_=A*mix(vec3(1),vec3(1.10,1.02,.46),$grn)` : ''};
   float j=ign(1.);
-  ${TIER > 3 ? G`if(mist($cam.y+min(v.y/L*E,0.))*E>2e-4)` : ''}for(float i=0.;i<$st;i++){float a=(i+j)/$st,b=a*a*E,d=2.*a*E/$st;vec3 p=v/L*b;float m=mist(p.y+$cam.y);m*=.45+1.1*vn((p.xz+$cam.xz)*.045+$T.x*.05);
-    float o=shd(p,0.);s+=T*(1.-exp(-m*d))*(S*o+${TIER > 3 ? G`mix(A_,A,o)` : 'A'}*($sha+(1.-$sha)*o));T*=exp(-m*d);}
+  ${TIER > 3 ? G`if(mist($cam.y+min(v.y/L*E,0.))*E>2e-4)` : ''}for(float i=0.;i<$st;i++){float a=(i+j)/$st,b=a*a*E,d=2.*a*E/$st;vec3 p=v/L*b;float m=mist(p.y+$cam.y);m*=.45+1.1*${TIER > 3 ? G`vq` : G`vn`}((p.xz+$cam.xz)*.045+$T.x*.05);
+    float o=${TIER > 3 ? G`sh1(p)` : G`shd(p,0.)`};s+=T*(1.-exp(-m*d))*(S*o+${TIER > 3 ? G`mix(A_,A,o)` : 'A'}*($sha+(1.-$sha)*o));T*=exp(-m*d);}
   if(D>E){${TIER > 2 ? G`for(float i=0.;i<5.;i++){float a=(i+j)/5.,b=E+a*a*(min(D,2e4)-E),d=2.*a*(min(D,2e4)-E)/5.;vec3 p=v/L*b;float m=mist(p.y+$cam.y)${TIER > 3 ? G`*exp(-b*3e-4)` : G`+1.2e-5`},o=hill(p);s+=T*(1.-exp(-m*d))*(S*o+A*mix(.5,1.,o));T*=exp(-m*d);}${TIER > 3 ? G`if(D>500.){vec3 Sc,Tr;thr(v/L,D,8.,Sc,Tr);float k=smoothstep(2e3,9e3,$cam.y)*smoothstep(.02,-.3,v.y/L),q_=smoothstep(500.,1100.,D);s+=T*Sc*(1.-.42*k)*q_;T*=mix(1.,mix(Tr.y,1.,.3*k),q_);}` : G`vec3 bl=exp(-vec3(.6,1.35,3.0)*1.3e-5*D);s=s*bl+(1.-bl)*(amb(vec3(0,1,0))*.55+S*.25);T*=bl.y;`}` : G`float m=mist($cam.y+v.y/L*min(D,900.)*.4)*.8+.00006,q=exp(-m*(D-E));s+=T*(1.-q)*(S*.75+A);T*=q;`}}
   return vec4(s,T);
 }

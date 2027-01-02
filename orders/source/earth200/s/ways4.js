@@ -13,7 +13,7 @@ vec3 tar(vec3 a,vec2 p,float d,float hw,float fw){if($xq.y>0.&&fw<.3){vec3 t=tex
   float w=vn(p*.075),q=abs(vn(p*.31+vec2(.35*vn(p*1.9),0))-.5),n=step(.60,vn(floor(p*vec2(.21,.17)+.5*w)*7.3));a*=1.+.10*smoothstep(.55,.25,abs(abs(d-hw*.5)-.75))-.10*smoothstep(.5,.0,abs(d-hw*.5));a*=mix(1.,.74,n*.7);return a*(1.-.50*smoothstep(.0055+fw*.33,.001,q)*smoothstep(.45,.6,w)*smoothstep(.34,.62,vn(p*.57+31.))*smoothstep(.12,.03,fw));}
 // b: how built-up it is here (from a third on also paved), g: how green. Gives back how much light falls from the lamps
 float pave(inout vec3 c,inout vec3 n,inout float rock,vec2 p,float z,float fw,float b,float g){
-  vec3 w,w0;float e=way(p,1,w),e0=way(p,0,w0),pv=smoothstep(.42,.95,b);if(min(e,e0)>=7.&&pv<=.01)return 0.;      // (nearly everywhere)
+  vec3 w,w0;float e=way(p,1,w),e0=way(p,0,w0),pv=smoothstep(.42,.70,b);if(min(e,e0)>=7.&&pv<=.01)return 0.;      // (nearly everywhere)
   float k=w.x,a=fw*.7+.03,dc=e+w.y,s=w.z,lamp=0.,tw=smoothstep(.10,.28,b),nz=vn(p*.21),on=0.;
   if(pv>.01){c=mix(c,slabs(p,z,fw)*.92,pv*.9);n*=1.-pv*.8;rock*=1.-pv;}
   vec3 as=mix(vec3(.066,.065,.066),vec3(.105,.102,.10),nz)*(.84+.32*vn(p*6.3));

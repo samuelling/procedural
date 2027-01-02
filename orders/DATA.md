@@ -100,7 +100,7 @@ every house and street outside the measured places; all that is finer than the m
 
 # The measured data in the 200 MB rung (the seventh day)
 
-`200mb/world.bin` (21,626,981 bytes) is made like that of the 20 MB rung, from the same sources, with 14 more places (149 in all). Beside it lie
+`200mb/world.bin` (21,627,178 bytes) is made like that of the 20 MB rung, from the same sources, with 14 more places (149 in all). Beside it lie
 pictures, WebP files that are fetched when they are needed. The scripts are in `source/earth200/` (`sat/`, `mats.py`, `leaves.py`).
 
 - **Colours of the land** (`x/<place>.webp`: four squares of 1,024 points, 4 to 32 km across at most places; the root of the share of light given back):

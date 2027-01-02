@@ -3,7 +3,7 @@
 // uv (2), and how open to the sky it is, how far the wind moves it, its phase, its own shade (4).
 import { g } from './gl.js'; import { $vn } from './common.js'; import { CARDS } from './tex.js';
 import { sin, cos, abs, min, max, floor, sqrt, pow, PI, add, nrm, cross, dot, len, rng, rot, mix, cl, smooth, atan2 } from './math.js';
-export const mesh = () => ({ v: [], i: [], n: 0 });
+export const mesh = () => ({ v: [], i: [], n: 0, c: [], p: [] });            // (c: the cards, folded, p: the same cards flat, which is good enough for their shadows)
 export const vert = (M, p, n, m, u, v, w) => (M.v.push(...p, ...n, m, u, v, ...w), M.n++);
 const perp = (d) => nrm(abs(d[1]) > .9 ? cross(d, [1, 0, 0]) : cross(d, [0, 1, 0]));
 // a tube along points, k-sided
@@ -25,15 +25,16 @@ const bole = (M, P, R, k, mat, sw, ph, seed, fin) => { const r = rng(seed * 13 +
     if (i) for (let j = 0; j < k; j++) { const q = b + (i - 1) * (k + 1) + j, s = q + k + 1; M.i.push(q, s, q + 1, q + 1, s, s + 1); } }); };
 // where a branch leaves the trunk (w thick there) it is thicker for a hand's breadth
 const collar = (P, Q, S, w) => { const e = add(P[1], P[0], -1), l = len(e), on = (s) => add(P[0], e, s / l); return !w || w * 2.3 > l ? [P, Q, S] : [[P[0], on(w * .8), on(w * 1.25), on(w * 2.1), ...P.slice(1)], [Q[0] * 1.6, Q[0] * 1.5, Q[0] * 1.15, Q[0], ...Q.slice(1)], [S[0], S[0], S[0], S[0], ...S.slice(1)]]; };
-// a leafy card from p along d, its width along s
+// a leafy card from p along d, its width along s. It is folded along its stem, most of them downwards (M.plain: far off it need not be), so that it is never seen quite from its edge
+export const fold = (ph) => (ph * 3.7 % 1 > .35 ? .55 : -.4) * (.6 + .8 * (ph * 7.3 % 1));
 export const card = (M, p, d, s, L, mat, sw, ph, hue, bend = 0) => {
-  const W = L * CARDS[mat][11], n = nrm(cross(s, d)), b = M.n, N = bend ? 5 : 1;
-  for (let i = 0; i <= N; i++) { const t = i / N; for (const x of [-.5, .5]) vert(M, add(add(add(p, d, L * t), s, W * x), [0, -1, 0], bend * L * t * t), n, mat, x + .5, t, [1, sw + t * .06 * L, ph, hue]); if (i) { const q = b + i * 2; M.i.push(q - 2, q, q - 1, q - 1, q, q + 1); } }
+  const W = L * CARDS[mat][11], n = nrm(cross(s, d)), b = M.n, N = bend ? 5 : 1, C = M.plain ? [-.5, .5] : [-.5, 0, .5], w = C.length, f = M.plain ? 0 : fold(ph) * (n[1] < 0 ? -1 : 1); (M.K ||= []).push([...p, ...d, ...s, L, W, sw, ph, hue, b + w - 2, bend, mat]);
+  for (let i = 0; i <= N; i++) { const t = i / N; for (const x of C) vert(M, add(add(add(add(p, d, L * t), s, W * x), n, -abs(x) * W * f), [0, -1, 0], bend * L * t * t), x ? nrm(add(n, s, (x < 0 ? -f : f))) : n, mat, x + .5, t, [1, sw + t * .06 * L, ph, hue]); if (i) for (let j = 1; j < w; j++) { const q = b + i * w + j; (w > 2 ? M.c : M.i).push(q - w - 1, q - 1, q - w, q - w, q - 1, q); if (j > 1) M.p.push(q - w - 2, q - 2, q - w, q - w, q - 2, q); } }
 };
 // a tree: S holds height, trunk radius, bark, card, card size, cards to a twig, crown (0 round, 1 cone), and for every level
 // of branching [children, where they start, angle, length, upward pull, crookedness]
 export const tree = (S, seed, lod, age = 1) => {
-  const M = mesh(), r = rng(seed), [H, R, bark, leaf, size, per, cone, ...lv] = S, leaves = [];
+  const M = mesh(), r = rng(seed), [H, R, bark, leaf, size, per, cone, ...lv] = S, leaves = []; M.plain = lod && H > 4;
   const fin = bark === -13 && H > 30 ? 1.1 + .05 * H : 0, branch = (p, d, L, rad, k, ph, y0, w0 = 0) => {
     const c = lv[k], cr = TIER > 2 && !k && (c[0] > 26 || TIER > 3 && H > 18) ? c[5] * (c[0] > 26 ? .22 : .3) : c[5], n = [14, cone ? 5 : 8, cone ? 4 : 5, 2][k], P = [p], Q = [rad], D = [d], sw = [y0];
     for (let i = 1; i <= n; i++) { if (!k && H > 14) d = [d[0] * .8, d[1], d[2] * .8]; d = nrm([d[0] + (r() - .5) * cr, d[1] + c[4] / n + (r() - .5) * cr * .6, d[2] + (r() - .5) * cr]); p = add(p, d, L / n); P.push(p); D.push(d); Q.push(rad * (k ? 1 - .94 * pow(i / n, .8) : pow(1 - i / n * .97, .75))); sw.push(y0 + (k ? .02 * L * (i / n) ** 2 * k : .012 * H * (i / n) ** 2)); }
@@ -78,10 +79,11 @@ export const flower = (seed, k, H, S, mat) => { const M = mesh(), r = rng(seed);
 export const upload = (M) => {
   const a = g.createVertexArray(), B = [0, 1, 2].map(() => g.createBuffer()), b = B[2]; g.bindVertexArray(a);
   g.bindBuffer(34962, B[0]); g.bufferData(34962, new Float32Array(M.v), 35044); let o = 0; [3, 4, 2, 4].map((n, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, n, 5126, false, 52, o); o += n * 4; });
-  g.bindBuffer(34963, B[1]); g.bufferData(34963, new Uint32Array(M.i), 35044); g.bindBuffer(34962, b); [4, 5].map((i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, 5126, false, 32, (i - 4) * 16); g.vertexAttribDivisor(i, 1); });
+  g.bindBuffer(34963, B[1]); g.bufferData(34963, new Uint32Array([...M.c, ...M.i, ...M.p]), 35044); g.bindBuffer(34962, b); [4, 5].map((i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, 5126, false, 32, (i - 4) * 16); g.vertexAttribDivisor(i, 1); });
   let lo = 1e9, hi = -1e9, q = 0; const v = M.v; for (let i = 1; i < v.length; i += 13) lo = min(lo, v[i]), hi = max(hi, v[i]); const mid = (lo + hi) / 2; for (let i = 0; i < v.length; i += 13) q = max(q, v[i] * v[i] + (v[i + 1] - mid) ** 2 + v[i + 2] * v[i + 2]);
-  return { a, b, B, n: M.i.length, h: M.h, r: M.r, L: [], k: 0, mid, ball: sqrt(q) * 1.03 + .03 * max(hi, 0) };
+  const K = M.K && new Float32Array(M.K.sort((a, b) => a[1] - b[1]).flatMap((k) => { const o = k[14] * 13; k[14] = v[o + 9]; return [...k, v[o + 3], v[o + 4], v[o + 5]]; }));
+  return { a, b, B, n: M.c.length + M.i.length, sh: [M.i.length + M.p.length, M.c.length * 4], h: M.h, r: M.r, L: [], k: 0, K, mid, ball: sqrt(q) * 1.03 + .03 * max(hi, 0) };
 };
 // a place for one more in the list of those that are drawn, which grows as it is needed; and what is no longer drawn is given back
 export const more = (m) => { const o = m.k++ * 8; if (o >= m.L.length) { const q = new Float32Array(o * 2 || 512); q.set(m.L); m.L = q; } return o; }, drop = (m) => { m.B.map((b) => g.deleteBuffer(b)); g.deleteVertexArray(m.a); };
-export const draw = (m, data, k) => { if (!k) return; g.bindVertexArray(m.a); if (data) g.bindBuffer(34962, m.b), g.bufferData(34962, data, 35048, 0, k * 8); g.drawElementsInstanced(4, m.n, 5125, 0, k); };
+export const draw = (m, data, k, sh) => { if (!k) return; g.bindVertexArray(m.a); if (data) g.bindBuffer(34962, m.b), g.bufferData(34962, data, 35048, 0, k * 8); sh ? g.drawElementsInstanced(4, m.sh[0], 5125, m.sh[1], k) : g.drawElementsInstanced(4, m.n, 5125, 0, k); };

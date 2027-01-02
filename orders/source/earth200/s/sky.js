@@ -41,7 +41,7 @@ vec4 hps(vec3 d){float y=max($cam.y,1.),r=$re+y,D=$ch0+520.-y,k=(1.-d.y*d.y)/(2.
   vec2 x=$cx+d.xz*t;vec4 c=vec4(0);if($cd0.w>0.)c+=$cd0.w*dom($cd0,x,r,0.);if($cd1.w>0.)c+=$cd1.w*dom($cd1,x,r,1.);if(c.a<.004)return vec4(0);vec3 S,T,l=c.rgb/c.a*vec3(4,1,1);thr(d,t,5.,S,T);
   vec3 zn=mix(vec3(dot($zen,vec3(.3,.5,.2))),$zen,.55);l=$hsc*.30*l.x+zn*(1.25*l.y+.25*l.z)+($sc*max($hli.y,0.)*vec3(.040,.040,.034))*(l.z+.3);return vec4(l*T+S,c.a*smoothstep(1.85e5,5e4,t));}
 // whether a heap stands between a place on the ground and the sun
-float hpS(vec2 p){return smoothstep(.01,.30,textureLod($hp,($cx+p)/163840.,1.3).x);}
+float hpS(vec2 p){vec4 q=textureLod($hp,($cx+p)/163840.,1.3);return smoothstep(.008,.17,q.x-q.y*.25)*(1.-.35*q.z*q.z);}
 float cvd=0.;` : ''}vec3 sky(vec3 d,float sharp){
   vec3 c=atm(d);
   if(sharp>.5&&d.y>-.05){

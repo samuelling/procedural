@@ -58,7 +58,9 @@ WMS = [  # name, box (lat, lon), address
 def usa(p): return -160.6 < p.lo < -66.8 and 18.8 < p.la < 71 and not (p.la > 49.05 and p.lo > -130) and not (p.lo > -107 and p.la < 29.2) 
 def air(p, k):
     la0, lo0, la1, lo1 = box(p, k); T = []
-    if usa(p): T.append(('usgs', f'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox={lo0},{la0},{lo1},{la1}&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size={S},{S}&format=jpg&f=image'))
+    # (asked for in degrees that server widens the box until it is as many degrees high as wide, and every picture comes squeezed: so in Mercator's metres, where a square is a square)
+    mx, my = lambda o: o * 111319.490793, lambda a: 6378137 * math.log(math.tan(math.pi / 4 + math.radians(a) / 2))
+    if usa(p): T.append(('usgs', f'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox={mx(lo0)},{my(la0)},{mx(lo1)},{my(la1)}&bboxSR=3857&imageSR=3857&size={S},{S}&format=jpg&f=image'))
     T += [(n, u + f'&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:4326&BBOX={la0},{lo0},{la1},{lo1}&WIDTH={S}&HEIGHT={S}&FORMAT=image/jpeg') for n, b, u in WMS if b[0] < p.ca < b[2] and b[1] < p.co < b[3]]
     for n, u in T:
         b = get(u)

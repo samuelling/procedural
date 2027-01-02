@@ -2,14 +2,16 @@
 // the mist, water on top, a blend with the frames before, and a lens at the end.
 import { cv, g, G, U, prog, use, tex, fbo, to, quad, mips, phone } from './gl.js'; import { SKY } from './sky.js'; import { add, nrm, cross, dot, mul, tan, floor, max, min, sin, cos } from './math.js';
 export const SM = [2048, 1280, 768][phone]; export const CAS = [11, 42, 190];
-let W, H, W2, H2; export const T = { t: [], f: [] };
+let W, H, W2, H2, Mo; export const T = { t: [], f: [] };
 // w, h: how many points are drawn; w2, h2: how many are shown. (When fewer or more are drawn, what has been seen so far stays)
 const gone = (i, j) => { T.t.slice(i, i + j).map((t) => g.deleteTexture(t.x)); };
 export const size = (w, h, w2 = w, h2 = h) => {
-  if (w !== W || h !== H) { W = w; H = h; gone(0, 5); T.f.slice(0, 3).map((f) => g.deleteFramebuffer(f.f)); const [a, n, d, l, m] = [32856, 32856, 33190, 34842, 34842].map((f, i) => tex(w, h, f, 0, 1, 1, i < 3)); [a, n, d, l, m].map((t, i) => T.t[i] = t); [fbo([a, n], d), fbo([l]), fbo([m], d)].map((f, i) => T.f[i] = f); Object.assign(U, { $a: a, $n: n, $d: d, $l: m, $px: [1 / w, 1 / h] }); }
+  if (w !== W || h !== H) { W = w; H = h; gone(0, 5); Mo && g.deleteTexture(Mo.x); T.f.slice(0, 3).map((f) => g.deleteFramebuffer(f.f)); const [a, n, d, l, m] = [32856, 32856, 33190, 34842, 34842].map((f, i) => tex(w, h, f, 0, 1, 1, i < 3)); [a, n, d, l, m].map((t, i) => T.t[i] = t); [fbo([a, n, Mo = U.$mo = tex(w, h, 32857, 0, 1, 1, 1)], d), fbo([l]), fbo([m], d)].map((f, i) => T.f[i] = f); Object.assign(U, { $a: a, $n: n, $d: d, $l: m, $px: [1 / w, 1 / h] }); }
   if (w2 !== W2 || h2 !== H2) { W2 = w2; H2 = h2; gone(5, 3); T.f.slice(3).map((f) => g.deleteFramebuffer(f.f)); const s = [0, 1].map(() => tex(w2, h2, 34842, 0, 1, 1)), b = tex(512, 256, 34842, 0, 10, 1); [...s, b].map((t, i) => { T.t[5 + i] = t; T.f[3 + i] = fbo([t]); }); Object.assign(U, { $h: s[0], $b: b, $qx: [1 / w2, 1 / h2] }); fresh = 4; }
   U.$px = [1 / w, 1 / h];
 };
+// a third sheet beside the two of the surfaces: how far the leaves near by have moved since the last frame. Only they write on it
+export const moving = (on) => g.drawBuffers(on ? [36064, 36065, 36066] : [36064, 36065, 0]);
 let fresh = 0; export const renew = () => fresh = 4; U.$jt = [0, 0];
 U.$sh = tex(SM, SM, 33190, 3, 1, 1); g.texParameteri(35866, 34892, 34894); g.texParameteri(35866, 34893, 515);
 export const FS = [0, 1, 2].map((i) => fbo([], U.$sh, i));
@@ -74,9 +76,11 @@ void main(){
     }else{` : ''}
     vec3 H=normalize($li-V);float ph=pow(max(0.,dot(V,$li)),6.),op=opn(P);
     vec3 D=A*max(nl,0.)*(1.-tr*.3)+A*A*vec3(4.6,4.1,1.3)*tr*(max(-nl,0.)*.75+.16+ph*1.2);          // through a leaf the light turns yellower
-    float sp=tr>0.?.014*pow(max(0.,dot(N,H)),14.)*max(nl,0.):.012*(1.+$T.z*5.)*pow(max(0.,dot(N,H)),16.)*max(nl,0.);
+    float sp=tr>0.?.014*pow(max(0.,dot(N,H)),14.)*max(nl,0.):.012*(1.+$T.z*5.)*pow(max(0.,dot(N,H)),16.)*max(nl,0.),sk_=.02*(1.+$T.z*2.);
+    ${TIER > 3 ? G`if(tr>.04&&tr<.79&&z<12.){float w=tr>.33?smoothstep(12.,6.,z):smoothstep(8.,3.5,z),al=(tr>.5?.40:tr>.33?.46:.24)*(1.-.4*$T.z),h_=max(dot(N,H),0.),dn=h_*h_*(al*al-1.)+1.,vh=max(dot(-V,H),.5),nv=max(dot(-V,N),0.);      // the wax on a leaf near by: the sun in it, and the sky
+      sp=mix(sp,.6*al*al/(3.1416*dn*dn)*(.04+.5*pow(1.-vh,5.))/(4.*vh*vh*(al+.5))*max(nl,0.),w);sk_=mix(sk_,(.03+.13*pow(1.-nv,5.))*(1.+$T.z)*smoothstep(-.35,.5,reflect(V,N).y),w);}` : ''}
     ${TIER > 3 ? G`float o2=clamp((op-$sha)/(1.-$sha),0.,1.);if(mo||gs)tr=0.,o2=1.;` : ''}vec3 B=(amb(N)*(.55+.45*N.y)+amb(vec3(0,1,0))*.16)*${TIER > 3 ? G`mix(mix(vec3(1),vec3(1.,1.03,.83),$grn),vec3(1),o2)` : G`mix(vec3(.8,1.,.65),vec3(1),op)`}*op+$sc*max($li.y,0.)*${TIER > 3 ? G`mix(mix(vec3(.028),vec3(.042,.031,.020),$dsr),vec3(.024,.040,.011),$grn)` : G`vec3(.030,.040,.016)`}*(1.-.5*N.y)*op;
-    c=$sc*(s*(D*.318+sp)+${TIER > 3 ? G`A*A*vec3(4.6,4.1,1.3)*tr*max($li.y,0.)*op*ao*.013` : '0.'})+A*B*ao*1.1+amb(reflect(V,N))${TIER > 3 ? G`*mix(mix(vec3(1),vec3(.96,1.02,.82),$grn),vec3(1),o2)` : ''}*ao*op*.02*(1.+$T.z*2.);
+    c=$sc*(s*(D*.318+sp)+${TIER > 3 ? G`A*A*vec3(4.6,4.1,1.3)*tr*max($li.y,0.)*op*ao*.013` : '0.'})+A*B*ao*1.1+amb(reflect(V,N))${TIER > 3 ? G`*mix(mix(vec3(1),vec3(.96,1.02,.82),$grn),vec3(1),o2)` : ''}*ao*op*sk_;
     ${TIER > 3 ? G`if((mo||gs)&&$lw>.01)lam=$lw*(.34+.24*N.y);c+=A*(ao*vec3(.55,.75,1.)*$nf+vec3(.34,.20,.085)*lam);
     if($cgl>0.){float h_=max(P.y+$cam.y-$rg,0.);c+=A*ao*vec3(.34,.245,.15)*$cgl*(.75+.25*N.y)*exp(-h_/80.-dot(P.xz,P.xz)/9e6);                  // what a town's lamps, windows and shops give back from everywhere
       if($scz.w>0.){vec2 q=(P.xz+$cam.xz)/19.;c+=A*ao*$lw*$scz.w*(1.-smoothstep($scz.z*.5,$scz.z*1.15,length(P.xz-$scz.xy)))*exp(-h_/45.)*(.03+.20*vec3(vn(q+$T.x*.09),vn(q.yx+31.-$T.x*.07),vn(q+77.+$T.x*.05)))*(.75+.25*N.y);}}
@@ -91,19 +95,21 @@ export const light = () => { to(T.f[1]); quad(pLight); };
 // blending with the past: follow each point back to where it was last frame, keep what still agrees with its neighbours
 // what is averaged is averaged as the eye will see it: scaled by the exposure and pressed below one, or a leaf before a bright cloud would flicker
 // in the big rung a pixel's depth comes with its light, and from high up from the round Earth itself; what it was before may also have turned ($mm)
-const pTaa = prog(0, G`uniform sampler2D $l,$h,$d,$b${TIER > 3 ? G`,$a` : ''};uniform vec2 $px,$qx,$jt;uniform mat4 $pv;uniform vec3 $R,$P,$F,$mv;uniform float $near,$new,$dim;${TIER > 3 ? G`uniform mat3 $mm;uniform vec4 $gf;uniform vec2 $el;uniform float $mn,$lfm;` : ''}out vec4 o;
+const pTaa = prog(0, G`uniform sampler2D $l,$h,$d,$b${TIER > 3 ? G`,$a,$mo` : ''};uniform vec2 $px,$qx,$jt;uniform mat4 $pv;uniform vec3 $R,$P,$F,$mv;uniform float $near,$new,$dim;${TIER > 3 ? G`uniform mat3 $mm;uniform vec4 $gf;uniform vec2 $el;uniform float $mn,$lfm;` : ''}out vec4 o;
 // the picture so far, at a place between its points: sixteen of them weighed so that edges stay sharp, in five looks
 vec4 past(vec2 w){vec2 p=w/$qx-.5,i=floor(p),f=p-i,a=f*(-.5+f*(1.-.5*f)),b=1.+f*f*(-2.5+1.5*f),c=f*(.5+f*(2.-1.5*f)),d=f*f*(-.5+.5*f),g=b+c,x=(i-.5)*$qx,y=(i+.5+c/g)*$qx,z=(i+2.5)*$qx;vec4 s=texture($h,vec2(y.x,x.y))*(g.x*a.y)+texture($h,vec2(x.x,y.y))*(a.x*g.y)+texture($h,y)*(g.x*g.y)+texture($h,vec2(z.x,y.y))*(d.x*g.y)+texture($h,vec2(y.x,z.y))*(g.x*d.y);return max(s/(g.x*a.y+a.x*g.y+g.x*g.y+d.x*g.y+g.x*d.y),0.);}
 void main(){
   // s: where this point of the picture lies among those that were drawn; i: the nearest of them, f: how far that is off; r: how many of these to one of those
-  vec2 u=gl_FragCoord.xy*$qx,s=u/$px+$jt;ivec2 I=ivec2(1./$px+.5)-1,i=clamp(ivec2(floor(s)),ivec2(0),I);vec2 f=s-vec2(i)-.5;float r=$px.y*$px.x/($qx.y*$qx.x);
+  vec2 u=gl_FragCoord.xy*$qx,s=u/$px+$jt;ivec2 I=ivec2(1./$px+.5)-1,i=clamp(ivec2(floor(s)),ivec2(0),I);ivec2 K_=i;vec2 f=s-vec2(i)-.5;float r=$px.y*$px.x/($qx.y*$qx.x);
   vec3 c=vec3(0),a=c,b=c,w_=c,c0=texelFetch($l,i,0).rgb;float d=1.,W=0.,Ww=0.,lum=dot(textureLod($b,vec2(.5),8.).rgb,vec3(.3,.6,.1)),e=texelFetch($h,ivec2(0),0).a,lm_=pow(max(lum,1e-4),mix(1.,.87,smoothstep(0.,.15,$sun.y))),E=$new>0.?lum>0.?clamp($dim/lm_,$el.x,$el.y):1.:clamp(mix(e,$dim/lm_,.035),$el.x,$el.y),K=clamp(E,.04,1.),K0=clamp(e,.04,1.);if(bad(c0))c0=vec3(0);
-  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 k=clamp(i+ivec2(x,y),ivec2(0),I);vec3 q=texelFetch($l,k,0).rgb;if(bad(q))q=c0;q*=K;q/=1.+max(q.r,max(q.g,q.b));a+=q;b+=q*q;d=min(d,texelFetch($d,k,0).x);vec2 h=vec2(x,y)-f;float l=dot(h,h),m=exp(-2.29*r*l),n=exp(-1.9*l);c+=q*m;W+=m;w_+=q*n;Ww+=n;}
+  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 k=clamp(i+ivec2(x,y),ivec2(0),I);vec3 q=texelFetch($l,k,0).rgb;if(bad(q))q=c0;q*=K;q/=1.+max(q.r,max(q.g,q.b));a+=q;b+=q*q;float dk=texelFetch($d,k,0).x;if(dk<d){d=dk;K_=k;}vec2 h=vec2(x,y)-f;float l=dot(h,h),m=exp(-2.29*r*l),n=exp(-1.9*l);c+=q*m;W+=m;w_+=q*n;Ww+=n;}
   vec3 v=$F+$R*(u.x*2.-1.)+$P*(u.y*2.-1.);float z=min($near/max(1.-d,1e-7),4e7);if($gf.x>1.5)z=texelFetch($l,i,0).a;else if($gf.x>.5){float l=length(v),r=$gf.y+$gf.z,f=r*v.y/l,q=f*f-$gf.z*(r+$gf.y);z=q>0.&&f<0.?$gf.z*(r+$gf.y)/(sqrt(q)-f)/l:$gf.w;}
   a/=9.;b=sqrt(max(b/9.-a*a,0.))*1.5+.002;c/=W;w_/=Ww;
-  vec3 p=$mm*(v*z)+$mv;vec4 q=$pv*vec4(p,1);vec2 w=q.xy/q.w*.5+.5;
+  // a leaf near by has told how far the wind took it since
+  vec4 mo_=texelFetch($mo,K_,0);vec3 D_=mo_.rgb*2.-1.;bool own=mo_.a>.5;D_*=abs(D_)*(own?.05:0.);
+  vec3 p=$mm*(v*z-D_)+$mv;vec4 q=$pv*vec4(p,1);vec2 w=q.xy/q.w*.5+.5;
   vec4 h=past(w);float cf=exp(-2.29*r*dot(f,f)),m=$mn*min(1.,.25+1.15*cf),mv_=0.,ha=h.a;h.rgb/=max(1.-max(h.r,max(h.g,h.b)),.004);h.rgb*=K/K0;h.rgb/=1.+max(h.r,max(h.g,h.b));if($new>0.||q.w<0.||w.x<0.||w.y<0.||w.x>1.||w.y>1.)m=1.;
-  if(bad(h.rgb))h.rgb=a;vec3 hh=clamp(h.rgb,a-b,a+b);m=max(m,min(.25,length(h.rgb-hh)*.5));{float lf=0.;for(int k=0;k<5;k++){float q_=texelFetch($a,clamp(i+ivec2(k==1?1:k==2?-1:0,k==3?1:k==4?-1:0),ivec2(0),I),0).a;if(q_>.02&&q_<.034)mv_=1.;if(k==0&&q_>.2&&q_<.79)lf=1.;}
+  if(bad(h.rgb))h.rgb=a;vec3 hh=clamp(h.rgb,a-b,a+b);m=max(m,min(.25,length(h.rgb-hh)*.5));{float lf=0.;for(int k=0;k<5;k++){float q_=texelFetch($a,clamp(i+ivec2(k==1?1:k==2?-1:0,k==3?1:k==4?-1:0),ivec2(0),I),0).a;if(q_>.02&&q_<.034)mv_=1.;if(k==0&&q_>.2&&q_<.79&&!own)lf=1.;}
   // what walks or drives is taken as it is now, the more so the nearer it is; where it has just gone from, nothing is kept of it. Its edges are made smooth from their neighbours instead
   if(mv_>0.){float nr=smoothstep(14.,4.,z*length(v));m=max(m,mix(.42,.86,nr));c=mix(c,a,.3*nr*step(r,1.2));}else if(ha>.06){m=max(m,.9);c=mix(c,r>1.2?w_:a,.6);}m=max(m,lf*$lfm*min(1.,.35+cf));}
   c=mix(c,w_,smoothstep(.15,.6,m));                                         // (where nothing of the past holds, a softer look at the present)

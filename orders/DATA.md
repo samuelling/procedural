@@ -100,7 +100,7 @@ every house and street outside the measured places; all that is finer than the m
 
 # The measured data in the 200 MB rung (the seventh day)
 
-`200mb/world.bin` (21,252,434 bytes) is made like that of the 20 MB rung, from the same sources, with 14 more places (149 in all). Beside it lie
+`200mb/world.bin` (21,626,861 bytes) is made like that of the 20 MB rung, from the same sources, with 14 more places (149 in all). Beside it lie
 pictures, WebP files that are fetched when they are needed. The scripts are in `source/earth200/` (`sat/`, `mats.py`, `leaves.py`).
 
 - **Colours of the land** (`x/<place>.webp`: four squares of 1,024 points, 4 to 32 km across at most places; the root of the share of light given back):
@@ -113,6 +113,10 @@ pictures, WebP files that are fetched when they are needed. The scripts are in `
   (the Netherlands, CC BY 4.0); Geospatial Information Authority of Japan (GSI), seamless photo; basemap.at (Austria, CC BY 4.0).
 - **Finer relief** (`x/<place>_r.webp`, 63 places, every 2 to 12 m; `x/<place>_w.webp`, all places, every 16 m at most of them): what
   **(c) [Mapterhorn](https://mapterhorn.com/attribution)**'s heights add to the coarser ones in `world.bin`.
+- **The bare ground of seven cities** where the worldwide radar model takes roofs for ground, so that streets ran up and down: **Hong Kong** from the 5 m Digital Terrain Model of the
+  **Lands Department, (c) The Government of the Hong Kong Special Administrative Region**, through [DATA.GOV.HK](https://data.gov.hk), with flyovers and blocks taken off; **Singapore, Dubai, Rio de Janeiro, Cape Town,
+  Giza and Istanbul** below some 25 m from **DeltaDTM v1.1** (Pronk et al. 2024, *Scientific Data* 11, 273; CC BY 4.0), and above that from the lowest of the radar's heights round about.
+- **Waters under the ground** (the Fleet under London, the streams of Barcelona, the tunnels of Niagara's power stations) are left out where the source notes that they run in a tunnel for more than 60 m.
 - **Roofs.** Their shape is noted for few houses. For the others it follows from the outline: every edge of the roof moves inwards at the same pace, and where they meet are hips, ridges
   and valleys (the outline's straight skeleton); a wall shared with a neighbour carries a gable. Deep old blocks get an inner court by a rule, because the outlines kept here have lost theirs: in the
   source about a third of the houses over 1,000 m2 have one in Paris, Rome, Florence, Venice and Prague, and a tenth in Amsterdam and Edinburgh. Which house has one here is made up, and so are the chimneys.

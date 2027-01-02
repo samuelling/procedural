@@ -1,7 +1,10 @@
 // Plants, stones and logs of the place you are in: its kinds are made when you arrive, each bark and autumn colour from a table; near as meshes, far as turned
 // pictures of themselves kept on the graphics card tile by tile, so a forest a mile deep costs the script nothing.
 import { cv, g, G, U, phone, prog, use, tex, fbo, to, mips } from './gl.js'; import { LS } from './tex.js'; import { hash, floor, ceil, min, max, sin, cos, sqrt, PI, cl, smooth, mix, hypot, mul, abs } from './math.js';
-import { upload, draw, more } from './plant.js'; import { BARK, BARKSCAN, FALL } from './kinds.js';
+import { upload, draw, more } from './plant.js'; import { BARK, BARKSCAN, FALL, leafNo, LK } from './kinds.js';
+// (near by, single leaves take the place of these cards, leaf4.js; of two kinds there are none)
+export const BARE = ['fan', 'kelp'].map(leafNo), WIDE = { palm: 4, frond: 1.5, big: 2, spike: 1.6, fern: 1.3 }, reach = (k) => WIDE[LK[k]] || 1; U.$nr = [0, 0, 0, 0];
+const FAR_ = (m) => '/(' + Object.keys(WIDE).map((k) => m + '==' + leafNo(k) + '.?' + WIDE[k].toFixed(1) + ':').join('') + '1.)';
 export const TINT = G`
 uniform vec4 $sea,$au[${FALL.length / 4}];                        // autumn, leaves still up, spring, snow | a card's autumn colours, and whether it drops its leaves (1) or only browns (.5)
 bool sheds(int m){return $au[m*2].w>.7;}
@@ -11,37 +14,38 @@ vec3 turn(vec3 c,int m,float h){vec4 a=$au[m*2],b=$au[m*2+1];float w=step(.3,a.w
 U.$au = FALL; U.$bk = BARK; U.$bs = BARKSCAN;
 // ---- plants, stones and logs
 export const INS = G`layout(location=4)in vec4 q;layout(location=5)in vec4 e;uniform mat4 $vp;uniform vec4 $wind;
-float gust(vec2 p){return vn(p*.035-$wind.xy*$T.x*.32)*.8+.35*vn(p*.13-$wind.xy*$T.x*.9);}
+float gat(vec2 p,float t){return vn(p*.035-$wind.xy*t*.32)*.8+.35*vn(p*.13-$wind.xy*t*.9);}float gust(vec2 p){return gat(p,$T.x);}
 `;
 const PV = INS + TINT + G`
 layout(location=0)in vec3 a;layout(location=1)in vec4 n;layout(location=2)in vec2 u;layout(location=3)in vec4 w;
-out vec3 vP,vN,vO;out vec2 vU;flat out vec4 vM;out float vA;
+out vec3 vP,vN,vO,vD;out vec2 vU;flat out vec4 vM;out float vA;uniform float $to;
 void main(){
   float c=cos(e.x),s=sin(e.x),k=w.y*q.w,f=gust(q.xz)*$wind.z;mat3 R=mat3(c,0,-s,0,1,0,s,0,c);vec3 p=a*q.w;if(n.w<-18.5&&n.w>-19.5)p.y*=1.-.5*$sea.w;
   if(n.w>=0.&&sheds(int(n.w+.5))&&w.z>$sea.y)p=vec3(0);                 // this leaf has fallen
-  if(n.w>=0.&&w.y<=0.&&fract(w.z*7.7)<$sea.w*1.12-.1)p=vec3(0);       // what lies on the ground lies under the snow, but for a little that fell since
+  if(n.w==${leafNo('leaf')}.&&fract(w.z*7.7)<$sea.w*1.12-.1)p=vec3(0);       // what lies on the ground lies under the snow, but for a little that fell since
   vO=p;p=R*p;vN=R*n.xyz;
   vec2 b=$wind.xy*k*(f*2.2+.5*f*sin($T.x*1.9+q.x+w.z*6.))+vec2(sin($T.x*2.3+w.z*40.),cos($T.x*2.9+w.z*50.))*k*.35*f;
-  p.xz+=b;p.y-=dot(b,b)*.5/max(p.y,.3);if(n.w>=0.)p+=vec3(sin($T.x*7.+w.z*70.),cos($T.x*6.+w.z*90.),0)*.012*f*u.y;
+  float fo=gat(q.xz,$to)*$wind.w;vec2 b0=b-$wind.xy*k*(fo*2.2+.5*fo*sin($to*1.9+q.x+w.z*6.))-vec2(sin($to*2.3+w.z*40.),cos($to*2.9+w.z*50.))*k*.35*fo;float y_=.5/max(p.y,.3);vD=vec3(b0.x,-dot(b0,2.*b-b0)*y_,b0.y);      // vD: how far since the last frame
+  p.xz+=b;p.y-=dot(b,b)*y_;if(n.w>=0.){vec3 l=vec3(sin($T.x*7.+w.z*70.),cos($T.x*6.+w.z*90.),0)*.012*f*u.y;p+=l;vD+=l-vec3(sin($to*7.+w.z*70.),cos($to*6.+w.z*90.),0)*.012*fo*u.y;}
   vP=p+q.xyz-$cam;vU=u;vM=vec4(n.w,w.w,e.yz);vA=w.x;gl_Position=$vp*vec4(vP,1);
 }`;
 export const LOD_ = G`float lod(vec2 u){return clamp(log2(length(dFdx(u)+dFdy(u))*${LS}.)*.45,0.,1.);}`;
-export const PF = (B) => LOD_ + TINT + G`
-${B ? G`in vec3 vC;` : ''}in vec3 vP,vN,vO;in vec2 vU;flat in vec4 vM;in float vA;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;
-uniform sampler2DArray $la,$ln,$ba,$ga;uniform vec4 $xq;uniform vec4 $bk[${BARK.length / 4}],$bs[${BARKSCAN.length / 4}];
+export const PF = (B, D) => LOD_ + TINT + G`
+${B ? G`in vec3 vC;` : ''}${D ? G`in vec3 vD;layout(location=2)out vec4 o2;` : ''}in vec3 vP,vN,vO;in vec2 vU;flat in vec4 vM;in float vA;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;
+uniform sampler2DArray $la,$ln,$ba,$ga;uniform vec4 $xq,$nr;uniform vec4 $bk[${BARK.length / 4}],$bs[${BARKSCAN.length / 4}];
 // two copies of a scan, shifted against one another, lest one sees it come again and again
 vec4 bt_(vec2 q,float L,float w,vec2 x,vec2 y){vec4 a=w<1.?textureGrad($ba,vec3(q,L),x,y):vec4(0);return w>0.?mix(a,textureGrad($ba,vec3(q+vec2(.43,.61),L),x,y),w):a;}
 float wo(vec2 p){vec2 i=floor(p),f=p-i;float a=9.,b=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),d=g+rnd(ivec2(i+g)).xy-f;float l=dot(d,d);if(l<a){b=a;a=l;}else b=min(b,l);}return sqrt(b)-sqrt(a);}   // cells: how far from the nearest border
 float nt(vec2 p){vec2 i=floor(p),f=p-i;return textureLod($nt,(i+f*f*(3.-2.*f)+.5)/256.,0.).x;}
 vec3 q3_;vec4 n4_(vec2 p){vec2 i=floor(p),f=p-i;return textureLod($nt,(i+f*f*(3.-2.*f)+.5)/256.,0.);}vec4 n3_(vec3 P){vec4 r=vec4(0);if(q3_.x>.05)r+=q3_.x*n4_(P.zy+9.);if(q3_.y>.05)r+=q3_.y*n4_(P.xz);if(q3_.z>.05)r+=q3_.z*n4_(P.xy+37.);return r/dot(q3_,step(.05,q3_));}    // four noises at once, laid on from the three sides
 void main(){
-  vec2 ux_=dFdx(vU),uy_=dFdy(vU);vec3 px_=dFdx(vP),py_=dFdy(vP);float r=ign(0.),m=vM.x,tr=0.,ao=vA,z=length(vP);bool sc_=false;if(vM.w>0.?r>vM.w:r<-vM.w)discard;{float e=m>=0.?1.9:.8;if(z<e&&$T.w<.5&&m>-20.&&r>smoothstep(e*.3,e,z))discard;}
+  vec2 ux_=dFdx(vU),uy_=dFdy(vU);vec3 px_=dFdx(vP),py_=dFdy(vP);float r=ign(0.),m=vM.x,tr=0.,ao=vA,z=length(vP);bool sc_=false;if(vM.w>0.?r>vM.w:r<-vM.w)discard;if(m>=0.&&$nr.z>0.&&${BARE.map((k) => G`m!=${k}.`).join('&&')}){if(ign(21.)>=smoothstep($nr.x,$nr.y,z${FAR_(G`m`)}))discard;}else{float e=m>=0.?1.9:.8;if(z<e&&$T.w<.5&&m>-20.&&r>smoothstep(e*.3,e,z))discard;}
   vec3 N=normalize(vN),c;
   ${B ? G`if(m<-19.){vec2 p=(vO.zy+vO.x)*vA;float h=nt(p*vec2(130,50));ao=1.;c=vC*vC*(m==-20.?.75+.5*h:0.)+(m==-22.?mix(vec3(.10,.07,.045),vec3(.42,.34,.24),nt(p*60.)):vec3(.004));if(m==-20.)N=bump(vP,N,h*.0022/vA);tr=m==-20.?.06:0.;}else ` : ''}if(m>=0.){
-    vec3 v=vec3(vU,m);vec4 t=texture($la,v);vec2 q_=vU*vec2(6.,8.)+vM.y*vec2(37.,91.);float k_=lod(vU),n1=nt(q_),n2=nt(q_.yx+11.),n3=nt(q_*2.7+3.);if(t.a*(1.15+.5*k_)*mix(1.,smoothstep(.10,.38,n1*.55+n3*.45)*1.42,.35+.65*k_)<mix(.5,ign(9.),k_))discard;vec3 b=texture($ln,v).xyz*2.-1.;
+    vec3 v=vec3(vU,m);vec4 t=texture($la,v,-1.);vec2 q_=vU*vec2(6.,8.)+vM.y*vec2(37.,91.);float k_=max(0.,lod(vU)-.45),n1=nt(q_),n2=nt(q_.yx+11.),n3=nt(q_*2.7+3.);if(t.a*(1.15+.5*k_)*mix(1.,smoothstep(.10,.38,n1*.55+n3*.45)*1.42,.35+.65*k_)<mix(.5,ign(9.),k_))discard;if($nr.z>0.&&ign(13.)>smoothstep(.05,.42,abs(dot(normalize(cross(px_,py_)),vP/z))))discard;vec3 b=texture($ln,v).xyz*2.-1.;
     vec3 x=dFdx(vP),y=dFdy(vP);vec2 p=dFdx(vU),q=dFdy(vU);vec3 X=normalize(x*q.y-y*p.y+1e-6),Y=normalize(y*p.x-x*q.x+1e-6);float sg=sign(p.x*q.y-p.y*q.x);
     N=normalize(N*.9+(X*b.x+Y*b.y)*sg*.8+(X*(n1-.5)+Y*(n2-.5))*1.5);
-    c=turn(t.rgb*t.rgb,int(m+.5),fract(vM.z+vM.y*.35))*(.84+.22*vM.y)*(.85+.3*vM.z)*(.52+.96*n3)*mix(vec3(.84,.96,1.06),vec3(1.34,1.14,.78),n2*.75+.15*vM.y);tr=$au[int(m+.5)*2].w>.2?.75:.3;if($au[int(m+.5)*2+1].w>.5)c*=1.35*mix(mix(vec3(1),vec3(1,.75,.12),step(.35,vM.z)),mix(vec3(.62,.42,1),vec3(1,.35,.12),step(.85,vM.z)),step(.62,vM.z));
+    c=turn(t.rgb*t.rgb,int(m+.5),fract(vM.z+vM.y*.35))*(.84+.22*vM.y)*(.85+.3*vM.z)*(.52+.96*n3)*mix(1.,.34+1.16*rnd(ivec2(vU*vec2(8.,11.)+vM.y*91.)).x,smoothstep(6.,14.,z)*smoothstep(110.,60.,z))*(1.+.16*smoothstep(12.,50.,z))*mix(vec3(.84,.96,1.06),vec3(1.34,1.14,.78),n2*.75+.15*vM.y);tr=$au[int(m+.5)*2].w>.2?.75:.3;if($au[int(m+.5)*2+1].w>.5)c*=1.35*mix(mix(vec3(1),vec3(1,.75,.12),step(.35,vM.z)),mix(vec3(.62,.42,1),vec3(1,.35,.12),step(.85,vM.z)),step(.62,vM.z));
   }else if(m==-19.){if(abs(vU.x-.5)>.5-.32*$sea.w)discard;float k=smoothstep(.3,.9,max($sea.x,$dry)+vM.y*.4);c=mix(mix(vec3(.045,.076,.021),vec3(.108,.148,.042),vM.y),mix(vec3(.24,.19,.07),vec3(.33,.27,.12),vM.y),k);if(vM.z>1.)c=mix(vec3(.052,.098,.022),vec3(.40,.30,.115),smoothstep(1.3,1.7,vM.z))*(.8+.4*vM.y);c*=.45+.75*vU.y;tr=.65;}
   else{
     vec3 k3=abs(vO);vec2 p=k3.x>k3.z?vO.zy:vO.xy;if(m>-20.&&vM.y<0.)p=vec2(abs(vU.x-.5)*-vM.y,vU.y);float h=0.,l=0.,bk=.015,mo=.9;
@@ -75,10 +79,10 @@ void main(){
   }
   c*=1.-.35*$T.z*(m<0.?1.4:.6);
   float sn=$sea.w*smoothstep(.25,.65,N.y+.3*(nt(vO.xz*9.+vO.y*5.)-.5))*(m>=0.?.9*smoothstep(.34,.62,nt(vO.xz*1.3+vO.y*2.1)*.7+nt(vO.xz*4.1+vO.y*6.)*.3):1.);if(m==-19.){sn*=.4;c=mix(c,vec3(.40,.31,.17)*(.7+.6*vM.y),$sea.w*.85);}c=mix(c,vec3(.78,.82,.88),sn);tr*=1.-sn;
-  o0=vec4(sqrt(c),tr<.04?0.:tr);o1=vec4(N*.5+.5,ao);
+  o0=vec4(sqrt(c),tr<.04?0.:tr);o1=vec4(N*.5+.5,ao);${D ? G`o2=vec4(sign(vD)*sqrt(min(abs(vD)*20.,1.))*.5+.5,1);` : ''}
 }`;
-const pP = prog(PV, PF());
-const pS = prog(PV, LOD_ + TINT + G`in vec3 vP;in vec2 vU;flat in vec4 vM;uniform sampler2DArray $la;void main(){if(vM.x>=0.&&fract(vM.y*57.)<.42)discard;if(vM.x>=0.&&texture($la,vec3(vU,vM.x)).a*(1.15+.5*lod(vU))<mix(.5,rnd(ivec2(gl_FragCoord.xy)).y,lod(vU)))discard;}`);
+const pP = prog(PV, PF(0, 1));
+const pS = prog(PV, LOD_ + TINT + G`in vec3 vP;in vec2 vU;flat in vec4 vM;uniform sampler2DArray $la;uniform vec4 $nr;void main(){if(vM.x>=0.&&$nr.z>0.&&${BARE.map((k) => G`vM.x!=${k}.`).join('&&')}&&rnd(ivec2(gl_FragCoord.xy)+7).x>=smoothstep($nr.x,$nr.y,length(vP)${FAR_(G`vM.x`)}))discard;if(vM.x>=0.&&fract(vM.y*57.)<.42)discard;if(vM.x>=0.&&texture($la,vec3(vU,vM.x)).a*(1.15+.5*lod(vU))<mix(.5,rnd(ivec2(gl_FragCoord.xy)).y,lod(vU)))discard;}`);
 // ---- the far trees: each kind seen from eight sides and two heights, kept as a sheet of small pictures
 const AZ = 8, EL = 2, TW = [128, 96, 64][phone], TH = TW * 2;
 const IV = INS + G`uniform vec3 $dir;uniform vec4 $ik[24];uniform vec3 $fr;out vec3 vP;out vec2 vU;flat out vec4 vM,vI;       // $fr: from where, over how much, to where the pictures stand in for trees
@@ -97,7 +101,7 @@ const IF = TINT + ITEX + G`layout(location=0)out vec4 o0;layout(location=1)out v
 void main(){
   float r=ign(0.);if(r>vI.y)discard;float u=ign(4.);vec4 t=cell($ia,u);if(t.a<.25+.35*ign(9.))discard;vec4 b=cell($in,u);
   vec3 n=normalize(b.xyz*2.-1.);n.xz=mat2(vI.z,-vI.w,vI.w,vI.z)*n.xz;
-  vec3 c=t.rgb*t.rgb*(.72+.56*vI.x);float tr=smoothstep(.3,.6,b.a)*mix(.5,.12,smoothstep(250.,1100.,length(vP)));
+  vec3 c=t.rgb*t.rgb*(.58+.60*vI.x);float tr=smoothstep(.3,.6,b.a)*mix(.5,.12,smoothstep(250.,1100.,length(vP)));
   float sn=$sea.w*smoothstep(.2,.6,n.y)*(.18+.5*vI.x)*mix(1.,.55,smoothstep(200.,1100.,length(vP)));c=mix(c,vec3(.78,.82,.88),sn);
   o0=vec4(sqrt(c),tr<.04?0.:tr);o1=vec4(n*.5+.5,.45+.55*t.a*smoothstep(-.1,.75,vU.y));
 }`;
@@ -106,7 +110,7 @@ const pB = prog(PV, PF().slice(0, -1) + G`o0.a=1.;o1.a=tr>0.?1.:0.;}`);
 let fB, bq = []; export const kinds = [];
 export const bake = (go, all) => {                                // take the pictures again when the leaves turn: one kind to a frame, or all at once
   const K = kinds.filter((k) => k.tree), n = 4, t = (f, m) => tex(AZ * TW * 4, n * EL * TH, f, 0, m, 1); if (!fB) U.$nk = n, U.$ik = new Float32Array(96), fB = fbo([U.$ia = t(32856, 6), U.$in = t(32856, 6)], t(33189, 1)); if (go) bq = K.map(({ m: [m] }, i) => (U.$ik.set([max(m.r * 1.1, m.h * .262), m.h, m.r], i * 4), i)); if (!bq.length) return;
-  to(fB); g.enable(2929); g.disable(2884); const keep = { ...U }, o = [0, 0, 0, 0]; Object.assign(U, { $cam: [0, 0, 0], $wind: o, $T: o, $sea: [...U.$sea.slice(0, 3), 0] });
+  to(fB); g.enable(2929); g.disable(2884); const keep = { ...U }, o = [0, 0, 0, 0]; Object.assign(U, { $cam: [0, 0, 0], $wind: o, $nr: o, $T: [0, 0, 0, 1], $sea: [...U.$sea.slice(0, 3), 0] });
   do { const i = bq.pop(), k = K[i], [q, h] = U.$ik.slice(i * 4); g.enable(3089); g.scissor(i % 4 * AZ * TW, (i >> 2) * EL * TH, AZ * TW, EL * TH); g.clearColor(.24, .3, .16, 0); g.clear(16640); g.clearColor(0, 0, 0, 0); g.disable(3089); for (let a = 0; a < AZ; a++) for (let l = 0; l < EL; l++) {
     const A = a / AZ * 2 * PI, E = l * .9, D = [-sin(A) * cos(E), -sin(E), -cos(A) * cos(E)], r = [cos(A), 0, -sin(A)], u = [-sin(A) * sin(E), cos(E), -cos(A) * sin(E)], f = -h / 2, z = 1 / (h + q * 2);
     U.$vp = [0, 1, 2].flatMap((i) => [r[i] / q, u[i] / q / 2, D[i] * z, 0]).concat([f * r[1] / q, f * u[1] / q / 2, f * D[1] * z, 1]);
@@ -119,7 +123,8 @@ export const near = [];                                         // trees close b
 export const LOD = { d: 30, m: 85, far: 1500 };
 const tile = (L, X, Z) => { const key = X * 65536 + Z; let q = L.c.get(key); if (!q) { const a = [], n = Math.round(L.t / L.s); for (let v = 0; v < n; v++) for (let u = 0; u < n; u++) { const gx = X * n + u, gz = Z * n + v, r = (k) => hash(gx, gz, k + L.id * 50); L.f((gx + .15 + .7 * r(1)) * L.s, (gz + .15 + .7 * r(2)) * L.s, r, (kind, x, y, z, s, rot, hue) => a.push(kind, x, y, z, s, rot, hue)); } if (L.g) L.g(X * L.t, Z * L.t, L.t, (...v) => a.push(...v)); L.c.set(key, q = new Float32Array(a)); q.f = L.lv?.() || 0; } return q; };
 export const gather = (C, dir, quality = 1) => {
-  if (DEV) window.PK = 0; for (const k of kinds) k.m.map((m) => m.k = 0); near.length = 0; const t0 = performance.now(), a1 = LOD.d * quality, a2 = LOD.m * quality;
+  if (DEV) window.PK = 0; for (const k of kinds) k.m.map((m) => m.k = 0); near.length = 0;
+  if (DEV && window.POTS) { for (const [q, x, y, z, s, a, h] of POTS) { const kd = kinds[q], m = kd.m[0], o = more(m); [x, y, z, s, a, h, 1, kd.row].map((v, i) => m.L[o + i] = v); } return; } const t0 = performance.now(), a1 = LOD.d * quality, a2 = LOD.m * quality;
   for (const L of layers) {
     if (U.$peel < 3 || U.$peel < 4 && !L.tree) continue;
     const R = L.tree ? a2 + 14 : L.r * quality, t = L.t, n = ceil(R / t), ci = floor(C[0] / t), cj = floor(C[2] / t), all = !L.c.has(ci * 65536 + cj);          // just arrived: everything now; else a little at a time
@@ -152,18 +157,18 @@ export const grow = (C, ms = 3) => { if (!layers.length) return;
   }
 };
 // push a place out of any trunk it stands in
-export const trunk = (p, w) => { if (!layers.length) return; const L = layers[0], t = L.t; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = L.c.get(floor(p[0] / t + i * .1) * 65536 + floor(p[2] / t + j * .1)); if (q) for (let a = 0; a < q.length; a += 7) { const x = p[0] - q[a + 1], z = p[2] - q[a + 3], d = hypot(x, z), r = kinds[q[a]].rad * q[a + 4] * 1.3 + w; if (d < r) p[0] += x / d * (r - d), p[2] += z / d * (r - d); } } };
+export const trunk = (p, w) => { if (DEV && window.POTS) return; if (!layers.length) return; const L = layers[0], t = L.t; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = L.c.get(floor(p[0] / t + i * .1) * 65536 + floor(p[2] / t + j * .1)); if (q) for (let a = 0; a < q.length; a += 7) { const x = p[0] - q[a + 1], z = p[2] - q[a + 3], d = hypot(x, z), r = kinds[q[a]].rad * q[a + 4] * 1.3 + w; if (d < r) p[0] += x / d * (r - d), p[2] += z / d * (r - d); } } };
 // (of all that stand round about only those are sent to the card whose ball reaches into the picture: what stands beside or behind the eye costs nothing, and the nearest shadows are cast by the few that can.
 // Trees go in order, what hides the others first: leaves behind leaves are then not painted)
 let Pk = new Float32Array(8 * 512), Ky = new Float64Array(512);
 export const plants = (shadow, cas) => {
-  g.disable(2884); use(shadow ? pS : pP); const V = U.$vp, C = U.$cam, Q = U.$li, E = [[1, 0], [-1, 0], [1, 1], [-1, 1]].map(([s, i]) => { const e = [0, 1, 2, 3].map((j) => V[j * 4 + 3] + s * V[j * 4 + i]); return [...e, hypot(e[0], e[1], e[2])]; });
+  const nr = U.$nr; if (shadow && cas) U.$nr = [0, 0, 0, 0]; g.disable(2884); use(shadow ? pS : pP); U.$nr = nr; const V = U.$vp, C = U.$cam, Q = U.$li, E = [[1, 0], [-1, 0], [1, 1], [-1, 1]].map(([s, i]) => { const e = [0, 1, 2, 3].map((j) => V[j * 4 + 3] + s * V[j * 4 + i]); return [...e, hypot(e[0], e[1], e[2])]; });
   const [[a0, a1, a2, a3, a4], [b0, b1, b2, b3, b4], [c0, c1, c2, c3, c4], [d0, d1, d2, d3, d4]] = E;
   for (const k of kinds) if (!(cas && k.low)) for (const m of k.m) { const L = m.L, n = m.k; if (!n) continue; if (Ky.length < n) Ky = new Float64Array(n * 1.5 | 0), Pk = new Float32Array(Ky.length * 8); let o = 0;
     for (let i = 0; i < n; i++) { const e = i * 8, s = L[e + 3], x = L[e] - C[0], y = L[e + 1] + m.mid * s - C[1], z = L[e + 2] - C[2], r = m.ball * s + .3; if (!(DEV && window.NOCULL) && (a0 * x + a1 * y + a2 * z + a3 < -r * a4 || b0 * x + b1 * y + b2 * z + b3 < -r * b4 || c0 * x + c1 * y + c2 * z + c3 < -r * c4 || d0 * x + d1 * y + d2 * z + d3 < -r * d4)) continue; Ky[o++] = k.tree ? (floor((shadow ? 600 - x * Q[0] - y * Q[1] - z * Q[2] : hypot(x, z)) * 16) + 1) * 8192 + i : i; }
-    if (k.tree && !(DEV && window.NOSORT)) Ky.subarray(0, o).sort(); for (let i = 0; i < o; i++) { const e = Ky[i] % 8192 * 8, f = i * 8; for (let j = 0; j < 8; j++) Pk[f + j] = L[e + j]; } if (DEV) window.PK = (window.PK || 0) + o * m.n / 3; draw(m, Pk, o); }
+    if (k.tree && !(DEV && window.NOSORT)) Ky.subarray(0, o).sort(); for (let i = 0; i < o; i++) { const e = Ky[i] % 8192 * 8, f = i * 8; for (let j = 0; j < 8; j++) Pk[f + j] = L[e + j]; } if (DEV) window.PK = (window.PK || 0) + o * (shadow ? m.sh[0] : m.n) / 3; draw(m, Pk, o, shadow); }
 };
-export const forest = (shadow) => { if (!layers.length || !kinds.some((k) => k.tree)) return;
+export const forest = (shadow) => { if (DEV && window.POTS) return; if (!layers.length || !kinds.some((k) => k.tree)) return;
   U.$dir = shadow ? U.$li : [0, 0, 0]; use(shadow ? pIS : pI); wood.n = 0; const C = U.$cam, V = U.$vp, r = layers[0].t * FT * .75, R = shadow ? 260 : U.$fr[2];
   const near_ = []; for (const f of F.values()) { if (!f.n) continue; const d = f.d = hypot(f.x - C[0], f.z - C[2]); if (d > R + r || d + r < U.$fr[0]) continue;
     if (!shadow && d > r * 2) { const p = [f.x - C[0], (f.lo + f.hi) / 2 - C[1], f.z - C[2]], w = V[3] * p[0] + V[7] * p[1] + V[11] * p[2]; if (w < -r) continue; const x = V[0] * p[0] + V[4] * p[1] + V[8] * p[2]; if (abs(x) > w + r * 3) continue; }

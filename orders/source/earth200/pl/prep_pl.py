@@ -1,5 +1,5 @@
 # the layers of every place, ready to be packed: water that lies wide, kinds of ground, trees; streams as lines with their levels. python3 prep_pl.py [places]
-import sys, json, pickle; from common import *; import cv2, pyarrow.parquet as pq, shapely, shapely.ops; from shapely import affinity; from shapely.geometry import box as sbox, LineString, MultiLineString, Polygon; from scipy import ndimage as nd
+import sys, json, pickle, re; from common import *; import cv2, pyarrow.parquet as pq, shapely, shapely.ops; from shapely import affinity; from shapely.geometry import box as sbox, LineString, MultiLineString, Polygon; from scipy import ndimage as nd
 M = 256; os.makedirs('r', exist_ok=True)
 def tab(p, k):
     f = f'pq/{p.k}_{k}.parquet'
@@ -27,7 +27,31 @@ def pava(y, w=None):           # the never rising line that lies nearest
         S.append([v, 1])
         while len(S) > 1 and S[-2][0] < S[-1][0]: a, m = S.pop(); b, k = S.pop(); S.append([(a * m + b * k) / (m + k), m + k])
     return np.concatenate([np.full(m, v) for v, m in S])
+# the lines that run underground for more than a street's width (tun.py has asked the source): rivers under London and Barcelona, the shafts of Niagara's power stations
+def buried(p, W, least=60):
+    f = f'tun/{p.k}.json'
+    if not os.path.exists(f) or os.environ.get('OPEN'): return set()
+    T = set()
+    for i, c, n, t in json.load(open(f)):
+        m = re.search(r'tunnel=([a-z_]+)', t)
+        if m and m.group(1) != 'no' or re.search(r'penstock|location=underground', t): T.add(i)
+    G = [(r['id'], g) for r in W if r['id'] in T and r['g'].geom_type in ('LineString', 'MultiLineString') for g in lines(r['g'])]
+    if not G: return set()
+    tree = shapely.STRtree([g for _, g in G]); par = list(range(len(G)))
+    def root(i):
+        while par[i] != i: i = par[i]
+        return i
+    for i, (_, g) in enumerate(G):
+        for j in tree.query(g, predicate='dwithin', distance=.5): par[root(int(j))] = root(i)
+    ln = {}
+    for i, (_, g) in enumerate(G): ln[root(i)] = ln.get(root(i), 0) + g.length
+    return {k for i, (k, _) in enumerate(G) if ln[root(i)] >= least}
 WIDE = 90
+def icy(t, k, w, name):      # no trees grow on ice: the survey took crevasses and their shadows for them. And a glacier that ends in water is ice all over, up to the water: there the holes are closed
+    m = (k == 5).astype('u1')
+    if name == 'moreno' and m.sum() > 60:
+        e = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); q = cv2.morphologyEx(np.pad(np.maximum(m, (w > .5).astype('u1') * (cv2.dilate(m, e(7)) > 0)), 20, mode='edge'), cv2.MORPH_CLOSE, e(15))[20:-20, 20:-20]; k[(q > 0) & (w <= .5)] = 5
+    t[k == 5] = 0
 def one(p):
     H = np.load(f'h/{p.k}.npy'); W = tab(p, 'water'); hw = N / 2 * p.c * 8; out = {}; B = sbox(-hw * 1.1, -hw * 1.1, hw * 1.1, hw * 1.1)
     still, riv, occ = [], [], []
@@ -42,9 +66,9 @@ def one(p):
     if R is not None and not R.is_empty: wide = R.buffer(-w2, 4).buffer(w2 * 1.25, 4).intersection(R)
     S = [g for g in still if g.area > (1500 if p.grp == 'c' else 500) * (p.c / 8) ** 2] + polys(wide) + occ; out['w'] = np.stack([raster(S, N, p.c * 2 ** k) for k in range(LV)]); out['sea'] = int(bool(occ))
     # ---- streams: the lines that have no wide water of their own
-    L = {}; Hn = {}
+    L = {}; Hn = {}; hid = buried(p, W)
     for r in W:
-        if r['g'].geom_type not in ('LineString', 'MultiLineString') or r['class'] not in ('river', 'stream', 'canal'): continue
+        if r['g'].geom_type not in ('LineString', 'MultiLineString') or r['class'] not in ('river', 'stream', 'canal') or r['id'] in hid: continue
         for g in lines(r['g'].intersection(B)):
             L.setdefault((r['class'], r['name'] or ''), []).append(g)
     SR = p.c * N; inner = sbox(-SR * 1.5, -SR * 1.5, SR * 1.5, SR * 1.5); got = []
@@ -98,6 +122,7 @@ def one(p):
         if rock: a = raster(rock, M, c) > .5; K[k][a] = 4; T[k][a] *= .3
         if sand: a = raster(sand, M, c) > .5; K[k][a] = 8
         if ice: a = raster(ice, M, c) > .5; K[k][a & (K[k] != 4)] = 5
+        icy(T[k], K[k], wt[k], p.k)
     out['t'] = T; out['th'] = TH; out['k'] = K; pickle.dump(out, open(f'r/{p.k}.pkl', 'wb')); print(p.k, 'water', out['w'].mean((1, 2)).round(2), 'sea', out['sea'], 'streams', len(res), sum(len(s['p']) for s in res), 'kinds', np.bincount(K[0].ravel(), minlength=9) * 100 // (M * M), flush=True)
 if __name__ == '__main__':
     only = sys.argv[1:]
